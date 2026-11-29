@@ -15,6 +15,9 @@
   --acc: #2f6f5e;
   --acc-hover: #235648;
   --accbg: #e3f0ea;
+  --flash: #d97706;
+  --flash-glow: rgba(245, 158, 11, 0.38);
+  --flash-bg: #fef3c7;
   --warn: #8a4b12;
   --warnbg: #fbeedb;
   --danger: #b42318;
@@ -37,6 +40,9 @@
     --acc: #7cc7ae;
     --acc-hover: #96d6c0;
     --accbg: #253830;
+    --flash: #fbbf24;
+    --flash-glow: rgba(251, 191, 36, 0.42);
+    --flash-bg: #3b2f14;
     --warn: #e8b774;
     --warnbg: #382c1b;
     --danger: #fda29b;
@@ -57,6 +63,9 @@
   --acc: #7cc7ae;
   --acc-hover: #96d6c0;
   --accbg: #253830;
+  --flash: #fbbf24;
+  --flash-glow: rgba(251, 191, 36, 0.42);
+  --flash-bg: #3b2f14;
   --warn: #e8b774;
   --warnbg: #382c1b;
   --danger: #fda29b;
@@ -91,7 +100,7 @@ body {
   padding: 20px 16px 48px;
 }
 
-/* 頁首區塊：強制單行不換行 */
+/* 1. 頂部標題列：強制單行不換行 */
 .hd {
   display: flex;
   align-items: center;
@@ -177,7 +186,7 @@ h1 {
   margin: 0 0 16px;
 }
 
-/* 搜尋與分類篩選面板 */
+/* 2. 搜尋與分類篩選面板（自然多行換行） */
 .filter-panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -236,7 +245,6 @@ h1 {
   display: block;
 }
 
-/* 分類頁籤與症狀按鈕：多行自然換行 */
 .cat-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -361,7 +369,7 @@ h2 {
   margin: 4px 0 14px;
 }
 
-/* 互動圖解容器 */
+/* 3. 互動圖解容器 */
 .dgc {
   background: var(--card);
   border: 1px solid var(--line);
@@ -467,6 +475,11 @@ h2 {
   pointer-events: none;
 }
 
+.pl-flash {
+  fill: var(--flash);
+  font-weight: 800;
+}
+
 .pt-group {
   cursor: pointer;
 }
@@ -481,6 +494,64 @@ h2 {
   transition: transform 0.15s ease;
 }
 
+/* 4. 對應症狀穴位雙層呼吸閃動動畫 */
+@keyframes acupointRingPulse {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.95);
+    opacity: 0.12;
+  }
+}
+
+@keyframes acupointCoreFlash {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px var(--flash));
+  }
+  50% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 8px var(--flash));
+  }
+}
+
+@keyframes reflexZoneFlash {
+  0%, 100% {
+    fill-opacity: 0.78;
+    stroke-width: 1.5;
+  }
+  50% {
+    fill-opacity: 0.26;
+    stroke-width: 0.8;
+  }
+}
+
+@keyframes chipGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--flash-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--flash-glow);
+  }
+}
+
+.flash-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: acupointRingPulse 1.35s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.flash-core {
+  animation: acupointCoreFlash 1.35s ease-in-out infinite;
+}
+
+.reflex-flash {
+  animation: reflexZoneFlash 1.45s ease-in-out infinite;
+}
+
 /* 圖面下方穴位快速點選膠囊列 */
 .quick-pts {
   display: flex;
@@ -492,6 +563,9 @@ h2 {
 }
 
 .qpt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
@@ -504,19 +578,22 @@ h2 {
 }
 
 .qpt-chip.rec {
-  border-color: var(--acc);
-  color: var(--acc);
-  font-weight: 600;
+  border-color: var(--flash);
+  background: var(--flash-bg);
+  color: var(--warn);
+  font-weight: 700;
+  animation: chipGlow 1.6s ease-in-out infinite;
 }
 
 .qpt-chip[aria-pressed="true"] {
-  background: var(--warn);
-  border-color: var(--warn);
-  color: #fff;
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--bg);
   font-weight: 700;
+  animation: none;
 }
 
-/* 點按穴位詳細資訊面板 */
+/* 5. 點按穴位詳細資訊面板 */
 .info-panel {
   margin-top: 10px;
   background: var(--bg-soft);
@@ -554,6 +631,11 @@ h2 {
   padding: 1px 8px;
   border-radius: 6px;
   font-weight: 600;
+}
+
+.tag-pill.rec-pill {
+  background: var(--flash-bg);
+  color: var(--warn);
 }
 
 .info-detail {
@@ -731,7 +813,7 @@ h2 {
   border-color: var(--acc);
 }
 
-/* 互動計時器與 4-6 呼吸節奏區 */
+/* 6. 互動計時器與 4-6 呼吸節奏區 */
 .timer-box {
   margin-top: 12px;
   padding-top: 10px;
@@ -809,7 +891,7 @@ h2 {
   transition: width 0.3s linear;
 }
 
-/* 折疊說明、同身寸圖示與注意事項 */
+/* 7. 折疊說明、同身寸圖示與注意事項 */
 details {
   background: var(--card);
   border: 1px solid var(--line);
@@ -930,7 +1012,7 @@ details li {
     </div>
   </header>
 
-  <p class="sub">選一個不舒服的症狀，看看可以按哪些穴位。</p>
+  <p class="sub">選一個不舒服的症狀，看看可以按哪些穴位；圖中金色閃動處即為該症狀對應穴位。</p>
   <p class="sub2">標註：位置是概略的，實際請以文字說明為準。</p>
 
   <!-- 搜尋與分類篩選區 -->
@@ -939,7 +1021,7 @@ details li {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
       </svg>
-      <input type="search" id="searchInput" class="search-input" placeholder="搜尋症狀、穴位名稱、代號或功效（例如：合谷、LI4、湧泉、胃…）" aria-label="搜尋症狀或穴位">
+      <input type="search" id="searchInput" class="search-input" placeholder="搜尋症狀、穴位名稱或代號（例如：頭痛、合谷、LI4、湧泉…）" aria-label="搜尋症狀或穴位">
       <button type="button" id="clearSearch" class="clear-search" aria-label="清除搜尋">✕</button>
     </div>
     <div class="cat-tabs" id="catTabs" role="tablist" aria-label="症狀分類"></div>
@@ -1023,15 +1105,15 @@ details li {
   "use strict";
 
   /* =========================================================
-     1. 5 大分類與 18 種症狀完整資料庫
+     1. 6 大分類與 18 種症狀完整資料庫
      ========================================================= */
   var CATEGORIES = [
     { id: "all", label: "全部" },
     { id: "head", label: "頭面五官" },
     { id: "upper", label: "肩頸上肢" },
-    { id: "gut", label: "腸胃消化" },
-    { id: "lower", label: "下肢循環" },
-    { id: "sleep", label: "身心睡眠" }
+    { id: "gut", label: "胸腹消化" },
+    { id: "lower", label: "腰背下肢" },
+    { id: "sleep", label: "身心調理" }
   ];
 
   var SYM_ICONS = {
@@ -1127,7 +1209,7 @@ details li {
       ]
     },
     {
-      k: "經痛", cat: "lower",
+      k: "經痛", cat: "sleep",
       d: "經期前後的下腹悶痛，經血量大或疼痛劇烈請就醫。",
       p: [
         ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指按壓（孕婦禁用）", "肝脾腎三經交會，調經止痛、活血化瘀", "孕婦禁用"],
@@ -1147,7 +1229,7 @@ details li {
       ]
     },
     {
-      k: "腰痠背痛", cat: "upper",
+      k: "腰痠背痛", cat: "lower",
       d: "久站久坐造成的痠痛，急性扭傷或疼痛放射到腿請就醫。",
       p: [
         ["腎俞", "BL23", "第二腰椎棘突下，旁開約 1.5 寸（約與肚臍同高）", "腰部", "雙手搓熱後貼腰按揉，或以拳頭按壓", "益腎助陽、強腰健脊，改善慢性腰痠", ""],
@@ -1239,8 +1321,10 @@ details li {
   ];
 
   /* =========================================================
-     2. 七大解剖與反射區 SVG 輪廓定義
+     2. 六大解剖圖面（含指掌／腳底雙模式）SVG 輪廓定義
      ========================================================= */
+  var MAIN_TABS = ["body", "back", "head", "hand", "foot", "ear"];
+
   var VIEW_NAMES = {
     body: "正面",
     back: "背面",
@@ -1248,8 +1332,8 @@ details li {
     hand: "指掌穴位圖",
     foot: "腳底穴位圖",
     ear:  "耳穴",
-    ref:  "足底反射區",
-    hr:   "手部反射區"
+    hr:   "手部反射區",
+    ref:  "足底反射區"
   };
 
   var VIEW_BOX = {
@@ -1259,8 +1343,8 @@ details li {
     hand: [320, 235, 440, 10.2],
     foot: [320, 245, 440, 10.2],
     ear:  [220, 245, 270, 9.2],
-    ref:  [150, 245, 250, 6.2],
-    hr:   [160, 235, 260, 6.5]
+    hr:   [160, 235, 260, 6.5],
+    ref:  [150, 245, 250, 6.2]
   };
 
   var HALF_HUMAN = `
@@ -1660,7 +1744,29 @@ details li {
     syms: [{ name: "腿部水腫", idx: 16 }, { name: "消化不良", idx: 5 }]
   };
 
-  function registerReflex(arr, view, prefix, tagLabel) {
+  // 建立反射區名稱對應症狀索引，方便點選反射區時也能跳轉症狀
+  var REFLEX_SYM_INDEX = { e: {}, r: {}, h: {} };
+  SYMPTOMS.forEach(function (sym, sIdx) {
+    var pair = REFLEX_MAP[sym.k] || ["", ""];
+    if (pair[0]) {
+      pair[0].split(",").forEach(function (name) {
+        if (!name) return;
+        if (!REFLEX_SYM_INDEX.e[name]) REFLEX_SYM_INDEX.e[name] = [];
+        REFLEX_SYM_INDEX.e[name].push({ name: sym.k, idx: sIdx });
+      });
+    }
+    if (pair[1]) {
+      pair[1].split(",").forEach(function (name) {
+        if (!name) return;
+        if (!REFLEX_SYM_INDEX.r[name]) REFLEX_SYM_INDEX.r[name] = [];
+        if (!REFLEX_SYM_INDEX.h[name]) REFLEX_SYM_INDEX.h[name] = [];
+        REFLEX_SYM_INDEX.r[name].push({ name: sym.k, idx: sIdx });
+        REFLEX_SYM_INDEX.h[name].push({ name: sym.k, idx: sIdx });
+      });
+    }
+  });
+
+  function registerReflex(arr, view, prefix, tagLabel, symMap) {
     arr.forEach(function (item) {
       var key = prefix + item[0];
       POINTS.push([key, view, item[1], item[2]]);
@@ -1668,13 +1774,13 @@ details li {
         tag: tagLabel,
         desc: item[3],
         method: "以指腹或指節由內向外均勻推按，力道溫和微痠即可",
-        syms: []
+        syms: symMap[item[0]] || []
       };
     });
   }
-  registerReflex(EAR_DATA, "ear", "e:", "耳穴");
-  registerReflex(FOOT_REF_DATA, "ref", "r:", "足底反射區");
-  registerReflex(HAND_REF_DATA, "hr", "h:", "手部反射區");
+  registerReflex(EAR_DATA, "ear", "e:", "耳穴", REFLEX_SYM_INDEX.e);
+  registerReflex(FOOT_REF_DATA, "ref", "r:", "足底反射區", REFLEX_SYM_INDEX.r);
+  registerReflex(HAND_REF_DATA, "hr", "h:", "手部反射區", REFLEX_SYM_INDEX.h);
 
   /* =========================================================
      4. 應用程式狀態、主題與 Web Audio API 提示音
@@ -1736,7 +1842,6 @@ details li {
     return sharedAudioCtx;
   }
 
-  // mode: 'start' | 'inhale' | 'exhale' | 'done'
   function playTone(mode) {
     if (!state.soundOn) return;
     try {
@@ -1780,7 +1885,7 @@ details li {
     elSoundIcon.textContent = state.soundOn ? "🔔" : "🔕";
     elSoundLabel.textContent = state.soundOn ? "提示音開" : "靜音";
     if (state.soundOn) {
-      playTone("start"); // 開啟時立即發出一聲清脆試聽提示音
+      playTone("start");
     }
   });
 
@@ -1862,7 +1967,7 @@ details li {
   });
 
   /* =========================================================
-     6. SVG 圖解繪製（含指掌、腳底點按顯示與呼吸光圈）
+     6. SVG 圖解繪製（含對應症狀穴位持續雙層閃動光圈）
      ========================================================= */
   function buildMainSvg(view, highlightMap, numberMap) {
     var vb = VIEW_BOX[view];
@@ -1871,6 +1976,7 @@ details li {
 
     var pts = POINTS.filter(function (t) { return t[1] === view; });
 
+    // 讓當前症狀推薦穴位與被點選的穴位排在最上層
     pts.sort(function (a, b) {
       var selA = state.selectedPoint === a[0] ? 2 : (highlightMap[a[0]] ? 1 : 0);
       var selB = state.selectedPoint === b[0] ? 2 : (highlightMap[b[0]] ? 1 : 0);
@@ -1894,48 +2000,49 @@ details li {
       svg += '<g class="pt-group" data-n="' + rawName + '">';
 
       if (isReflex) {
-        var fillOp = isSelected ? "0.85" : (isOn ? "0.52" : "0.14");
-        var strokeW = isSelected ? "1.4" : (isOn ? "0.9" : "0.5");
-        var fillCol = isSelected ? "var(--warn)" : "var(--acc)";
-        svg += '<ellipse class="pt-dot" cx="' + x + '" cy="' + y + '" rx="10.5" ry="6.5" fill="' + fillCol + '" fill-opacity="' + fillOp + '" stroke="' + fillCol + '" stroke-width="' + strokeW + '"/>';
-        svg += '<text class="pl" font-size="' + vb[3] + '" text-anchor="middle" x="' + x + '" y="' + (y + 2.2) + '" style="stroke-width:1.6px;font-weight:' + ((isOn || isSelected) ? 700 : 500) + '">' + cleanName + '</text>';
+        var fillOp = isSelected ? "0.88" : (isOn ? "0.68" : "0.14");
+        var strokeW = isSelected ? "1.6" : (isOn ? "1.3" : "0.5");
+        var fillCol = isSelected ? "var(--acc)" : (isOn ? "var(--flash)" : "var(--acc)");
+        var zoneCls = "pt-dot" + (isOn ? " reflex-flash" : "");
+        svg += '<ellipse class="' + zoneCls + '" cx="' + x + '" cy="' + y + '" rx="10.8" ry="6.6" fill="' + fillCol + '" fill-opacity="' + fillOp + '" stroke="' + fillCol + '" stroke-width="' + strokeW + '"/>';
+        svg += '<text class="pl' + (isOn ? ' pl-flash' : '') + '" font-size="' + vb[3] + '" text-anchor="middle" x="' + x + '" y="' + (y + 2.2) + '" style="stroke-width:1.6px;font-weight:' + ((isOn || isSelected) ? 800 : 500) + '">' + cleanName + '</text>';
       } else {
-        svg += '<circle cx="' + x + '" cy="' + y + '" r="12" fill="transparent"/>';
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="transparent"/>';
 
-        if (isOn || isSelected) {
-          var ringColor = isSelected ? "var(--warn)" : "var(--acc)";
-          svg += '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + ringColor + '" fill-opacity="0.28">' +
-                 '<animate attributeName="r" values="4.5;11;4.5" dur="1.8s" repeatCount="indefinite"/>' +
-                 '<animate attributeName="opacity" values="0.8;0.12;0.8" dur="1.8s" repeatCount="indefinite"/>' +
-                 '</circle>';
+        // 對應症狀的穴位：雙層呼吸閃動光圈（金色脈衝外環 + 內環）
+        if (isOn) {
+          svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="7.5" fill="var(--flash)" fill-opacity="0.34"/>';
+          svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="5.5" fill="none" stroke="var(--flash)" stroke-width="1.4" style="animation-delay:-0.45s"/>';
+        } else if (isSelected) {
+          svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="7.5" fill="var(--acc)" fill-opacity="0.3"/>';
         }
 
-        var r = isSelected ? 5.8 : (isOn ? 4.6 : 3.4);
-        var color = isSelected ? "var(--warn)" : (isOn ? "var(--acc)" : "var(--mute)");
-        svg += '<circle class="pt-dot" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '" stroke="var(--card)" stroke-width="1.2" opacity="' + ((isOn || isSelected) ? 1 : 0.72) + '"/>';
+        var r = isSelected ? 5.8 : (isOn ? 5.0 : 3.4);
+        var color = isSelected ? "var(--acc)" : (isOn ? "var(--flash)" : "var(--mute)");
+        var dotCls = "pt-dot" + (isOn ? " flash-core" : "");
+        svg += '<circle class="' + dotCls + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '" stroke="var(--card)" stroke-width="1.3" opacity="' + ((isOn || isSelected) ? 1 : 0.72) + '"/>';
 
-        // 當前症狀穴位、被點選的穴位，以及指掌/腳底圖面上的全部穴位都顯示清晰標籤
         var showLabel = isOn || isSelected || view === "hand" || view === "foot";
         if (showLabel) {
           var anchor = "middle";
           var dx = 0;
-          var dy = -8;
+          var dy = -8.5;
 
           if (view === "hand") {
             var localMid = x < 160 ? 82 : 238;
-            if (x < localMid - 6) { anchor = "end"; dx = -7; dy = 3; }
-            else if (x > localMid + 6) { anchor = "start"; dx = 7; dy = 3; }
+            if (x < localMid - 6) { anchor = "end"; dx = -7.5; dy = 3; }
+            else if (x > localMid + 6) { anchor = "start"; dx = 7.5; dy = 3; }
           } else if (view === "foot") {
             var footMid = x < 160 ? 80 : 240;
-            if (x < footMid - 6) { anchor = "end"; dx = -7; dy = 3; }
-            else if (x > footMid + 6) { anchor = "start"; dx = 7; dy = 3; }
+            if (x < footMid - 6) { anchor = "end"; dx = -7.5; dy = 3; }
+            else if (x > footMid + 6) { anchor = "start"; dx = 7.5; dy = 3; }
           } else if (view === "ear") {
             anchor = x < 115 ? "end" : "start";
-            dx = anchor === "end" ? -7 : 7;
+            dx = anchor === "end" ? -7.5 : 7.5;
             dy = 3;
           } else {
-            if (x < centerAxis - 6) { anchor = "end"; dx = -7; dy = 3; }
-            else if (x > centerAxis + 6) { anchor = "start"; dx = 7; dy = 3; }
+            if (x < centerAxis - 6) { anchor = "end"; dx = -7.5; dy = 3; }
+            else if (x > centerAxis + 6) { anchor = "start"; dx = 7.5; dy = 3; }
           }
 
           var labelX = x + dx;
@@ -1950,8 +2057,9 @@ details li {
           placedLabels.push({ x: labelX, y: labelY });
 
           var labelStr = (num ? num + "." : "") + cleanName;
-          var fontWeight = (isOn || isSelected) ? "700" : "500";
-          svg += '<text class="pl" font-size="' + vb[3] + '" font-weight="' + fontWeight + '" text-anchor="' + anchor + '" x="' + labelX + '" y="' + labelY + '">' + labelStr + '</text>';
+          var fontWeight = (isOn || isSelected) ? "800" : "500";
+          var txtCls = "pl" + (isOn ? " pl-flash" : "");
+          svg += '<text class="' + txtCls + '" font-size="' + vb[3] + '" font-weight="' + fontWeight + '" text-anchor="' + anchor + '" x="' + labelX + '" y="' + labelY + '">' + labelStr + '</text>';
         }
       }
       svg += '</g>';
@@ -1978,12 +2086,9 @@ details li {
     return `
       <svg class="mini" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="${ptRecord[0]}局部放大位置圖">
         ${sil}
-        <circle cx="${x}" cy="${y}" r="6" fill="var(--acc)" fill-opacity="0.28">
-          <animate attributeName="r" values="4;11;4" dur="1.8s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.8;0.1;0.8" dur="1.8s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="${x}" cy="${y}" r="3.2" fill="var(--acc)" stroke="var(--card)" stroke-width="1"/>
-        <text class="pl" font-size="6.8" text-anchor="middle" x="${x}" y="${y - 6}">${numberLabel}.${ptRecord[0]}</text>
+        <circle class="flash-ring" cx="${x}" cy="${y}" r="6.5" fill="var(--flash)" fill-opacity="0.35"/>
+        <circle class="flash-core" cx="${x}" cy="${y}" r="3.4" fill="var(--flash)" stroke="var(--card)" stroke-width="1"/>
+        <text class="pl pl-flash" font-size="6.8" text-anchor="middle" x="${x}" y="${y - 6.5}">${numberLabel}.${ptRecord[0]}</text>
       </svg>
     `;
   }
@@ -2011,7 +2116,6 @@ details li {
     var highlightMap = {};
     var numberMap = {};
     var viewCounts = {};
-    var allViews = Object.keys(VIEW_NAMES);
 
     sym.p.forEach(function (pt, n) {
       highlightMap[pt[0]] = true;
@@ -2040,7 +2144,7 @@ details li {
     });
 
     var firstPt = POINTS.find(function (q) { return q[0] === sym.p[0][0]; });
-    state.activeView = firstPt ? firstPt[1] : allViews[0];
+    state.activeView = firstPt ? firstPt[1] : MAIN_TABS[0];
 
     var html = '<div class="head"><h2>' + sym.k + '<span class="badge-count">推薦 ' + sym.p.length + ' 穴</span></h2></div>';
     html += '<p class="desc">' + sym.d + '</p>';
@@ -2091,14 +2195,19 @@ details li {
     function renderDiagram() {
       var box = document.getElementById("diagramBox");
       var tabsHtml = '<div class="tabs">';
-      allViews.forEach(function (v) {
-        var hasPts = !!viewCounts[v];
-        tabsHtml += '<button type="button" class="chip sm' + (hasPts ? ' has' : '') + '" data-v="' + v + '" aria-pressed="' + (v === state.activeView) + '">' +
+      MAIN_TABS.forEach(function (v) {
+        var hasPts = !!viewCounts[v] ||
+          (v === "hand" && !!viewCounts["hr"]) ||
+          (v === "foot" && !!viewCounts["ref"]);
+        var isCurrentTab = (v === state.activeView) ||
+          (v === "hand" && state.activeView === "hr") ||
+          (v === "foot" && state.activeView === "ref");
+        tabsHtml += '<button type="button" class="chip sm' + (hasPts ? ' has' : '') + '" data-v="' + v + '" aria-pressed="' + isCurrentTab + '">' +
                     VIEW_NAMES[v] + (hasPts ? ' ●' : '') + '</button>';
       });
       tabsHtml += '</div>';
 
-      // 指掌穴位圖與腳底穴位圖專屬雙模式快速切換條
+      // 指掌穴位圖與腳底穴位圖專屬雙模式切換條
       var subModeHtml = "";
       if (state.activeView === "hand" || state.activeView === "hr") {
         subModeHtml = `
@@ -2137,7 +2246,8 @@ details li {
         var cleanName = rawName.replace(/^[erh]:/, "");
         var isRec = !!highlightMap[rawName];
         var isSel = state.selectedPoint === rawName;
-        quickHtml += '<button type="button" class="qpt-chip' + (isRec ? ' rec' : '') + '" data-qpt="' + rawName + '" aria-pressed="' + isSel + '">' + cleanName + '</button>';
+        quickHtml += '<button type="button" class="qpt-chip' + (isRec ? ' rec' : '') + '" data-qpt="' + rawName + '" aria-pressed="' + isSel + '">' +
+          (isRec ? '✦ ' : '') + cleanName + '</button>';
       });
       quickHtml += '</div>';
 
@@ -2146,6 +2256,8 @@ details li {
       if (state.selectedPoint && INFO[state.selectedPoint]) {
         var f = INFO[state.selectedPoint];
         var dispName = state.selectedPoint.replace(/^[erh]:/, "");
+        var isRecPt = !!highlightMap[state.selectedPoint];
+        var recBadge = isRecPt ? '<span class="tag-pill rec-pill">✦ 當前「' + sym.k + '」對應穴位</span>' : '';
         var jumpHtml = '';
         if (f.syms && f.syms.length > 0) {
           jumpHtml = '<div class="sym-jump-row"><span style="font-size:0.78rem;color:var(--mute);font-weight:600">適用症狀：</span>' +
@@ -2158,6 +2270,7 @@ details li {
             <div class="info-head">
               <b>${dispName}</b>
               <span class="tag-pill">${f.tag}</span>
+              ${recBadge}
             </div>
             <div class="info-detail"><span>位置：</span>${f.desc}</div>
             <div class="info-detail"><span>按法：</span>${f.method}</div>
@@ -2167,7 +2280,7 @@ details li {
       } else {
         infoHtml = `
           <div class="info-panel" id="infoBar">
-            點按圖上的圓點、反射區或下方名稱按鈕，即可顯示該穴位的精準定位、按法與適用症狀。<b style="color:var(--acc)">松綠標記</b>為此症狀推薦穴位，有色框分頁表示包含相關穴位。
+            圖中<b style="color:var(--flash)">金色呼吸閃動處</b>為「${sym.k}」對應的按摩穴位或反射區。點按任一圓點、反射區或下方名稱按鈕，即可顯示精準定位與按法。
           </div>
         `;
       }
@@ -2301,7 +2414,7 @@ details li {
     }
 
     t.running = true;
-    playTone("start"); // 點擊啟動時立即解鎖並播放起始提示音
+    playTone("start");
     updateTimerUI(idx);
 
     t.intervalId = setInterval(function () {
