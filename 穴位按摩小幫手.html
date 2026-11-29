@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>穴位按摩小幫手</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2b2a27;--mute:#6b665c;--line:#e6dfd0;--acc:#2f6f5e;--accbg:#e3f0ea;--warn:#8a4b12;--warnbg:#fbeedb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1c1b;--card:#242826;--ink:#ece8df;--mute:#a09a8d;--line:#38403c;--acc:#7cc7ae;--accbg:#27382f;--warn:#e8b774;--warnbg:#3a2e1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1c1b;--card:#242826;--ink:#ece8df;--mute:#a09a8d;--line:#38403c;--acc:#7cc7ae;--accbg:#27382f;--warn:#e8b774;--warnbg:#3a2e1c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0;letter-spacing:.05em}.hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.hd small{color:var(--mute);font-size:.78rem}.sub2{color:var(--warn);font-size:.85rem;margin:-10px 0 16px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.95rem;cursor:pointer}
+.chip.has{border:2px solid var(--acc);background:var(--accbg);color:var(--acc);font-weight:600}.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h2{font-size:1.25rem;margin:0}
+.desc{color:var(--mute);font-size:.92rem;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.name{font-size:1.1rem;font-weight:700}
+.code{color:var(--mute);font-size:.8rem;margin-left:auto}
+.row{font-size:.93rem;margin:3px 0}
+.row b{color:var(--acc);font-weight:600;margin-right:6px}
+.tbtn{margin-top:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:8px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.tbtn.run{background:var(--acc);color:var(--bg)}
+.dgc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:14px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chip.sm{padding:5px 12px;font-size:.88rem}.sil{fill:var(--accbg);stroke:var(--mute);stroke-width:1.2}.lb{font-size:11px;fill:var(--mute);text-anchor:middle}.pl{paint-order:stroke;stroke:var(--card);stroke-width:3px;fill:var(--ink);font-weight:600}.info{font-size:.88rem;color:var(--mute);margin:8px 4px 2px}.info b{color:var(--acc)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:.88rem;margin:16px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.92rem}
+summary{cursor:pointer;font-weight:600}
+ul{margin:8px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd"><h1>穴位按摩小幫手</h1><small>小路_Joseph工作室整理</small></div>
+<p class="sub">選一個不舒服的症狀，看看可以按哪些穴位。</p>
+<p class="sub2">標註：位置是概略的，實際請以文字說明為準。</p>
+<div class="chips" id="chips" role="group" aria-label="症狀選單"></div>
+<div id="out"></div>
+<details>
+<summary>尋穴小技巧：同身寸</summary>
+<ul>
+<li>拇指指節寬度約 1 寸</li>
+<li>食指、中指、無名指併攏的寬度約 2 寸</li>
+<li>四指併攏的寬度約 3 寸</li>
+<li>以「自己」的手指量自己的身體，比例才準確</li>
+</ul>
+</details>
+<details>
+<summary>按壓方法</summary>
+<ul>
+<li>用拇指或指腹垂直按壓，力道以「痠、脹、微痛但舒服」為準</li>
+<li>每穴按壓約 1 分鐘，慢慢加壓、慢慢放鬆，可搭配緩慢呼吸</li>
+<li>左右對稱的穴位，兩側都按</li>
+<li>飯後 30 分鐘內與過度疲勞、酒後不宜重按</li>
+</ul>
+</details>
+<div class="note">本頁為一般保健參考，不能取代醫師診斷。若症狀劇烈、持續不退、突然發作或伴隨發燒、胸痛、呼吸困難、意識改變等，請盡快就醫。孕婦請避開合谷、三陰交等穴位，並先詢問醫師。皮膚破損、紅腫處不要按壓。</div>
+</div>
+<script>
+var D=[
+{k:"頭痛",d:"緊繃型或疲勞型頭痛，可先放鬆頭頸再按手部穴位。",p:[
+["合谷","LI4","手背，虎口處，第一、二掌骨之間，靠近第二掌骨中點","手部","用另一手拇指向食指骨方向按壓（孕婦避免）"],
+["太陽","EX-HN5","眉梢與外眼角連線中點，向後約一橫指的凹陷處","頭部","雙手指腹輕輕畫小圓按揉"],
+["風池","GB20","後頸髮際，兩條大筋外側的凹陷處","後頸","雙手拇指由下往上斜向頭頂按壓"],
+["百會","GV20","頭頂正中線，兩耳尖連線的交會處","頭頂","指腹輕按，不需太用力"]]},
+{k:"失眠",d:"睡前 30 分鐘放鬆按摩，環境調暗效果更好。",p:[
+["神門","HT7","手腕橫紋靠小指側，肌腱旁的凹陷處","手腕","拇指輕按並緩慢呼吸"],
+["安眠","經外奇穴","耳後突起骨（乳突）下方，約在翳風與風池連線中點","耳後","兩側以指腹按揉"],
+["三陰交","SP6","內踝尖往上四指寬，脛骨後緣","小腿內側","拇指向骨頭後緣按壓（孕婦禁用）"],
+["湧泉","KI1","腳底前三分之一處，捲腳趾時出現的凹陷","足底","拇指或指節按壓，也可搓熱"]]},
+{k:"肩頸痠痛",d:"久坐、滑手機後的肩頸僵硬。",p:[
+["風池","GB20","後頸髮際，兩條大筋外側的凹陷處","後頸","拇指由下往上按壓"],
+["肩井","GB21","大椎穴與肩峰連線的中點，肩膀最高處","肩上","用對側手的中指與食指按壓"],
+["天宗","SI11","肩胛骨中央凹陷處，約在肩胛骨下 1/3 與上 2/3 交界","肩背","可靠牆用網球頂壓，或請人幫忙"],
+["後溪","SI3","握拳時，小指側掌指關節後的橫紋盡頭","手側","拇指按壓，同時慢慢轉動脖子"]]},
+{k:"噁心暈車",d:"出發前或不舒服時按壓，可緩和反胃感。",p:[
+["內關","PC6","手腕橫紋往上三指寬，兩條肌腱之間","前臂內側","拇指按壓，兩手輪流"],
+["合谷","LI4","手背虎口，第一、二掌骨之間","手部","拇指向食指骨方向按壓（孕婦避免）"],
+["中脘","CV12","肚臍上方四寸，約在胸骨下緣與肚臍連線的中點","上腹","掌心順時針輕柔摩腹"]]},
+{k:"感冒鼻塞",d:"輕微鼻塞、打噴嚏、頭重時的輔助緩解。",p:[
+["迎香","LI20","鼻翼外緣中點旁，鼻唇溝中","鼻旁","雙手食指由上往下輕壓"],
+["印堂","GV29","兩眉頭連線的正中央","額頭","食指指腹輕推向上"],
+["列缺","LU7","手腕橫紋上 1.5 寸，兩手虎口交叉，食指尖所到的凹陷","前臂外側","指腹按壓"],
+["風池","GB20","後頸髮際，兩條大筋外側的凹陷處","後頸","拇指按壓並搭配保暖"]]},
+{k:"消化不良",d:"飯後脹氣、胃悶，建議飯後 1 小時再按。",p:[
+["足三里","ST36","外膝眼下四指寬，脛骨前緣外側一指","小腿外側","拇指稍用力按壓"],
+["中脘","CV12","肚臍上四寸，胸骨下緣與肚臍連線中點","上腹","掌心順時針輕柔按摩"],
+["天樞","ST25","肚臍旁開約 2 寸","腹部","兩側同時以指腹輕壓"],
+["內關","PC6","手腕橫紋上三指寬，兩肌腱之間","前臂內側","拇指按壓"]]},
+{k:"便秘",d:"搭配多喝水、足夠膳食纖維與規律作息。",p:[
+["天樞","ST25","肚臍旁開約 2 寸","腹部","順時針按揉，力道輕柔"],
+["支溝","TE6","手背腕橫紋上 3 寸，橈骨與尺骨之間","前臂外側","拇指按壓"],
+["大腸俞","BL25","腰部，與髂骨最高點同高，脊椎旁約 1.5 寸","下背","雙拳或拇指按壓、搓熱"],
+["足三里","ST36","外膝眼下四指寬，脛骨前緣外側一指","小腿外側","拇指按壓"]]},
+{k:"經痛",d:"經期前後的下腹悶痛，經血量大或疼痛劇烈請就醫。",p:[
+["三陰交","SP6","內踝尖往上四指寬，脛骨後緣","小腿內側","拇指按壓（孕婦禁用）"],
+["關元","CV4","肚臍下三寸（四指寬）","下腹","掌心搓熱後輕輕按揉並保暖"],
+["血海","SP10","屈膝，髕骨內上緣上方約 2 寸","大腿內側","拇指按壓"],
+["太衝","LR3","腳背，第一、二蹠骨之間的凹陷處","足背","拇指由趾縫往腳踝方向推按"]]},
+{k:"眼睛疲勞",d:"長時間看螢幕後，閉眼按壓，力道務必輕柔。",p:[
+["攢竹","BL2","眉頭內側的凹陷處","眉頭","拇指向上輕輕按壓"],
+["睛明","BL1","內眼角稍上方的凹陷處","眼角","指腹極輕按壓，不要壓到眼球"],
+["四白","ST2","瞳孔正下方，眼眶下緣約一指處","眼下","食指輕壓"],
+["太陽","EX-HN5","眉梢與外眼角連線中點，向後約一橫指","頭部","指腹畫小圓"]]},
+{k:"腰痠背痛",d:"久站久坐造成的痠痛，急性扭傷或疼痛放射到腿請就醫。",p:[
+["腎俞","BL23","第二腰椎棘突下，旁開約 1.5 寸（約與肚臍同高）","腰部","雙手搓熱後貼腰按揉，或以拳頭按壓"],
+["大腸俞","BL25","與髂骨最高點同高，脊椎旁約 1.5 寸","下背","指節或拳頭按壓"],
+["委中","BL40","膝後橫紋正中央","膝窩","拇指輕按，力道不宜過大"],
+["後溪","SI3","握拳時，小指側掌指關節後的橫紋盡頭","手側","拇指按壓，同時輕輕前後彎腰"]]},
+{k:'牙痛',d:'牙齦腫痛或咀嚼痛，穴位只做暫時緩解，請先排除蛀牙與牙周問題。',p:[['合谷','LI4','手背虎口，第一、二掌骨之間','手部','拇指向食指骨方向按壓（孕婦避免）'],['頰車','ST6','下頷角前上方約一橫指，咬牙時肌肉隆起處','臉頰','指腹按揉'],['下關','ST7','耳前，顴弓下緣的凹陷處，閉口時明顯','臉側','指腹輕按']]},
+{k:'咳嗽喉痛',d:'輕微咳嗽、喉嚨乾癢刺痛的輔助緩解；咳嗽超過兩週或咳血請就醫。',p:[['列缺','LU7','手腕橫紋上 1.5 寸，兩手虎口交叉，食指尖所到的凹陷','前臂外側','指腹按壓'],['魚際','LU10','拇指根部大魚際，第一掌骨中點赤白肉際','手掌','拇指按揉'],['少商','LU11','拇指外側，指甲角旁約 0.1 寸','拇指','以指甲輕掐'],['天突','CV22','兩鎖骨中間，胸骨上窩正中凹陷處','頸前','指腹向下輕壓，力道務必輕柔，勿壓喉嚨']]},
+{k:'壓力焦慮',d:'緊張、心煩、胸悶時，搭配緩慢深呼吸；若長期持續請尋求專業協助。',p:[['神門','HT7','手腕橫紋靠小指側，肌腱旁的凹陷處','手腕','拇指輕按並緩慢呼吸'],['內關','PC6','手腕橫紋上三指寬，兩條肌腱之間','前臂內側','拇指按壓'],['勞宮','PC8','掌心，握拳時中指指尖所點之處','手掌','拇指按壓'],['太衝','LR3','腳背，第一、二蹠骨之間的凹陷處','足背','拇指由趾縫往腳踝方向推按']]},
+{k:'落枕',d:'睡醒後頸部僵硬、轉動困難；按壓時同時緩慢活動頸部。',p:[['落枕穴','EX-UE8','手背第二、三掌骨之間，掌指關節後約 0.5 寸','手背','拇指按壓，同時緩慢左右轉頭'],['後溪','SI3','握拳時，小指側掌指關節後的橫紋盡頭','手側','拇指按壓'],['風池','GB20','後頸髮際，兩條大筋外側的凹陷處','後頸','拇指由下往上按壓'],['肩井','GB21','大椎穴與肩峰連線中點，肩膀最高處','肩上','用對側手的中指與食指按壓']]},
+{k:'膝蓋痠痛',d:'上下樓梯、久站後的膝部痠痛；紅腫發熱、卡住或無法承重請就醫。',p:[['犢鼻','ST35','屈膝，髕骨下方外側的凹陷處（外膝眼）','膝部','指腹按壓'],['陽陵泉','GB34','小腿外側，腓骨小頭前下方凹陷處','小腿外側','拇指按壓'],['足三里','ST36','外膝眼下四指寬，脛骨前緣外側一指','小腿外側','拇指稍用力按壓'],['血海','SP10','屈膝，髕骨內上緣上方約 2 寸','大腿內側','拇指按壓'],['委中','BL40','膝後橫紋正中央','膝窩','拇指輕按，力道不宜過大']]},
+{k:'手腕痠痛',d:'長時間用滑鼠、手機造成的手腕與前臂痠痛；麻木無力請就醫。',p:[['內關','PC6','手腕橫紋上三指寬，兩條肌腱之間','前臂內側','拇指按壓，兩手輪流'],['支溝','TE6','手背腕橫紋上 3 寸，橈骨與尺骨之間','前臂外側','拇指按壓'],['合谷','LI4','手背虎口，第一、二掌骨之間','手部','拇指向食指骨方向按壓（孕婦避免）'],['後溪','SI3','握拳時，小指側掌指關節後的橫紋盡頭','手側','拇指按壓']]},
+{k:'腿部水腫',d:'久站久坐後的小腿沉重腫脹；單側明顯腫痛、發熱或喘請盡速就醫。',p:[['陰陵泉','SP9','小腿內側，脛骨內側髁下緣凹陷處','小腿內側','拇指向上推按'],['三陰交','SP6','內踝尖往上四指寬，脛骨後緣','小腿內側','拇指按壓（孕婦禁用）'],['足三里','ST36','外膝眼下四指寬，脛骨前緣外側一指','小腿外側','拇指按壓'],['湧泉','KI1','腳底前三分之一處的凹陷','足底','拇指按壓或搓熱']]},
+{k:"疲勞乏力",d:"精神不濟時，用來提振狀態。",p:[
+["足三里","ST36","外膝眼下四指寬，脛骨前緣外側一指","小腿外側","拇指稍用力按壓"],
+["百會","GV20","頭頂正中線，兩耳尖連線交會處","頭頂","指腹輕按、輕拍"],
+["關元","CV4","肚臍下三寸（四指寬）","下腹","掌心搓熱後輕敷按揉"],
+["湧泉","KI1","腳底前三分之一處的凹陷","足底","拇指按壓或搓熱"]]}
+];
+var chips=document.getElementById("chips"),out=document.getElementById("out"),timers={};
+D.forEach(function(x,i){var b=document.createElement("button");b.className="chip";b.textContent=x.k;b.setAttribute("aria-pressed","false");b.onclick=function(){show(i)};chips.appendChild(b)});
+function show(i){
+Object.keys(timers).forEach(function(k){clearInterval(timers[k])});timers={};
+Array.prototype.forEach.call(chips.children,function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false")});
+var x=D[i],h='<div class="head"><h2>'+x.k+'</h2></div><p class="desc">'+x.d+'</p><div id="dg"></div>';
+x.p.forEach(function(p,n){h+='<div class="card"><div class="top"><span class="num">'+(n+1)+'</span><span class="name">'+p[0]+'</span><span class="code">'+p[1]+'</span></div><div class="row"><b>位置</b>'+p[2]+'</div><div class="row"><b>部位</b>'+p[3]+'</div><div class="row"><b>按法</b>'+p[4]+'</div><button class="tbtn" data-id="'+n+'">開始計時 60 秒</button></div>'});
+out.innerHTML=h;
+Array.prototype.forEach.call(out.querySelectorAll(".tbtn"),function(b){b.onclick=function(){timer(b)}});draw(i);
+}
+function timer(b){
+var id=b.getAttribute("data-id");
+if(timers[id]){clearInterval(timers[id]);delete timers[id];b.textContent="開始計時 60 秒";b.className="tbtn";return}
+var s=60;b.className="tbtn run";b.textContent="按壓中 "+s+" 秒（點一下停止）";
+timers[id]=setInterval(function(){s--;if(s<=0){clearInterval(timers[id]);delete timers[id];b.className="tbtn";b.textContent="完成，再按一次 60 秒";if(navigator.vibrate){try{navigator.vibrate(200)}catch(e){}}}else{b.textContent="按壓中 "+s+" 秒（點一下停止）"}},1000);
+}
+var PT=[["百會","body",100,12],["中脘","body",100,124],["天樞","body",87,150],["天樞","body",113,150],["關元","body",100,172],["內關","body",43,180],["內關","body",157,180],["血海","body",88,248],["血海","body",112,248],["足三里","body",72,290],["足三里","body",128,290],["三陰交","body",90,345],["三陰交","body",110,345],
+["風池","back",92,63],["風池","back",108,63],["安眠","back",86,54],["安眠","back",114,54],["肩井","back",70,82],["肩井","back",130,82],["天宗","back",76,112],["天宗","back",124,112],["腎俞","back",89,158],["腎俞","back",111,158],["大腸俞","back",89,178],["大腸俞","back",111,178],["委中","back",80,268],["委中","back",120,268],
+["百會","head",100,40],["印堂","head",100,72],["攢竹","head",88,76],["攢竹","head",112,76],["睛明","head",94,87],["睛明","head",106,87],["太陽","head",62,84],["太陽","head",138,84],["四白","head",80,106],["四白","head",120,106],["迎香","head",90,124],["迎香","head",110,124],
+["合谷","hand",47,98],["後溪","hand",108,112],["支溝","hand",75,190],["神門","hand",242,168],["內關","hand",225,184],["列缺","hand",204,180],["勞宮","hand",225,125],["魚際","hand",200,135],
+["湧泉","foot",68,92],["太衝","foot",208,52]];
+var INFO={};D.forEach(function(x){x.p.forEach(function(p){INFO[p[0]]=[p[1],p[2]]})});
+INFO["勞宮"]=["PC8","掌心，握拳時中指指尖所點之處"];INFO["魚際"]=["LU10","拇指根部大魚際肌隆起處，肌肉中點赤白肉際"];
+var VN={body:"正面",back:"背面",head:"頭面",hand:"手部",foot:"足部"};
+var VB={body:[200,400,240,9],back:[200,400,240,9],head:[200,200,260,9],hand:[300,225,440,11],foot:[300,250,440,11]};
+var BODY='<g class="sil"><ellipse cx="100" cy="35" rx="22" ry="27"/><rect x="91" y="60" width="18" height="20"/><path d="M52 80Q100 72 148 80L142 200L58 200Z"/><path d="M52 82L34 205L46 208L62 100Z"/><path d="M148 82L166 205L154 208L138 100Z"/><path d="M58 200L99 200L92 382L70 382Z"/><path d="M101 200L142 200L130 382L108 382Z"/></g>';
+var HD='<g class="sil"><ellipse cx="30" cy="112" rx="9" ry="26" transform="rotate(-25 30 112)"/><rect x="41" y="38" width="16" height="52" rx="7"/><rect x="59" y="30" width="16" height="58" rx="7"/><rect x="77" y="36" width="16" height="52" rx="7"/><rect x="95" y="48" width="14" height="40" rx="6"/><rect x="40" y="85" width="70" height="82" rx="12"/><rect x="48" y="165" width="54" height="55"/></g>';
+var FT='<g class="sil"><path d="M38 70Q36 24 70 24Q104 24 102 70Q100 110 92 140Q100 170 96 205Q70 235 44 205Q40 170 48 140Q38 110 38 70Z"/><circle cx="48" cy="16" r="10"/><circle cx="68" cy="11" r="7"/><circle cx="83" cy="14" r="6.5"/><circle cx="95" cy="21" r="6"/><circle cx="102" cy="31" r="5"/></g>';
+var SIL={body:BODY,back:BODY,
+head:'<g class="sil"><ellipse cx="100" cy="100" rx="58" ry="72"/><ellipse cx="80" cy="90" rx="13" ry="5"/><ellipse cx="120" cy="90" rx="13" ry="5"/><path d="M100 95V120M92 124Q100 130 108 124M88 150Q100 158 112 150" fill="none"/></g>',
+hand:HD+'<g transform="translate(150,0)">'+HD+'</g><text class="lb" x="75" y="14">手背</text><text class="lb" x="225" y="14">手掌</text>',
+foot:FT+'<g transform="translate(150,0)">'+FT+'</g><text class="lb" x="70" y="246">足底</text><text class="lb" x="220" y="246">足背</text>'};
+function svgFor(v,hl){var b=VB[v],s='<svg viewBox="0 0 '+b[0]+' '+b[1]+'" style="width:100%;max-width:'+b[2]+'px;display:block;margin:0 auto">'+SIL[v];
+PT.forEach(function(t){if(t[1]!==v)return;var on=hl[t[0]];s+='<g class="pt" data-n="'+t[0]+'" style="cursor:pointer"><circle cx="'+t[2]+'" cy="'+t[3]+'" r="9" fill="transparent"/><circle cx="'+t[2]+'" cy="'+t[3]+'" r="'+(on?4.5:3)+'" fill="'+(on?'var(--acc)':'var(--mute)')+'" opacity="'+(on?1:.55)+'"/>';
+if(on){var a=t[2]<95?'end':t[2]>105?'start':'middle',dx=a=='end'?-7:a=='start'?7:0,dy=a=='middle'?-8:3;s+='<text class="pl" font-size="'+b[3]+'" text-anchor="'+a+'" x="'+(t[2]+dx)+'" y="'+(t[3]+dy)+'">'+t[0]+'</text>'}
+s+='</g>'});return s+'</svg>'}
+function draw(i){var hl={},cnt={},vs=Object.keys(VN);D[i].p.forEach(function(p){hl[p[0]]=1});PT.forEach(function(t){if(hl[t[0]])cnt[t[1]]=(cnt[t[1]]||0)+1});
+var cur=vs.reduce(function(a,b){return(cnt[b]||0)>(cnt[a]||0)?b:a},vs[0]);var box=document.getElementById('dg');
+function render(){var h='<div class="dgc"><div class="tabs">';vs.forEach(function(v){h+='<button class="chip sm" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+VN[v]+(cnt[v]?' ●':'')+'</button>'});
+h+='</div>'+svgFor(cur,hl)+'<p class="info" id="inf">點圖上的圓點看穴位名稱與位置。綠色為此症狀的穴位，灰色為其他常用穴。圖為示意，實際位置請依文字說明與同身寸測量。</p></div>';box.innerHTML=h;
+Array.prototype.forEach.call(box.querySelectorAll('.tabs .chip'),function(b){b.onclick=function(){cur=b.getAttribute('data-v');render()}});
+Array.prototype.forEach.call(box.querySelectorAll('.pt'),function(g){g.onclick=function(){var n=g.getAttribute('data-n'),f=INFO[n]||['',''];document.getElementById('inf').innerHTML='<b>'+n+'</b> '+f[0]+'：'+f[1]}})}
+render()}
+PT.push(['頰車','head',58,138],['頰車','head',142,138],['下關','head',60,108],['下關','head',140,108],['天突','body',100,84],['陽陵泉','body',66,282],['陽陵泉','body',134,282],['犢鼻','body',72,266],['犢鼻','body',128,266],['陰陵泉','body',90,280],['陰陵泉','body',110,280],['少商','hand',167,90],['落枕穴','hand',67,100]);
+var EAR=['耳尖|110|24|耳輪最上端，將耳向前對折的最高點','神門|108|66|三角窩上 1/3，鎮靜、止痛、助眠','交感|78|72|對耳輪下腳末端與耳輪交界處，調節自律神經','皮質下|96|178|對耳屏內側面，調節大腦興奮與抑制','內分泌|82|164|耳甲腔底部，耳屏間切跡內','枕|116|164|對耳屏外側面後上方','額|100|196|對耳屏外側面前下方','眼|108|214|耳垂中央','牙|92|208|耳垂前上方','口|78|132|外耳道口後方，耳輪腳下方','咽喉|60|150|耳屏內側面','心|96|146|耳甲腔中央','肺|110|138|耳甲腔，心區周圍','胃|78|120|耳輪腳消失處','大腸|70|106|耳輪腳上方，耳甲艇前部','腎|98|96|對耳輪下腳下方，耳甲艇後部','肝|116|112|耳甲艇後下部','膝|130|52|對耳輪上腳中部','腰|108|126|對耳輪體下部'];
+var REF=['頭|28|14|大腳趾趾腹，對應頭部、大腦','額竇|62|12|其餘四趾趾尖，對應鼻竇與前額','眼|52|40|第二、三趾趾根，對應眼睛','耳|74|48|第四、五趾趾根，對應耳朵','甲狀腺|32|62|大腳趾根部外側，對應甲狀腺','斜方肌|58|60|腳掌前緣趾根下方，對應肩頸','肺|56|76|腳掌前 1/3 處，對應肺與支氣管','心|62|92|腳掌前 1/3 偏外，主要在左腳','胃|42|100|腳掌中部內側，對應胃','肝|68|106|腳掌中部外側，主要在右腳','胰|48|114|胃區下方，對應胰臟','脊椎|31|128|腳掌內緣，由上到下對應頸、胸、腰椎','腎|52|128|腳掌中央凹陷處附近，對應腎臟','輸尿管|46|142|腎區斜向內下，連接膀胱','大腸|58|152|足弓下方，對應大腸','膀胱|32|160|腳跟前內側，對應膀胱','小腸|56|172|足弓下部，對應小腸','坐骨神經|50|196|腳跟上方，對應坐骨神經與下肢痠痛','生殖腺|50|218|腳跟中央，對應生殖系統與骨盆'];
+function pk(a,v,pre,tag){a.forEach(function(s){var q=s.split('|');PT.push([pre+q[0],v,+q[1],+q[2]]);INFO[pre+q[0]]=[tag,q[3]]})}
+pk(EAR,'ear','e:','耳穴');pk(REF,'ref','r:','足底反射區');
+VN.ear='耳穴';VN.ref='足底反射區';VB.ear=[200,240,280,9];VB.ref=[100,250,260,5.5];
+var EM={頭痛:'神門,皮質下,枕,額|頭,額竇,斜方肌',失眠:'神門,心,皮質下,交感|頭,心,腎',肩頸痠痛:'神門,交感,皮質下|斜方肌,脊椎,甲狀腺',噁心暈車:'胃,交感,神門,口|胃,胰',感冒鼻塞:'肺,咽喉,神門|肺,頭,額竇',消化不良:'胃,大腸,交感,神門|胃,胰,小腸,大腸',便秘:'大腸,交感,皮質下|大腸,小腸',經痛:'神門,內分泌,腎,交感|生殖腺,腎,脊椎',眼睛疲勞:'眼,肝,神門|眼,肝,頭',腰痠背痛:'腰,腎,神門|脊椎,坐骨神經,腎',疲勞乏力:'腎,皮質下,內分泌|腎,心,甲狀腺',牙痛:'牙,口,神門|頭,額竇',咳嗽喉痛:'咽喉,肺,神門|肺,甲狀腺',壓力焦慮:'神門,心,交感,皮質下|頭,心,甲狀腺',落枕:'神門,交感,皮質下|斜方肌,脊椎',膝蓋痠痛:'膝,神門,交感|坐骨神經,脊椎',手腕痠痛:'神門,交感,皮質下|斜方肌',腿部水腫:'腎,內分泌,心|腎,輸尿管,膀胱,心'};
+var HF=`<path d='M100 58L91 60C91 68 90 73 84 77C72 80 56 80 50 90C46 98 44 115 40 140C37 160 34 180 32 198C31 205 27 216 29 224C31 230 38 231 42 226C45 221 46 212 47 200C48 180 52 160 55 140C57 128 58 118 60 106C60 125 64 145 66 165C64 178 56 192 56 205C54 230 58 258 60 275C58 300 62 330 68 362C66 376 60 386 62 392C70 396 88 396 92 390C92 380 93 372 93 362C92 330 94 300 94 280C93 262 95 240 98 214L100 205Z'/>`;
+function mk(d,x){return `<g id='hb'><g class='sil'>${HF}</g><g fill='none' stroke='var(--mute)' stroke-width='1'>${d}</g></g><use href='#hb' transform='translate(200,0) scale(-1,1)'/><rect x='99' y='60' width='2' height='143' style='fill:var(--accbg);stroke:none'/><g class='sil'><ellipse cx='100' cy='35' rx='21' ry='27'/><ellipse cx='78' cy='38' rx='3.5' ry='7'/><ellipse cx='122' cy='38' rx='3.5' ry='7'/></g>${x}`}
+SIL.body=mk(`<path d='M92 80C86 79 78 80 70 84M64 124C74 134 90 138 99 136M71 268C71 260 85 260 85 268C85 276 71 276 71 268ZM31 222L33 212M36 227L37 216M41 224L42 214'/>`,`<ellipse cx='100' cy='150' rx='1.8' ry='2.6' fill='var(--mute)'/>`);
+SIL.back=mk(`<path d='M72 96C70 110 76 124 88 128C92 118 88 104 78 94ZM74 98L90 104M72 268C76 266 84 266 88 268M31 222L33 212M36 227L37 216M41 224L42 214'/>`,`<path d='M100 64V200' fill='none' stroke='var(--mute)' stroke-dasharray='2 3'/>`);
+SIL.head=`<g class='sil'><ellipse cx='100' cy='100' rx='58' ry='72'/><ellipse cx='42' cy='100' rx='7' ry='14'/><ellipse cx='158' cy='100' rx='7' ry='14'/></g><g fill='none' stroke='var(--mute)' stroke-width='1.1'><path d='M58 76Q72 68 88 76M142 76Q128 68 112 76M68 90Q80 82 93 89Q80 96 68 90ZM107 89Q120 82 132 90Q120 96 107 89ZM98 95L95 118Q100 126 105 118L102 95M86 146Q100 142 114 146Q100 156 86 146ZM88 148Q100 152 112 148M44 78Q52 32 100 30Q148 32 156 78M78 166V200M122 166V200'/><circle cx='80' cy='89' r='3.4' fill='var(--mute)'/><circle cx='120' cy='89' r='3.4' fill='var(--mute)'/></g>`;
+SIL.ear=`<g class='sil'><path d='M70 120C52 80 62 30 108 22C152 14 176 50 168 96C162 136 148 170 132 200C124 218 112 232 100 226C88 220 90 204 90 192'/><path d='M66 140C50 140 46 158 56 166C62 170 70 166 72 158Z'/></g><g fill='none' stroke='var(--mute)' stroke-width='1.2'><path d='M96 172C100 140 108 112 118 96C128 80 134 62 130 44M118 96C108 80 92 70 78 66M64 118C78 120 92 120 102 116M84 174C84 190 100 196 108 186'/></g>`;
+SIL.ref=`<g transform='translate(-20,0)'>${FT}</g>`;
+function svgFor(v,hl){var b=VB[v],s=`<svg viewBox='0 0 ${b[0]} ${b[1]}' style='width:100%;max-width:${b[2]}px;display:block;margin:0 auto'>${SIL[v]}`;
+PT.forEach(function(t){if(t[1]!==v)return;var on=hl[t[0]],nm=t[0].replace(/^[er]:/,''),x=t[2],y=t[3];s+=`<g class='pt' data-n='${t[0]}' style='cursor:pointer'>`;
+if(v=='ref'){s+=`<ellipse cx='${x}' cy='${y}' rx='9' ry='6' fill='var(--acc)' fill-opacity='${on?.6:.13}' stroke='var(--acc)' stroke-width='.6'/><text class='pl' font-size='5.5' text-anchor='middle' x='${x}' y='${y+2}' style='stroke-width:1.5px;font-weight:${on?700:400}'>${nm}</text>`}
+else{s+=`<circle cx='${x}' cy='${y}' r='9' fill='transparent'/><circle cx='${x}' cy='${y}' r='${on?4.5:3}' fill='${on?'var(--acc)':'var(--mute)'}' opacity='${on?1:.55}'/>`;
+if(on){var a=x<95?'end':x>105?'start':'middle';s+=`<text class='pl' font-size='${b[3]}' text-anchor='${a}' x='${x+(a=='end'?-7:a=='start'?7:0)}' y='${y+(a=='middle'?-8:3)}'>${nm}</text>`}}
+s+='</g>'});return s+'</svg>'}
+function draw(i){var k=D[i].k,hl={},cnt={},vs=Object.keys(VN),m=(EM[k]||'|').split('|');D[i].p.forEach(function(p){hl[p[0]]=1});m[0].split(',').forEach(function(n){hl['e:'+n]=1});m[1].split(',').forEach(function(n){hl['r:'+n]=1});
+PT.forEach(function(t){if(hl[t[0]])cnt[t[1]]=(cnt[t[1]]||0)+1});
+var cur=vs.reduce(function(a,b){return(cnt[b]||0)>(cnt[a]||0)?b:a},vs[0]),box=document.getElementById('dg');
+function render(){var h=`<div class='dgc'><div class='tabs'>`;vs.forEach(function(v){h+=`<button class='chip sm' data-v='${v}' aria-pressed='${v===cur}'>${VN[v]}${cnt[v]?' ●':''}</button>`});
+h+=`</div>${svgFor(cur,hl)}<p class='info' id='inf'>點圖上的穴位或反射區看說明。綠色為此症狀相關，其餘為其他常用位置。耳穴與足底反射區屬輔助保健方法，圖為示意，位置以文字說明為準。</p></div>`;box.innerHTML=h;
+box.querySelectorAll('.tabs .chip').forEach(function(b){b.onclick=function(){cur=b.dataset.v;render()}});
+box.querySelectorAll('.pt').forEach(function(g){g.onclick=function(){var n=g.dataset.n,f=INFO[n]||['',''];document.getElementById('inf').innerHTML=`<b>${n.replace(/^[er]:/,'')}</b> ${f[0]}：${f[1]}`}})}
+render()}
+var st=document.createElement('style');st.textContent='.mini{float:right;width:112px;height:84px;margin:0 0 4px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}.card:after{content:"";display:block;clear:both}';document.head.appendChild(st);
+pk(['盆腔|100|78|三角窩內下部，對應骨盆腔與婦科','趾|122|30|對耳輪上腳上端，對應腳趾','踝|128|40|對耳輪上腳上部，對應踝關節','髖|126|72|對耳輪上腳下部，對應髖關節','肩|124|98|對耳輪體上部，對應肩關節','頸椎|98|164|對耳輪體下端，對應頸椎','內鼻|62|164|耳屏內側面下方，對應鼻腔','腎上腺|52|154|耳屏下緣隆起處，調節血壓與壓力反應','舌|122|200|耳垂中上部，對應舌','面頰|126|214|耳垂中央外側，對應面頰','扁桃體|112|227|耳垂下部，對應扁桃體與咽部','小腸|82|108|耳輪腳上方，耳甲艇中前部','膀胱|88|94|對耳輪下腳下緣，耳甲艇前部','胰膽|112|100|耳甲艇後上部，對應胰與膽','脾|84|148|耳甲腔後上部，對應脾與消化'],'ear','e:','耳穴');
+pk(['頭|20|92|拇指指腹，對應頭部、大腦','頸項|30|112|拇指第一節，對應頸項','額竇|68|40|四指指腹，對應鼻竇與前額','眼|58|86|食指、中指指根，對應眼睛','耳|92|86|無名指、小指指根，對應耳朵','甲狀腺|45|104|拇指根部，對應甲狀腺','肺|75|102|指根下方，對應肺與支氣管','心|90|114|手掌小指側上部，主要在左手','胃|62|118|掌心偏拇指側，對應胃','肝|92|130|掌心小指側，主要在右手','腎|72|140|掌心下方中央，對應腎臟','脊椎|45|135|拇指側掌緣，對應脊椎','大腸|76|154|掌根上方，對應大腸','小腸|58|154|掌根上方偏拇指側，對應小腸','膀胱|76|166|掌根近手腕處，對應膀胱','生殖腺|76|182|手腕橫紋處，對應生殖系統'],'hr','h:','手部反射區');
+VN.hr='手部反射區';VB.hr=[140,225,300,6];SIL.hr=HD;
+var EX={肩頸痠痛:'肩,頸椎',噁心暈車:'脾',感冒鼻塞:'內鼻,扁桃體,腎上腺',消化不良:'脾,小腸,胰膽',便秘:'小腸',經痛:'盆腔',腰痠背痛:'髖',疲勞乏力:'腎上腺,脾',牙痛:'面頰,舌',咳嗽喉痛:'扁桃體,內鼻,腎上腺',壓力焦慮:'腎上腺',落枕:'頸椎,肩',膝蓋痠痛:'髖,踝,趾',手腕痠痛:'肩',腿部水腫:'膀胱,脾'};
+var _sf=svgFor;svgFor=function(v,hl){if(v!='hr')return _sf(v,hl);var s=`<svg viewBox='0 0 140 225' style='width:100%;max-width:300px;display:block;margin:0 auto'>${SIL.hr}`;
+PT.forEach(function(t){if(t[1]!='hr')return;var on=hl[t[0]],x=t[2],y=t[3];s+=`<g class='pt' data-n='${t[0]}' style='cursor:pointer'><ellipse cx='${x}' cy='${y}' rx='9' ry='6' fill='var(--acc)' fill-opacity='${on?.6:.13}' stroke='var(--acc)' stroke-width='.6'/><text class='pl' font-size='6' text-anchor='middle' x='${x}' y='${y+2}' style='stroke-width:1.5px;font-weight:${on?700:400}'>${t[0].slice(2)}</text></g>`});return s+'</svg>'};
+function mini(t,n){var v=t[1],x=t[2],y=t[3],b=VB[v],w=(v=='hand'||v=='foot')?90:64,h=w*.75,x0=Math.max(0,Math.min(b[0]-w,x-w/2)),y0=Math.max(0,Math.min(b[1]-h,y-h/2)),s=SIL[v].replace(`id='hb'`,`id='m${n}'`).replace('#hb','#m'+n);
+return `<svg class='mini' viewBox='${x0} ${y0} ${w} ${h}' role='img' aria-label='${t[0]}位置圖'>${s}<circle cx='${x}' cy='${y}' r='5' fill='var(--acc)' fill-opacity='.3'><animate attributeName='r' values='9;4;9' dur='1.8s' repeatCount='indefinite'/></circle><circle cx='${x}' cy='${y}' r='2.4' fill='var(--acc)'/><circle cx='${x}' cy='${y}' r='3' fill='none' stroke='var(--acc)' stroke-width='1'><animate attributeName='r' values='3;12;3' dur='1.8s' repeatCount='indefinite'/><animate attributeName='opacity' values='.9;0;.9' dur='1.8s' repeatCount='indefinite'/></circle></svg>`}
+draw=function(i){var k=D[i].k,hl={},cnt={},vs=Object.keys(VN),m=(EM[k]||'|').split('|');D[i].p.forEach(function(p){hl[p[0]]=1});(m[0]+','+(EX[k]||'')).split(',').forEach(function(n){hl['e:'+n]=1});m[1].split(',').forEach(function(n){hl['r:'+n]=1;hl['h:'+n]=1});
+PT.forEach(function(t){if(hl[t[0]])cnt[t[1]]=(cnt[t[1]]||0)+1});
+var f0=PT.filter(function(q){return q[0]==D[i].p[0][0]})[0],cur=f0?f0[1]:vs[0],box=document.getElementById('dg');
+function render(){var h=`<div class='dgc'><div class='tabs'>`;vs.forEach(function(v){h+=`<button class='chip sm${cnt[v]?' has':''}' data-v='${v}' aria-pressed='${v===cur}'>${VN[v]}${cnt[v]?' ●':''}</button>`});
+h+=`</div>${svgFor(cur,hl)}<p class='info' id='inf'>有色框的分頁，表示此症狀的穴位或反射區在該圖面。點圖上的穴位或反射區看說明。綠色為此症狀相關，其餘為其他常用位置。耳穴與反射區屬輔助保健方法，圖為示意，位置以文字說明為準。</p></div>`;box.innerHTML=h;
+box.querySelectorAll('.tabs .chip').forEach(function(b){b.onclick=function(){cur=b.dataset.v;render()}});
+box.querySelectorAll('.pt').forEach(function(g){g.onclick=function(){var n=g.dataset.n,f=INFO[n]||['',''];document.getElementById('inf').innerHTML=`<b>${n.replace(/^[erh]:/,'')}</b> ${f[0]}：${f[1]}`}})}
+render();
+out.querySelectorAll('.card').forEach(function(c,n){var nm=D[i].p[n][0],t=PT.filter(function(q){return q[0]==nm})[0];if(t)c.insertAdjacentHTML('afterbegin',mini(t,n))})};
+show(0);
+</script>
+</body>
+</html>
