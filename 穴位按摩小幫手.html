@@ -5,25 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>穴位按摩小幫手</title>
 <style>
+/* =========================================================
+   東方草本和紙美學設計系統（支援自動 / 淺色 / 深色模式）
+   ========================================================= */
 :root {
-  --bg: #faf6ef;
-  --bg-soft: #f2ece0;
+  --bg: #f8f4ec;
+  --bg-soft: #efe9dc;
   --card: #ffffff;
-  --ink: #2b2a27;
-  --mute: #6b665c;
-  --line: #e4dccb;
-  --acc: #2f6f5e;
-  --acc-hover: #235648;
-  --accbg: #e3f0ea;
+  --card-glass: rgba(248, 244, 236, 0.88);
+  --ink: #242320;
+  --mute: #645f55;
+  --line: #e2d9c8;
+  --acc: #256454;
+  --acc-hover: #1b4d40;
+  --accbg: #e1efe9;
+  --meridian: #2563eb;
+  --meridian-bg: #eff6ff;
+  --meridian-line: #bfdbfe;
   --flash: #d97706;
-  --flash-glow: rgba(245, 158, 11, 0.38);
+  --flash-glow: rgba(245, 158, 11, 0.42);
   --flash-bg: #fef3c7;
   --warn: #8a4b12;
   --warnbg: #fbeedb;
   --danger: #b42318;
   --dangerbg: #fef3f2;
   --dangerline: #fecdca;
-  --shadow: 0 2px 10px rgba(43, 42, 39, 0.05);
+  --shadow: 0 1px 3px rgba(36, 35, 32, 0.04), 0 6px 18px rgba(36, 35, 32, 0.04);
+  --shadow-float: 0 8px 28px rgba(36, 35, 32, 0.14);
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -31,47 +39,57 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1a1c1b;
-    --bg-soft: #202422;
-    --card: #242927;
-    --ink: #ece8df;
-    --mute: #a39d90;
-    --line: #363e3a;
-    --acc: #7cc7ae;
-    --acc-hover: #96d6c0;
-    --accbg: #253830;
+    --bg: #161b19;
+    --bg-soft: #1d2421;
+    --card: #212825;
+    --card-glass: rgba(22, 27, 25, 0.88);
+    --ink: #eeebe3;
+    --mute: #a39e93;
+    --line: #323c38;
+    --acc: #7ac9b0;
+    --acc-hover: #96d8c3;
+    --accbg: #223830;
+    --meridian: #60a5fa;
+    --meridian-bg: #1e293b;
+    --meridian-line: #334155;
     --flash: #fbbf24;
-    --flash-glow: rgba(251, 191, 36, 0.42);
+    --flash-glow: rgba(251, 191, 36, 0.45);
     --flash-bg: #3b2f14;
     --warn: #e8b774;
     --warnbg: #382c1b;
     --danger: #fda29b;
     --dangerbg: #3b1d1b;
     --dangerline: #7a271a;
-    --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.22);
+    --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #1a1c1b;
-  --bg-soft: #202422;
-  --card: #242927;
-  --ink: #ece8df;
-  --mute: #a39d90;
-  --line: #363e3a;
-  --acc: #7cc7ae;
-  --acc-hover: #96d6c0;
-  --accbg: #253830;
+  --bg: #161b19;
+  --bg-soft: #1d2421;
+  --card: #212825;
+  --card-glass: rgba(22, 27, 25, 0.88);
+  --ink: #eeebe3;
+  --mute: #a39e93;
+  --line: #323c38;
+  --acc: #7ac9b0;
+  --acc-hover: #96d8c3;
+  --accbg: #223830;
+  --meridian: #60a5fa;
+  --meridian-bg: #1e293b;
+  --meridian-line: #334155;
   --flash: #fbbf24;
-  --flash-glow: rgba(251, 191, 36, 0.42);
+  --flash-glow: rgba(251, 191, 36, 0.45);
   --flash-bg: #3b2f14;
   --warn: #e8b774;
   --warnbg: #382c1b;
   --danger: #fda29b;
   --dangerbg: #3b1d1b;
   --dangerline: #7a271a;
-  --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.22);
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -82,7 +100,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 68px);
 }
 
 body {
@@ -91,23 +109,42 @@ body {
   color: var(--ink);
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
   line-height: 1.65;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2.5px solid var(--acc);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: scale(0.97);
 }
 
 .wrap {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: 0 16px 92px;
 }
 
-/* 1. 頂部標題列：強制單行不換行 */
+/* 1. 黏性磨砂玻璃頂部標題列：嚴格同一行不換行 */
 .hd {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
   gap: 8px;
-  margin-bottom: 6px;
+  margin: 0 -16px 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 11px) 16px 10px;
+  background: var(--card-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
 .hd-title {
@@ -119,7 +156,7 @@ body {
 }
 
 h1 {
-  font-size: clamp(1.12rem, 4.4vw, 1.48rem);
+  font-size: clamp(1.06rem, 4.2vw, 1.42rem);
   margin: 0;
   letter-spacing: 0.02em;
   display: inline-flex;
@@ -130,8 +167,8 @@ h1 {
 }
 
 .logo-icon {
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   color: var(--acc);
   flex: none;
 }
@@ -149,16 +186,18 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  min-height: 36px;
   background: var(--card);
   border: 1px solid var(--line);
   color: var(--ink);
   border-radius: 999px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   font: inherit;
   font-size: 0.8rem;
   white-space: nowrap;
   flex: none;
   cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
   transition: all 0.15s ease;
 }
 
@@ -176,22 +215,22 @@ h1 {
 
 .sub {
   color: var(--mute);
-  margin: 0 0 4px;
-  font-size: 0.94rem;
+  margin: 4px 0 4px;
+  font-size: 0.92rem;
 }
 
 .sub2 {
   color: var(--warn);
-  font-size: 0.84rem;
-  margin: 0 0 16px;
+  font-size: 0.82rem;
+  margin: 0 0 14px;
 }
 
 /* 2. 搜尋與分類篩選面板（自然多行換行） */
 .filter-panel {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 12px 14px;
+  border-radius: 18px;
+  padding: 14px;
   margin-bottom: 18px;
   box-shadow: var(--shadow);
 }
@@ -214,51 +253,57 @@ h1 {
 
 .search-input {
   width: 100%;
+  min-height: 42px;
   background: var(--bg);
   border: 1px solid var(--line);
   color: var(--ink);
-  border-radius: 10px;
-  padding: 9px 36px 9px 36px;
+  border-radius: 12px;
+  padding: 9px 38px 9px 36px;
   font: inherit;
   font-size: 0.92rem;
-  outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .search-input:focus {
   border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--accbg);
 }
 
 .clear-search {
   position: absolute;
-  right: 8px;
+  right: 6px;
+  min-width: 32px;
+  min-height: 32px;
   background: transparent;
   border: none;
   color: var(--mute);
-  font-size: 1.1rem;
+  font-size: 1rem;
   cursor: pointer;
-  padding: 4px 8px;
+  border-radius: 50%;
   display: none;
+  place-items: center;
 }
 
 .clear-search.show {
-  display: block;
+  display: grid;
 }
 
 .cat-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   margin-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
 }
 
 .cat-btn {
+  min-height: 34px;
   background: transparent;
   border: 1px solid transparent;
   color: var(--mute);
-  border-radius: 8px;
-  padding: 4px 10px;
+  border-radius: 9px;
+  padding: 5px 11px;
   font: inherit;
   font-size: 0.84rem;
   font-weight: 600;
@@ -288,13 +333,14 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 38px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
-  padding: 7px 13px;
+  padding: 7px 14px;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.91rem;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -303,7 +349,7 @@ h1 {
   width: 15px;
   height: 15px;
   flex: none;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .chip:hover {
@@ -321,10 +367,12 @@ h1 {
   background: var(--acc);
   border-color: var(--acc);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(37, 100, 84, 0.22);
 }
 
 .chip.sm {
+  min-height: 34px;
   padding: 5px 12px;
   font-size: 0.85rem;
 }
@@ -346,7 +394,7 @@ h1 {
 }
 
 h2 {
-  font-size: 1.3rem;
+  font-size: 1.32rem;
   margin: 0;
   display: flex;
   align-items: center;
@@ -359,7 +407,7 @@ h2 {
   font-weight: 600;
   background: var(--accbg);
   color: var(--acc);
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
 }
 
@@ -373,9 +421,9 @@ h2 {
 .dgc {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 12px;
-  margin-bottom: 16px;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 18px;
   box-shadow: var(--shadow);
 }
 
@@ -384,6 +432,161 @@ h2 {
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 10px;
+}
+
+.legend-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: var(--mute);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.leg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.leg-dot.flash {
+  background: var(--flash);
+  box-shadow: 0 0 0 3px var(--flash-glow);
+}
+
+.leg-dot.acc {
+  background: var(--acc);
+}
+
+.leg-dot.mute {
+  background: var(--mute);
+  opacity: 0.65;
+}
+
+/* 十四經絡選擇器面板 */
+.meridian-panel {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.meridian-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.meridian-group:last-child {
+  margin-bottom: 0;
+}
+
+.m-group-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--mute);
+  min-width: 54px;
+  flex: none;
+}
+
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.m-chip:hover {
+  border-color: var(--meridian);
+  color: var(--meridian);
+}
+
+.m-chip.rel {
+  border-color: var(--flash);
+  background: var(--flash-bg);
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.m-chip[aria-pressed="true"] {
+  background: var(--meridian);
+  border-color: var(--meridian);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.m-chip small {
+  opacity: 0.85;
+  font-size: 0.72rem;
+}
+
+.meridian-card {
+  background: var(--meridian-bg);
+  border: 1px solid var(--meridian-line);
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.meridian-card-hd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.meridian-card-hd b {
+  font-size: 1.02rem;
+  color: var(--meridian);
+}
+
+.shichen-pill {
+  background: var(--card);
+  border: 1px solid var(--meridian-line);
+  color: var(--meridian);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.meridian-row {
+  margin: 3px 0;
+  color: var(--ink);
+}
+
+.meridian-row span {
+  font-weight: 700;
+  color: var(--meridian);
+  margin-right: 4px;
 }
 
 /* 指掌與腳底圖面的雙模式切換條 */
@@ -395,8 +598,8 @@ h2 {
   gap: 8px;
   background: var(--bg-soft);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 6px 10px;
+  border-radius: 11px;
+  padding: 7px 11px;
   margin-bottom: 10px;
   font-size: 0.83rem;
 }
@@ -413,11 +616,12 @@ h2 {
 }
 
 .mode-btn {
+  min-height: 32px;
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink);
-  border-radius: 7px;
-  padding: 4px 10px;
+  border-radius: 8px;
+  padding: 4px 11px;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -433,8 +637,8 @@ h2 {
 
 .svg-stage {
   background: var(--bg-soft);
-  border-radius: 12px;
-  padding: 10px 6px;
+  border-radius: 14px;
+  padding: 12px 6px;
   border: 1px solid var(--line);
 }
 
@@ -480,12 +684,17 @@ h2 {
   font-weight: 800;
 }
 
+.pl-meridian {
+  fill: var(--meridian);
+  font-weight: 700;
+}
+
 .pt-group {
   cursor: pointer;
 }
 
 .pt-group:hover .pt-dot {
-  transform: scale(1.22);
+  transform: scale(1.24);
 }
 
 .pt-dot {
@@ -494,7 +703,32 @@ h2 {
   transition: transform 0.15s ease;
 }
 
-/* 4. 對應症狀穴位雙層呼吸閃動動畫 */
+@keyframes meridianFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.meridian-path-bg {
+  fill: none;
+  stroke: var(--meridian);
+  stroke-width: 4.5;
+  stroke-opacity: 0.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meridian-path-flow {
+  fill: none;
+  stroke: var(--meridian);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 4;
+  animation: meridianFlow 1.1s linear infinite;
+}
+
+/* 對應症狀穴位雙層呼吸閃動動畫 */
 @keyframes acupointRingPulse {
   0%, 100% {
     transform: scale(0.82);
@@ -552,13 +786,12 @@ h2 {
   animation: reflexZoneFlash 1.45s ease-in-out infinite;
 }
 
-/* 圖面下方穴位快速點選膠囊列 */
 .quick-pts {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 10px;
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px dashed var(--line);
 }
 
@@ -566,13 +799,14 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 30px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
   border-radius: 999px;
-  padding: 3px 10px;
+  padding: 4px 11px;
   font: inherit;
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -593,20 +827,22 @@ h2 {
   animation: none;
 }
 
-/* 5. 點按穴位詳細資訊面板 */
+/* 4. 點按穴位詳細資訊面板 */
 .info-panel {
   margin-top: 10px;
   background: var(--bg-soft);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 0.89rem;
-  line-height: 1.55;
+  border-radius: 13px;
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  line-height: 1.58;
   color: var(--ink);
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .info-panel.highlighted {
   border-color: var(--acc);
+  border-width: 1.5px;
   background: var(--card);
 }
 
@@ -615,11 +851,11 @@ h2 {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .info-head b {
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   color: var(--acc);
 }
 
@@ -628,7 +864,7 @@ h2 {
   font-size: 0.76rem;
   background: var(--accbg);
   color: var(--acc);
-  padding: 1px 8px;
+  padding: 2px 8px;
   border-radius: 6px;
   font-weight: 600;
 }
@@ -645,7 +881,7 @@ h2 {
 
 .info-detail span {
   color: var(--mute);
-  font-weight: 600;
+  font-weight: 700;
   margin-right: 4px;
 }
 
@@ -653,18 +889,19 @@ h2 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 6px;
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .sym-jump-btn {
+  min-height: 28px;
   border: 1px solid var(--acc);
   background: var(--accbg);
   color: var(--acc);
   border-radius: 999px;
-  padding: 2px 9px;
+  padding: 3px 10px;
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s;
@@ -675,20 +912,48 @@ h2 {
   color: var(--bg);
 }
 
-/* 穴位卡片樣式 */
+.sym-jump-btn.card-jump {
+  border-color: var(--flash);
+  background: var(--flash-bg);
+  color: var(--warn);
+}
+
+/* 5. 穴位卡片樣式（自然多行換行） */
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 14px 16px;
-  margin-bottom: 12px;
+  border-radius: 18px;
+  padding: 15px 16px;
+  margin-bottom: 13px;
   box-shadow: var(--shadow);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-sym-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--acc);
+  color: var(--bg);
+  padding: 5px 12px;
+  margin: -15px -16px 12px;
+  border-radius: 17px 17px 10px 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.card-sym-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.88;
 }
 
 .card.active-card {
   border-color: var(--acc);
-  box-shadow: 0 0 0 2px var(--accbg);
+  border-width: 1.5px;
+  box-shadow: 0 0 0 3px var(--accbg);
 }
 
 .card-main {
@@ -707,36 +972,60 @@ h2 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
   margin-bottom: 8px;
 }
 
 .num {
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
   background: var(--acc);
   color: var(--bg);
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   flex: none;
 }
 
 .name {
-  font-size: 1.14rem;
+  font-size: 1.16rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.code {
+.meridian-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--meridian);
+  background: var(--meridian-bg);
+  border: 1px solid var(--meridian-line);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.meridian-badge:hover {
+  background: var(--meridian);
+  color: #ffffff;
+}
+
+.meridian-badge.plain {
+  cursor: default;
   color: var(--acc);
   background: var(--accbg);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 6px;
+  border-color: transparent;
+}
+
+.meridian-badge.plain:hover {
+  background: var(--accbg);
+  color: var(--acc);
 }
 
 .region-tag {
@@ -745,8 +1034,8 @@ h2 {
   border: 1px solid var(--line);
   font-size: 0.76rem;
   font-weight: 600;
-  padding: 1px 7px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: 7px;
 }
 
 .warn-badge {
@@ -759,15 +1048,15 @@ h2 {
   font-size: 0.76rem;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: 7px;
 }
 
 .row {
-  font-size: 0.93rem;
-  margin: 4px 0;
+  font-size: 0.94rem;
+  margin: 5px 0;
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 7px;
 }
 
 .row b {
@@ -785,16 +1074,31 @@ h2 {
   flex: none;
 }
 
-.mini {
-  width: 114px;
-  height: 88px;
-  border-radius: 10px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+.mini-trigger {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 11px;
   display: block;
 }
 
+.mini {
+  width: 114px;
+  height: 88px;
+  border-radius: 11px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  display: block;
+  transition: border-color 0.15s;
+}
+
+.mini-trigger:hover .mini {
+  border-color: var(--acc);
+}
+
 .locate-btn {
+  min-height: 30px;
   background: var(--bg);
   border: 1px solid var(--line);
   color: var(--acc);
@@ -813,10 +1117,10 @@ h2 {
   border-color: var(--acc);
 }
 
-/* 6. 互動計時器與 4-6 呼吸節奏區 */
+/* 6. 互動計時器與 4-6 呼吸球節奏引導區 */
 .timer-box {
   margin-top: 12px;
-  padding-top: 10px;
+  padding-top: 11px;
   border-top: 1px dashed var(--line);
   display: flex;
   flex-wrap: wrap;
@@ -827,15 +1131,17 @@ h2 {
 .tbtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: 40px;
   border: 1.5px solid var(--acc);
   background: transparent;
   color: var(--acc);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 7px 14px;
   font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.89rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -852,15 +1158,15 @@ h2 {
 .tbtn.reset {
   border-color: var(--line);
   color: var(--mute);
-  padding: 7px 10px;
+  padding: 7px 11px;
 }
 
 .timer-status {
   flex: 1;
-  min-width: 180px;
+  min-width: 190px;
   display: none;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .timer-status.show {
@@ -868,16 +1174,48 @@ h2 {
 }
 
 .breath-cue {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.83rem;
+  font-weight: 700;
   color: var(--acc);
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 6px;
+}
+
+.breath-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.breath-orb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acc);
+  display: inline-block;
+  transition: transform 0.6s ease, background-color 0.4s ease;
+}
+
+.breath-orb.inhale {
+  transform: scale(1.38);
+  background: var(--flash);
+  box-shadow: 0 0 0 4px var(--flash-glow);
+}
+
+.breath-orb.exhale {
+  transform: scale(0.82);
+  background: var(--acc);
+}
+
+.sec-num {
+  font-variant-numeric: tabular-nums;
 }
 
 .prog-track {
   width: 100%;
-  height: 6px;
+  height: 7px;
   background: var(--bg-soft);
   border-radius: 999px;
   overflow: hidden;
@@ -891,12 +1229,113 @@ h2 {
   transition: width 0.3s linear;
 }
 
-/* 7. 折疊說明、同身寸圖示與注意事項 */
+/* 底部懸浮迷你計時條（Floating Timer Dock） */
+.floating-timer {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  transform: translate(-50%, 140%);
+  z-index: 45;
+  width: calc(100% - 32px);
+  max-width: 540px;
+  background: var(--card);
+  border: 1.5px solid var(--acc);
+  border-radius: 16px;
+  padding: 9px 12px;
+  box-shadow: var(--shadow-float);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-timer.visible {
+  transform: translate(-50%, 0);
+}
+
+.ft-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.ft-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ft-sub {
+  font-size: 0.78rem;
+  color: var(--acc);
+  font-weight: 600;
+}
+
+.ft-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.ft-btn {
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--acc);
+  background: var(--accbg);
+  color: var(--acc);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.ft-btn.stop {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--mute);
+}
+
+/* 右下角回到頂部快捷按鈕 */
+.back-top {
+  position: fixed;
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+  z-index: 38;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* 7. 折疊輔助指南與頁尾署名 */
 details {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 16px;
+  border-radius: 16px;
+  padding: 13px 16px;
   margin-top: 12px;
   font-size: 0.92rem;
   box-shadow: var(--shadow);
@@ -910,6 +1349,7 @@ summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 28px;
 }
 
 summary::-webkit-details-marker {
@@ -974,11 +1414,11 @@ details li {
 .note {
   background: var(--warnbg);
   color: var(--warn);
-  border-radius: 14px;
-  padding: 13px 15px;
+  border-radius: 16px;
+  padding: 14px 16px;
   font-size: 0.88rem;
   margin: 18px 0 0;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .footer-credit {
@@ -1012,7 +1452,7 @@ details li {
     </div>
   </header>
 
-  <p class="sub">選一個不舒服的症狀，看看可以按哪些穴位；圖中金色閃動處即為該症狀對應穴位。</p>
+  <p class="sub">選一個不舒服的症狀，看看可以按哪些穴位；圖中金色閃動處即為該症狀對應穴位，亦可切換「經絡循行」檢視十四經脈路線。</p>
   <p class="sub2">標註：位置是概略的，實際請以文字說明為準。</p>
 
   <!-- 搜尋與分類篩選區 -->
@@ -1021,19 +1461,19 @@ details li {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
       </svg>
-      <input type="search" id="searchInput" class="search-input" placeholder="搜尋症狀、穴位名稱或代號（例如：頭痛、合谷、LI4、湧泉…）" aria-label="搜尋症狀或穴位">
+      <input type="search" id="searchInput" class="search-input" placeholder="搜尋症狀、經絡、穴位或代號（例如：頭痛、心包經、合谷、PC6…）" aria-label="搜尋症狀、經絡或穴位">
       <button type="button" id="clearSearch" class="clear-search" aria-label="清除搜尋">✕</button>
     </div>
-    <div class="cat-tabs" id="catTabs" role="tablist" aria-label="症狀分類"></div>
+    <div class="cat-tabs" id="catTabs" role="tablist" aria-label="部位與情境分類"></div>
     <div class="chips" id="chips" role="group" aria-label="症狀選單"></div>
   </section>
 
   <!-- 動態內容輸出區 -->
   <main id="out"></main>
 
-  <!-- 保健百科折疊區 -->
+  <!-- 折疊輔助指南 -->
   <details>
-    <summary>尋穴小技巧：同身寸</summary>
+    <summary>尋穴小技巧：同身寸測量法</summary>
     <div class="cun-grid">
       <div class="cun-item">
         <svg viewBox="0 0 90 70" aria-hidden="true">
@@ -1084,36 +1524,309 @@ details li {
   </details>
 
   <details>
-    <summary>按壓方法</summary>
+    <summary>正確按壓方法與安全須知</summary>
     <ul>
-      <li>用拇指或指腹垂直按壓，力道以「痠、脹、微痛但舒服」為準</li>
-      <li>每穴按壓約 1 分鐘，慢慢加壓、慢慢放鬆，可搭配緩慢呼吸（吸氣 4 秒加壓、吐氣 6 秒放鬆）</li>
-      <li>左右對稱的穴位，兩側都按</li>
-      <li>飯後 30 分鐘內與過度疲勞、酒後不宜重按</li>
+      <li>用拇指或指腹垂直按壓，力道以「痠、脹、微痛但舒服」為準，切勿蠻力硬壓</li>
+      <li>每穴按壓約 1 分鐘，慢慢加壓、慢慢放鬆，可搭配 4-6 深呼吸節奏（吸氣 4 秒加壓、吐氣 6 秒放鬆）</li>
+      <li>左右對稱的穴位，兩側均需輪流按壓以平衡氣血</li>
+      <li>飯後 30 分鐘內、空腹低血糖、過度疲勞或飲酒後不宜重按；皮膚破損、發炎紅腫處請避開</li>
     </ul>
   </details>
 
   <div class="note">
-    本頁為一般保健參考，不能取代醫師診斷。若症狀劇烈、持續不退、突然發作或伴隨發燒、胸痛、呼吸困難、意識改變等，請盡快就醫。孕婦請避開合谷、三陰交等穴位，並先詢問醫師。皮膚破損、紅腫處不要按壓。
+    本頁為一般保健參考，不能取代醫師診斷。若症狀劇烈、持續不退、突然發作或伴隨發燒、胸痛、呼吸困難、意識改變等，請盡快就醫。孕婦請避開合谷、三陰交、肩井、關元等穴位，並先詢問醫師。皮膚破損、紅腫處不要按壓。
   </div>
 
   <footer class="footer-credit">小路_Joseph工作室整理</footer>
 </div>
+
+<!-- 底部懸浮迷你計時條 -->
+<div class="floating-timer" id="floatingTimer" role="region" aria-label="進行中的穴位計時器">
+  <div class="ft-info">
+    <div class="ft-title">
+      <span class="breath-orb" id="ftOrb"></span>
+      <span id="ftName">按壓計時中</span>
+      <span class="sec-num" id="ftSec" style="color:var(--acc)">60s</span>
+    </div>
+    <div class="ft-sub" id="ftCue">吸氣 (4s) · 緩緩加壓</div>
+  </div>
+  <div class="ft-actions">
+    <button type="button" class="ft-btn" id="ftToggleBtn">暫停</button>
+    <button type="button" class="ft-btn stop" id="ftStopBtn">結束</button>
+  </div>
+</div>
+
+<!-- 右下角回到頂部按鈕 -->
+<button type="button" class="back-top" id="backTopBtn" aria-label="回到頁面頂部" title="回到頂部">↑</button>
 
 <script>
 (function () {
   "use strict";
 
   /* =========================================================
-     1. 6 大分類與 18 種症狀完整資料庫
+     1. 十四經絡完整資料庫（十二正經 + 任督二脈）
+     ========================================================= */
+  var MERIDIAN_GROUPS = [
+    { group: "手三陰經", ids: ["LU", "PC", "HT"] },
+    { group: "手三陽經", ids: ["LI", "TE", "SI"] },
+    { group: "足三陽經", ids: ["ST", "GB", "BL"] },
+    { group: "足三陰經", ids: ["SP", "LR", "KI"] },
+    { group: "任督二脈", ids: ["GV", "CV"] }
+  ];
+
+  var MERIDIANS = {
+    LU: {
+      code: "LU",
+      short: "肺經",
+      full: "手太陰肺經",
+      shichen: "寅時 03:00–05:00（肺朝百脈）",
+      route: "起於中焦，上膈屬肺，從鎖骨外下方（中府）沿上臂前外側下行，過肘窩外側（尺澤）、前臂橈側（孔最、列缺、太淵），經大魚際（魚際）止於拇指橈側端（少商）。",
+      indications: "咳嗽氣喘、咽喉腫痛、感冒鼻塞、胸滿及上肢前外側疼痛。",
+      base: "body",
+      path: "M78,86 L62,102 L48,144 L38,186 L34,205 L29,218 L27,228",
+      pts: [
+        ["中府", "LU1", 78, 86, "胸前壁外上方，鎖骨下窩外側，平第一肋間隙", "指腹輕揉，宣肺理氣、止咳平喘"],
+        ["尺澤", "LU5", 48, 144, "肘橫紋中，肱二頭肌腱橈側凹陷處", "拇指按壓，清肺瀉火、緩解乾咳"],
+        ["孔最", "LU6", 43, 165, "腕橫紋上 7 寸，尺澤與太淵連線上", "拇指按壓，潤肺止血、緩解急性咽痛"],
+        ["列缺", "LU7", 38, 186, "腕橫紋上 1.5 寸，兩手虎口交叉食指尖處", "指腹按壓，宣肺解表、疏通頭頸風寒"],
+        ["太淵", "LU9", 34, 205, "腕掌側橫紋橈側端，橈動脈搏動處外側", "指腹輕按，補肺益氣、改善氣短乏力"],
+        ["魚際", "LU10", 29, 218, "第一掌骨中點橈側，赤白肉際處", "拇指按揉，清肺熱、利咽喉乾癢"],
+        ["少商", "LU11", 27, 228, "拇指末節橈側，距指甲角 0.1 寸", "指甲輕掐，清熱利咽、緩解急性喉痛"]
+      ]
+    },
+    LI: {
+      code: "LI",
+      short: "大腸經",
+      full: "手陽明大腸經",
+      shichen: "卯時 05:00–07:00（大腸傳導排濁）",
+      route: "起於食指橈側端（商陽），經虎口（合谷）、腕背（陽谿），沿前臂背側橈側（手三里）至肘外側（曲池），上行過肩峰前緣（肩髃）、頸部至對側鼻翼旁（迎香）。",
+      indications: "牙痛咽痛、感冒鼻塞、頭面五官熱症、腹痛便秘及肩臂前外側痛。",
+      base: "body",
+      path: "M28,224 L32,208 L40,174 L48,142 L56,94 L92,66 L102,42 L116,44",
+      pts: [
+        ["合谷", "LI4", 32, 208, "手背第一、二掌骨之間，約第二掌骨中點橈側", "拇指向食指骨按壓（孕婦避免），頭面止痛總穴"],
+        ["手三里", "LI10", 43, 158, "陽谿與曲池連線上，肘橫紋下 2 寸", "拇指按壓，調理腸胃、緩解前臂痠痛"],
+        ["曲池", "LI11", 48, 142, "屈肘成直角，肘橫紋外側端與肱骨外上髁中點", "拇指按壓，清熱解表、降壓止癢、通調腸腑"],
+        ["肩髃", "LI15", 56, 94, "肩峰端下緣，上臂平舉時肩前凹陷處", "指腹按揉，疏通肩關節氣血、緩解五十肩"],
+        ["迎香", "LI20", 116, 44, "鼻翼外緣中點旁，鼻唇溝中", "食指輕壓，通利鼻竅、緩解鼻塞過敏"]
+      ]
+    },
+    ST: {
+      code: "ST",
+      short: "胃經",
+      full: "足陽明胃經",
+      shichen: "辰時 07:00–09:00（胃經當令宜早餐）",
+      route: "起於鼻翼旁，上行鼻根，下循眼眶下（四白）、面頰（頰車），沿頸前下胸腹（天樞），經大腿前外側（梁丘）、外膝眼（犢鼻）、小腿前外側（足三里）至第二趾外側端（厲兌）。",
+      indications: "胃痛腹脹、消化不良、便秘、牙痛面痛、膝關節痛及下肢前外側痿痺。",
+      base: "body",
+      path: "M102,38 L94,48 L96,74 L92,115 L96,156 L86,215 L76,276 L74,306 L74,376 L70,400",
+      pts: [
+        ["四白", "ST2", 102, 38, "瞳孔直下，眶下孔凹陷處", "食指輕壓，養血明目、緩解眼疲勞與面肌緊"],
+        ["頰車", "ST6", 94, 48, "下頷角前上方約一橫指，咬牙時咬肌隆起處", "指腹按揉，疏風清熱、緩解下牙痛與顳顎緊"],
+        ["天樞", "ST25", 96, 156, "肚臍正中旁開 2 寸", "雙手食中指同時按壓，調理大腸、消脹通便"],
+        ["梁丘", "ST34", 80, 254, "屈膝，髕骨外上緣上 2 寸", "拇指按壓，胃經郄穴，急緩胃痙攣與膝痛"],
+        ["犢鼻", "ST35", 76, 276, "屈膝，髕韌帶外側凹陷處（外膝眼）", "指腹按壓，通利膝關節、緩解上下樓梯膝痛"],
+        ["足三里", "ST36", 74, 306, "外膝眼下 3 寸（四指寬），脛骨前嵴外一橫指", "拇指有力按壓，健脾和胃、補中益氣第一要穴"],
+        ["內庭", "ST44", 70, 396, "足背第二、三趾間，趾蹼緣後方赤白肉際", "指腹按壓，清胃瀉火、緩解牙齦腫痛與口臭"]
+      ]
+    },
+    SP: {
+      code: "SP",
+      short: "脾經",
+      full: "足太陰脾經",
+      shichen: "巳時 09:00–11:00（脾主運化、氣血生化之源）",
+      route: "起於大腳趾內側端（隱白），沿足內側赤白肉際上內踝前緣（公孫），循小腿內側脛骨後緣（三陰交、陰陵泉）上行大腿內側前緣（血海），入腹屬脾絡胃，上膈挾咽。",
+      indications: "腹脹便溏、消化不良、腿部水腫、月經不調、經痛及全身疲勞乏力。",
+      base: "body",
+      path: "M92,402 L94,380 L96,362 L96,294 L96,256 L98,195 L92,148 L86,115",
+      pts: [
+        ["公孫", "SP4", 94, 388, "足內側緣，第一蹠骨基底部的前下方", "拇指按壓，通衝脈，和胃止嘔、改善胃痛腹脹"],
+        ["三陰交", "SP6", 96, 362, "內踝尖上 3 寸（四指寬），脛骨內側面後緣", "拇指按壓（孕婦禁用），調補肝脾腎、治經痛失眠水腫"],
+        ["陰陵泉", "SP9", 96, 294, "小腿內側，脛骨內側髁下緣與脛骨內側緣之間凹陷", "拇指向上推按，健脾利濕、消除下肢沉重水腫"],
+        ["血海", "SP10", 96, 256, "屈膝，髕骨內上緣上 2 寸，股四頭肌內側頭隆起處", "拇指按壓，活血化瘀、引血歸經、緩解經痛皮膚癢"]
+      ]
+    },
+    HT: {
+      code: "HT",
+      short: "心經",
+      full: "手少陰心經",
+      shichen: "午時 11:00–13:00（心主神明）",
+      route: "起於心中，出屬心系，由腋窩正中（極泉）沿上臂內側後緣下行，過肘橫紋內側端（少海）、前臂尺側（通里、神門），沿手掌小指側（少府）止於小指橈側端（少衝）。",
+      indications: "心痛心悸、失眠健忘、口舌生瘡、情緒焦躁及上肢內側後緣痛。",
+      base: "body",
+      path: "M72,106 L62,146 L52,186 L48,205 L44,220 L42,232",
+      pts: [
+        ["極泉", "HT1", 72, 106, "腋窩頂點，腋動脈搏動處", "指腹輕彈撥，寬胸理氣、緩解胸悶"],
+        ["少海", "HT3", 62, 146, "屈肘，肘橫紋內側端與肱骨內上髁連線中點", "拇指按壓，滋陰降火、安神定志"],
+        ["通里", "HT5", 52, 186, "腕橫紋上 1 寸，尺側腕屈肌腱橈側緣", "指腹按揉，寧心安神、緩解心慌"],
+        ["神門", "HT7", 48, 205, "腕橫紋尺側端，尺側腕屈肌腱橈側凹陷處", "拇指輕按並深呼吸，助眠安神第一要穴"],
+        ["少府", "HT8", 44, 220, "手掌面，第四、五掌骨之間，握拳小指尖處", "拇指按壓，清心瀉火、除煩止悸"]
+      ]
+    },
+    SI: {
+      code: "SI",
+      short: "小腸經",
+      full: "手太陽小腸經",
+      shichen: "未時 13:00–15:00（小腸分清泌濁）",
+      route: "起於小指尺側端（少澤），沿手掌尺側緣（後溪）上行經前臂背側尺側（養老）至肘內後方，繞行肩胛區（天宗），上頸至面頰及耳屏前（聽宮）。",
+      indications: "肩胛背痛、頸項僵硬、落枕、耳鳴耳聾、咽喉腫痛及前臂尺側痛。",
+      base: "back",
+      path: "M42,226 L44,212 L54,172 L64,142 L72,106 L83,114 L92,68 L88,42",
+      pts: [
+        ["後溪", "SI3", 44, 212, "微握拳，小指掌指關節後尺側橫紋頭赤白肉際", "拇指按壓並轉動頸部，通督脈、治落枕腰背痛"],
+        ["養老", "SI6", 49, 196, "前臂背面尺側，尺骨小頭近端橈側凹陷中", "指腹按揉，清頭明目、舒筋活絡"],
+        ["天宗", "SI11", 83, 114, "肩胛岡下窩中央凹陷處，約肩胛骨中點", "指壓或靠牆頂網球，解除深層肩背痠痛"],
+        ["聽宮", "SI19", 88, 42, "耳屏前，下頷骨髁狀突後方，張口呈凹陷處", "張口時食指輕按，開竅聰耳、緩解耳鳴"]
+      ]
+    },
+    BL: {
+      code: "BL",
+      short: "膀胱經",
+      full: "足太陽膀胱經",
+      shichen: "申時 15:00–17:00（膀胱氣化排毒、宜多喝水）",
+      route: "起於內眼角（睛明），上額交會頭頂，沿後枕下項背脊柱兩側（肺俞、心俞、腎俞、大腸俞），經臀部、大腿後側至膝窩（委中）、小腿肚（承山）及小趾外側端（至陰）。",
+      indications: "頭項強痛、腰痠背痛、坐骨神經痛、五臟六腑背俞調理及下肢後側拘急。",
+      base: "back",
+      path: "M102,20 L102,66 L98,102 L98,136 L98,162 L98,184 L88,224 L81,276 L80,322 L76,378 L66,400",
+      pts: [
+        ["肺俞", "BL13", 98, 102, "第三胸椎棘突下，旁開 1.5 寸", "指腹或按摩球按壓，補益肺氣、緩解久咳氣虛"],
+        ["心俞", "BL15", 98, 118, "第五胸椎棘突下，旁開 1.5 寸", "指腹輕揉，養心安神、改善心悸失眠"],
+        ["腎俞", "BL23", 98, 162, "第二腰椎棘突下，旁開 1.5 寸（約與肚臍同高）", "雙手搓熱貼腰按揉，益腎強腰、改善慢性腰痠"],
+        ["大腸俞", "BL25", 98, 184, "第四腰椎棘突下，旁開 1.5 寸（約髂嵴最高點連線）", "拳頭頂壓，理氣通便、緩解下背緊繃"],
+        ["委中", "BL40", 81, 276, "膝後膕橫紋正中點", "拇指輕按（力道宜輕），腰背委中求，治急性腰背痛"],
+        ["承山", "BL57", 80, 322, "小腿後面正中，伸直小腿或足跟上提時腓腸肌肌腹下凹陷", "拇指按壓，舒筋活絡、緩解小腿抽筋與腰背痛"]
+      ]
+    },
+    KI: {
+      code: "KI",
+      short: "腎經",
+      full: "足少陰腎經",
+      shichen: "酉時 17:00–19:00（腎藏精、培元固本）",
+      route: "起於小趾下，斜走足心（湧泉），出舟骨粗隆下，沿內踝後方（太溪）循小腿內側後緣（復溜）上膝窩內側，沿大腿內側後緣貫脊屬腎，直上貫肝膈入肺中（俞府）。",
+      indications: "腰膝痠軟、疲勞乏力、失眠多夢、耳鳴健忘、下肢水腫及生殖泌尿調理。",
+      base: "body",
+      path: "M84,398 L96,374 L98,345 L98,278 L102,215 L102,155 L98,86",
+      pts: [
+        ["湧泉", "KI1", 84, 398, "足底前 1/3 凹陷處（第二、三趾趾縫紋頭端與足跟連線前 1/3）", "拇指按壓或掌心搓熱，滋陰降火、引火歸元助眠"],
+        ["太溪", "KI3", 96, 374, "內踝尖與跟腱之間的凹陷處", "拇指按壓，腎經原穴，培補腎氣、緩解腰痠耳鳴"],
+        ["復溜", "KI7", 98, 352, "太溪穴直上 2 寸，跟腱的前緣", "拇指按壓，補腎益陰、調節汗液與下肢水腫"],
+        ["俞府", "KI27", 98, 86, "鎖骨下緣，前正中線旁開 2 寸", "指腹輕揉，納氣平喘、緩解胸悶咳嗽"]
+      ]
+    },
+    PC: {
+      code: "PC",
+      short: "心包經",
+      full: "手厥陰心包經",
+      shichen: "戌時 19:00–21:00（護心養神黃金期）",
+      route: "起於胸中，出屬心包絡；自乳頭外側（天池）沿上臂內側正中下行，過肘窩中央（曲澤）、前臂兩筋之間（郄門、間使、內關），入掌心（勞宮），循中指橈側出其末端（中衝）。",
+      indications: "心胸煩悶、心悸失眠、噁心暈車、胃脘脹痛、壓力焦慮及上肢內側攣痛。",
+      base: "body",
+      path: "M90,115 Q76,102 64,104 L55,146 L46,188 L37,222 L32,235",
+      pts: [
+        ["天池", "PC1", 90, 115, "乳頭外側 1 寸，第四肋間隙中", "指腹輕柔按揉，寬胸理氣"],
+        ["曲澤", "PC3", 55, 146, "肘橫紋中，肱二頭肌腱尺側凹陷處", "拇指按壓，清心瀉火、舒緩心煩"],
+        ["郄門", "PC4", 50, 168, "腕橫紋上 5 寸，兩條肌腱之間", "拇指垂直按壓，急救護心、止心悸"],
+        ["間使", "PC5", 48, 178, "腕橫紋上 3 寸，兩條肌腱之間", "指腹按揉，寬胸化痰、寧心安神"],
+        ["內關", "PC6", 46, 186, "腕橫紋上 2 寸（三指寬），兩條肌腱之間", "拇指垂直按壓，止嘔防暈車、舒緩胸悶"],
+        ["大陵", "PC7", 41, 206, "腕掌橫紋正中，兩條肌腱之間", "拇指輕按，清心安神、緩解腕管不適"],
+        ["勞宮", "PC8", 37, 222, "掌心正中，握拳時中指指尖所點之處", "拇指按壓，清心瀉熱、平復焦躁情緒"],
+        ["中衝", "PC9", 32, 235, "手中指末節尖端中央", "指甲輕掐，醒神開竅、清熱除煩"]
+      ]
+    },
+    TE: {
+      code: "TE",
+      short: "三焦經",
+      full: "手少陽三焦經",
+      shichen: "亥時 21:00–23:00（三焦通百脈、安眠養陰）",
+      route: "起於無名指尺側端（關衝），沿手背（中渚）過腕背，循前臂背側兩骨之間（外關、支溝）上行經肘尖、肩後至耳後（翳風）、耳上角及眉梢外側（絲竹空）。",
+      indications: "偏頭痛、耳鳴耳聾、目赤腫痛、胸脅脹痛、便秘及肩背外側痛。",
+      base: "back",
+      path: "M38,228 L42,206 L48,176 L58,144 L62,92 L88,58 L92,38",
+      pts: [
+        ["中渚", "TE3", 38, 222, "手背第四、五掌骨間，掌指關節後方凹陷處", "拇指按壓，清熱通絡、緩解偏頭痛與耳鳴"],
+        ["外關", "TE5", 45, 188, "腕背橫紋上 2 寸，尺骨與橈骨之間", "拇指垂直按壓，疏風解表、通利少陽經氣"],
+        ["支溝", "TE6", 48, 176, "腕背橫紋上 3 寸，尺骨與橈骨之間", "拇指按壓，清三焦熱、通調腑氣治便秘"],
+        ["翳風", "TE17", 90, 56, "耳垂後方，乳突與下頷角之間的凹陷處", "指腹按揉，聰耳通竅、緩解耳鳴與臉部緊繃"],
+        ["絲竹空", "TE23", 92, 34, "眉梢外側凹陷處", "指腹輕揉，清頭明目、緩解眼周與偏頭痛"]
+      ]
+    },
+    GB: {
+      code: "GB",
+      short: "膽經",
+      full: "足少陽膽經",
+      shichen: "子時 23:00–01:00（膽經當令宜熟睡）",
+      route: "起於外眼角，繞行耳前後與側頭部（風池），下肩井、胸脅，沿大腿外側正中（風市）、膝外側（陽陵泉）、小腿外側（懸鐘）至第四趾外側端（足竅陰）。",
+      indications: "偏頭痛、耳鳴目眩、肩頸僵硬、脅肋脹痛、坐骨神經痛及下肢外側痠痛。",
+      base: "back",
+      path: "M90,34 L101,63 L76,83 L74,142 L72,188 L68,236 L70,294 L72,366 L68,398",
+      pts: [
+        ["風池", "GB20", 101, 63, "後頸枕骨之下，胸鎖乳突肌與斜方肌上端凹陷處", "雙手拇指斜向頭頂按壓，祛風解表、治頭痛落枕"],
+        ["肩井", "GB21", 76, 83, "大椎與肩峰端連線的中點，肩膀最高處", "對側手指拿捏按壓（孕婦避免重按），鬆解肩頸"],
+        ["風市", "GB31", 68, 236, "直立垂手時，大腿外側中指尖所指處", "拳頭敲打或拇指按壓，祛風除濕、舒緩大腿外側緊"],
+        ["陽陵泉", "GB34", 70, 294, "小腿外側，腓骨小頭前下方凹陷處", "拇指按壓，筋會陽陵泉，強健全身肌腱與膝關節"],
+        ["懸鐘", "GB39", 72, 366, "外踝尖上 3 寸，腓骨前緣", "拇指按壓，髓會絕骨，強筋壯骨、輔助緩解落枕"]
+      ]
+    },
+    LR: {
+      code: "LR",
+      short: "肝經",
+      full: "足厥陰肝經",
+      shichen: "丑時 01:00–03:00（肝藏血、解毒疏泄）",
+      route: "起於大腳趾背毫毛部（大敦），沿足背第一、二蹠骨間（行間、太衝）上行內踝前，循小腿內側上膝內側（曲泉），沿大腿內側正中繞陰器，上抵小腹、布脅肋（期門）。",
+      indications: "壓力焦慮、易怒失眠、頭頂或兩側頭痛、眼睛乾澀疲勞、經痛及脅肋脹痛。",
+      base: "body",
+      path: "M88,400 L86,386 L92,330 L94,276 L98,215 L92,155 L88,126",
+      pts: [
+        ["行間", "LR2", 88, 394, "足背第一、二趾間，趾蹼緣後方赤白肉際處", "拇指推按，清肝瀉火、緩解目赤腫痛與煩躁"],
+        ["太衝", "LR3", 86, 386, "足背第一、二蹠骨結合部前方凹陷處", "拇指由趾縫向腳踝推按，疏肝解鬱、平肝降壓要穴"],
+        ["曲泉", "LR8", 94, 276, "屈膝，膝內側橫紋頭上方，半腱肌半膜肌止端前緣凹陷", "拇指按壓，滋養肝陰、緩解膝內側痠痛"],
+        ["期門", "LR14", 88, 126, "胸部，乳頭直下，第六肋間隙，前正中線旁開 4 寸", "指腹輕柔推揉，疏肝理氣、緩解胸脅脹滿"]
+      ]
+    },
+    CV: {
+      code: "CV",
+      short: "任脈",
+      full: "任脈（陰脈之海）",
+      shichen: "總任全身一身之陰經",
+      route: "起於胞中，下出會陰，沿腹胸前正中線直上（關元、氣海、中脘、膻中），上行頸前喉結上方至胸骨上窩（天突），止於下唇溝正中（承漿）。",
+      indications: "泌尿生殖調理、月經不調、經痛、胃脘疼痛、消化不良、胸悶氣短及咽喉不適。",
+      base: "body",
+      path: "M110,192 L110,180 L110,168 L110,156 L110,128 L110,112 L110,84",
+      pts: [
+        ["關元", "CV4", 110, 180, "前正中線上，肚臍下 3 寸（四指寬）", "掌心搓熱輕揉保暖，培元固本、溫經散寒治經痛"],
+        ["氣海", "CV6", 110, 168, "前正中線上，肚臍下 1.5 寸", "掌心順時針輕摩，補氣益元、改善虛弱乏力"],
+        ["中脘", "CV12", 110, 128, "前正中線上，肚臍上 4 寸（胸骨下緣與肚臍中點）", "掌心順時針輕柔摩腹，和胃健脾、消脹止嘔"],
+        ["膻中", "CV17", 110, 112, "前正中線上，兩乳頭連線的中點，平第四肋間隙", "指腹上下推揉，寬胸理氣、舒緩胸悶與壓力焦慮"],
+        ["天突", "CV22", 110, 84, "頸前正中線上，兩鎖骨中間胸骨上窩中央", "指腹向下輕壓（切勿向後壓氣管），宣肺化痰、利咽止咳"]
+      ]
+    },
+    GV: {
+      code: "GV",
+      short: "督脈",
+      full: "督脈（陽脈之海）",
+      shichen: "總督全身一身之陽氣",
+      route: "起於胞中，下出會陰，沿脊柱裡面正中線（命門、至陽、大椎）直上至後枕（風府），上行巔頂正中（百會），再沿前額正中下行鼻柱止於上唇系帶。",
+      indications: "神志不清、頭暈頭痛、頸背腰脊強痛、陽氣不足、疲勞乏力及外感熱病。",
+      base: "back",
+      path: "M110,198 L110,164 L110,124 L110,74 L110,56 L110,14",
+      pts: [
+        ["命門", "GV4", 110, 162, "後正中線上，第二腰椎棘突下凹陷中（與肚臍相對）", "雙手搓熱掌敷或指壓，培元補腎、強腰膝"],
+        ["至陽", "GV9", 110, 124, "後正中線上，第七胸椎棘突下凹陷中（約兩肩胛骨下角連線）", "指節頂壓，寬胸利膈、緩解胸背悶痛"],
+        ["大椎", "GV14", 110, 74, "後正中線上，第七頸椎棘突下凹陷中（低頭時頸後最高骨下）", "指腹按揉並注意保暖，振奮陽氣、疏解感冒肩頸僵"],
+        ["百會", "GV20", 110, 14, "頭頂正中線與兩耳尖連線的交會處", "指腹輕按輕拍，升陽舉陷、醒腦提神、緩解頭頂痛"]
+      ]
+    }
+  };
+
+  /* =========================================================
+     2. 5 大部位/情境分類與 18 種症狀完整資料庫
      ========================================================= */
   var CATEGORIES = [
     { id: "all", label: "全部" },
     { id: "head", label: "頭面五官" },
     { id: "upper", label: "肩頸上肢" },
-    { id: "gut", label: "胸腹消化" },
-    { id: "lower", label: "腰背下肢" },
-    { id: "sleep", label: "身心調理" }
+    { id: "gut", label: "腸胃內科" },
+    { id: "lower", label: "腰腿婦科" }
   ];
 
   var SYM_ICONS = {
@@ -1137,214 +1850,216 @@ details li {
     "疲勞乏力": '<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M10 2h4M12 9l-2 3h4l-2 3"/>'
   };
 
-  // [穴位名, 國際代碼, 位置, 部位, 按法, 核心功效, 禁忌警示]
+  // [0:穴位名, 1:國際代號, 2:精準定位, 3:部位, 4:按壓手法, 5:核心功效, 6:禁忌警示, 7:所屬經絡代號]
   var SYMPTOMS = [
     {
       k: "頭痛", cat: "head",
       d: "緊繃型或疲勞型頭痛，可先放鬆頭頸再按手部穴位。",
       p: [
-        ["合谷", "LI4", "手背，虎口處，第一、二掌骨之間，靠近第二掌骨中點", "手部", "用另一手拇指向食指骨方向按壓（孕婦避免）", "疏風解表、鎮靜止痛，頭面五官要穴", "孕婦避免"],
-        ["太陽", "EX-HN5", "眉梢與外眼角連線中點，向後約一橫指的凹陷處", "頭部", "雙手指腹輕輕畫小圓按揉", "清肝明目、通絡止痛，緩解偏頭痛", ""],
-        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "雙手拇指由下往上斜向頭頂按壓", "祛風散寒、醒腦開竅，改善後腦緊繃", ""],
-        ["百會", "GV20", "頭頂正中線，兩耳尖連線的交會處", "頭頂", "指腹輕按，不需太用力", "升陽舉陷、安神醒腦，緩解頭頂脹痛", ""]
+        ["合谷", "LI4", "手背，虎口處，第一、二掌骨之間，靠近第二掌骨中點", "手部", "用另一手拇指向食指骨方向按壓（孕婦避免）", "疏風解表、鎮靜止痛，頭面五官要穴", "孕婦避免", "LI"],
+        ["太陽", "EX-HN5", "眉梢與外眼角連線中點，向後約一橫指的凹陷處", "頭部", "雙手指腹輕輕畫小圓按揉", "清肝明目、通絡止痛，緩解偏頭痛", "", ""],
+        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "雙手拇指由下往上斜向頭頂按壓", "祛風散寒、醒腦開竅，改善後腦緊繃", "", "GB"],
+        ["百會", "GV20", "頭頂正中線，兩耳尖連線的交會處", "頭頂", "指腹輕按，不需太用力", "升陽舉陷、安神醒腦，緩解頭頂脹痛", "", "GV"]
       ]
     },
     {
-      k: "失眠", cat: "sleep",
+      k: "失眠", cat: "gut",
       d: "睡前 30 分鐘放鬆按摩，環境調暗效果更好。",
       p: [
-        ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並緩慢呼吸", "養心安神、清心除煩，改善心悸失眠", ""],
-        ["安眠", "經外奇穴", "耳後突起骨（乳突）下方，約在翳風與風池連線中點", "耳後", "兩側以指腹按揉", "鎮靜助眠、平肝息風，改善多夢易醒", ""],
-        ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指向骨頭後緣按壓（孕婦禁用）", "健脾益血、調肝補腎，安定心神", "孕婦禁用"],
-        ["湧泉", "KI1", "腳底前三分之一處，捲腳趾時出現的凹陷", "足底", "拇指或指節按壓，也可搓熱", "滋陰降火、引火歸元，改善虛火失眠", ""]
+        ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並緩慢呼吸", "養心安神、清心除煩，改善心悸失眠", "", "HT"],
+        ["安眠", "經外奇穴", "耳後突起骨（乳突）下方，約在翳風與風池連線中點", "耳後", "兩側以指腹按揉", "鎮靜助眠、平肝息風，改善多夢易醒", "", ""],
+        ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指向骨頭後緣按壓（孕婦禁用）", "健脾益血、調肝補腎，安定心神", "孕婦禁用", "SP"],
+        ["湧泉", "KI1", "腳底前三分之一處，捲腳趾時出現的凹陷", "足底", "拇指或指節按壓，也可搓熱", "滋陰降火、引火歸元，改善虛火失眠", "", "KI"]
       ]
     },
     {
       k: "肩頸痠痛", cat: "upper",
       d: "久坐、滑手機後的肩頸僵硬。",
       p: [
-        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "拇指由下往上按壓", "疏通頸部氣血、緩解後頸僵直", ""],
-        ["肩井", "GB21", "大椎穴與肩峰連線的中點，肩膀最高處", "肩上", "用對側手的中指與食指按壓", "活血通絡、放鬆斜方肌與肩膀沉重", "孕婦避免重按"],
-        ["天宗", "SI11", "肩胛骨中央凹陷處，約在肩胛骨下 1/3 與上 2/3 交界", "肩背", "可靠牆用網球頂壓，或請人幫忙", "舒筋活絡、解除深層肩胛骨痠痛", ""],
-        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓，同時慢慢轉動脖子", "通督脈、利頸項，遠端調節頸椎活動度", ""]
+        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "拇指由下往上按壓", "疏通頸部氣血、緩解後頸僵直", "", "GB"],
+        ["肩井", "GB21", "大椎穴與肩峰連線的中點，肩膀最高處", "肩上", "用對側手的中指與食指按壓", "活血通絡、放鬆斜方肌與肩膀沉重", "孕婦避免重按", "GB"],
+        ["天宗", "SI11", "肩胛骨中央凹陷處，約在肩胛骨下 1/3 與上 2/3 交界", "肩背", "可靠牆用網球頂壓，或請人幫忙", "舒筋活絡、解除深層肩胛骨痠痛", "", "SI"],
+        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓，同時慢慢轉動脖子", "通督脈、利頸項，遠端調節頸椎活動度", "", "SI"]
       ]
     },
     {
       k: "噁心暈車", cat: "gut",
       d: "出發前或不舒服時按壓，可緩和反胃感。",
       p: [
-        ["內關", "PC6", "手腕橫紋往上三指寬，兩條肌腱之間", "前臂內側", "拇指按壓，兩手輪流", "寬胸理氣、和胃降逆，止嘔防暈車要穴", ""],
-        ["合谷", "LI4", "手背虎口，第一、二掌骨之間", "手部", "拇指向食指骨方向按壓（孕婦避免）", "調理脾胃氣機、緩解暈車伴隨頭暈", "孕婦避免"],
-        ["中脘", "CV12", "肚臍上方四寸，約在胸骨下緣與肚臍連線的中點", "上腹", "掌心順時針輕柔摩腹", "和胃健脾、降逆利水，舒緩反胃脹悶", ""]
+        ["內關", "PC6", "手腕橫紋往上三指寬，兩條肌腱之間", "前臂內側", "拇指按壓，兩手輪流", "寬胸理氣、和胃降逆，止嘔防暈車要穴", "", "PC"],
+        ["合谷", "LI4", "手背虎口，第一、二掌骨之間", "手部", "拇指向食指骨方向按壓（孕婦避免）", "調理脾胃氣機、緩解暈車伴隨頭暈", "孕婦避免", "LI"],
+        ["中脘", "CV12", "肚臍上方四寸，約在胸骨下緣與肚臍連線的中點", "上腹", "掌心順時針輕柔摩腹", "和胃健脾、降逆利水，舒緩反胃脹悶", "", "CV"]
       ]
     },
     {
       k: "感冒鼻塞", cat: "head",
       d: "輕微鼻塞、打噴嚏、頭重時的輔助緩解。",
       p: [
-        ["迎香", "LI20", "鼻翼外緣中點旁，鼻唇溝中", "鼻旁", "雙手食指由上往下輕壓", "疏散風熱、通利鼻竅，迅速緩解鼻塞", ""],
-        ["印堂", "GV29", "兩眉頭連線的正中央", "額頭", "食指指腹輕推向上", "清頭明目、通鼻開竅，緩解眉心脹重", ""],
-        ["列缺", "LU7", "手腕橫紋上 1.5 寸，兩手虎口交叉，食指尖所到的凹陷", "前臂外側", "指腹按壓", "宣肺解表、通調任脈，疏解外感風寒", ""],
-        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "拇指按壓並搭配保暖", "祛風解表、改善受涼後的惡寒頭重", ""]
+        ["迎香", "LI20", "鼻翼外緣中點旁，鼻唇溝中", "鼻旁", "雙手食指由上往下輕壓", "疏散風熱、通利鼻竅，迅速緩解鼻塞", "", "LI"],
+        ["印堂", "GV29", "兩眉頭連線的正中央", "額頭", "食指指腹輕推向上", "清頭明目、通鼻開竅，緩解眉心脹重", "", "GV"],
+        ["列缺", "LU7", "手腕橫紋上 1.5 寸，兩手虎口交叉，食指尖所到的凹陷", "前臂外側", "指腹按壓", "宣肺解表、通調任脈，疏解外感風寒", "", "LU"],
+        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "拇指按壓並搭配保暖", "祛風解表、改善受涼後的惡寒頭重", "", "GB"]
       ]
     },
     {
       k: "消化不良", cat: "gut",
       d: "飯後脹氣、胃悶，建議飯後 1 小時再按。",
       p: [
-        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指稍用力按壓", "調理脾胃、補中益氣，腸胃保健第一要穴", ""],
-        ["中脘", "CV12", "肚臍上四寸，胸骨下緣與肚臍連線中點", "上腹", "掌心順時針輕柔按摩", "健脾和胃、消食導滯，促進胃部蠕動", ""],
-        ["天樞", "ST25", "肚臍旁開約 2 寸", "腹部", "兩側同時以指腹輕壓", "疏調大腸、理氣消滯，改善腹脹腸鳴", ""],
-        ["內關", "PC6", "手腕橫紋上三指寬，兩肌腱之間", "前臂內側", "拇指按壓", "理氣寬胸、和胃止嘔，緩解胃悶反酸", ""]
+        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指稍用力按壓", "調理脾胃、補中益氣，腸胃保健第一要穴", "", "ST"],
+        ["中脘", "CV12", "肚臍上四寸，胸骨下緣與肚臍連線中點", "上腹", "掌心順時針輕柔按摩", "健脾和胃、消食導滯，促進胃部蠕動", "", "CV"],
+        ["天樞", "ST25", "肚臍旁開約 2 寸", "腹部", "兩側同時以指腹輕壓", "疏調大腸、理氣消滯，改善腹脹腸鳴", "", "ST"],
+        ["內關", "PC6", "手腕橫紋上三指寬，兩肌腱之間", "前臂內側", "拇指按壓", "理氣寬胸、和胃止嘔，緩解胃悶反酸", "", "PC"]
       ]
     },
     {
       k: "便秘", cat: "gut",
       d: "搭配多喝水、足夠膳食纖維與規律作息。",
       p: [
-        ["天樞", "ST25", "肚臍旁開約 2 寸", "腹部", "順時針按揉，力道輕柔", "大腸募穴，專調腸道氣機、通便導滯", ""],
-        ["支溝", "TE6", "手背腕橫紋上 3 寸，橈骨與尺骨之間", "前臂外側", "拇指按壓", "清三焦熱、通調腑氣，改善排便不順", ""],
-        ["大腸俞", "BL25", "腰部，與髂骨最高點同高，脊椎旁約 1.5 寸", "下背", "雙拳或拇指按壓、搓熱", "理氣降逆、直接增強大腸傳導蠕動", ""],
-        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指按壓", "益氣健脾、潤腸通便，改善氣虛便秘", ""]
+        ["天樞", "ST25", "肚臍旁開約 2 寸", "腹部", "順時針按揉，力道輕柔", "大腸募穴，專調腸道氣機、通便導滯", "", "ST"],
+        ["支溝", "TE6", "手背腕橫紋上 3 寸，橈骨與尺骨之間", "前臂外側", "拇指按壓", "清三焦熱、通調腑氣，改善排便不順", "", "TE"],
+        ["大腸俞", "BL25", "腰部，與髂骨最高點同高，脊椎旁約 1.5 寸", "下背", "雙拳或拇指按壓、搓熱", "理氣降逆、直接增強大腸傳導蠕動", "", "BL"],
+        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指按壓", "益氣健脾、潤腸通便，改善氣虛便秘", "", "ST"]
       ]
     },
     {
-      k: "經痛", cat: "sleep",
+      k: "經痛", cat: "lower",
       d: "經期前後的下腹悶痛，經血量大或疼痛劇烈請就醫。",
       p: [
-        ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指按壓（孕婦禁用）", "肝脾腎三經交會，調經止痛、活血化瘀", "孕婦禁用"],
-        ["關元", "CV4", "肚臍下三寸（四指寬）", "下腹", "掌心搓熱後輕輕按揉並保暖", "培元固本、溫經散寒，改善下腹冷痛", "孕婦避免"],
-        ["血海", "SP10", "屈膝，髕骨內上緣上方約 2 寸", "大腿內側", "拇指按壓", "活血化瘀、引血歸經，緩解經血不暢", ""],
-        ["太衝", "LR3", "腳背，第一、二蹠骨之間的凹陷處", "足背", "拇指由趾縫往腳踝方向推按", "疏肝理氣、調經止痛，緩解經前煩躁", ""]
+        ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指按壓（孕婦禁用）", "肝脾腎三經交會，調經止痛、活血化瘀", "孕婦禁用", "SP"],
+        ["關元", "CV4", "肚臍下三寸（四指寬）", "下腹", "掌心搓熱後輕輕按揉並保暖", "培元固本、溫經散寒，改善下腹冷痛", "孕婦避免", "CV"],
+        ["血海", "SP10", "屈膝，髕骨內上緣上方約 2 寸", "大腿內側", "拇指按壓", "活血化瘀、引血歸經，緩解經血不暢", "", "SP"],
+        ["太衝", "LR3", "腳背，第一、二蹠骨之間的凹陷處", "足背", "拇指由趾縫往腳踝方向推按", "疏肝理氣、調經止痛，緩解經前煩躁", "", "LR"]
       ]
     },
     {
       k: "眼睛疲勞", cat: "head",
       d: "長時間看螢幕後，閉眼按壓，力道務必輕柔。",
       p: [
-        ["攢竹", "BL2", "眉頭內側的凹陷處", "眉頭", "拇指向上輕輕按壓", "清熱明目、祛風通絡，緩解眉骨痠脹", ""],
-        ["睛明", "BL1", "內眼角稍上方的凹陷處", "眼角", "指腹極輕按壓，不要壓到眼球", "瀉火明目、滋養淚液，改善眼睛乾澀", "勿壓到眼球"],
-        ["四白", "ST2", "瞳孔正下方，眼眶下緣約一指處", "眼下", "食指輕壓", "養血明目、促進眼周微循環", ""],
-        ["太陽", "EX-HN5", "眉梢與外眼角連線中點，向後約一橫指", "頭部", "指腹畫小圓", "舒緩眼外肌群緊張，減輕用眼過度", ""]
+        ["攢竹", "BL2", "眉頭內側的凹陷處", "眉頭", "拇指向上輕輕按壓", "清熱明目、祛風通絡，緩解眉骨痠脹", "", "BL"],
+        ["睛明", "BL1", "內眼角稍上方的凹陷處", "眼角", "指腹極輕按壓，不要壓到眼球", "瀉火明目、滋養淚液，改善眼睛乾澀", "勿壓到眼球", "BL"],
+        ["四白", "ST2", "瞳孔正下方，眼眶下緣約一指處", "眼下", "食指輕壓", "養血明目、促進眼周微循環", "", "ST"],
+        ["太陽", "EX-HN5", "眉梢與外眼角連線中點，向後約一橫指", "頭部", "指腹畫小圓", "舒緩眼外肌群緊張，減輕用眼過度", "", ""]
       ]
     },
     {
       k: "腰痠背痛", cat: "lower",
       d: "久站久坐造成的痠痛，急性扭傷或疼痛放射到腿請就醫。",
       p: [
-        ["腎俞", "BL23", "第二腰椎棘突下，旁開約 1.5 寸（約與肚臍同高）", "腰部", "雙手搓熱後貼腰按揉，或以拳頭按壓", "益腎助陽、強腰健脊，改善慢性腰痠", ""],
-        ["大腸俞", "BL25", "與髂骨最高點同高，脊椎旁約 1.5 寸", "下背", "指節或拳頭按壓", "舒筋通絡、強健腰膝，緩解下背僵硬", ""],
-        ["委中", "BL40", "膝後橫紋正中央", "膝窩", "拇指輕按，力道不宜過大", "腰背委中求，疏通膀胱經緩解腰背拘急", "力道宜輕柔"],
-        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓，同時輕輕前後彎腰", "通督脈、強腰背，久坐辦公隨時可按", ""]
+        ["腎俞", "BL23", "第二腰椎棘突下，旁開約 1.5 寸（約與肚臍同高）", "腰部", "雙手搓熱後貼腰按揉，或以拳頭按壓", "益腎助陽、強腰健脊，改善慢性腰痠", "", "BL"],
+        ["大腸俞", "BL25", "與髂骨最高點同高，脊椎旁約 1.5 寸", "下背", "指節或拳頭按壓", "舒筋通絡、強健腰膝，緩解下背僵硬", "", "BL"],
+        ["委中", "BL40", "膝後橫紋正中央", "膝窩", "拇指輕按，力道不宜過大", "腰背委中求，疏通膀胱經緩解腰背拘急", "力道宜輕柔", "BL"],
+        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓，同時輕輕前後彎腰", "通督脈、強腰背，久坐辦公隨時可按", "", "SI"]
       ]
     },
     {
       k: "牙痛", cat: "head",
       d: "牙齦腫痛或咀嚼痛，穴位只做暫時緩解，請先排除蛀牙與牙周問題。",
       p: [
-        ["合谷", "LI4", "手背虎口，第一、二掌骨之間", "手部", "拇指向食指骨方向按壓（孕婦避免）", "面口合谷收，清熱鎮痛，緩解上下牙痛", "孕婦避免"],
-        ["頰車", "ST6", "下頷角前上方約一橫指，咬牙時肌肉隆起處", "臉頰", "指腹按揉", "疏風清熱、通絡止痛，緩解下牙痛與咬肌緊", ""],
-        ["下關", "ST7", "耳前，顴弓下緣的凹陷處，閉口時明顯", "臉側", "指腹輕按", "消腫止痛、利關節，緩解上牙與顳顎痠痛", ""]
+        ["合谷", "LI4", "手背虎口，第一、二掌骨之間", "手部", "拇指向食指骨方向按壓（孕婦避免）", "面口合谷收，清熱鎮痛，緩解上下牙痛", "孕婦避免", "LI"],
+        ["頰車", "ST6", "下頷角前上方約一橫指，咬牙時肌肉隆起處", "臉頰", "指腹按揉", "疏風清熱、通絡止痛，緩解下牙痛與咬肌緊", "", "ST"],
+        ["下關", "ST7", "耳前，顴弓下緣的凹陷處，閉口時明顯", "臉側", "指腹輕按", "消腫止痛、利關節，緩解上牙與顳顎痠痛", "", "ST"]
       ]
     },
     {
       k: "咳嗽喉痛", cat: "head",
       d: "輕微咳嗽、喉嚨乾癢刺痛的輔助緩解；咳嗽超過兩週或咳血請就醫。",
       p: [
-        ["列缺", "LU7", "手腕橫紋上 1.5 寸，兩手虎口交叉，食指尖所到的凹陷", "前臂外側", "指腹按壓", "宣肺止咳、利咽喉，緩解外感咳嗽", ""],
-        ["魚際", "LU10", "拇指根部大魚際，第一掌骨中點赤白肉際", "手掌", "拇指按揉", "清肺熱、利咽喉，改善喉嚨乾癢刺痛", ""],
-        ["少商", "LU11", "拇指外側，指甲角旁約 0.1 寸", "拇指", "以指甲輕掐", "清熱利咽、醒神開竅，緩解急性喉痛", ""],
-        ["天突", "CV22", "兩鎖骨中間，胸骨上窩正中凹陷處", "頸前", "指腹向下輕壓，力道務必輕柔，勿壓喉嚨", "寬胸理氣、降逆化痰，緩解咽喉梗阻", "勿壓喉嚨"]
+        ["列缺", "LU7", "手腕橫紋上 1.5 寸，兩手虎口交叉，食指尖所到的凹陷", "前臂外側", "指腹按壓", "宣肺止咳、利咽喉，緩解外感咳嗽", "", "LU"],
+        ["魚際", "LU10", "拇指根部大魚際，第一掌骨中點赤白肉際", "手掌", "拇指按揉", "清肺熱、利咽喉，改善喉嚨乾癢刺痛", "", "LU"],
+        ["少商", "LU11", "拇指外側，指甲角旁約 0.1 寸", "拇指", "以指甲輕掐", "清熱利咽、醒神開竅，緩解急性喉痛", "", "LU"],
+        ["天突", "CV22", "兩鎖骨中間，胸骨上窩正中凹陷處", "頸前", "指腹向下輕壓，力道務必輕柔，勿壓喉嚨", "寬胸理氣、降逆化痰，緩解咽喉梗阻", "勿壓喉嚨", "CV"]
       ]
     },
     {
-      k: "壓力焦慮", cat: "sleep",
+      k: "壓力焦慮", cat: "gut",
       d: "緊張、心煩、胸悶時，搭配緩慢深呼吸；若長期持續請尋求專業協助。",
       p: [
-        ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並緩慢呼吸", "寧心安神、穩定情緒，緩解緊張心悸", ""],
-        ["內關", "PC6", "手腕橫紋上三指寬，兩條肌腱之間", "前臂內側", "拇指按壓", "寬胸解鬱、調節自律神經，舒緩胸悶", ""],
-        ["勞宮", "PC8", "掌心，握拳時中指指尖所點之處", "手掌", "拇指按壓", "清心瀉火、開竅醒神，平復焦躁緊繃", ""],
-        ["太衝", "LR3", "腳背，第一、二蹠骨之間的凹陷處", "足背", "拇指由趾縫往腳踝方向推按", "疏肝解鬱、平肝潛陽，釋放壓力煩悶", ""]
+        ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並緩慢呼吸", "寧心安神、穩定情緒，緩解緊張心悸", "", "HT"],
+        ["內關", "PC6", "手腕橫紋上三指寬，兩條肌腱之間", "前臂內側", "拇指按壓", "寬胸解鬱、調節自律神經，舒緩胸悶", "", "PC"],
+        ["勞宮", "PC8", "掌心，握拳時中指指尖所點之處", "手掌", "拇指按壓", "清心瀉火、開竅醒神，平復焦躁緊繃", "", "PC"],
+        ["太衝", "LR3", "腳背，第一、二蹠骨之間的凹陷處", "足背", "拇指由趾縫往腳踝方向推按", "疏肝解鬱、平肝潛陽，釋放壓力煩悶", "", "LR"]
       ]
     },
     {
       k: "落枕", cat: "upper",
       d: "睡醒後頸部僵硬、轉動困難；按壓時同時緩慢活動頸部。",
       p: [
-        ["落枕穴", "EX-UE8", "手背第二、三掌骨之間，掌指關節後約 0.5 寸", "手背", "拇指按壓，同時緩慢左右轉頭", "活血散瘀、舒筋止痛，急性落枕經驗要穴", ""],
-        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓", "通督脈、疏太陽經氣，解除頸肌痙攣", ""],
-        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "拇指由下往上按壓", "疏通局部氣血、緩解後頸牽拉痛", ""],
-        ["肩井", "GB21", "大椎穴與肩峰連線中點，肩膀最高處", "肩上", "用對側手的中指與食指按壓", "行氣活血、解除肩頸連動僵硬", "孕婦避免重按"]
+        ["落枕穴", "EX-UE8", "手背第二、三掌骨之間，掌指關節後約 0.5 寸", "手背", "拇指按壓，同時緩慢左右轉頭", "活血散瘀、舒筋止痛，急性落枕經驗要穴", "", ""],
+        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓", "通督脈、疏太陽經氣，解除頸肌痙攣", "", "SI"],
+        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "拇指由下往上按壓", "疏通局部氣血、緩解後頸牽拉痛", "", "GB"],
+        ["肩井", "GB21", "大椎穴與肩峰連線中點，肩膀最高處", "肩上", "用對側手的中指與食指按壓", "行氣活血、解除肩頸連動僵硬", "孕婦避免重按", "GB"]
       ]
     },
     {
       k: "膝蓋痠痛", cat: "lower",
       d: "上下樓梯、久站後的膝部痠痛；紅腫發熱、卡住或無法承重請就醫。",
       p: [
-        ["犢鼻", "ST35", "屈膝，髕骨下方外側的凹陷處（外膝眼）", "膝部", "指腹按壓", "通利關節、疏風散寒，緩解膝前痠痛", ""],
-        ["陽陵泉", "GB34", "小腿外側，腓骨小頭前下方凹陷處", "小腿外側", "拇指按壓", "八會穴之筋會，強健膝關節周圍肌腱韌帶", ""],
-        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指稍用力按壓", "補益氣血、強壯下肢肌力", ""],
-        ["血海", "SP10", "屈膝，髕骨內上緣上方約 2 寸", "大腿內側", "拇指按壓", "活血通絡，促進膝關節周圍血液循環", ""],
-        ["委中", "BL40", "膝後橫紋正中央", "膝窩", "拇指輕按，力道不宜過大", "舒展膕繩肌群、緩解膝後緊繃牽扯", "力道宜輕柔"]
+        ["犢鼻", "ST35", "屈膝，髕骨下方外側的凹陷處（外膝眼）", "膝部", "指腹按壓", "通利關節、疏風散寒，緩解膝前痠痛", "", "ST"],
+        ["陽陵泉", "GB34", "小腿外側，腓骨小頭前下方凹陷處", "小腿外側", "拇指按壓", "八會穴之筋會，強健膝關節周圍肌腱韌帶", "", "GB"],
+        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指稍用力按壓", "補益氣血、強壯下肢肌力", "", "ST"],
+        ["血海", "SP10", "屈膝，髕骨內上緣上方約 2 寸", "大腿內側", "拇指按壓", "活血通絡，促進膝關節周圍血液循環", "", "SP"],
+        ["委中", "BL40", "膝後橫紋正中央", "膝窩", "拇指輕按，力道不宜過大", "舒展膕繩肌群、緩解膝後緊繃牽扯", "力道宜輕柔", "BL"]
       ]
     },
     {
       k: "手腕痠痛", cat: "upper",
       d: "長時間用滑鼠、手機造成的手腕與前臂痠痛；麻木無力請就醫。",
       p: [
-        ["內關", "PC6", "手腕橫紋上三指寬，兩條肌腱之間", "前臂內側", "拇指按壓，兩手輪流", "理氣通絡、舒緩前臂屈肌與腕管張力", ""],
-        ["支溝", "TE6", "手背腕橫紋上 3 寸，橈骨與尺骨之間", "前臂外側", "拇指按壓", "疏通三焦經氣、放鬆滑鼠手前臂背側", ""],
-        ["合谷", "LI4", "手背虎口，第一、二掌骨之間", "手部", "拇指向食指骨方向按壓（孕婦避免）", "通經活絡、解除長期握滑鼠的虎口僵硬", "孕婦避免"],
-        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓", "舒筋活絡，緩解小指側手腕痠痛", ""]
+        ["內關", "PC6", "手腕橫紋上三指寬，兩條肌腱之間", "前臂內側", "拇指按壓，兩手輪流", "理氣通絡、舒緩前臂屈肌與腕管張力", "", "PC"],
+        ["支溝", "TE6", "手背腕橫紋上 3 寸，橈骨與尺骨之間", "前臂外側", "拇指按壓", "疏通三焦經氣、放鬆滑鼠手前臂背側", "", "TE"],
+        ["合谷", "LI4", "手背虎口，第一、二掌骨之間", "手部", "拇指向食指骨方向按壓（孕婦避免）", "通經活絡、解除長期握滑鼠的虎口僵硬", "孕婦避免", "LI"],
+        ["後溪", "SI3", "握拳時，小指側掌指關節後的橫紋盡頭", "手側", "拇指按壓", "舒筋活絡，緩解小指側手腕痠痛", "", "SI"]
       ]
     },
     {
       k: "腿部水腫", cat: "lower",
       d: "久站久坐後的小腿沉重腫脹；單側明顯腫痛、發熱或喘請盡速就醫。",
       p: [
-        ["陰陵泉", "SP9", "小腿內側，脛骨內側髁下緣凹陷處", "小腿內側", "拇指向上推按", "健脾利濕、通調水道，祛濕消水腫要穴", ""],
-        ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指按壓（孕婦禁用）", "健脾益腎、利水消腫，促進下肢回流", "孕婦禁用"],
-        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指按壓", "運化水濕、增強脾胃升清降濁功能", ""],
-        ["湧泉", "KI1", "腳底前三分之一處的凹陷", "足底", "拇指按壓或搓熱", "溫補腎陽、促進末梢循環與雙腳保暖", ""]
+        ["陰陵泉", "SP9", "小腿內側，脛骨內側髁下緣凹陷處", "小腿內側", "拇指向上推按", "健脾利濕、通調水道，祛濕消水腫要穴", "", "SP"],
+        ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指按壓（孕婦禁用）", "健脾益腎、利水消腫，促進下肢回流", "孕婦禁用", "SP"],
+        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指按壓", "運化水濕、增強脾胃升清降濁功能", "", "ST"],
+        ["湧泉", "KI1", "腳底前三分之一處的凹陷", "足底", "拇指按壓或搓熱", "溫補腎陽、促進末梢循環與雙腳保暖", "", "KI"]
       ]
     },
     {
-      k: "疲勞乏力", cat: "sleep",
+      k: "疲勞乏力", cat: "gut",
       d: "精神不濟時，用來提振狀態。",
       p: [
-        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指稍用力按壓", "補中益氣、強壯身體，提振體力元氣", ""],
-        ["百會", "GV20", "頭頂正中線，兩耳尖連線交會處", "頭頂", "指腹輕按、輕拍", "升陽舉陷、醒腦提神，驅散昏沉倦怠", ""],
-        ["關元", "CV4", "肚臍下三寸（四指寬）", "下腹", "掌心搓熱後輕敷按揉", "培腎固本、補氣回陽，蓄積核心能量", "孕婦避免"],
-        ["湧泉", "KI1", "腳底前三分之一處的凹陷", "足底", "拇指按壓或搓熱", "滋陰益腎、交通心腎，恢復精力", ""]
+        ["足三里", "ST36", "外膝眼下四指寬，脛骨前緣外側一指", "小腿外側", "拇指稍用力按壓", "補中益氣、強壯身體，提振體力元氣", "", "ST"],
+        ["百會", "GV20", "頭頂正中線，兩耳尖連線交會處", "頭頂", "指腹輕按、輕拍", "升陽舉陷、醒腦提神，驅散昏沉倦怠", "", "GV"],
+        ["關元", "CV4", "肚臍下三寸（四指寬）", "下腹", "掌心搓熱後輕敷按揉", "培腎固本、補氣回陽，蓄積核心能量", "孕婦避免", "CV"],
+        ["湧泉", "KI1", "腳底前三分之一處的凹陷", "足底", "拇指按壓或搓熱", "滋陰益腎、交通心腎，恢復精力", "", "KI"]
       ]
     }
   ];
 
   /* =========================================================
-     2. 六大解剖圖面（含指掌／腳底雙模式）SVG 輪廓定義
+     3. 七大解剖圖面（含指掌／腳底雙模式及經絡循行）SVG 輪廓
      ========================================================= */
-  var MAIN_TABS = ["body", "back", "head", "hand", "foot", "ear"];
+  var MAIN_TABS = ["body", "back", "head", "hand", "foot", "ear", "meridian"];
 
   var VIEW_NAMES = {
-    body: "正面",
-    back: "背面",
-    head: "頭面",
-    hand: "指掌穴位圖",
-    foot: "腳底穴位圖",
-    ear:  "耳穴",
-    hr:   "手部反射區",
-    ref:  "足底反射區"
+    body:     "正面",
+    back:     "背面",
+    head:     "頭面",
+    hand:     "指掌穴位圖",
+    foot:     "腳底穴位圖",
+    ear:      "耳穴",
+    meridian: "經絡循行",
+    hr:       "手部反射區",
+    ref:      "足底反射區"
   };
 
   var VIEW_BOX = {
-    body: [220, 410, 260, 9.2],
-    back: [220, 410, 260, 9.2],
-    head: [220, 220, 270, 9.5],
-    hand: [320, 235, 440, 10.2],
-    foot: [320, 245, 440, 10.2],
-    ear:  [220, 245, 270, 9.2],
-    hr:   [160, 235, 260, 6.5],
-    ref:  [150, 245, 250, 6.2]
+    body:     [220, 410, 260, 9.2],
+    back:     [220, 410, 260, 9.2],
+    head:     [220, 220, 270, 9.5],
+    hand:     [320, 235, 440, 10.2],
+    foot:     [320, 245, 440, 10.2],
+    ear:      [220, 245, 270, 9.2],
+    meridian: [220, 410, 270, 9.2],
+    hr:       [160, 235, 260, 6.5],
+    ref:      [150, 245, 250, 6.2]
   };
 
   var HALF_HUMAN = `
@@ -1543,7 +2258,7 @@ details li {
   };
 
   /* =========================================================
-     3. 經絡穴位、指掌穴位圖與腳底穴位圖座標與說明庫
+     4. 全身經絡穴位、指掌穴位圖、腳底穴位圖與反射區座標庫
      ========================================================= */
   var POINTS = [
     // 正面
@@ -1704,11 +2419,14 @@ details li {
   var INFO = {};
   SYMPTOMS.forEach(function (sym, sIdx) {
     sym.p.forEach(function (pt) {
+      var mObj = pt[7] ? MERIDIANS[pt[7]] : null;
+      var mLabel = mObj ? (mObj.full + " " + pt[1]) : (pt[1] + " · " + pt[3]);
       if (!INFO[pt[0]]) {
         INFO[pt[0]] = {
-          tag: pt[1] + " · " + pt[3],
+          tag: mLabel,
           desc: pt[2],
           method: pt[4],
+          mCode: pt[7] || "",
           syms: []
         };
       }
@@ -1718,33 +2436,39 @@ details li {
     });
   });
 
-  // 補充腳底穴位圖與指掌穴位圖的額外經典穴位說明
+  Object.keys(MERIDIANS).forEach(function (mKey) {
+    var m = MERIDIANS[mKey];
+    m.pts.forEach(function (mp) {
+      var ptName = mp[0];
+      if (!INFO[ptName]) {
+        INFO[ptName] = {
+          tag: m.full + " " + mp[1],
+          desc: mp[4],
+          method: mp[5],
+          mCode: mKey,
+          syms: []
+        };
+      } else if (!INFO[ptName].mCode) {
+        INFO[ptName].mCode = mKey;
+      }
+    });
+  });
+
   INFO["失眠點"] = {
     tag: "經外奇穴 · 足底",
     desc: "腳底跟部正中點，即足跟底面中央處",
     method: "拇指指節或按摩棒垂直點按，也可溫水泡腳後搓熱",
+    mCode: "",
     syms: [{ name: "失眠", idx: 1 }, { name: "疲勞乏力", idx: 17 }]
   };
-  INFO["行間"] = {
-    tag: "LR2 · 足背",
-    desc: "足背第一、二趾縫間，趾蹼緣後方赤白肉際處",
-    method: "拇指指腹向腳踝方向推按，可清肝火、緩解眼紅與煩躁",
-    syms: [{ name: "頭痛", idx: 0 }, { name: "眼睛疲勞", idx: 8 }, { name: "壓力焦慮", idx: 12 }]
-  };
-  INFO["內庭"] = {
-    tag: "ST44 · 足背",
-    desc: "足背第二、三趾縫間，趾蹼緣後方赤白肉際處",
-    method: "指腹按壓，可清胃熱、緩解牙齦腫痛與消化不良",
-    syms: [{ name: "消化不良", idx: 5 }, { name: "牙痛", idx: 10 }, { name: "便秘", idx: 6 }]
-  };
   INFO["解溪"] = {
-    tag: "ST41 · 足背",
+    tag: "足陽明胃經 ST41",
     desc: "足背與小腿交界橫紋正中央，兩條肌腱之間的凹陷處",
     method: "拇指垂直按壓並轉動腳踝，舒緩下肢水腫與腹脹",
+    mCode: "ST",
     syms: [{ name: "腿部水腫", idx: 16 }, { name: "消化不良", idx: 5 }]
   };
 
-  // 建立反射區名稱對應症狀索引，方便點選反射區時也能跳轉症狀
   var REFLEX_SYM_INDEX = { e: {}, r: {}, h: {} };
   SYMPTOMS.forEach(function (sym, sIdx) {
     var pair = REFLEX_MAP[sym.k] || ["", ""];
@@ -1774,6 +2498,7 @@ details li {
         tag: tagLabel,
         desc: item[3],
         method: "以指腹或指節由內向外均勻推按，力道溫和微痠即可",
+        mCode: "",
         syms: symMap[item[0]] || []
       };
     });
@@ -1783,13 +2508,14 @@ details li {
   registerReflex(HAND_REF_DATA, "hr", "h:", "手部反射區", REFLEX_SYM_INDEX.h);
 
   /* =========================================================
-     4. 應用程式狀態、主題與 Web Audio API 提示音
+     5. 應用程式狀態、主題與 Web Audio API 柔和提示音系統
      ========================================================= */
   var state = {
     currentIdx: 0,
     category: "all",
     query: "",
     activeView: "body",
+    activeMeridian: "PC",
     selectedPoint: null,
     soundOn: true,
     timers: {}
@@ -1828,7 +2554,7 @@ details li {
     applyTheme(themeOrder[themeIdx]);
   });
 
-  // 全域單例 AudioContext（點擊提示音或計時器時立即喚醒）
+  // Web Audio API 全域單例 AudioContext
   var sharedAudioCtx = null;
   function getAudioContext() {
     var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1864,13 +2590,13 @@ details li {
       }
 
       if (mode === "start" || mode === "inhale") {
-        triggerNote(523.25, 0, 0.35, 0.14); // C5 溫和上升音
+        triggerNote(523.25, 0, 0.35, 0.14);
       } else if (mode === "exhale") {
-        triggerNote(392.00, 0, 0.42, 0.12); // G4 舒緩下降音
+        triggerNote(392.00, 0, 0.42, 0.12);
       } else if (mode === "done") {
-        triggerNote(523.25, 0, 0.45, 0.18);    // C5
-        triggerNote(659.25, 0.18, 0.45, 0.18); // E5
-        triggerNote(783.99, 0.36, 0.75, 0.20); // G5 三音階完成提示
+        triggerNote(523.25, 0, 0.45, 0.18);
+        triggerNote(659.25, 0.18, 0.45, 0.18);
+        triggerNote(783.99, 0.36, 0.75, 0.20);
       }
     } catch (e) {}
   }
@@ -1890,7 +2616,7 @@ details li {
   });
 
   /* =========================================================
-     5. 分類與即時搜尋過濾
+     6. 分類與即時搜尋過濾
      ========================================================= */
   function renderCategories() {
     elCatTabs.innerHTML = CATEGORIES.map(function (c) {
@@ -1917,10 +2643,14 @@ details li {
         sym.k.toLowerCase().indexOf(q) !== -1 ||
         sym.d.toLowerCase().indexOf(q) !== -1 ||
         sym.p.some(function (pt) {
+          var mObj = pt[7] ? MERIDIANS[pt[7]] : null;
+          var mText = mObj ? (mObj.full + " " + mObj.short + " " + mObj.code).toLowerCase() : "";
           return pt[0].toLowerCase().indexOf(q) !== -1 ||
                  pt[1].toLowerCase().indexOf(q) !== -1 ||
                  pt[2].toLowerCase().indexOf(q) !== -1 ||
-                 pt[5].toLowerCase().indexOf(q) !== -1;
+                 pt[3].toLowerCase().indexOf(q) !== -1 ||
+                 pt[5].toLowerCase().indexOf(q) !== -1 ||
+                 mText.indexOf(q) !== -1;
         });
 
       if (!catMatch || !textMatch) return "";
@@ -1935,20 +2665,20 @@ details li {
     }).join("");
 
     if (matchedCount === 0) {
-      elChips.innerHTML = '<div class="empty-msg">找不到符合「' + escapeHtml(state.query) + '」的症狀或穴位，請嘗試其他關鍵字。</div>';
+      elChips.innerHTML = '<div class="empty-msg">找不到符合「' + escapeHtml(state.query) + '」的症狀、經絡或穴位，請嘗試其他關鍵字。</div>';
       return;
     }
 
     elChips.innerHTML = html;
     elChips.querySelectorAll(".chip").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        selectSymptom(Number(btn.getAttribute("data-idx")));
+        selectSymptom(Number(btn.getAttribute("data-idx")), true);
       });
     });
 
     var currentVisible = elChips.querySelector('.chip[data-idx="' + state.currentIdx + '"]');
     if (!currentVisible && firstMatchedIdx !== -1) {
-      selectSymptom(firstMatchedIdx);
+      selectSymptom(firstMatchedIdx, false);
     }
   }
 
@@ -1967,16 +2697,79 @@ details li {
   });
 
   /* =========================================================
-     6. SVG 圖解繪製（含對應症狀穴位持續雙層閃動光圈）
+     7. SVG 圖解繪製（十四經絡循行圖＋對應症狀穴位金色雙層閃動）
      ========================================================= */
+  function buildMeridianSvg(mCode, highlightMap) {
+    var m = MERIDIANS[mCode] || MERIDIANS.PC;
+    var baseBody = SILHOUETTES[m.base];
+    var markerId = "m_arrow_" + m.code;
+    var placedLabels = [];
+
+    var svg = '<svg viewBox="0 0 220 410" style="width:100%;max-width:270px;display:block;margin:0 auto" role="img" aria-label="' + m.full + '循行圖">';
+    svg += '<defs><marker id="' + markerId + '" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">' +
+           '<path d="M0,0.6 L5,3 L0,5.4 Z" fill="var(--meridian)"/></marker></defs>';
+    svg += baseBody;
+
+    svg += '<path class="meridian-path-bg" d="' + m.path + '"/>';
+    svg += '<path class="meridian-path-flow" d="' + m.path + '" marker-end="url(#' + markerId + ')"/>';
+
+    m.pts.forEach(function (mp) {
+      var ptName = mp[0];
+      var x = mp[2];
+      var y = mp[3];
+      var isRec = !!highlightMap[ptName];
+      var isSel = state.selectedPoint === ptName;
+
+      svg += '<g class="pt-group" data-n="' + ptName + '">';
+      svg += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="transparent"/>';
+
+      if (isRec) {
+        svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="7.5" fill="var(--flash)" fill-opacity="0.34"/>';
+        svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="5.5" fill="none" stroke="var(--flash)" stroke-width="1.4" style="animation-delay:-0.45s"/>';
+      } else if (isSel) {
+        svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="7" fill="var(--meridian)" fill-opacity="0.28"/>';
+      }
+
+      var r = isSel ? 5.6 : (isRec ? 5.0 : 3.8);
+      var fillCol = isRec ? "var(--flash)" : "var(--meridian)";
+      var dotCls = "pt-dot" + (isRec ? " flash-core" : "");
+      svg += '<circle class="' + dotCls + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fillCol + '" stroke="var(--card)" stroke-width="1.3"/>';
+
+      var anchor = x < 104 ? "end" : (x > 116 ? "start" : "middle");
+      var dx = anchor === "end" ? -7.5 : (anchor === "start" ? 7.5 : 0);
+      var dy = anchor === "middle" ? -8.5 : 3;
+      var lx = x + dx;
+      var ly = y + dy;
+
+      for (var k = 0; k < placedLabels.length; k++) {
+        var prev = placedLabels[k];
+        if (Math.abs(prev.x - lx) < 38 && Math.abs(prev.y - ly) < 10) {
+          ly += (ly >= prev.y ? 9.5 : -9.5);
+        }
+      }
+      placedLabels.push({ x: lx, y: ly });
+
+      var lblCls = "pl " + (isRec ? "pl-flash" : "pl-meridian");
+      var lblText = ptName + (isRec ? "★" : "");
+      svg += '<text class="' + lblCls + '" font-size="9" text-anchor="' + anchor + '" x="' + lx + '" y="' + ly + '">' + lblText + '</text>';
+      svg += '</g>';
+    });
+
+    svg += '</svg>';
+    return svg;
+  }
+
   function buildMainSvg(view, highlightMap, numberMap) {
+    if (view === "meridian") {
+      return buildMeridianSvg(state.activeMeridian, highlightMap);
+    }
+
     var vb = VIEW_BOX[view];
     var centerAxis = vb[0] / 2;
     var isReflex = (view === "ref" || view === "hr");
 
     var pts = POINTS.filter(function (t) { return t[1] === view; });
 
-    // 讓當前症狀推薦穴位與被點選的穴位排在最上層
     pts.sort(function (a, b) {
       var selA = state.selectedPoint === a[0] ? 2 : (highlightMap[a[0]] ? 1 : 0);
       var selB = state.selectedPoint === b[0] ? 2 : (highlightMap[b[0]] ? 1 : 0);
@@ -2009,7 +2802,6 @@ details li {
       } else {
         svg += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="transparent"/>';
 
-        // 對應症狀的穴位：雙層呼吸閃動光圈（金色脈衝外環 + 內環）
         if (isOn) {
           svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="7.5" fill="var(--flash)" fill-opacity="0.34"/>';
           svg += '<circle class="flash-ring" cx="' + x + '" cy="' + y + '" r="5.5" fill="none" stroke="var(--flash)" stroke-width="1.4" style="animation-delay:-0.45s"/>';
@@ -2094,16 +2886,18 @@ details li {
   }
 
   /* =========================================================
-     7. 主畫面渲染、點按顯示與症狀跳轉聯動
+     8. 主畫面渲染、經絡循行聯動與症狀跳轉
      ========================================================= */
   function stopAllTimers() {
     Object.keys(state.timers).forEach(function (k) {
       if (state.timers[k].intervalId) clearInterval(state.timers[k].intervalId);
     });
     state.timers = {};
+    activeFloatIdx = null;
+    syncFloatingTimer();
   }
 
-  function selectSymptom(idx) {
+  function selectSymptom(idx, shouldScroll) {
     state.currentIdx = idx;
     state.selectedPoint = null;
     stopAllTimers();
@@ -2116,11 +2910,18 @@ details li {
     var highlightMap = {};
     var numberMap = {};
     var viewCounts = {};
+    var relatedMeridians = {};
 
     sym.p.forEach(function (pt, n) {
       highlightMap[pt[0]] = true;
       numberMap[pt[0]] = n + 1;
+      if (pt[7] && MERIDIANS[pt[7]]) {
+        relatedMeridians[pt[7]] = true;
+      }
     });
+
+    var relatedMeridianKeys = Object.keys(relatedMeridians);
+    state.activeMeridian = relatedMeridianKeys.length > 0 ? relatedMeridianKeys[0] : "PC";
 
     var refPair = REFLEX_MAP[sym.k] || ["", ""];
     if (refPair[0]) {
@@ -2146,26 +2947,37 @@ details li {
     var firstPt = POINTS.find(function (q) { return q[0] === sym.p[0][0]; });
     state.activeView = firstPt ? firstPt[1] : MAIN_TABS[0];
 
-    var html = '<div class="head"><h2>' + sym.k + '<span class="badge-count">推薦 ' + sym.p.length + ' 穴</span></h2></div>';
+    var html = '<div class="head"><h2>' + sym.k + '<span class="badge-count">推薦 ' + sym.p.length + ' 穴 · 涉及 ' + relatedMeridianKeys.length + ' 經</span></h2></div>';
     html += '<p class="desc">' + sym.d + '</p>';
     html += '<div id="diagramBox"></div>';
 
     sym.p.forEach(function (pt, n) {
       var ptRecord = POINTS.find(function (q) { return q[0] === pt[0]; });
+      var mObj = pt[7] ? MERIDIANS[pt[7]] : null;
+      var meridianBadgeHtml = mObj
+        ? '<button type="button" class="meridian-badge" data-mcode="' + pt[7] + '" data-pt="' + pt[0] + '" title="檢視「' + mObj.full + '」循行圖">🧭 ' + mObj.full + ' ' + pt[1] + '</button>'
+        : '<span class="meridian-badge plain">' + pt[1] + '</span>';
+
       var warnHtml = pt[6] ? '<span class="warn-badge">⚠ ' + pt[6] + '</span>' : '';
       var miniHtml = ptRecord
-        ? '<div class="mini-wrap">' + buildMiniSvg(ptRecord, n, n + 1) +
+        ? '<div class="mini-wrap">' +
+          '<button type="button" class="mini-trigger locate-btn-proxy" data-pt="' + pt[0] + '" data-view="' + ptRecord[1] + '" aria-label="在全圖檢視' + pt[0] + '">' +
+          buildMiniSvg(ptRecord, n, n + 1) + '</button>' +
           '<button type="button" class="locate-btn" data-pt="' + pt[0] + '" data-view="' + ptRecord[1] + '">在全圖檢視 ↑</button></div>'
         : '';
 
       html += `
         <article class="card" id="card_${n}">
+          <div class="card-sym-banner">
+            <span>${escapeHtml(sym.k)}</span>
+            <span class="card-sym-sub">第 ${n + 1} 穴</span>
+          </div>
           <div class="card-main">
             <div class="card-body">
               <div class="top">
                 <span class="num">${n + 1}</span>
                 <span class="name">${pt[0]}</span>
-                <span class="code">${pt[1]}</span>
+                ${meridianBadgeHtml}
                 <span class="region-tag">${pt[3]}</span>
                 ${warnHtml}
               </div>
@@ -2180,8 +2992,8 @@ details li {
             <button type="button" class="tbtn reset" data-ridx="${n}" style="display:none" title="重設計時器">重設</button>
             <div class="timer-status" id="tstat_${n}">
               <div class="breath-cue">
-                <span id="bcue_${n}">吸氣 4 秒 · 緩緩加壓</span>
-                <span id="bsec_${n}">60s</span>
+                <span class="breath-left"><span class="breath-orb" id="borb_${n}"></span><span id="bcue_${n}">吸氣 (4s) · 緩緩加壓</span></span>
+                <span class="sec-num" id="bsec_${n}">60s</span>
               </div>
               <div class="prog-track"><div class="prog-fill" id="pfill_${n}"></div></div>
             </div>
@@ -2198,16 +3010,61 @@ details li {
       MAIN_TABS.forEach(function (v) {
         var hasPts = !!viewCounts[v] ||
           (v === "hand" && !!viewCounts["hr"]) ||
-          (v === "foot" && !!viewCounts["ref"]);
+          (v === "foot" && !!viewCounts["ref"]) ||
+          (v === "meridian" && relatedMeridianKeys.length > 0);
         var isCurrentTab = (v === state.activeView) ||
           (v === "hand" && state.activeView === "hr") ||
           (v === "foot" && state.activeView === "ref");
+        var badgeSuffix = v === "meridian"
+          ? (relatedMeridianKeys.length ? " (" + relatedMeridianKeys.length + "經)" : "")
+          : (hasPts ? " ●" : "");
         tabsHtml += '<button type="button" class="chip sm' + (hasPts ? ' has' : '') + '" data-v="' + v + '" aria-pressed="' + isCurrentTab + '">' +
-                    VIEW_NAMES[v] + (hasPts ? ' ●' : '') + '</button>';
+                    VIEW_NAMES[v] + badgeSuffix + '</button>';
       });
       tabsHtml += '</div>';
 
-      // 指掌穴位圖與腳底穴位圖專屬雙模式切換條
+      var legendHtml = `
+        <div class="legend-bar" aria-label="圖例說明">
+          <span class="legend-item"><span class="leg-dot flash"></span>本症推薦穴位（金色閃動）</span>
+          <span class="legend-item"><span class="leg-dot acc"></span>已選取查看</span>
+          <span class="legend-item"><span class="leg-dot mute"></span>其他常用點（點擊看詳情）</span>
+        </div>
+      `;
+
+      var meridianSelectorHtml = "";
+      var meridianInfoHtml = "";
+      if (state.activeView === "meridian") {
+        meridianSelectorHtml = '<div class="meridian-panel" aria-label="十四經絡選擇器">';
+        MERIDIAN_GROUPS.forEach(function (grp) {
+          meridianSelectorHtml += '<div class="meridian-group"><span class="m-group-title">' + grp.group + '</span>';
+          grp.ids.forEach(function (mid) {
+            var m = MERIDIANS[mid];
+            var isRel = !!relatedMeridians[mid];
+            var isCur = state.activeMeridian === mid;
+            meridianSelectorHtml += '<button type="button" class="m-chip' + (isRel ? ' rel' : '') + '" data-mid="' + mid + '" aria-pressed="' + isCur + '">' +
+              (isRel ? '✦ ' : '') + m.short + ' <small>' + m.code + '</small></button>';
+          });
+          meridianSelectorHtml += '</div>';
+        });
+        meridianSelectorHtml += '</div>';
+
+        var curM = MERIDIANS[state.activeMeridian] || MERIDIANS.PC;
+        var relTag = relatedMeridians[curM.code]
+          ? '<span class="tag-pill rec-pill">✦ 與「' + sym.k + '」相關經絡</span>'
+          : '';
+        meridianInfoHtml = `
+          <div class="meridian-card">
+            <div class="meridian-card-hd">
+              <b>${curM.full}（${curM.code}）</b>
+              <span class="shichen-pill">⏰ ${curM.shichen}</span>
+              ${relTag}
+            </div>
+            <div class="meridian-row"><span>循行路線：</span>${curM.route}</div>
+            <div class="meridian-row"><span>主治概要：</span>${curM.indications}</div>
+          </div>
+        `;
+      }
+
       var subModeHtml = "";
       if (state.activeView === "hand" || state.activeView === "hr") {
         subModeHtml = `
@@ -2231,15 +3088,19 @@ details li {
         `;
       }
 
-      // 當前圖面的不重複穴位快速點選膠囊
-      var seenNames = {};
       var viewPoints = [];
-      POINTS.forEach(function (t) {
-        if (t[1] === state.activeView && !seenNames[t[0]]) {
-          seenNames[t[0]] = true;
-          viewPoints.push(t[0]);
-        }
-      });
+      if (state.activeView === "meridian") {
+        var curMer = MERIDIANS[state.activeMeridian] || MERIDIANS.PC;
+        curMer.pts.forEach(function (mp) { viewPoints.push(mp[0]); });
+      } else {
+        var seenNames = {};
+        POINTS.forEach(function (t) {
+          if (t[1] === state.activeView && !seenNames[t[0]]) {
+            seenNames[t[0]] = true;
+            viewPoints.push(t[0]);
+          }
+        });
+      }
 
       var quickHtml = '<div class="quick-pts" aria-label="當前圖面穴位快速點選">';
       viewPoints.forEach(function (rawName) {
@@ -2251,19 +3112,26 @@ details li {
       });
       quickHtml += '</div>';
 
-      // 點按顯示資訊面板
       var infoHtml = '';
       if (state.selectedPoint && INFO[state.selectedPoint]) {
         var f = INFO[state.selectedPoint];
         var dispName = state.selectedPoint.replace(/^[erh]:/, "");
         var isRecPt = !!highlightMap[state.selectedPoint];
         var recBadge = isRecPt ? '<span class="tag-pill rec-pill">✦ 當前「' + sym.k + '」對應穴位</span>' : '';
+        var cardIdx = sym.p.findIndex(function (item) { return item[0] === dispName; });
+        var cardJumpBtn = cardIdx !== -1
+          ? '<button type="button" class="sym-jump-btn card-jump" data-cardjump="' + cardIdx + '">查看下方「' + dispName + '」按法卡片 ↓</button>'
+          : '';
         var jumpHtml = '';
-        if (f.syms && f.syms.length > 0) {
-          jumpHtml = '<div class="sym-jump-row"><span style="font-size:0.78rem;color:var(--mute);font-weight:600">適用症狀：</span>' +
-            f.syms.map(function (sObj) {
-              return '<button type="button" class="sym-jump-btn" data-jump="' + sObj.idx + '">' + sObj.name + ' →</button>';
-            }).join("") + '</div>';
+        if ((f.syms && f.syms.length > 0) || cardJumpBtn) {
+          jumpHtml = '<div class="sym-jump-row">' + cardJumpBtn +
+            (f.syms && f.syms.length > 0
+              ? '<span style="font-size:0.78rem;color:var(--mute);font-weight:600">適用症狀：</span>' +
+                f.syms.map(function (sObj) {
+                  return '<button type="button" class="sym-jump-btn" data-jump="' + sObj.idx + '">' + sObj.name + ' →</button>';
+                }).join("")
+              : '') +
+            '</div>';
         }
         infoHtml = `
           <div class="info-panel highlighted" id="infoBar">
@@ -2278,20 +3146,27 @@ details li {
           </div>
         `;
       } else {
-        infoHtml = `
-          <div class="info-panel" id="infoBar">
-            圖中<b style="color:var(--flash)">金色呼吸閃動處</b>為「${sym.k}」對應的按摩穴位或反射區。點按任一圓點、反射區或下方名稱按鈕，即可顯示精準定位與按法。
-          </div>
-        `;
+        var defaultTip = state.activeView === "meridian"
+          ? '藍色流動虛線代表「' + (MERIDIANS[state.activeMeridian] || MERIDIANS.PC).full + '」的氣血循行方向，金色閃動為「' + sym.k + '」推薦穴位。點按任一穴位查看精準定位與按法。'
+          : '點按圖中任一圓點、反射區或下方名稱按鈕，即可顯示精準定位、按壓要領與適用症狀。';
+        infoHtml = '<div class="info-panel" id="infoBar">' + defaultTip + '</div>';
       }
 
-      box.innerHTML = '<div class="dgc">' + tabsHtml + subModeHtml +
+      box.innerHTML = '<div class="dgc">' + tabsHtml + legendHtml + meridianSelectorHtml + subModeHtml +
         '<div class="svg-stage">' + buildMainSvg(state.activeView, highlightMap, numberMap) + '</div>' +
-        quickHtml + infoHtml + '</div>';
+        meridianInfoHtml + quickHtml + infoHtml + '</div>';
 
       box.querySelectorAll(".tabs .chip").forEach(function (tabBtn) {
         tabBtn.addEventListener("click", function () {
           state.activeView = tabBtn.getAttribute("data-v");
+          renderDiagram();
+        });
+      });
+
+      box.querySelectorAll(".m-chip").forEach(function (mBtn) {
+        mBtn.addEventListener("click", function () {
+          state.activeMeridian = mBtn.getAttribute("data-mid");
+          state.selectedPoint = null;
           renderDiagram();
         });
       });
@@ -2317,18 +3192,26 @@ details li {
         });
       });
 
-      box.querySelectorAll(".sym-jump-btn").forEach(function (jBtn) {
+      box.querySelectorAll(".sym-jump-btn[data-jump]").forEach(function (jBtn) {
         jBtn.addEventListener("click", function () {
           var targetIdx = Number(jBtn.getAttribute("data-jump"));
-          selectSymptom(targetIdx);
-          document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "start" });
+          selectSymptom(targetIdx, true);
+        });
+      });
+
+      box.querySelectorAll("[data-cardjump]").forEach(function (cBtn) {
+        cBtn.addEventListener("click", function () {
+          var targetCard = document.getElementById("card_" + cBtn.getAttribute("data-cardjump"));
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
         });
       });
     }
 
     renderDiagram();
 
-    elOut.querySelectorAll(".locate-btn").forEach(function (btn) {
+    elOut.querySelectorAll(".locate-btn, .locate-btn-proxy").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var targetView = btn.getAttribute("data-view");
         var targetPt = btn.getAttribute("data-pt");
@@ -2336,6 +3219,20 @@ details li {
         state.selectedPoint = targetPt;
         renderDiagram();
         document.getElementById("diagramBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    elOut.querySelectorAll(".meridian-badge[data-mcode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mCode = btn.getAttribute("data-mcode");
+        var targetPt = btn.getAttribute("data-pt");
+        if (mCode && MERIDIANS[mCode]) {
+          state.activeView = "meridian";
+          state.activeMeridian = mCode;
+          state.selectedPoint = targetPt;
+          renderDiagram();
+          document.getElementById("diagramBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
     });
 
@@ -2350,17 +3247,69 @@ details li {
         resetTimer(Number(btn.getAttribute("data-ridx")));
       });
     });
+
+    if (shouldScroll) {
+      elOut.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   /* =========================================================
-     8. 60 秒 4-6 深呼吸節奏計時器（含階段音效與震動提醒）
+     9. 60 秒 4-6 深呼吸節奏計時器與底部懸浮迷你計時條
      ========================================================= */
+  var activeFloatIdx = null;
+  var elFloatBar = document.getElementById("floatingTimer");
+  var elFtName = document.getElementById("ftName");
+  var elFtSec = document.getElementById("ftSec");
+  var elFtCue = document.getElementById("ftCue");
+  var elFtOrb = document.getElementById("ftOrb");
+  var elFtToggle = document.getElementById("ftToggleBtn");
+  var elFtStop = document.getElementById("ftStopBtn");
+
+  function syncFloatingTimer() {
+    if (activeFloatIdx === null || !state.timers[activeFloatIdx]) {
+      elFloatBar.classList.remove("visible");
+      return;
+    }
+    var t = state.timers[activeFloatIdx];
+    if (t.remaining <= 0) {
+      elFloatBar.classList.remove("visible");
+      return;
+    }
+    var sym = SYMPTOMS[state.currentIdx];
+    var ptName = sym && sym.p[activeFloatIdx] ? sym.p[activeFloatIdx][0] : "穴位";
+    var elapsed = 60 - t.remaining;
+    var cyclePos = elapsed % 10;
+    var isInhale = cyclePos < 4;
+
+    elFtName.textContent = ptName;
+    elFtSec.textContent = t.remaining + "s";
+    elFtCue.textContent = isInhale
+      ? "吸氣 (" + (4 - cyclePos) + "s) · 緩緩加壓"
+      : "吐氣 (" + (10 - cyclePos) + "s) · 保持放鬆";
+    elFtOrb.className = "breath-orb " + (isInhale ? "inhale" : "exhale");
+    elFtToggle.textContent = t.running ? "暫停" : "繼續";
+    elFloatBar.classList.add("visible");
+  }
+
+  elFtToggle.addEventListener("click", function () {
+    if (activeFloatIdx !== null) toggleTimer(activeFloatIdx);
+  });
+
+  elFtStop.addEventListener("click", function () {
+    if (activeFloatIdx !== null) {
+      resetTimer(activeFloatIdx);
+      activeFloatIdx = null;
+      syncFloatingTimer();
+    }
+  });
+
   function updateTimerUI(idx) {
     var t = state.timers[idx];
     var btn = elOut.querySelector('.tbtn[data-tidx="' + idx + '"]');
     var rbtn = elOut.querySelector('.tbtn[data-ridx="' + idx + '"]');
     var stat = document.getElementById("tstat_" + idx);
     var bcue = document.getElementById("bcue_" + idx);
+    var borb = document.getElementById("borb_" + idx);
     var bsec = document.getElementById("bsec_" + idx);
     var pfill = document.getElementById("pfill_" + idx);
     var card = document.getElementById("card_" + idx);
@@ -2373,6 +3322,10 @@ details li {
       rbtn.style.display = "none";
       stat.classList.remove("show");
       card.classList.remove("active-card");
+      if (activeFloatIdx === idx) {
+        activeFloatIdx = null;
+        syncFloatingTimer();
+      }
       return;
     }
 
@@ -2383,24 +3336,38 @@ details li {
 
     var elapsed = 60 - t.remaining;
     var cyclePos = elapsed % 10;
-    if (cyclePos < 4) {
-      bcue.textContent = "🌬️ 吸氣 (" + (4 - cyclePos) + "s) · 緩緩加壓";
+    var isInhale = cyclePos < 4;
+    if (isInhale) {
+      bcue.textContent = "吸氣 (" + (4 - cyclePos) + "s) · 緩緩加壓";
+      if (borb) borb.className = "breath-orb inhale";
     } else {
-      bcue.textContent = "🍃 吐氣 (" + (10 - cyclePos) + "s) · 慢慢放鬆";
+      bcue.textContent = "吐氣 (" + (10 - cyclePos) + "s) · 保持放鬆";
+      if (borb) borb.className = "breath-orb exhale";
     }
 
     if (t.running) {
       btn.className = "tbtn run";
       btn.textContent = "⏸ 暫停（按壓中 " + t.remaining + " 秒）";
       card.classList.add("active-card");
+      activeFloatIdx = idx;
     } else {
       btn.className = "tbtn";
       btn.textContent = "▶ 繼續計時（剩 " + t.remaining + " 秒）";
       card.classList.remove("active-card");
     }
+    syncFloatingTimer();
   }
 
   function toggleTimer(idx) {
+    Object.keys(state.timers).forEach(function (k) {
+      var otherIdx = Number(k);
+      if (otherIdx !== idx && state.timers[otherIdx] && state.timers[otherIdx].running) {
+        clearInterval(state.timers[otherIdx].intervalId);
+        state.timers[otherIdx].running = false;
+        updateTimerUI(otherIdx);
+      }
+    });
+
     var t = state.timers[idx];
     if (!t || t.remaining <= 0) {
       t = state.timers[idx] = { remaining: 60, running: false, intervalId: null };
@@ -2414,6 +3381,7 @@ details li {
     }
 
     t.running = true;
+    activeFloatIdx = idx;
     playTone("start");
     updateTimerUI(idx);
 
@@ -2444,6 +3412,10 @@ details li {
     var t = state.timers[idx];
     if (t && t.intervalId) clearInterval(t.intervalId);
     delete state.timers[idx];
+    if (activeFloatIdx === idx) {
+      activeFloatIdx = null;
+      syncFloatingTimer();
+    }
 
     var btn = elOut.querySelector('.tbtn[data-tidx="' + idx + '"]');
     var rbtn = elOut.querySelector('.tbtn[data-ridx="' + idx + '"]');
@@ -2459,6 +3431,15 @@ details li {
     if (card) card.classList.remove("active-card");
   }
 
+  // 右下角回到頂部按鈕控制
+  var elBackTop = document.getElementById("backTopBtn");
+  window.addEventListener("scroll", function () {
+    elBackTop.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+  elBackTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, function (m) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
@@ -2468,7 +3449,7 @@ details li {
   // 初始化啟動
   renderCategories();
   renderChips();
-  selectSymptom(0);
+  selectSymptom(0, false);
 })();
 </script>
 </body>
