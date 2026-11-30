@@ -1718,6 +1718,26 @@ details li {
   margin-top: 18px;
   white-space: pre-wrap;
 }
+
+/* 2.0 個人化工具與閱讀優化 */
+.personal-panel{margin:18px 0 22px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.personal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.personal-heading strong{display:block;font-size:1rem}.personal-heading small{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}
+.local-badge{font-size:.7rem;color:var(--acc);background:var(--accbg);border-radius:99px;padding:5px 9px;white-space:nowrap}
+.personal-tabs{display:flex;gap:8px;margin:13px 0 10px;border-bottom:1px solid var(--line)}
+.personal-tab{border:0;background:transparent;color:var(--mute);padding:9px 12px;font:inherit;font-size:.86rem;border-bottom:2px solid transparent;cursor:pointer}
+.personal-tab.active{color:var(--acc);font-weight:800;border-color:var(--acc)}
+.personal-tab span{font-size:.72rem;background:var(--bg-soft);padding:1px 6px;border-radius:99px}
+.personal-items{display:flex;flex-wrap:wrap;gap:8px;min-height:34px}
+.personal-chip{border:1px solid var(--line);border-radius:99px;background:var(--bg-soft);color:var(--ink);padding:7px 11px;font:inherit;font-size:.82rem;cursor:pointer}
+.personal-chip small{color:var(--mute);margin-left:5px}
+.personal-empty{font-size:.82rem;color:var(--mute);padding:5px 0}
+.fav-btn{border:1px solid var(--line);background:var(--bg-soft);color:var(--acc);border-radius:99px;padding:5px 9px;font:inherit;font-size:.75rem;white-space:nowrap;cursor:pointer}
+.fav-btn[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc);font-weight:800}
+.theory-note{margin:-8px 0 16px;color:var(--mute);font-size:.76rem;line-height:1.55}
+.note{line-height:1.8}
+@media(max-width:520px){.personal-panel{padding:13px}.personal-heading{align-items:flex-start}.local-badge{font-size:.65rem}.fav-btn{font-size:.7rem;padding:4px 7px}}
+
 </style>
 </head>
 <body>
@@ -1748,6 +1768,7 @@ details li {
 
   <!-- 中醫時辰（子午流注）與二十四節氣智慧養生提醒 -->
   <section class="chrono-card" id="chronoCard" aria-label="子午流注與二十四節氣養生提醒"></section>
+  <p class="theory-note">時辰經絡與節氣提醒屬傳統中醫養生觀念，作為文化與生活參考；不代表人體器官只在特定時段運作，也不是經醫學證實的治療時程。</p>
 
   <!-- 搜尋與分類篩選區 -->
   <section class="filter-panel" aria-label="症狀與穴位篩選">
@@ -1760,6 +1781,19 @@ details li {
     </div>
     <div class="cat-tabs" id="catTabs" role="tablist" aria-label="部位與情境分類"></div>
     <div class="chips" id="chips" role="group" aria-label="症狀選單"></div>
+  </section>
+
+  <!-- 個人化快捷區：收藏與最近使用紀錄儲存於本機 -->
+  <section class="personal-panel" aria-label="個人化工具">
+    <div class="personal-heading">
+      <div><strong>我的穴位工具箱</strong><small>收藏常用穴位，快速回看最近使用</small></div>
+      <span class="local-badge">僅存於此裝置</span>
+    </div>
+    <div class="personal-tabs">
+      <button type="button" class="personal-tab active" data-personal="favorites" aria-pressed="true">★ 我的收藏 <span id="favCount">0</span></button>
+      <button type="button" class="personal-tab" data-personal="history" aria-pressed="false">◷ 最近使用</button>
+    </div>
+    <div id="personalItems" class="personal-items"><span class="personal-empty">尚未收藏穴位。可在下方穴位卡片按「☆ 收藏」加入。</span></div>
   </section>
 
   <!-- 動態內容輸出區 -->
@@ -1828,7 +1862,12 @@ details li {
   </details>
 
   <div class="note">
-    本頁為一般保健參考，不能取代醫師診斷。若症狀劇烈、持續不退、突然發作或伴隨發燒、胸痛、呼吸困難、意識改變等，請盡快就醫。孕婦請避開合谷、三陰交、肩井、關元等穴位，並先詢問醫師。皮膚破損、紅腫處不要按壓。
+    <strong>重要安全提醒</strong><br>
+    本頁內容屬傳統穴位與一般舒緩資訊，僅供參考，不是醫療診斷，也不能取代治療；穴位按摩的效果因人而異，不能保證改善或治癒疾病。<br>
+    • 力道以舒適、輕柔為原則；出現疼痛加劇、麻木、暈眩、噁心或不適，請立即停止。<br>
+    • 傷口、感染、皮膚發炎、瘀青、急性紅腫熱痛處不要按壓；避免直接重壓頸部前側、頸動脈及眼球。<br>
+    • 孕期、服用抗凝血藥物、容易瘀青、感覺遲鈍或有特殊疾病者，先詢問醫療專業人員；孕婦尤其不要自行按壓合谷、三陰交、肩井、關元等穴位。<br>
+    • 若有胸痛、呼吸困難、突然劇烈頭痛、單側肢體無力或麻木、意識改變等警訊，請立即就醫，不要以按摩處理。症狀持續、反覆或惡化也應就醫評估。
   </div>
 
   <footer class="footer-credit">小路_Joseph工作室&nbsp;&nbsp;整理/製作</footer>
@@ -2119,8 +2158,10 @@ details li {
     { id: "all", label: "全部" },
     { id: "head", label: "頭面五官" },
     { id: "upper", label: "肩頸上肢" },
-    { id: "gut", label: "腸胃內科" },
-    { id: "lower", label: "腰腿婦科" }
+    { id: "gut", label: "腸胃消化" },
+    { id: "lower", label: "腰腿關節" },
+    { id: "sleep", label: "睡眠情緒" },
+    { id: "women", label: "女性保健" }
   ];
 
   var SYM_ICONS = {
@@ -2169,7 +2210,7 @@ details li {
       ]
     },
     {
-      k: "失眠", cat: "gut",
+      k: "失眠", cat: "sleep",
       d: "睡前 30 分鐘放鬆按摩，環境調暗效果更好。",
       p: [
         ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並緩慢呼吸", "養心安神、清心除煩，改善心悸失眠", "", "HT"],
@@ -2228,7 +2269,7 @@ details li {
       ]
     },
     {
-      k: "經痛", cat: "lower",
+      k: "經痛", cat: "women",
       d: "經期前後的下腹悶痛，經血量大或疼痛劇烈請就醫。",
       p: [
         ["三陰交", "SP6", "內踝尖往上四指寬，脛骨後緣", "小腿內側", "拇指按壓（孕婦禁用）", "肝脾腎三經交會，調經止痛、活血化瘀", "孕婦禁用", "SP"],
@@ -2277,7 +2318,7 @@ details li {
       ]
     },
     {
-      k: "壓力焦慮", cat: "gut",
+      k: "壓力焦慮", cat: "sleep",
       d: "緊張、心煩、胸悶時，搭配緩慢深呼吸；若長期持續請尋求專業協助。",
       p: [
         ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並緩慢呼吸", "寧心安神、穩定情緒，緩解緊張心悸", "", "HT"],
@@ -2869,6 +2910,85 @@ details li {
     soundOn: true,
     timers: {}
   };
+
+  // 個人收藏與最近使用：採用 localStorage，資料不會上傳
+  var PERSONAL_KEY = "xiaolu_acupoint_toolbox_v2";
+  var personal = { favorites: [], history: [] };
+  try {
+    var savedPersonal = JSON.parse(localStorage.getItem(PERSONAL_KEY) || "{}");
+    if (savedPersonal && typeof savedPersonal === "object") {
+      personal.favorites = Array.isArray(savedPersonal.favorites) ? savedPersonal.favorites : [];
+      personal.history = Array.isArray(savedPersonal.history) ? savedPersonal.history : [];
+    }
+  } catch (e) {}
+  var personalMode = "favorites";
+  function savePersonal() {
+    try { localStorage.setItem(PERSONAL_KEY, JSON.stringify(personal)); } catch (e) {}
+    renderPersonal();
+  }
+  function renderPersonal() {
+    var host = document.getElementById("personalItems");
+    var count = document.getElementById("favCount");
+    if (!host || !count) return;
+    count.textContent = personal.favorites.length;
+    var list = personalMode === "favorites" ? personal.favorites : personal.history;
+    if (!list.length) {
+      host.innerHTML = '<span class="personal-empty">' + (personalMode === "favorites" ? '尚未收藏穴位。可在下方穴位卡片按「☆ 收藏」加入。' : '尚無使用紀錄；完成穴位計時後會自動留下紀錄。') + '</span>';
+    } else {
+      host.innerHTML = list.map(function (item) {
+        return '<button type="button" class="personal-chip" data-open-point="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + (item.code ? '<small>' + escapeHtml(item.code) + '</small>' : '') + '</button>';
+      }).join("");
+    }
+    document.querySelectorAll(".personal-tab").forEach(function (b) {
+      var active = b.getAttribute("data-personal") === personalMode;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll(".fav-btn").forEach(function (b) {
+      var on = personal.favorites.some(function (x) { return x.name === b.getAttribute("data-fav"); });
+      b.textContent = on ? "★ 已收藏" : "☆ 收藏";
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function recordPointUse(name) {
+    var rec = POINTS.find(function (p) { return p[0] === name; });
+    personal.history = [{ name: name, code: rec ? rec[1] : "", at: Date.now() }]
+      .concat(personal.history.filter(function (x) { return x.name !== name; })).slice(0, 12);
+    savePersonal();
+  }
+  document.addEventListener("click", function (ev) {
+    var fav = ev.target.closest ? ev.target.closest("[data-fav]") : null;
+    if (fav) {
+      var name = fav.getAttribute("data-fav");
+      var ix = personal.favorites.findIndex(function (x) { return x.name === name; });
+      if (ix >= 0) personal.favorites.splice(ix, 1);
+      else {
+        var rec = POINTS.find(function (p) { return p[0] === name; });
+        personal.favorites.unshift({ name: name, code: rec ? rec[1] : "" });
+      }
+      savePersonal();
+      return;
+    }
+    var tab = ev.target.closest ? ev.target.closest("[data-personal]") : null;
+    if (tab) { personalMode = tab.getAttribute("data-personal"); renderPersonal(); return; }
+    var open = ev.target.closest ? ev.target.closest("[data-open-point]") : null;
+    if (open) {
+      var pointName = open.getAttribute("data-open-point");
+      var found = SYMPTOMS.findIndex(function (sym) { return sym.p.some(function (pt) { return pt[0] === pointName; }); });
+      if (found >= 0) {
+        state.category = "all"; state.query = "";
+        elSearch.value = "";
+        renderCategories(); renderChips(); selectSymptom(found, true);
+        setTimeout(function () {
+          var card = Array.from(document.querySelectorAll(".card")).find(function (c) { return c.textContent.indexOf(pointName) !== -1; });
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      } else {
+        state.query = pointName; elSearch.value = pointName; state.category = "all";
+        renderCategories(); renderChips();
+      }
+    }
+  });
 
   var elCatTabs = document.getElementById("catTabs");
   var elChips = document.getElementById("chips");
@@ -3506,6 +3626,7 @@ details li {
               <div class="top">
                 <span class="num">${n + 1}</span>
                 <span class="name">${pt[0]}</span>
+                <button type="button" class="fav-btn" data-fav="${escapeHtml(pt[0])}" aria-pressed="false">☆ 收藏</button>
                 ${meridianBadgeHtml}
                 <span class="region-tag">${pt[3]}</span>
                 ${warnHtml}
@@ -3533,6 +3654,7 @@ details li {
     });
 
     elOut.innerHTML = html;
+    renderPersonal();
 
     function renderDiagram() {
       var box = document.getElementById("diagramBox");
@@ -4012,6 +4134,9 @@ details li {
         clearInterval(t.intervalId);
         t.running = false;
         t.remaining = 0;
+        var completedCard = document.getElementById("acupoint-card-" + idx);
+        var completedName = completedCard ? completedCard.querySelector(".name") : null;
+        if (completedName) recordPointUse(completedName.textContent);
         playTone("done");
         if (navigator.vibrate) {
           try { navigator.vibrate([200, 80, 200]); } catch (e) {}
@@ -4080,6 +4205,7 @@ details li {
   // 初始化啟動
   renderChronoCard();
   setInterval(renderChronoCard, 60000);
+  renderPersonal();
   renderCategories();
   renderChips();
   selectSymptom(0, false);
