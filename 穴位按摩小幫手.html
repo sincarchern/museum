@@ -1416,6 +1416,40 @@ h2 {
   padding: 7px 11px;
 }
 
+.tmode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tmode-btn:hover:not(:disabled) {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+
+.tmode-btn[data-mode="bilateral"] {
+  background: var(--meridian-bg);
+  border-color: var(--meridian-line);
+  color: var(--meridian);
+}
+
+.tmode-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .timer-status {
   flex: 1;
   min-width: 190px;
@@ -2793,8 +2827,22 @@ details li {
     activeMeridian: "PC",
     selectedPoint: null,
     soundOn: true,
+    timerModes: {},
     timers: {}
   };
+
+  var MIDLINE_POINTS = {
+    "百會": true,
+    "印堂": true,
+    "天突": true,
+    "中脘": true,
+    "關元": true
+  };
+
+  function getCardTimerMode(idx, ptName) {
+    if (state.timerModes[idx]) return state.timerModes[idx];
+    return MIDLINE_POINTS[ptName] ? "single" : "single";
+  }
 
   var elCatTabs = document.getElementById("catTabs");
   var elChips = document.getElementById("chips");
@@ -3029,6 +3077,9 @@ details li {
         triggerNote(523.25, 0, 0.35, 0.14);
       } else if (mode === "exhale") {
         triggerNote(392.00, 0, 0.42, 0.12);
+      } else if (mode === "switch") {
+        triggerNote(659.25, 0, 0.22, 0.18);
+        triggerNote(783.99, 0.16, 0.35, 0.19);
       } else if (mode === "done") {
         triggerNote(523.25, 0, 0.45, 0.18);
         triggerNote(659.25, 0.18, 0.45, 0.18);
@@ -3336,6 +3387,7 @@ details li {
   function selectSymptom(idx, shouldScroll) {
     state.currentIdx = idx;
     state.selectedPoint = null;
+    state.timerModes = {};
     stopAllTimers();
 
     elChips.querySelectorAll(".chip").forEach(function (btn) {
@@ -3443,6 +3495,7 @@ details li {
           </div>
           <div class="timer-box">
             <button type="button" class="tbtn" data-tidx="${n}">▶ 開始計時 60 秒</button>
+            <button type="button" class="tmode-btn" data-midx="${n}" data-ptname="${pt[0]}" data-mode="single" title="切換單側 60 秒或左右各 30 秒輪流提示">模式：單側 60s</button>
             <button type="button" class="tbtn reset" data-ridx="${n}" style="display:none" title="重設計時器">重設</button>
             <div class="timer-status" id="tstat_${n}">
               <div class="breath-cue">
@@ -3739,6 +3792,22 @@ details li {
       });
     });
 
+    elOut.querySelectorAll(".tmode-btn[data-midx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mIdx = Number(btn.getAttribute("data-midx"));
+        if (state.timers[mIdx] && state.timers[mIdx].running) return;
+        var curMode = state.timerModes[mIdx] || "single";
+        var nextMode = curMode === "single" ? "bilateral" : "single";
+        state.timerModes[mIdx] = nextMode;
+        btn.setAttribute("data-mode", nextMode);
+        btn.textContent = nextMode === "bilateral" ? "模式：左右各 30s" : "模式：單側 60s";
+        if (state.timers[mIdx] && state.timers[mIdx].remaining > 0) {
+          state.timers[mIdx].mode = nextMode;
+          updateTimerUI(mIdx);
+        }
+      });
+    });
+
     elOut.querySelectorAll(".tbtn[data-ridx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         resetTimer(Number(btn.getAttribute("data-ridx")));
@@ -3777,12 +3846,15 @@ details li {
     var elapsed = 60 - t.remaining;
     var cyclePos = elapsed % 10;
     var isInhale = cyclePos < 4;
-
-    elFtName.textContent = ptName;
-    elFtSec.textContent = t.remaining + "s";
-    elFtCue.textContent = isInhale
+    var isBilateral = t.mode === "bilateral";
+    var sideTag = isBilateral ? (t.remaining > 30 ? "【左側按壓中】" : "【請換右側】") : "";
+    var breathText = isInhale
       ? "吸氣 (" + (4 - cyclePos) + "s) · 緩緩加壓"
       : "吐氣 (" + (10 - cyclePos) + "s) · 保持放鬆";
+
+    elFtName.textContent = ptName + (sideTag ? " " + sideTag : "");
+    elFtSec.textContent = t.remaining + "s";
+    elFtCue.textContent = breathText;
     elFtOrb.className = "breath-orb " + (isInhale ? "inhale" : "exhale");
     elFtToggle.textContent = t.running ? "暫停" : "繼續";
     elFloatBar.classList.add("visible");
@@ -3803,6 +3875,7 @@ details li {
   function updateTimerUI(idx) {
     var t = state.timers[idx];
     var btn = elOut.querySelector('.tbtn[data-tidx="' + idx + '"]');
+    var mbtn = elOut.querySelector('.tmode-btn[data-midx="' + idx + '"]');
     var rbtn = elOut.querySelector('.tbtn[data-ridx="' + idx + '"]');
     var stat = document.getElementById("tstat_" + idx);
     var bcue = document.getElementById("bcue_" + idx);
@@ -3816,6 +3889,7 @@ details li {
     if (t.remaining <= 0) {
       btn.className = "tbtn";
       btn.textContent = "✓ 完成，再按一次 60 秒";
+      if (mbtn) mbtn.disabled = false;
       rbtn.style.display = "none";
       stat.classList.remove("show");
       card.classList.remove("active-card");
@@ -3826,6 +3900,7 @@ details li {
       return;
     }
 
+    if (mbtn) mbtn.disabled = !!t.running;
     stat.classList.add("show");
     rbtn.style.display = "inline-flex";
     bsec.textContent = t.remaining + " 秒";
@@ -3834,17 +3909,20 @@ details li {
     var elapsed = 60 - t.remaining;
     var cyclePos = elapsed % 10;
     var isInhale = cyclePos < 4;
-    if (isInhale) {
-      bcue.textContent = "吸氣 (" + (4 - cyclePos) + "s) · 緩緩加壓";
-      if (borb) borb.className = "breath-orb inhale";
-    } else {
-      bcue.textContent = "吐氣 (" + (10 - cyclePos) + "s) · 保持放鬆";
-      if (borb) borb.className = "breath-orb exhale";
-    }
+    var isBilateral = t.mode === "bilateral";
+    var sidePrefix = isBilateral ? (t.remaining > 30 ? "【左側按壓中】" : "【請換右側】") : "";
+    var breathCueStr = isInhale
+      ? "吸氣 (" + (4 - cyclePos) + "s) · 緩緩加壓"
+      : "吐氣 (" + (10 - cyclePos) + "s) · 保持放鬆";
+
+    bcue.textContent = sidePrefix + breathCueStr;
+    if (borb) borb.className = "breath-orb " + (isInhale ? "inhale" : "exhale");
 
     if (t.running) {
       btn.className = "tbtn run";
-      btn.textContent = "⏸ 暫停（按壓中 " + t.remaining + " 秒）";
+      btn.textContent = isBilateral
+        ? "⏸ 暫停（" + (t.remaining > 30 ? "左側 " + (t.remaining - 30) : "右側 " + t.remaining) + " 秒）"
+        : "⏸ 暫停（按壓中 " + t.remaining + " 秒）";
       card.classList.add("active-card");
       activeFloatIdx = idx;
     } else {
@@ -3865,9 +3943,12 @@ details li {
       }
     });
 
+    var currentMode = state.timerModes[idx] || "single";
     var t = state.timers[idx];
     if (!t || t.remaining <= 0) {
-      t = state.timers[idx] = { remaining: 60, running: false, intervalId: null };
+      t = state.timers[idx] = { remaining: 60, running: false, intervalId: null, mode: currentMode };
+    } else {
+      t.mode = currentMode;
     }
 
     if (t.running) {
@@ -3892,6 +3973,11 @@ details li {
         if (navigator.vibrate) {
           try { navigator.vibrate([200, 80, 200]); } catch (e) {}
         }
+      } else if (t.mode === "bilateral" && t.remaining === 30) {
+        playTone("switch");
+        if (navigator.vibrate) {
+          try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+        }
       } else {
         var elapsed = 60 - t.remaining;
         var cyclePos = elapsed % 10;
@@ -3915,6 +4001,7 @@ details li {
     }
 
     var btn = elOut.querySelector('.tbtn[data-tidx="' + idx + '"]');
+    var mbtn = elOut.querySelector('.tmode-btn[data-midx="' + idx + '"]');
     var rbtn = elOut.querySelector('.tbtn[data-ridx="' + idx + '"]');
     var stat = document.getElementById("tstat_" + idx);
     var card = document.getElementById("acupoint-card-" + idx);
@@ -3923,6 +4010,7 @@ details li {
       btn.className = "tbtn";
       btn.textContent = "▶ 開始計時 60 秒";
     }
+    if (mbtn) mbtn.disabled = false;
     if (rbtn) rbtn.style.display = "none";
     if (stat) stat.classList.remove("show");
     if (card) card.classList.remove("active-card");
