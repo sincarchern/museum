@@ -225,6 +225,150 @@ h1 {
   margin: 0 0 14px;
 }
 
+/* 中醫時辰（子午流注）與二十四節氣智慧養生卡片 */
+.chrono-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .chrono-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+.chrono-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.chrono-box.meridian-now {
+  background: var(--meridian-bg);
+  border-color: var(--meridian-line);
+}
+
+.chrono-box.solar-now {
+  background: var(--accbg);
+  border-color: rgba(37, 100, 84, 0.25);
+}
+
+.chrono-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chrono-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--meridian);
+}
+
+.chrono-box.solar-now .chrono-tag {
+  color: var(--acc);
+}
+
+.chrono-time-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chrono-main-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chrono-desc {
+  font-size: 0.82rem;
+  color: var(--mute);
+  line-height: 1.48;
+}
+
+.chrono-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.chrono-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  background: var(--card);
+  border: 1px solid var(--meridian-line);
+  color: var(--meridian);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chrono-btn:hover {
+  background: var(--meridian);
+  color: #ffffff;
+  border-color: var(--meridian);
+}
+
+.chrono-btn.solar {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+
+.chrono-btn.solar:hover {
+  background: var(--acc);
+  color: var(--bg);
+}
+
+.m-now-badge {
+  font-size: 0.68rem;
+  background: var(--meridian);
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.m-chip[aria-pressed="true"] .m-now-badge {
+  background: #ffffff;
+  color: var(--meridian);
+}
+
 /* 2. 搜尋與分類篩選面板（自然多行換行） */
 .filter-panel {
   background: var(--card);
@@ -1567,6 +1711,9 @@ details li {
   <p class="sub">選一個不舒服的症狀，看看可以按哪些穴位；圖中金色閃動處即為該症狀對應穴位，亦可切換「經絡循行」檢視十四經脈路線。</p>
   <p class="sub2">標註：位置是概略的，實際請以文字說明為準。</p>
 
+  <!-- 中醫時辰（子午流注）與二十四節氣智慧養生提醒 -->
+  <section class="chrono-card" id="chronoCard" aria-label="子午流注與二十四節氣養生提醒"></section>
+
   <!-- 搜尋與分類篩選區 -->
   <section class="filter-panel" aria-label="症狀與穴位篩選">
     <div class="search-box">
@@ -2654,6 +2801,167 @@ details li {
   var elOut = document.getElementById("out");
   var elSearch = document.getElementById("searchInput");
   var elClearSearch = document.getElementById("clearSearch");
+  var elChronoCard = document.getElementById("chronoCard");
+
+  /* =========================================================
+     5A. 子午流注十二時辰與二十四節氣智慧養生引擎
+     ========================================================= */
+  var SHICHEN_LIST = [
+    { name: "子時", range: "23:00–01:00", mCode: "GB", tip: "膽經當令，膽汁推陳出新，此時宜靜心安睡、勿熬夜耗傷膽氣。", pts: ["風池", "陽陵泉"] },
+    { name: "丑時", range: "01:00–03:00", mCode: "LR", tip: "肝經當令，肝藏血並進行解毒修復，熟睡最能養肝血、疏肝氣。", pts: ["太衝", "行間"] },
+    { name: "寅時", range: "03:00–05:00", mCode: "LU", tip: "肺經當令，肺朝百脈、輸布氣血至全身，晨起注意胸頸保暖。", pts: ["列缺", "太淵", "魚際"] },
+    { name: "卯時", range: "05:00–07:00", mCode: "LI", tip: "大腸經當令，宜喝杯溫開水順應腸道蠕動排濁，輕按虎口提神。", pts: ["合谷", "曲池", "迎香"] },
+    { name: "辰時", range: "07:00–09:00", mCode: "ST", tip: "胃經當令，脾胃受納消化力最旺，適合享用溫熱營養早餐。", pts: ["足三里", "四白"] },
+    { name: "巳時", range: "09:00–11:00", mCode: "SP", tip: "脾經當令，脾主運化水穀精微、化生氣血，也是上午思緒清晰期。", pts: ["三陰交", "陰陵泉", "血海"] },
+    { name: "午時", range: "11:00–13:00", mCode: "HT", tip: "心經當令，心主神明、陰陽交接，飯後宜閉目小憩 15 分鐘養心神。", pts: ["神門", "少海"] },
+    { name: "未時", range: "13:00–15:00", mCode: "SI", tip: "小腸經當令，小腸分清泌濁、吸收營養，久坐辦公可活動肩頸。", pts: ["後溪", "天宗", "養老"] },
+    { name: "申時", range: "15:00–17:00", mCode: "BL", tip: "膀胱經當令，人體氣化排毒與代謝活躍期，宜多喝溫水、伸展腰背。", pts: ["委中", "腎俞", "大腸俞"] },
+    { name: "酉時", range: "17:00–19:00", mCode: "KI", tip: "腎經當令，腎藏精、培元固本，適合下班後放鬆、按揉足心湧泉。", pts: ["湧泉", "太溪"] },
+    { name: "戌時", range: "19:00–21:00", mCode: "PC", tip: "心包經當令，護心養神黃金時段，宜散步舒壓、拍打或按揉內關。", pts: ["內關", "勞宮", "大陵"] },
+    { name: "亥時", range: "21:00–23:00", mCode: "TE", tip: "三焦經當令，三焦通百脈、陰氣漸盛，宜減少藍光刺激準備入眠。", pts: ["外關", "支溝", "翳風"] }
+  ];
+
+  // 二十四節氣（依公曆月日近似交節日排序，從小寒至冬至）
+  var SOLAR_TERMS = [
+    { name: "小寒", m: 1, d: 5, focus: "寒邪最盛，重在溫腎防寒、護好頭頸與雙足。", pts: ["湧泉", "關元", "風池"] },
+    { name: "大寒", m: 1, d: 20, focus: "歲末極寒，宜固護陽氣、健脾胃以待春生。", pts: ["足三里", "關元", "湧泉"] },
+    { name: "立春", m: 2, d: 4, focus: "陽氣初升、肝氣漸旺，宜疏肝理氣、伸展筋骨。", pts: ["太衝", "足三里", "陽陵泉"] },
+    { name: "雨水", m: 2, d: 19, focus: "春雨漸多、濕氣始生，宜健脾祛濕、防倒春寒。", pts: ["陰陵泉", "足三里", "中脘"] },
+    { name: "驚蟄", m: 3, d: 5, focus: "春雷乍動、肝陽易亢，宜平肝潛陽、清頭明目。", pts: ["太衝", "風池", "太陽"] },
+    { name: "春分", m: 3, d: 20, focus: "晝夜均分、陰陽平衡，宜調和肝脾、穩定情緒。", pts: ["太衝", "三陰交", "內關"] },
+    { name: "清明", m: 4, d: 4, focus: "氣清景明、肝氣最旺，宜柔肝養血、舒緩眼疲勞。", pts: ["太衝", "四白", "合谷"] },
+    { name: "穀雨", m: 4, d: 20, focus: "雨生百谷、脾胃運化易受濕困，宜健脾化濕。", pts: ["足三里", "陰陵泉", "天樞"] },
+    { name: "立夏", m: 5, d: 5, focus: "夏氣始盛、心火漸旺，宜養心安神、戒躁戒怒。", pts: ["神門", "內關", "勞宮"] },
+    { name: "小滿", m: 5, d: 21, focus: "濕熱交蒸、皮膚與腸胃易悶滯，宜清熱利濕。", pts: ["陰陵泉", "曲池", "足三里"] },
+    { name: "芒種", m: 6, d: 5, focus: "仲夏暑濕漸重、易倦怠乏力，宜益氣生津、護心脾。", pts: ["內關", "足三里", "湧泉"] },
+    { name: "夏至", m: 6, d: 21, focus: "陽極陰生、心火偏旺，宜清心降火、午間小憩。", pts: ["神門", "內關", "湧泉"] },
+    { name: "小暑", m: 7, d: 7, focus: "暑氣蒸騰、汗多耗氣，宜寬胸解暑、顧護脾胃。", pts: ["內關", "足三里", "合谷"] },
+    { name: "大暑", m: 7, d: 22, focus: "全年最熱、濕熱交迫，宜清暑益氣、防中暑頭昏。", pts: ["合谷", "內關", "陰陵泉"] },
+    { name: "立秋", m: 8, d: 7, focus: "暑去涼來、秋燥初起，宜潤肺生津、收斂神氣。", pts: ["列缺", "魚際", "太淵"] },
+    { name: "處暑", m: 8, d: 23, focus: "秋乏漸顯、晝熱夜涼，宜益氣健脾、防秋燥咽乾。", pts: ["足三里", "列缺", "三陰交"] },
+    { name: "白露", m: 9, d: 7, focus: "露凝而白、早晚轉涼，宜養陰潤肺、護好肩頸。", pts: ["列缺", "風池", "腎俞"] },
+    { name: "秋分", m: 9, d: 23, focus: "陰陽相半、燥氣當令，宜滋陰潤燥、平調肺腎。", pts: ["太溪", "列缺", "三陰交"] },
+    { name: "寒露", m: 10, d: 8, focus: "露水寒涼、寒從足起，宜溫腎暖足、潤燥養陰。", pts: ["湧泉", "太溪", "足三里"] },
+    { name: "霜降", m: 10, d: 23, focus: "深秋轉冷、脾胃與關節易受寒，宜溫中健脾護膝。", pts: ["足三里", "犢鼻", "中脘"] },
+    { name: "立冬", m: 11, d: 7, focus: "冬季伊始、陽氣潛藏，宜補腎藏精、溫養下元。", pts: ["湧泉", "關元", "腎俞"] },
+    { name: "小雪", m: 11, d: 22, focus: "氣溫驟降、陽氣內斂，宜溫腎補氣、搓熱足心。", pts: ["湧泉", "足三里", "關元"] },
+    { name: "大雪", m: 12, d: 7, focus: "仲冬寒凝、氣血運行較緩，宜溫經散寒、強腰膝。", pts: ["腎俞", "關元", "足三里"] },
+    { name: "冬至", m: 12, d: 21, focus: "陰極之至、一陽初生，宜培元固本、艾溫搓揉。", pts: ["關元", "湧泉", "足三里"] }
+  ];
+
+  function getCurrentShichen(dateObj) {
+    var h = dateObj.getHours();
+    // 23:00-00:59 -> index 0 (子時); 1:00-2:59 -> index 1 (丑時) ...
+    var idx = Math.floor(((h + 1) % 24) / 2);
+    return SHICHEN_LIST[idx];
+  }
+
+  function getCurrentSolarTerm(dateObj) {
+    var m = dateObj.getMonth() + 1;
+    var d = dateObj.getDate();
+    var md = m * 100 + d;
+    var chosen = SOLAR_TERMS[SOLAR_TERMS.length - 1]; // 1/1~1/4 仍屬前一年冬至
+    for (var i = 0; i < SOLAR_TERMS.length; i++) {
+      var st = SOLAR_TERMS[i];
+      if (md >= st.m * 100 + st.d) {
+        chosen = st;
+      }
+    }
+    return chosen;
+  }
+
+  function jumpToPointFromChrono(ptName) {
+    var symIdx = SYMPTOMS.findIndex(function (s) {
+      return s.p.some(function (item) { return item[0] === ptName; });
+    });
+    if (symIdx !== -1 && symIdx !== state.currentIdx) {
+      selectSymptom(symIdx, false);
+    }
+    var ptRec = POINTS.find(function (q) { return q[0] === ptName; });
+    if (ptRec) {
+      state.activeView = ptRec[1];
+      state.selectedPoint = ptName;
+      if (typeof window._renderActiveDiagram === "function") {
+        window._renderActiveDiagram();
+      }
+      var dBox = document.getElementById("diagramBox");
+      if (dBox) dBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function renderChronoCard() {
+    if (!elChronoCard) return;
+    var now = new Date();
+    var sc = getCurrentShichen(now);
+    var st = getCurrentSolarTerm(now);
+    var mObj = MERIDIANS[sc.mCode] || MERIDIANS.PC;
+    var hh = String(now.getHours()).padStart(2, "0");
+    var mm = String(now.getMinutes()).padStart(2, "0");
+
+    var scPtBtns = sc.pts.map(function (pt) {
+      return '<button type="button" class="chrono-btn" data-cjump="' + pt + '">✦ ' + pt + '</button>';
+    }).join("");
+
+    var stPtBtns = st.pts.map(function (pt) {
+      return '<button type="button" class="chrono-btn solar" data-cjump="' + pt + '">✦ ' + pt + '</button>';
+    }).join("");
+
+    elChronoCard.innerHTML = `
+      <div class="chrono-box meridian-now">
+        <div>
+          <div class="chrono-hd">
+            <span class="chrono-tag">🧭 子午流注 · 當令經絡</span>
+            <span class="chrono-time-pill">${hh}:${mm} · ${sc.name} (${sc.range})</span>
+          </div>
+          <div class="chrono-main-title" style="margin-top:4px">
+            <span>${mObj.full}（${mObj.code}）當令</span>
+          </div>
+          <div class="chrono-desc" style="margin-top:3px">${sc.tip}</div>
+        </div>
+        <div class="chrono-actions">
+          <button type="button" class="chrono-btn" id="openNowMeridianBtn" data-mcode="${sc.mCode}">檢視${mObj.short}循行圖 →</button>
+          ${scPtBtns}
+        </div>
+      </div>
+
+      <div class="chrono-box solar-now">
+        <div>
+          <div class="chrono-hd">
+            <span class="chrono-tag">🌿 二十四節氣 · 順時養生</span>
+            <span class="chrono-time-pill">${now.getMonth() + 1}月${now.getDate()}日 · 節氣「${st.name}」</span>
+          </div>
+          <div class="chrono-main-title" style="margin-top:4px">
+            <span>【${st.name}】重點調養穴位</span>
+          </div>
+          <div class="chrono-desc" style="margin-top:3px">${st.focus}</div>
+        </div>
+        <div class="chrono-actions">
+          <span style="font-size:0.75rem;color:var(--acc);font-weight:700">點擊定位：</span>
+          ${stPtBtns}
+        </div>
+      </div>
+    `;
+
+    var btnOpenNow = document.getElementById("openNowMeridianBtn");
+    if (btnOpenNow) {
+      btnOpenNow.addEventListener("click", function () {
+        state.activeView = "meridian";
+        state.activeMeridian = sc.mCode;
+        state.selectedPoint = null;
+        if (typeof window._renderActiveDiagram === "function") {
+          window._renderActiveDiagram();
+        }
+        var dBox = document.getElementById("diagramBox");
+        if (dBox) dBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    elChronoCard.querySelectorAll("[data-cjump]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        jumpToPointFromChrono(btn.getAttribute("data-cjump"));
+      });
+    });
+  }
 
   // 主題切換
   var elThemeBtn = document.getElementById("themeToggle");
@@ -3180,6 +3488,7 @@ details li {
       var meridianSelectorHtml = "";
       var meridianInfoHtml = "";
       if (state.activeView === "meridian") {
+        var nowScCode = getCurrentShichen(new Date()).mCode;
         meridianSelectorHtml = '<div class="meridian-panel" aria-label="十四經絡選擇器">';
         MERIDIAN_GROUPS.forEach(function (grp) {
           meridianSelectorHtml += '<div class="meridian-group"><span class="m-group-title">' + grp.group + '</span>';
@@ -3187,8 +3496,10 @@ details li {
             var m = MERIDIANS[mid];
             var isRel = !!relatedMeridians[mid];
             var isCur = state.activeMeridian === mid;
+            var isNowM = nowScCode === mid;
             meridianSelectorHtml += '<button type="button" class="m-chip' + (isRel ? ' rel' : '') + '" data-mid="' + mid + '" aria-pressed="' + isCur + '">' +
-              (isRel ? '✦ ' : '') + m.short + ' <small>' + m.code + '</small></button>';
+              (isRel ? '✦ ' : '') + m.short + ' <small>' + m.code + '</small>' +
+              (isNowM ? ' <span class="m-now-badge">當令</span>' : '') + '</button>';
           });
           meridianSelectorHtml += '</div>';
         });
@@ -3198,11 +3509,15 @@ details li {
         var relTag = relatedMeridians[curM.code]
           ? '<span class="tag-pill rec-pill">✦ 與「' + sym.k + '」相關經絡</span>'
           : '';
+        var nowTag = nowScCode === curM.code
+          ? '<span class="tag-pill" style="background:var(--meridian);color:#fff">⏰ 此刻子午流注當令</span>'
+          : '';
         meridianInfoHtml = `
           <div class="meridian-card">
             <div class="meridian-card-hd">
               <b>${curM.full}（${curM.code}）</b>
               <span class="shichen-pill">⏰ ${curM.shichen}</span>
+              ${nowTag}
               ${relTag}
             </div>
             <div class="meridian-row"><span>循行路線：</span>${curM.route}</div>
@@ -3364,6 +3679,7 @@ details li {
       }, 1600);
     }
 
+    window._renderActiveDiagram = renderDiagram;
     renderDiagram();
 
     var elSymMeridianPill = document.getElementById("symMeridianPill");
@@ -3628,6 +3944,8 @@ details li {
   }
 
   // 初始化啟動
+  renderChronoCard();
+  setInterval(renderChronoCard, 60000);
   renderCategories();
   renderChips();
   selectSymptom(0, false);
