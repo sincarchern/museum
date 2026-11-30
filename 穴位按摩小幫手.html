@@ -1738,6 +1738,35 @@ details li {
 .note{line-height:1.8}
 @media(max-width:520px){.personal-panel{padding:13px}.personal-heading{align-items:flex-start}.local-badge{font-size:.65rem}.fav-btn{font-size:.7rem;padding:4px 7px}}
 
+
+/* 孕婦禁忌警示條 */
+.card.has-warn { border-color: var(--dangerline); border-left: 5px solid var(--danger); }
+.warn-strip {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--dangerbg); color: var(--danger);
+  border: 1px solid var(--dangerline); border-radius: 12px;
+  padding: 8px 12px; margin: 0 0 10px;
+  font-size: 0.88rem; font-weight: 700; line-height: 1.5;
+}
+.warn-strip small { display: block; font-weight: 500; font-size: 0.8rem; opacity: 0.9; }
+
+/* 同身寸小標籤 */
+.cun-chip {
+  font: inherit; color: var(--acc); background: var(--accbg);
+  border: 1px solid var(--acc); border-radius: 8px;
+  padding: 0 6px; margin: 0 1px; cursor: pointer; font-weight: 700;
+  min-height: 28px;
+}
+.cun-chip[aria-expanded="true"] { background: var(--acc); color: var(--card); }
+.cun-pop {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 12px; padding: 8px 10px; margin: 4px 0 8px;
+}
+.cun-pop[hidden] { display: none; }
+.cun-pop svg { width: 78px; height: 60px; flex: none; }
+.cun-pop b { color: var(--acc); display: block; }
+.cun-pop span { font-size: 0.82rem; color: var(--mute); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -3616,11 +3645,12 @@ details li {
         : '';
 
       html += `
-        <article class="card" id="acupoint-card-${n}" data-card-idx="${n}">
+        <article class="card${pt[6] ? ' has-warn' : ''}" id="acupoint-card-${n}" data-card-idx="${n}" data-warn="${escapeHtml(pt[6] || '')}">
           <div class="card-sym-banner">
             <span>${escapeHtml(sym.k)}</span>
             <span class="card-sym-sub">第 ${n + 1} 穴</span>
           </div>
+          ${pt[6] ? '<div class="warn-strip" role="alert"><span>⚠</span><span>' + escapeHtml(pt[6]) + '<small>孕期、可能懷孕或不確定時，請勿按壓此穴；開始計時前會再確認一次。</small></span></div>' : ''}
           <div class="card-main">
             <div class="card-body">
               <div class="top">
@@ -3631,7 +3661,8 @@ details li {
                 <span class="region-tag">${pt[3]}</span>
                 ${warnHtml}
               </div>
-              <div class="row"><b>位置</b><span>${pt[2]}</span></div>
+              <div class="row"><b>位置</b><span>${cunChips(pt[2])}</span></div>
+              <div class="cun-pop" hidden></div>
               <div class="row"><b>功效</b><span>${pt[5]}</span></div>
               <div class="row"><b>按法</b><span>${pt[4]}</span></div>
             </div>
@@ -3950,7 +3981,15 @@ details li {
 
     elOut.querySelectorAll(".tbtn[data-tidx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        toggleTimer(Number(btn.getAttribute("data-tidx")));
+        var ti = Number(btn.getAttribute("data-tidx"));
+        var card = btn.closest(".card");
+        var warn = card ? card.getAttribute("data-warn") : "";
+        var cur = state.timers[ti];
+        if (warn && !(cur && cur.running) && !(card.dataset.ack === "1")) {
+          if (!window.confirm("此穴位標示「" + warn + "」。\n若你正在孕期或可能懷孕，請不要按壓。\n\n確定要繼續計時嗎？")) return;
+          card.dataset.ack = "1";
+        }
+        toggleTimer(ti);
       });
     });
 
@@ -4090,6 +4129,28 @@ details li {
     syncFloatingTimer();
   }
 
+  // 同身寸標籤：把位置文字中的「寸／指寬」轉成可點開的小圖
+  var CUN_INFO = {
+    "0.5": { t: "0.5 寸", d: "約半個拇指寬度", i: -1 },
+    "1":   { t: "1 寸", d: "拇指指節寬度（約一橫指）", i: 0 },
+    "1.5": { t: "1.5 寸", d: "食指、中指併攏的寬度", i: -1 },
+    "2":   { t: "2 寸", d: "食、中、無名指併攏", i: 1 },
+    "3":   { t: "3 寸", d: "四指併攏的寬度", i: 2 },
+    "4":   { t: "4 寸", d: "四指併攏（3 寸）再加一個拇指寬（1 寸）", i: -1 }
+  };
+  var CN_NUM = { "半": "0.5", "一": "1", "二": "2", "兩": "2", "三": "3", "四": "4" };
+  function cunChips(text) {
+    return String(text)
+      .replace(/(\d+(?:\.\d+)?|[半一二兩三四])\s*寸/g, function (m, n) {
+        var k = CN_NUM[n] || n;
+        return CUN_INFO[k] ? '<button type="button" class="cun-chip" data-cun="' + k + '" aria-expanded="false">' + m + '</button>' : m;
+      })
+      .replace(/四指寬/g, '<button type="button" class="cun-chip" data-cun="3" aria-expanded="false">四指寬</button>')
+      .replace(/(一|兩)橫指/g, function (m, n) {
+        return '<button type="button" class="cun-chip" data-cun="' + (n === "一" ? "1" : "1.5") + '" aria-expanded="false">' + m + '</button>';
+      });
+  }
+
   function toggleTimer(idx) {
     Object.keys(state.timers).forEach(function (k) {
       var otherIdx = Number(k);
@@ -4201,6 +4262,24 @@ details li {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
     });
   }
+
+  // 同身寸標籤點擊：顯示對應示意圖
+  elOut.addEventListener("click", function (e) {
+    var chip = e.target.closest(".cun-chip");
+    if (!chip) return;
+    var row = chip.closest(".row");
+    var pop = row && row.nextElementSibling;
+    if (!pop || !pop.classList.contains("cun-pop")) return;
+    var info = CUN_INFO[chip.getAttribute("data-cun")];
+    var open = chip.getAttribute("aria-expanded") === "true";
+    row.querySelectorAll(".cun-chip").forEach(function (c) { c.setAttribute("aria-expanded", "false"); });
+    if (open) { pop.hidden = true; return; }
+    chip.setAttribute("aria-expanded", "true");
+    var src = info.i >= 0 ? document.querySelectorAll("details .cun-item")[info.i] : null;
+    var svg = src ? src.querySelector("svg").outerHTML : "";
+    pop.innerHTML = svg + "<div><b>" + info.t + "</b><span>" + info.d + "</span></div>";
+    pop.hidden = false;
+  });
 
   // 初始化啟動
   renderChronoCard();
