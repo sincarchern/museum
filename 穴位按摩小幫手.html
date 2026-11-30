@@ -411,10 +411,100 @@ h2 {
   border-radius: 999px;
 }
 
+.badge-meridian {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--meridian-bg);
+  color: var(--meridian);
+  border: 1px solid var(--meridian-line);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.badge-meridian:hover {
+  background: var(--meridian);
+  color: #ffffff;
+  border-color: var(--meridian);
+}
+
 .desc {
   color: var(--mute);
   font-size: 0.93rem;
-  margin: 4px 0 14px;
+  margin: 4px 0 12px;
+}
+
+/* 推薦穴位快捷按鈕列 */
+.rec-bar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rec-bar-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--acc);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rec-bar-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rec-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  background: var(--accbg);
+  border: 1.5px solid var(--acc);
+  color: var(--acc);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.rec-jump-chip:hover {
+  background: var(--acc);
+  color: var(--bg);
+}
+
+.rec-jump-num {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--bg);
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+
+.rec-jump-chip:hover .rec-jump-num {
+  background: var(--bg);
+  color: var(--acc);
 }
 
 /* 3. 互動圖解容器 */
@@ -954,6 +1044,27 @@ h2 {
   border-color: var(--acc);
   border-width: 1.5px;
   box-shadow: 0 0 0 3px var(--accbg);
+}
+
+@keyframes cardHighlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--flash-glow);
+    border-color: var(--flash);
+  }
+  40% {
+    box-shadow: 0 0 0 7px var(--flash-glow);
+    border-color: var(--flash);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    border-color: var(--acc);
+  }
+}
+
+.card.highlight-pulse {
+  border-color: var(--flash);
+  border-width: 1.5px;
+  animation: cardHighlightPulse 1.5s ease-out;
 }
 
 .card-main {
@@ -2948,8 +3059,26 @@ details li {
     var firstPt = POINTS.find(function (q) { return q[0] === sym.p[0][0]; });
     state.activeView = firstPt ? firstPt[1] : MAIN_TABS[0];
 
-    var html = '<div class="head"><h2>' + sym.k + '<span class="badge-count">推薦 ' + sym.p.length + ' 穴 · 涉及 ' + relatedMeridianKeys.length + ' 經</span></h2></div>';
+    var meridianCountBadge = relatedMeridianKeys.length > 0
+      ? '<button type="button" class="badge-meridian" id="symMeridianPill" title="點擊檢視涉及的 ' + relatedMeridianKeys.length + ' 條經絡循行圖">🧭 涉及 ' + relatedMeridianKeys.length + ' 經</button>'
+      : '';
+
+    var html = '<div class="head"><h2>' + sym.k +
+      '<span class="badge-count">推薦 ' + sym.p.length + ' 穴</span>' +
+      meridianCountBadge +
+      '</h2></div>';
     html += '<p class="desc">' + sym.d + '</p>';
+
+    // 推薦穴位快捷按鈕列（點擊直達下方穴位卡片）
+    html += '<div class="rec-bar" role="navigation" aria-label="推薦穴位快捷導覽">';
+    html += '<div class="rec-bar-label">📍 推薦穴位（點擊直達下方按法）：</div>';
+    html += '<div class="rec-bar-list">';
+    sym.p.forEach(function (pt, n) {
+      html += '<button type="button" class="rec-jump-chip" data-recjump="' + n + '" data-ptname="' + pt[0] + '">' +
+              '<span class="rec-jump-num">' + (n + 1) + '</span><span>' + pt[0] + '</span></button>';
+    });
+    html += '</div></div>';
+
     html += '<div id="diagramBox"></div>';
 
     sym.p.forEach(function (pt, n) {
@@ -2968,7 +3097,7 @@ details li {
         : '';
 
       html += `
-        <article class="card" id="card_${n}">
+        <article class="card" id="acupoint-card-${n}" data-card-idx="${n}">
           <div class="card-sym-banner">
             <span>${escapeHtml(sym.k)}</span>
             <span class="card-sym-sub">第 ${n + 1} 穴</span>
@@ -3202,15 +3331,50 @@ details li {
 
       box.querySelectorAll("[data-cardjump]").forEach(function (cBtn) {
         cBtn.addEventListener("click", function () {
-          var targetCard = document.getElementById("card_" + cBtn.getAttribute("data-cardjump"));
-          if (targetCard) {
-            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+          jumpToAcupointCard(Number(cBtn.getAttribute("data-cardjump")));
         });
       });
     }
 
+    function jumpToAcupointCard(cardIndex) {
+      var targetCard = document.getElementById("acupoint-card-" + cardIndex);
+      if (!targetCard) return;
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      targetCard.classList.remove("highlight-pulse");
+      void targetCard.offsetWidth;
+      targetCard.classList.add("highlight-pulse");
+      setTimeout(function () {
+        targetCard.classList.remove("highlight-pulse");
+      }, 1600);
+    }
+
     renderDiagram();
+
+    var elSymMeridianPill = document.getElementById("symMeridianPill");
+    if (elSymMeridianPill) {
+      elSymMeridianPill.addEventListener("click", function () {
+        state.activeView = "meridian";
+        state.activeMeridian = relatedMeridianKeys[0] || "PC";
+        state.selectedPoint = null;
+        renderDiagram();
+        var dBox = document.getElementById("diagramBox");
+        if (dBox) dBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    elOut.querySelectorAll(".rec-jump-chip").forEach(function (rBtn) {
+      rBtn.addEventListener("click", function () {
+        var cIdx = Number(rBtn.getAttribute("data-recjump"));
+        var ptName = rBtn.getAttribute("data-ptname");
+        var ptRec = POINTS.find(function (q) { return q[0] === ptName; });
+        if (ptRec) {
+          state.activeView = ptRec[1];
+          state.selectedPoint = ptName;
+          renderDiagram();
+        }
+        jumpToAcupointCard(cIdx);
+      });
+    });
 
     elOut.querySelectorAll(".locate-btn, .locate-btn-proxy").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -3313,7 +3477,7 @@ details li {
     var borb = document.getElementById("borb_" + idx);
     var bsec = document.getElementById("bsec_" + idx);
     var pfill = document.getElementById("pfill_" + idx);
-    var card = document.getElementById("card_" + idx);
+    var card = document.getElementById("acupoint-card-" + idx);
 
     if (!t || !btn) return;
 
@@ -3421,7 +3585,7 @@ details li {
     var btn = elOut.querySelector('.tbtn[data-tidx="' + idx + '"]');
     var rbtn = elOut.querySelector('.tbtn[data-ridx="' + idx + '"]');
     var stat = document.getElementById("tstat_" + idx);
-    var card = document.getElementById("card_" + idx);
+    var card = document.getElementById("acupoint-card-" + idx);
 
     if (btn) {
       btn.className = "tbtn";
