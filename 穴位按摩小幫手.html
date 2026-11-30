@@ -137,8 +137,8 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   margin: 0 -16px 10px;
   padding: calc(env(safe-area-inset-top, 0px) + 11px) 16px 10px;
   background: var(--card-glass);
@@ -151,8 +151,8 @@ button:active {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  min-width: 0;
-  overflow: hidden;
+  min-width: max-content;
+  overflow: visible;
 }
 
 h1 {
@@ -1767,6 +1767,18 @@ details li {
 .cun-pop svg { width: 78px; height: 60px; flex: none; }
 .cun-pop b { color: var(--acc); display: block; }
 .cun-pop span { font-size: 0.82rem; color: var(--mute); line-height: 1.45; }
+
+/* 字級調整（多數文字使用 rem，隨根字級縮放） */
+html[data-fs="lg"] { font-size: 112.5%; }
+html[data-fs="xl"] { font-size: 125%; }
+
+/* 窄螢幕：標題列按鈕只留圖示，避免遮住標題；仍放不下時整排換行 */
+.hd-actions { margin-left: auto; }
+@media (max-width: 480px) {
+  #soundLabel, #themeLabel { display: none; }
+  .hd-actions { gap: 4px; }
+  .hd-actions .icon-btn { padding: 5px 9px; }
+}
 </style>
 </head>
 <body>
@@ -1785,6 +1797,9 @@ details li {
     <div class="hd-actions">
       <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true" title="開啟或測試計時提示音">
         <span id="soundIcon">🔔</span><span id="soundLabel">提示音開</span>
+      </button>
+      <button type="button" class="icon-btn" id="fontToggle" aria-label="切換字體大小">
+        <span aria-hidden="true">字</span><span id="fontLabel">標準</span>
       </button>
       <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深淺色主題">
         <span id="themeIcon">🌓</span><span id="themeLabel">自動</span>
@@ -4061,7 +4076,31 @@ details li {
     }
   });
 
+  // 計時期間保持螢幕恆亮（瀏覽器不支援時自動略過）
+  var wakeLock = null;
+  function anyTimerRunning() {
+    return Object.keys(state.timers).some(function (k) { return state.timers[k] && state.timers[k].running; });
+  }
+  function syncWakeLock() {
+    if (!("wakeLock" in navigator)) return;
+    var need = anyTimerRunning();
+    if (need && !wakeLock && document.visibilityState === "visible") {
+      wakeLock = "pending";
+      navigator.wakeLock.request("screen").then(function (l) {
+        wakeLock = l;
+        l.addEventListener("release", function () { if (wakeLock === l) wakeLock = null; });
+        if (!anyTimerRunning()) { l.release(); }
+      }).catch(function () { wakeLock = null; });
+    } else if (!need && wakeLock && wakeLock !== "pending") {
+      var l2 = wakeLock; wakeLock = null;
+      l2.release().catch(function () {});
+    }
+  }
+  document.addEventListener("visibilitychange", syncWakeLock);
+  setInterval(syncWakeLock, 5000);
+
   function updateTimerUI(idx) {
+    syncWakeLock();
     var t = state.timers[idx];
     var btn = elOut.querySelector('.tbtn[data-tidx="' + idx + '"]');
     var rbtn = elOut.querySelector('.tbtn[data-ridx="' + idx + '"]');
@@ -4280,6 +4319,25 @@ details li {
     pop.innerHTML = svg + "<div><b>" + info.t + "</b><span>" + info.d + "</span></div>";
     pop.hidden = false;
   });
+
+  // 字體大小：標準 / 大 / 特大，記在本機
+  (function () {
+    var FS = ["", "lg", "xl"], NAMES = ["標準", "大", "特大"], KEY = "acupressure_fs";
+    var cur = 0;
+    try { cur = Math.max(0, FS.indexOf(localStorage.getItem(KEY) || "")); } catch (e) {}
+    var lab = document.getElementById("fontLabel");
+    function apply() {
+      if (FS[cur]) document.documentElement.setAttribute("data-fs", FS[cur]);
+      else document.documentElement.removeAttribute("data-fs");
+      lab.textContent = NAMES[cur];
+      try { localStorage.setItem(KEY, FS[cur]); } catch (e) {}
+    }
+    document.getElementById("fontToggle").addEventListener("click", function () {
+      cur = (cur + 1) % FS.length;
+      apply();
+    });
+    apply();
+  })();
 
   // 初始化啟動
   renderChronoCard();
