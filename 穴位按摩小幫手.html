@@ -2149,36 +2149,149 @@ html[data-fs="xl"] { font-size: 125%; }
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 180 220" style="width:100%;max-width:168px;display:block">
+      <svg viewBox="0 0 210 250" style="width:100%;max-width:205px;display:block">
         <defs>
           <radialGradient id="heroGlow">
-            <stop offset="0%" stop-color="#f5dfb0" stop-opacity="1"/>
-            <stop offset="45%" stop-color="#e5cfa0" stop-opacity="0.45"/>
+            <stop offset="0%" stop-color="#fff4d4" stop-opacity="1"/>
+            <stop offset="38%" stop-color="#e5cfa0" stop-opacity="0.65"/>
             <stop offset="100%" stop-color="#e5cfa0" stop-opacity="0"/>
           </radialGradient>
+          <linearGradient id="bodyFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e5cfa0" stop-opacity="0.11"/>
+            <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#e5cfa0" stop-opacity="0.09"/>
+          </linearGradient>
+          <pattern id="medGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(229,207,160,0.07)" stroke-width="0.5"/>
+          </pattern>
         </defs>
-        <g fill="rgba(229,207,160,0.03)" stroke="rgba(229,207,160,0.34)" stroke-width="0.9">
-          <ellipse cx="90" cy="24" rx="13" ry="17"/>
-          <path d="M83 40 L81 48 C68 51 54 53 49 62 C44 74 41 96 36 116 L43 118 C48 100 52 80 56 66 L58 108 L52 152 L56 204 L68 204 L73 152 L90 124 L107 152 L112 204 L124 204 L128 152 L122 108 L124 66 C128 80 132 100 137 118 L144 116 C139 96 136 74 131 62 C126 53 112 51 99 48 L97 40 Z"/>
-          <path d="M62 60 Q90 66 118 60 M60 78 Q90 84 120 78 M62 96 Q90 100 118 96 M90 48 V124 M74 52 C70 90 64 150 62 202 M106 52 C110 90 116 150 118 202" stroke-opacity="0.45"/>
+
+        <!-- 醫學刻度背景與經絡座標環 -->
+        <rect x="4" y="4" width="202" height="242" rx="12" fill="url(#medGrid)" stroke="rgba(229,207,160,0.16)" stroke-width="0.6"/>
+        <circle cx="105" cy="126" r="88" fill="none" stroke="rgba(229,207,160,0.12)" stroke-width="0.6" stroke-dasharray="2 3"/>
+        <circle cx="105" cy="126" r="66" fill="none" stroke="rgba(125,211,252,0.12)" stroke-width="0.6"/>
+        <line x1="105" y1="8" x2="105" y2="242" stroke="rgba(229,207,160,0.18)" stroke-width="0.55" stroke-dasharray="3 3"/>
+
+        <!-- 精密解剖人體輪廓（左半身定義並鏡像對稱） -->
+        <g id="heroAnatHalf">
+          <!-- 外輪廓：頭頸、斜方肌、三角肌、二頭肌、前臂、手掌、胸廓、腰胯、股四頭肌、膝蓋、小腿、足踝 -->
+          <path d="M105 37 L98 38 C98 43 96 47 90 50 C79 53 67 54 62 62 C57 70 55 84 52 102
+                   C49 116 46 130 44 142 C42 148 39 156 41 162 C43 166 49 166 52 162 C54 158 55 151 56 143
+                   C58 128 61 114 64 100 C66 91 67 83 68 74 C69 89 72 103 74 118
+                   C71 128 65 139 65 149 C64 167 67 186 69 199 C67 217 70 233 75 239
+                   C77 242 91 242 94 238 C95 231 95 224 95 217 C95 198 96 182 96 168
+                   C96 154 98 138 102 121 L105 115 Z"
+                fill="url(#bodyFill)" stroke="rgba(229,207,160,0.52)" stroke-width="0.95" stroke-linejoin="round"/>
+
+          <!-- 骨骼與肌理參考線（鎖骨、肋弓、腹直肌、髂骨、髕骨、脛骨） -->
+          <g fill="none" stroke="rgba(229,207,160,0.22)" stroke-width="0.6" stroke-linecap="round">
+            <!-- 鎖骨與胸骨柄 -->
+            <path d="M102 51 C94 50 84 51 75 55"/>
+            <!-- 胸大肌與肋弓輪廓 -->
+            <path d="M72 78 C80 84 93 86 103 84"/>
+            <path d="M76 92 C84 96 94 97 103 96"/>
+            <!-- 腹肌與骨盆線 -->
+            <path d="M97 86 L96 122"/>
+            <path d="M74 118 C83 125 94 128 103 127"/>
+            <!-- 股四頭肌與膝蓋髕骨 -->
+            <path d="M76 135 C74 155 76 172 80 185"/>
+            <ellipse cx="81" cy="191" rx="4.2" ry="5.2" stroke="rgba(229,207,160,0.34)"/>
+            <!-- 脛骨前嵴 -->
+            <path d="M81 198 L80 232"/>
+          </g>
         </g>
-        <circle cx="38" cy="112" r="9" fill="url(#heroGlow)"/><circle cx="38" cy="112" r="2.6" fill="#f5dfb0"/>
-        <text x="24" y="114" fill="#e5cfa0" font-size="7.5" text-anchor="end" font-weight="700">LI-4</text>
+        <use href="#heroAnatHalf" transform="translate(210,0) scale(-1,1)"/>
 
-        <circle cx="137" cy="96" r="9" fill="url(#heroGlow)"/><circle cx="137" cy="96" r="2.6" fill="#f5dfb0"/>
-        <text x="150" y="98" fill="#e5cfa0" font-size="7.5" text-anchor="start" font-weight="700">PC-6</text>
+        <!-- 精密頭部與五官結構 -->
+        <g fill="url(#bodyFill)" stroke="rgba(229,207,160,0.55)" stroke-width="0.95">
+          <ellipse cx="105" cy="21" rx="14.5" ry="18.5"/>
+          <path d="M90.5 20 C87.8 20 87.8 27 90.5 27"/>
+          <path d="M119.5 20 C122.2 20 122.2 27 119.5 27"/>
+        </g>
+        <g fill="none" stroke="rgba(229,207,160,0.35)" stroke-width="0.65" stroke-linecap="round">
+          <path d="M95 16.5 Q99 15 103 16.5 M115 16.5 Q111 15 107 16.5"/>
+          <path d="M96 19.5 Q99.5 18 102.5 19.5 Q99.5 20.8 96 19.5 Z"/>
+          <path d="M114 19.5 Q110.5 18 107.5 19.5 Q110.5 20.8 114 19.5 Z"/>
+          <path d="M104 19.8 L103.4 25.2 Q105 26.4 106.6 25.2 L106 19.8"/>
+          <path d="M100.8 30 Q105 29 109.2 30 Q105 32 100.8 30 Z"/>
+        </g>
 
-        <circle cx="62" cy="156" r="9" fill="url(#heroGlow)"/><circle cx="62" cy="156" r="2.6" fill="#f5dfb0"/>
-        <text x="48" y="158" fill="#e5cfa0" font-size="7.5" text-anchor="end" font-weight="700">ST-36</text>
+        <!-- 十二經絡循行微光細線 -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 任脈中線 -->
+          <path d="M105 42 V126" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.48" stroke-dasharray="2 2"/>
+          <!-- 手陽明大腸經 (LI) -->
+          <path d="M44 156 L48 140 L54 114 L60 88 L66 60 L90 46 L98 28" stroke="#7dd3fc" stroke-width="0.85" stroke-opacity="0.62"/>
+          <!-- 手厥陰心包經 (PC) -->
+          <path d="M116 76 Q128 68 138 69 L145 98 L152 128 L158 152 L162 162" stroke="#7dd3fc" stroke-width="0.85" stroke-opacity="0.62"/>
+          <!-- 足陽明胃經 (ST) 雙側 -->
+          <path d="M96 48 L94 82 L96 112 L88 150 L81 191 L79 211 L78 236" stroke="#e5cfa0" stroke-width="0.8" stroke-opacity="0.52"/>
+          <path d="M114 48 L116 82 L114 112 L122 150 L129 191 L131 211 L132 236" stroke="#e5cfa0" stroke-width="0.8" stroke-opacity="0.52"/>
+          <!-- 足厥陰肝經 (LR) 與 足少陰腎經 (KI) -->
+          <path d="M89 238 L91 215 L93 185 L96 146 L94 108" stroke="#7dd3fc" stroke-width="0.75" stroke-opacity="0.52" stroke-dasharray="2.5 2"/>
+          <path d="M117 238 L114 218 L113 188 L111 146 L111 108 L113 58" stroke="#7dd3fc" stroke-width="0.75" stroke-opacity="0.52" stroke-dasharray="2.5 2"/>
+        </g>
 
-        <circle cx="118" cy="156" r="9" fill="url(#heroGlow)"/><circle cx="118" cy="156" r="2.6" fill="#f5dfb0"/>
-        <text x="131" y="158" fill="#e5cfa0" font-size="7.5" text-anchor="start" font-weight="700">ST-36</text>
+        <!-- 5 大經典保健要穴精準標示與導引線 -->
+        <!-- 1. 合谷 LI-4 -->
+        <g>
+          <polyline points="45,146 31,146 27,146" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
+          <circle cx="45" cy="146" r="8.5" fill="url(#heroGlow)"/>
+          <circle cx="45" cy="146" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
+          <circle cx="45" cy="146" r="2.1" fill="#fff4d4"/>
+          <text x="25" y="144.5" fill="#f2dfb3" font-size="7.2" text-anchor="end" font-weight="800">合谷</text>
+          <text x="25" y="152" fill="#9eb0aa" font-size="6" text-anchor="end" font-weight="600">LI-4</text>
+        </g>
 
-        <circle cx="60" cy="202" r="9" fill="url(#heroGlow)"/><circle cx="60" cy="202" r="2.6" fill="#f5dfb0"/>
-        <text x="47" y="204" fill="#e5cfa0" font-size="7.5" text-anchor="end" font-weight="700">LR-3</text>
+        <!-- 2. 內關 PC-6 -->
+        <g>
+          <polyline points="152,128 168,128 173,128" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
+          <circle cx="152" cy="128" r="8.5" fill="url(#heroGlow)"/>
+          <circle cx="152" cy="128" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
+          <circle cx="152" cy="128" r="2.1" fill="#fff4d4"/>
+          <text x="175" y="126.5" fill="#f2dfb3" font-size="7.2" text-anchor="start" font-weight="800">內關</text>
+          <text x="175" y="134" fill="#9eb0aa" font-size="6" text-anchor="start" font-weight="600">PC-6</text>
+        </g>
 
-        <circle cx="120" cy="202" r="9" fill="url(#heroGlow)"/><circle cx="120" cy="202" r="2.6" fill="#f5dfb0"/>
-        <text x="133" y="204" fill="#e5cfa0" font-size="7.5" text-anchor="start" font-weight="700">KI-1</text>
+        <!-- 3. 足三里 ST-36（左） -->
+        <g>
+          <polyline points="79,211 54,211 49,211" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
+          <circle cx="79" cy="211" r="8.5" fill="url(#heroGlow)"/>
+          <circle cx="79" cy="211" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
+          <circle cx="79" cy="211" r="2.1" fill="#fff4d4"/>
+          <text x="47" y="209.5" fill="#f2dfb3" font-size="7.2" text-anchor="end" font-weight="800">足三里</text>
+          <text x="47" y="217" fill="#9eb0aa" font-size="6" text-anchor="end" font-weight="600">ST-36</text>
+        </g>
+
+        <!-- 3b. 足三里 ST-36（右） -->
+        <g>
+          <polyline points="131,211 156,211 161,211" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
+          <circle cx="131" cy="211" r="8.5" fill="url(#heroGlow)"/>
+          <circle cx="131" cy="211" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
+          <circle cx="131" cy="211" r="2.1" fill="#fff4d4"/>
+          <text x="163" y="209.5" fill="#f2dfb3" font-size="7.2" text-anchor="start" font-weight="800">足三里</text>
+          <text x="163" y="217" fill="#9eb0aa" font-size="6" text-anchor="start" font-weight="600">ST-36</text>
+        </g>
+
+        <!-- 4. 太衝 LR-3（足背） -->
+        <g>
+          <polyline points="88,237 56,237 51,237" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
+          <circle cx="88" cy="237" r="8.5" fill="url(#heroGlow)"/>
+          <circle cx="88" cy="237" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
+          <circle cx="88" cy="237" r="2.1" fill="#fff4d4"/>
+          <text x="49" y="235.5" fill="#f2dfb3" font-size="7.2" text-anchor="end" font-weight="800">太衝</text>
+          <text x="49" y="243" fill="#9eb0aa" font-size="6" text-anchor="end" font-weight="600">LR-3</text>
+        </g>
+
+        <!-- 5. 湧泉 KI-1（足底透視標註） -->
+        <g>
+          <polyline points="118,238 154,238 159,238" fill="none" stroke="#7dd3fc" stroke-width="0.65" stroke-opacity="0.85"/>
+          <circle cx="118" cy="238" r="8.5" fill="url(#heroGlow)"/>
+          <circle cx="118" cy="238" r="3.8" fill="none" stroke="#7dd3fc" stroke-width="0.7" stroke-dasharray="1.4 1.2"/>
+          <circle cx="118" cy="238" r="2.1" fill="#7dd3fc"/>
+          <text x="161" y="236.5" fill="#f2dfb3" font-size="7.2" text-anchor="start" font-weight="800">湧泉<tspan fill="#7dd3fc" font-size="5.6">(足底)</tspan></text>
+          <text x="161" y="244" fill="#9eb0aa" font-size="6" text-anchor="start" font-weight="600">KI-1</text>
+        </g>
       </svg>
     </div>
   </section>
