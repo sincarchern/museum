@@ -2804,7 +2804,7 @@ body.on-cover #backTopBtn {
             fill: var(--text-main);
             pointer-events: none;
             user-select: none;
-            text-shadow: 0 1px 3px rgba(255,255,255,0.98), 0 -1px 3px rgba(255,255,255,0.98), 1px 0 3px rgba(255,255,255,0.98), -1px 0 3px rgba(255,255,255,0.98);
+            text-shadow: 0 1px 3px var(--bg), 0 -1px 3px var(--bg), 1px 0 3px var(--bg), -1px 0 3px var(--bg);
         }
 
         @keyframes pulse {
@@ -3039,124 +3039,97 @@ body.on-cover #backTopBtn {
     
 
 /* =========================================================
-   下篇：字大小／背景深淺（與上篇共用同一組設定）
+   下篇配色：沿用上篇的色彩系統（深墨綠＋暖金／淺色和紙，隨主題切換）
    ========================================================= */
-#panel-atlas .atlas-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-left: auto;
+#panel-atlas {
+  --bg-primary: var(--bg);
+  --bg-card: var(--card);
+  --text-main: var(--ink);
+  --text-muted: var(--mute);
+  --border-color: var(--line);
+  --accent-jade: var(--acc);
+  --accent-jade-mid: var(--acc-hover);
+  --accent-jade-light: var(--accbg);
+  --accent-gold: var(--gold);
+  --accent-red: var(--danger);
+  --accent-blue: var(--meridian);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
 }
+
+/* 頂部標題列（同上篇：磨砂卡片底＋暖金標題） */
+#panel-atlas header {
+  background: var(--card-glass);
+  color: var(--ink);
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  gap: 8px 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#panel-atlas .brand h1 {
+  font-size: clamp(1.06rem, 4.2vw, 1.38rem);
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
+#panel-atlas .brand-tag { background: var(--gold-bg); color: var(--gold); }
+#panel-atlas .brand p { color: var(--mute); opacity: 1; font-size: 0.8rem; }
+
+#panel-atlas .atlas-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 #panel-atlas .atlas-tool-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 36px; padding: 5px 11px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink);
+  font: inherit; font-size: 0.8rem; white-space: nowrap; cursor: pointer;
   transition: all 0.15s ease;
 }
 #panel-atlas .atlas-tool-btn:hover,
-#panel-atlas .atlas-tool-btn:focus-visible {
-  background: rgba(255, 255, 255, 0.26);
-  border-color: rgba(255, 255, 255, 0.6);
-  outline: none;
-}
+#panel-atlas .atlas-tool-btn:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
 
-/* 深色（預設）與「自動」遇系統深色時 */
-:root[data-theme="dark"] #panel-atlas,
-:root:not([data-theme="light"]) #panel-atlas {
-  --bg-primary: #1a2422;
-  --bg-card: #253330;
-  --text-main: #eef0eb;
-  --text-muted: #9eb0aa;
-  --accent-jade: #3f9d84;
-  --accent-jade-mid: #3a8f78;
-  --accent-jade-light: rgba(95, 184, 157, 0.16);
-  --accent-gold: #e5cfa0;
-  --accent-red: #e07a73;
-  --accent-blue: #7dd3fc;
-  --border-color: #384a46;
-  --shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+/* 選取狀態：同上篇的淡底＋主色框 */
+#panel-atlas .tab-btn.active,
+#panel-atlas .symptom-chip.active,
+#panel-atlas .sub-btn.active,
+#panel-atlas .list-item-btn.active {
+  background: var(--accbg);
+  color: var(--acc);
+  border-color: var(--acc);
+  box-shadow: none;
+  font-weight: 700;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas {
-    --bg-primary: #F4F1EA;
-    --bg-card: #FFFFFF;
-    --text-main: #252927;
-    --text-muted: #5C6660;
-    --accent-jade: #1F5B4C;
-    --accent-jade-mid: #2E6F5E;
-    --accent-jade-light: #E6F0EC;
-    --accent-gold: #B07D09;
-    --accent-red: #B23A48;
-    --accent-blue: #2B5B84;
-    --border-color: #DCD8CE;
-    --shadow: 0 10px 28px rgba(37, 41, 39, 0.08);
-  }
-}
+#panel-atlas .m-chip.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
+#panel-atlas .badge.meridian { background: var(--gold-bg); color: var(--gold); }
+#panel-atlas .badge.sequence { background: var(--meridian-bg); color: var(--meridian); }
+#panel-atlas .pairing-box { background: var(--accbg); border-color: var(--line); color: var(--acc); }
+#panel-atlas .caution-box { background: var(--dangerbg); color: var(--danger); }
+#panel-atlas .protocol-inner { background: var(--bg-soft) !important; }
 
-/* 深色下，原本寫死淺色的區塊 */
-:root[data-theme="dark"] #panel-atlas .primary-btn.active,
-:root:not([data-theme="light"]) #panel-atlas .primary-btn.active { color: #1F5B4C; }
-:root[data-theme="dark"] #panel-atlas .tab-btn.active,
-:root[data-theme="dark"] #panel-atlas .symptom-chip.active,
-:root[data-theme="dark"] #panel-atlas .sub-btn.active,
-:root[data-theme="dark"] #panel-atlas .list-item-btn.active,
-:root:not([data-theme="light"]) #panel-atlas .tab-btn.active,
-:root:not([data-theme="light"]) #panel-atlas .symptom-chip.active,
-:root:not([data-theme="light"]) #panel-atlas .sub-btn.active,
-:root:not([data-theme="light"]) #panel-atlas .list-item-btn.active { color: #0f1d1a; }
-:root[data-theme="dark"] #panel-atlas .m-chip.active,
-:root:not([data-theme="light"]) #panel-atlas .m-chip.active {
-  background: rgba(229, 207, 160, 0.16); border-color: #e5cfa0; color: #f2dfb3;
+/* 圖解線稿：同上篇的網格線配色 */
+#panel-atlas .body-outline { fill: var(--bg-soft); stroke: var(--mesh-stroke); }
+#panel-atlas .body-detail { stroke: var(--mesh-sub); }
+#panel-atlas .meridian-line { stroke: var(--meridian); }
+#panel-atlas .acupoint-dot { stroke: var(--bg); }
+
+/* 計時卡：同上篇主視覺橫幅（深墨綠底＋香檳金） */
+#panel-atlas .timer-card {
+  background: linear-gradient(135deg, #212e2b 0%, #2a3b37 55%, #1d2826 100%);
+  border: 1px solid rgba(229, 207, 160, 0.35);
+  color: #eef0eb;
 }
-:root[data-theme="dark"] #panel-atlas .badge.meridian,
-:root:not([data-theme="light"]) #panel-atlas .badge.meridian {
-  background: rgba(229, 207, 160, 0.16); color: #f2dfb3;
-}
-:root[data-theme="dark"] #panel-atlas .badge.sequence,
-:root:not([data-theme="light"]) #panel-atlas .badge.sequence {
-  background: rgba(125, 211, 252, 0.14); color: #7dd3fc;
-}
-:root[data-theme="dark"] #panel-atlas .pairing-box,
-:root:not([data-theme="light"]) #panel-atlas .pairing-box {
-  background: rgba(95, 184, 157, 0.12); border-color: rgba(95, 184, 157, 0.35); color: #a9dccb;
-}
-:root[data-theme="dark"] #panel-atlas .caution-box,
-:root:not([data-theme="light"]) #panel-atlas .caution-box {
-  background: rgba(168, 68, 62, 0.22); color: #f0b4ae;
-}
-:root[data-theme="dark"] #panel-atlas .protocol-inner,
-:root:not([data-theme="light"]) #panel-atlas .protocol-inner {
-  background: var(--bg-primary) !important;
-}
-/* 圖解區在深色下維持淺色「紙面」，確保人體／手足圖與標註清楚 */
-:root[data-theme="dark"] #panel-atlas .svg-wrapper,
-:root:not([data-theme="light"]) #panel-atlas .svg-wrapper {
-  --text-main: #252927;
-  --text-muted: #5C6660;
-  --accent-jade: #1F5B4C;
-  --accent-gold: #B07D09;
-  --accent-red: #B23A48;
-  --accent-blue: #2B5B84;
-  background: #FAF8F4;
-  border-radius: 16px;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas .svg-wrapper { background: transparent; }
-  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas .protocol-inner { background: #FAF8F4 !important; }
-  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas .primary-btn.active { color: var(--accent-jade); }
+#panel-atlas .timer-info h4 { color: #e5cfa0; }
+#panel-atlas .btn-preset.active { background: #e5cfa0; border-color: #e5cfa0; color: #1a2422; }
+#panel-atlas .btn-timer { background: #e5cfa0; color: #1a2422; }
+#panel-atlas .btn-timer:hover { background: #f3e2bc; }
+
+/* 合訂本頂部導覽列：縮小並讓上／下篇切換排成一行 */
+.omnibus-bar { padding: 6px 12px; }
+.omnibus-bar-inner { gap: 4px 10px; }
+.omnibus-brand-btn { font-size: 0.8rem; padding: 3px 8px; }
+.omnibus-switch-group { flex: 1 1 auto; flex-wrap: nowrap; gap: 6px; min-width: 0; }
+.omnibus-tab {
+  flex: 1 1 0; min-width: 0; text-align: center;
+  font-size: 0.74rem; padding: 4px 8px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
 }
 
 </style>
