@@ -664,6 +664,116 @@ h2 {
   margin: 4px 0 12px;
 }
 
+
+/* 日常保養情境子篩選列 */
+.routine-subbar {
+  background: var(--card);
+  border: 1px solid rgba(229, 207, 160, 0.35);
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.routine-subbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.routine-subbar-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.routine-mode-btn {
+  min-height: 28px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.routine-mode-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.routine-mode-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.routine-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.routine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.routine-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.routine-pill[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a2422;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(229, 207, 160, 0.22);
+}
+
+.card.routine-match {
+  border-color: rgba(229, 207, 160, 0.65);
+}
+
+.routine-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 1px solid rgba(229, 207, 160, 0.45);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
 /* 推薦穴位快捷按鈕列 */
 .rec-bar {
   background: var(--card);
@@ -2699,6 +2809,14 @@ html[data-fs="xl"] { font-size: 125%; }
     "陰陵泉": { en: "Yin Ling Quan", sub: "健脾利濕、通調水道", gesture: "" }
   };
 
+  var DAILY_ROUTINES = [
+    { id: "all", label: "全部日常要穴", points: [] },
+    { id: "neck", label: "肩頸僵硬舒緩", points: ["合谷", "內關", "太衝"] },
+    { id: "eye", label: "用眼疲勞／頭面放鬆", points: ["合谷", "太衝", "湧泉"] },
+    { id: "sleep", label: "睡前安神／情緒調節", points: ["內關", "太衝", "湧泉"] },
+    { id: "gut", label: "脾胃調養／元氣補給", points: ["足三里", "內關", "湧泉"] }
+  ];
+
   var CATEGORIES = [
     { id: "all", label: "全部" },
     { id: "head", label: "頭面五官" },
@@ -3423,6 +3541,8 @@ html[data-fs="xl"] { font-size: 125%; }
     activeView: "body",
     activeMeridian: "PC",
     selectedPoint: null,
+    activeRoutine: "all",
+    routineFilterOnly: false,
     soundOn: true,
     timers: {}
   };
@@ -4102,6 +4222,10 @@ html[data-fs="xl"] { font-size: 125%; }
   }
 
   function selectSymptom(idx, shouldScroll) {
+    if (state.currentIdx !== idx) {
+      state.activeRoutine = "all";
+      state.routineFilterOnly = false;
+    }
     state.currentIdx = idx;
     state.selectedPoint = null;
     stopAllTimers();
@@ -4111,13 +4235,44 @@ html[data-fs="xl"] { font-size: 125%; }
     });
 
     var sym = SYMPTOMS[idx];
+    var isDailyRoutine = sym.k === "日常保健";
+    if (!isDailyRoutine) {
+      state.activeRoutine = "all";
+      state.routineFilterOnly = false;
+    }
+
+    var activeRoutineObj = isDailyRoutine
+      ? (DAILY_ROUTINES.find(function (r) { return r.id === state.activeRoutine; }) || DAILY_ROUTINES[0])
+      : null;
+    var hasRoutineSub = !!(activeRoutineObj && activeRoutineObj.id !== "all");
+    var routineSet = {};
+    if (hasRoutineSub) {
+      activeRoutineObj.points.forEach(function (pName) { routineSet[pName] = true; });
+    }
+
+    var displayPoints = sym.p.slice();
+    if (hasRoutineSub) {
+      if (state.routineFilterOnly) {
+        displayPoints = displayPoints.filter(function (pt) { return !!routineSet[pt[0]]; });
+      } else {
+        displayPoints.sort(function (a, b) {
+          var ma = routineSet[a[0]] ? 0 : 1;
+          var mb = routineSet[b[0]] ? 0 : 1;
+          return ma - mb;
+        });
+      }
+    }
+
     var highlightMap = {};
     var numberMap = {};
     var viewCounts = {};
     var relatedMeridians = {};
 
-    sym.p.forEach(function (pt, n) {
-      highlightMap[pt[0]] = true;
+    displayPoints.forEach(function (pt, n) {
+      var isHighlighted = !hasRoutineSub || !!routineSet[pt[0]];
+      if (isHighlighted) {
+        highlightMap[pt[0]] = true;
+      }
       numberMap[pt[0]] = n + 1;
       if (pt[7] && MERIDIANS[pt[7]]) {
         relatedMeridians[pt[7]] = true;
@@ -4148,32 +4303,59 @@ html[data-fs="xl"] { font-size: 125%; }
       }
     });
 
-    var firstPt = POINTS.find(function (q) { return q[0] === sym.p[0][0]; });
+    var firstTargetName = displayPoints.length > 0 ? displayPoints[0][0] : sym.p[0][0];
+    var firstPt = POINTS.find(function (q) { return q[0] === firstTargetName; });
     state.activeView = firstPt ? firstPt[1] : MAIN_TABS[0];
 
     var meridianCountBadge = relatedMeridianKeys.length > 0
       ? '<button type="button" class="badge-meridian" id="symMeridianPill" title="點擊檢視涉及的 ' + relatedMeridianKeys.length + ' 條經絡循行圖">🧭 涉及 ' + relatedMeridianKeys.length + ' 經</button>'
       : '';
 
+    var countBadgeText = hasRoutineSub
+      ? (state.routineFilterOnly
+          ? activeRoutineObj.label + ' · 顯示 ' + displayPoints.length + ' 穴'
+          : activeRoutineObj.label + ' · 重點 ' + activeRoutineObj.points.length + ' / 共 ' + sym.p.length + ' 穴')
+      : ('推薦 ' + sym.p.length + ' 穴');
+
     var html = '<div class="head"><h2>' + sym.k +
-      '<span class="badge-count">推薦 ' + sym.p.length + ' 穴</span>' +
+      '<span class="badge-count">' + countBadgeText + '</span>' +
       meridianCountBadge +
       '</h2></div>';
     html += '<p class="desc">' + sym.d + '</p>';
 
+    if (isDailyRoutine) {
+      html += '<div class="routine-subbar" role="region" aria-label="日常保養情境篩選">';
+      html += '<div class="routine-subbar-top">';
+      html += '<span class="routine-subbar-title">🌿 依日常情境快速挑選：</span>';
+      if (hasRoutineSub) {
+        html += '<button type="button" class="routine-mode-btn" id="routineOnlyToggle" aria-pressed="' + state.routineFilterOnly + '">' +
+                (state.routineFilterOnly ? '✓ 僅顯示符合穴位' : '顯示模式：優先排序') + '</button>';
+      }
+      html += '</div>';
+      html += '<div class="routine-pills">';
+      DAILY_ROUTINES.forEach(function (rt) {
+        var isCurRt = state.activeRoutine === rt.id;
+        var rtCount = rt.id === "all" ? sym.p.length : rt.points.length;
+        html += '<button type="button" class="routine-pill" data-routine="' + rt.id + '" aria-pressed="' + isCurRt + '">' +
+                rt.label + ' (' + rtCount + ')</button>';
+      });
+      html += '</div></div>';
+    }
+
     html += '<div class="rec-bar" role="navigation" aria-label="推薦穴位快捷導覽">';
     html += '<div class="rec-bar-label">📍 推薦穴位圖鑑索引（點擊直達下方卡片）：</div>';
     html += '<div class="rec-bar-list">';
-    sym.p.forEach(function (pt, n) {
+    displayPoints.forEach(function (pt, n) {
       var numStr = String(n + 1).padStart(2, "0");
+      var starPrefix = (hasRoutineSub && routineSet[pt[0]]) ? '✦ ' : '';
       html += '<button type="button" class="rec-jump-chip" data-recjump="' + n + '" data-ptname="' + pt[0] + '">' +
-              '<span class="rec-jump-num">' + numStr + '</span><span>' + pt[0] + '</span></button>';
+              '<span class="rec-jump-num">' + numStr + '</span><span>' + starPrefix + pt[0] + '</span></button>';
     });
     html += '</div></div>';
 
     html += '<div id="diagramBox"></div>';
 
-    sym.p.forEach(function (pt, n) {
+    displayPoints.forEach(function (pt, n) {
       var ptRecord = POINTS.find(function (q) { return q[0] === pt[0]; });
       var meta = POINT_META[pt[0]] || { en: pt[1], sub: pt[5].split("。")[0], gesture: "" };
       var numStr = String(n + 1).padStart(2, "0");
@@ -4190,8 +4372,13 @@ html[data-fs="xl"] { font-size: 125%; }
           '<button type="button" class="locate-btn" data-pt="' + pt[0] + '" data-view="' + ptRecord[1] + '">全圖定位 ↑</button></div>'
         : '';
 
+      var isRoutineHit = hasRoutineSub && !!routineSet[pt[0]];
+      var routineTagHtml = isRoutineHit
+        ? '<span class="routine-badge">✦ ' + escapeHtml(activeRoutineObj.label) + '</span>'
+        : '';
+
       html += `
-        <article class="card${pt[6] ? ' has-warn' : ''}" id="acupoint-card-${n}" data-card-idx="${n}" data-warn="${escapeHtml(pt[6] || '')}">
+        <article class="card${pt[6] ? ' has-warn' : ''}${isRoutineHit ? ' routine-match' : ''}" id="acupoint-card-${n}" data-card-idx="${n}" data-ptname="${escapeHtml(pt[0])}" data-warn="${escapeHtml(pt[6] || '')}">
           <div class="card-atlas-grid">
             ${miniHtml}
             <div class="card-body">
@@ -4202,6 +4389,7 @@ html[data-fs="xl"] { font-size: 125%; }
                 <button type="button" class="fav-btn" data-fav="${escapeHtml(pt[0])}" aria-pressed="false">☆ 收藏</button>
               </div>
               <div class="pill-tags-row">
+                ${routineTagHtml}
                 ${meridianBadgeHtml}
                 <span class="region-tag">${pt[3]}</span>
               </div>
@@ -4361,7 +4549,7 @@ html[data-fs="xl"] { font-size: 125%; }
         var dispName = state.selectedPoint.replace(/^[erh]:/, "");
         var isRecPt = !!highlightMap[state.selectedPoint];
         var recBadge = isRecPt ? '<span class="tag-pill rec-pill">✦ 當前「' + sym.k + '」對應穴位</span>' : '';
-        var cardIdx = sym.p.findIndex(function (item) { return item[0] === dispName; });
+        var cardIdx = displayPoints.findIndex(function (item) { return item[0] === dispName; });
         var cardJumpBtn = cardIdx !== -1
           ? '<button type="button" class="sym-jump-btn card-jump" data-cardjump="' + cardIdx + '">查看下方「' + dispName + '」圖鑑卡片 ↓</button>'
           : '';
@@ -4481,6 +4669,21 @@ html[data-fs="xl"] { font-size: 125%; }
       });
     }
 
+    elOut.querySelectorAll("[data-routine]").forEach(function (rtBtn) {
+      rtBtn.addEventListener("click", function () {
+        state.activeRoutine = rtBtn.getAttribute("data-routine");
+        selectSymptom(state.currentIdx, false);
+      });
+    });
+
+    var routineOnlyBtn = document.getElementById("routineOnlyToggle");
+    if (routineOnlyBtn) {
+      routineOnlyBtn.addEventListener("click", function () {
+        state.routineFilterOnly = !state.routineFilterOnly;
+        selectSymptom(state.currentIdx, false);
+      });
+    }
+
     elOut.querySelectorAll("[data-recjump]").forEach(function (rBtn) {
       rBtn.addEventListener("click", function () {
         var cIdx = Number(rBtn.getAttribute("data-recjump"));
@@ -4564,7 +4767,8 @@ html[data-fs="xl"] { font-size: 125%; }
 
   function ensureTimerEntry(cardIdx) {
     if (!state.timers[cardIdx]) {
-      var ptName = SYMPTOMS[state.currentIdx].p[cardIdx][0];
+      var cardEl = document.querySelector('[data-card-idx="' + cardIdx + '"]');
+      var ptName = (cardEl && cardEl.getAttribute("data-ptname")) || SYMPTOMS[state.currentIdx].p[cardIdx][0];
       state.timers[cardIdx] = {
         rem: 60,
         running: false,
