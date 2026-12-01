@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>穴位按摩小幫手｜現代人的口袋養生指南</title>
+<title>穴位按摩小幫手｜合訂本</title>
 <style>
+
 /* =========================================================
    深墨綠線框科學圖鑑美學設計系統（支援深墨綠預設 / 淺色和紙 / 自動）
    ========================================================= */
@@ -2237,9 +2238,963 @@ html[data-fs="xl"] { font-size: 125%; }
   .hd-actions { gap: 4px; }
   .hd-actions .icon-btn { padding: 5px 9px; }
 }
+
+
+/* =========================================================
+   合訂本封面主視覺（以《穴位按摩小幫手》深墨綠＋暖金基調為準）
+   ========================================================= */
+.book-cover {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px 52px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(229, 207, 160, 0.13) 0%, transparent 56%),
+    radial-gradient(circle at 82% 82%, rgba(46, 111, 94, 0.22) 0%, transparent 52%),
+    var(--bg);
+  color: var(--ink);
+  text-align: center;
+  position: relative;
+}
+
+.book-cover-inner {
+  width: 100%;
+  max-width: 660px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 40px 32px 36px;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.book-cover-inner::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(229, 207, 160, 0.22);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.cover-edition {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  background: var(--gold-bg);
+  border: 1px solid rgba(229, 207, 160, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin: 0 auto 18px;
+  padding-left: calc(14px + 0.22em);
+}
+
+.cover-main-title {
+  font-size: clamp(1.2rem, 7vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  line-height: 1.25;
+  margin: 0 auto 28px;
+  /* 封面主題置中：覆蓋全域 h1 的 inline-flex / nowrap，字級隨螢幕寬度縮放，固定單行 */
+  display: block;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  /* 抵銷字距在末字後多出的空白，讓視覺真正居中 */
+  padding-left: 0.08em;
+}
+
+.cover-divider {
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 28px;
+}
+
+.cover-volumes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .book-cover-inner {
+    padding: 30px 20px 28px;
+  }
+  .cover-volumes {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.volume-btn {
+  appearance: none;
+  width: 100%;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 20px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.volume-btn:hover,
+.volume-btn:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  outline: none;
+}
+
+.volume-sub {
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.volume-title {
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* 進入上下篇後的頂部合訂本導覽列 */
+.omnibus-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(26, 36, 34, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+}
+
+.omnibus-bar.active {
+  display: block;
+}
+
+.omnibus-bar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.omnibus-brand-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--gold-bright);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.omnibus-brand-btn:hover {
+  background: var(--gold-bg);
+  border-color: rgba(229, 207, 160, 0.3);
+}
+
+.omnibus-switch-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.omnibus-tab {
+  appearance: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.omnibus-tab:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.omnibus-tab.active {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+#panel-selfcare,
+#panel-atlas {
+  display: none;
+}
+
+#panel-selfcare.active,
+#panel-atlas.active {
+  display: block;
+}
+
+body.on-cover #backTopBtn {
+  display: none !important;
+}
+
+#panel-atlas {
+            --bg-primary: #F4F1EA;
+            --bg-card: #FFFFFF;
+            --text-main: #252927;
+            --text-muted: #5C6660;
+            --accent-jade: #1F5B4C;
+            --accent-jade-mid: #2E6F5E;
+            --accent-jade-light: #E6F0EC;
+            --accent-gold: #B07D09;
+            --accent-red: #B23A48;
+            --accent-blue: #2B5B84;
+            --border-color: #DCD8CE;
+            --shadow: 0 10px 28px rgba(37, 41, 39, 0.08);
+        }#panel-atlas {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }#panel-atlas {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 48px;
+        }#panel-atlas header {
+            background: linear-gradient(135deg, #163E34 0%, #266051 100%);
+            color: white;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            flex-wrap: wrap;
+            gap: 18px;
+        }#panel-atlas .brand h1 {
+            font-size: 1.45rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }#panel-atlas .brand-tag {
+            font-size: 0.72rem;
+            background: rgba(255,255,255,0.18);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }#panel-atlas .brand p {
+            font-size: 0.85rem;
+            opacity: 0.86;
+            margin-top: 4px;
+        }#panel-atlas /* Two primary mode buttons */
+        .primary-switcher {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            width: 100%;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 7px;
+            border-radius: 14px;
+        }#panel-atlas .primary-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.88);
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }#panel-atlas .primary-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }#panel-atlas .primary-btn.active {
+            background: white;
+            color: var(--accent-jade);
+            border-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }#panel-atlas .primary-btn .btn-main {
+            font-size: 0.96rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }#panel-atlas .primary-btn .btn-sub {
+            font-size: 0.74rem;
+            opacity: 0.78;
+            font-weight: 500;
+        }#panel-atlas /* Secondary atlas sub-navigation inside the second primary option */
+        .atlas-subbar {
+            max-width: 1320px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+            display: none;
+        }#panel-atlas .atlas-subbar.visible {
+            display: block;
+        }#panel-atlas .atlas-subbar-inner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 14px rgba(37, 41, 39, 0.04);
+        }#panel-atlas .nav-tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-primary);
+            padding: 4px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }#panel-atlas .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }#panel-atlas .tab-btn:hover {
+            color: var(--accent-jade);
+            background: rgba(31, 91, 76, 0.08);
+        }#panel-atlas .tab-btn.active {
+            background: var(--accent-jade);
+            color: white;
+            box-shadow: 0 2px 6px rgba(31, 91, 76, 0.25);
+        }#panel-atlas .control-bar {
+            max-width: 1320px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }#panel-atlas .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }#panel-atlas .filter-label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }#panel-atlas .symptom-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }#panel-atlas .symptom-chip:hover {
+            border-color: var(--accent-jade);
+            color: var(--accent-jade);
+        }#panel-atlas .symptom-chip.active {
+            background: var(--accent-jade);
+            color: white;
+            border-color: var(--accent-jade);
+        }#panel-atlas .search-box {
+            position: relative;
+            min-width: 260px;
+        }#panel-atlas .search-box input {
+            width: 100%;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            font-size: 0.88rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }#panel-atlas .search-box input:focus {
+            border-color: var(--accent-jade);
+        }#panel-atlas .container {
+            max-width: 1320px;
+            margin: 18px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 960px) {#panel-atlas .container {
+                grid-template-columns: 1fr;
+            }#panel-atlas .primary-switcher {
+                width: 100%;
+                grid-template-columns: 1fr 1fr;
+            }
+        }#panel-atlas .diagram-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }#panel-atlas .diagram-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }#panel-atlas .diagram-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--accent-jade);
+        }#panel-atlas .sub-toggle {
+            display: flex;
+            background: var(--bg-primary);
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 2px;
+        }#panel-atlas .sub-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }#panel-atlas .sub-btn.active {
+            background: var(--accent-jade);
+            color: white;
+        }#panel-atlas .meridian-bar {
+            width: 100%;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+        }#panel-atlas .m-chip {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }#panel-atlas .m-chip:hover {
+            border-color: var(--accent-jade);
+            color: var(--accent-jade);
+        }#panel-atlas .m-chip.active {
+            background: #FDF3E7;
+            border-color: #C8965A;
+            color: #8C5811;
+        }#panel-atlas .svg-wrapper {
+            width: 100%;
+            max-width: 440px;
+            height: 490px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }#panel-atlas svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }#panel-atlas .body-outline {
+            fill: #FAF8F4;
+            stroke: #BFB9AC;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }#panel-atlas .body-detail {
+            fill: none;
+            stroke: #D6D0C4;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+        }#panel-atlas .meridian-line {
+            fill: none;
+            stroke: #D4B483;
+            stroke-width: 1.6;
+            stroke-dasharray: 4, 4;
+            opacity: 0.55;
+            transition: all 0.3s ease;
+        }#panel-atlas .meridian-line.active-meridian {
+            stroke: var(--accent-red);
+            stroke-width: 2.8;
+            stroke-dasharray: none;
+            opacity: 0.9;
+        }#panel-atlas .reflex-zone {
+            fill: rgba(31, 91, 76, 0.13);
+            stroke: var(--accent-jade);
+            stroke-width: 1.5;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }#panel-atlas .reflex-zone:hover, #panel-atlas .reflex-zone.highlighted {
+            fill: rgba(176, 125, 9, 0.28);
+            stroke: var(--accent-gold);
+            stroke-width: 2.2;
+        }#panel-atlas .reflex-zone.selected {
+            fill: rgba(178, 58, 72, 0.28);
+            stroke: var(--accent-red);
+            stroke-width: 2.5;
+        }#panel-atlas .acupoint-group {
+            cursor: pointer;
+        }#panel-atlas .acupoint-pulse {
+            fill: var(--accent-red);
+            opacity: 0.28;
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulse 2s infinite;
+        }#panel-atlas .acupoint-dot {
+            fill: var(--accent-jade);
+            stroke: white;
+            stroke-width: 1.8;
+            transition: all 0.2s ease;
+        }#panel-atlas .acupoint-group:hover .acupoint-dot, #panel-atlas .acupoint-group.highlighted .acupoint-dot {
+            fill: var(--accent-gold);
+            r: 8;
+        }#panel-atlas .acupoint-group.selected .acupoint-dot {
+            fill: var(--accent-red);
+            r: 9;
+        }#panel-atlas .point-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            fill: var(--text-main);
+            pointer-events: none;
+            user-select: none;
+            text-shadow: 0 1px 3px rgba(255,255,255,0.98), 0 -1px 3px rgba(255,255,255,0.98), 1px 0 3px rgba(255,255,255,0.98), -1px 0 3px rgba(255,255,255,0.98);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.45; }
+            70% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }#panel-atlas .point-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            padding-top: 14px;
+            max-height: 230px;
+            overflow-y: auto;
+        }#panel-atlas .list-item-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 7px 10px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }#panel-atlas .list-item-btn:hover {
+            border-color: var(--accent-jade);
+            background: var(--accent-jade-light);
+        }#panel-atlas .list-item-btn.active {
+            background: var(--accent-jade);
+            color: white;
+            border-color: var(--accent-jade);
+        }#panel-atlas .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }#panel-atlas .detail-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            flex-grow: 1;
+        }#panel-atlas .badge-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }#panel-atlas .badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--accent-jade-light);
+            color: var(--accent-jade);
+        }#panel-atlas .badge.meridian {
+            background: #FDF3E7;
+            color: #9C6615;
+        }#panel-atlas .badge.sequence {
+            background: #EBF2F7;
+            color: var(--accent-blue);
+        }#panel-atlas .point-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }#panel-atlas .point-code {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }#panel-atlas .tech-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }#panel-atlas .metric-box {
+            display: flex;
+            flex-direction: column;
+        }#panel-atlas .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }#panel-atlas .metric-val {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--accent-jade);
+            margin-top: 2px;
+        }#panel-atlas .info-section {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+        }#panel-atlas .info-section h4 {
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            color: var(--accent-jade);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }#panel-atlas .info-section p {
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }#panel-atlas .pairing-box {
+            background: #F4F8F6;
+            border: 1px solid #CFE3DC;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #1F5B4C;
+            margin-top: 8px;
+        }#panel-atlas .symptom-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }#panel-atlas .s-tag {
+            background: var(--bg-primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }#panel-atlas .caution-box {
+            margin-top: 16px;
+            background: #FDF2F2;
+            border-left: 4px solid var(--accent-red);
+            padding: 11px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.86rem;
+            color: #7A232E;
+        }#panel-atlas .timer-card {
+            background: linear-gradient(135deg, #222624 0%, #343A37 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            gap: 12px;
+            flex-wrap: wrap;
+        }#panel-atlas .timer-info h4 {
+            font-size: 0.9rem;
+            color: #A3C9BE;
+        }#panel-atlas .timer-sub {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 2px;
+        }#panel-atlas .timer-display {
+            font-size: 2rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }#panel-atlas .timer-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }#panel-atlas .btn-preset {
+            background: rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }#panel-atlas .btn-preset.active {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: white;
+            font-weight: 700;
+        }#panel-atlas .btn-timer {
+            background: var(--accent-jade-mid);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }#panel-atlas .btn-timer:hover {
+            background: #235749;
+        }#panel-atlas .btn-timer.reset {
+            background: rgba(255,255,255,0.15);
+        }#panel-atlas .btn-timer.reset:hover {
+            background: rgba(255,255,255,0.25);
+        }#panel-atlas .protocol-banner {
+            max-width: 1320px;
+            margin: 0 auto 14px;
+            padding: 0 20px;
+        }#panel-atlas .protocol-inner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.88rem;
+        }#panel-atlas .protocol-steps {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }#panel-atlas .step-pill {
+            background: var(--bg-primary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }#panel-atlas .step-arrow {
+            color: var(--accent-jade);
+            font-weight: bold;
+        }
+    
+
+/* =========================================================
+   下篇：字大小／背景深淺（與上篇共用同一組設定）
+   ========================================================= */
+#panel-atlas .atlas-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+#panel-atlas .atlas-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+#panel-atlas .atlas-tool-btn:hover,
+#panel-atlas .atlas-tool-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.6);
+  outline: none;
+}
+
+/* 深色（預設）與「自動」遇系統深色時 */
+:root[data-theme="dark"] #panel-atlas,
+:root:not([data-theme="light"]) #panel-atlas {
+  --bg-primary: #1a2422;
+  --bg-card: #253330;
+  --text-main: #eef0eb;
+  --text-muted: #9eb0aa;
+  --accent-jade: #3f9d84;
+  --accent-jade-mid: #3a8f78;
+  --accent-jade-light: rgba(95, 184, 157, 0.16);
+  --accent-gold: #e5cfa0;
+  --accent-red: #e07a73;
+  --accent-blue: #7dd3fc;
+  --border-color: #384a46;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas {
+    --bg-primary: #F4F1EA;
+    --bg-card: #FFFFFF;
+    --text-main: #252927;
+    --text-muted: #5C6660;
+    --accent-jade: #1F5B4C;
+    --accent-jade-mid: #2E6F5E;
+    --accent-jade-light: #E6F0EC;
+    --accent-gold: #B07D09;
+    --accent-red: #B23A48;
+    --accent-blue: #2B5B84;
+    --border-color: #DCD8CE;
+    --shadow: 0 10px 28px rgba(37, 41, 39, 0.08);
+  }
+}
+
+/* 深色下，原本寫死淺色的區塊 */
+:root[data-theme="dark"] #panel-atlas .primary-btn.active,
+:root:not([data-theme="light"]) #panel-atlas .primary-btn.active { color: #1F5B4C; }
+:root[data-theme="dark"] #panel-atlas .tab-btn.active,
+:root[data-theme="dark"] #panel-atlas .symptom-chip.active,
+:root[data-theme="dark"] #panel-atlas .sub-btn.active,
+:root[data-theme="dark"] #panel-atlas .list-item-btn.active,
+:root:not([data-theme="light"]) #panel-atlas .tab-btn.active,
+:root:not([data-theme="light"]) #panel-atlas .symptom-chip.active,
+:root:not([data-theme="light"]) #panel-atlas .sub-btn.active,
+:root:not([data-theme="light"]) #panel-atlas .list-item-btn.active { color: #0f1d1a; }
+:root[data-theme="dark"] #panel-atlas .m-chip.active,
+:root:not([data-theme="light"]) #panel-atlas .m-chip.active {
+  background: rgba(229, 207, 160, 0.16); border-color: #e5cfa0; color: #f2dfb3;
+}
+:root[data-theme="dark"] #panel-atlas .badge.meridian,
+:root:not([data-theme="light"]) #panel-atlas .badge.meridian {
+  background: rgba(229, 207, 160, 0.16); color: #f2dfb3;
+}
+:root[data-theme="dark"] #panel-atlas .badge.sequence,
+:root:not([data-theme="light"]) #panel-atlas .badge.sequence {
+  background: rgba(125, 211, 252, 0.14); color: #7dd3fc;
+}
+:root[data-theme="dark"] #panel-atlas .pairing-box,
+:root:not([data-theme="light"]) #panel-atlas .pairing-box {
+  background: rgba(95, 184, 157, 0.12); border-color: rgba(95, 184, 157, 0.35); color: #a9dccb;
+}
+:root[data-theme="dark"] #panel-atlas .caution-box,
+:root:not([data-theme="light"]) #panel-atlas .caution-box {
+  background: rgba(168, 68, 62, 0.22); color: #f0b4ae;
+}
+:root[data-theme="dark"] #panel-atlas .protocol-inner,
+:root:not([data-theme="light"]) #panel-atlas .protocol-inner {
+  background: var(--bg-primary) !important;
+}
+/* 圖解區在深色下維持淺色「紙面」，確保人體／手足圖與標註清楚 */
+:root[data-theme="dark"] #panel-atlas .svg-wrapper,
+:root:not([data-theme="light"]) #panel-atlas .svg-wrapper {
+  --text-main: #252927;
+  --text-muted: #5C6660;
+  --accent-jade: #1F5B4C;
+  --accent-gold: #B07D09;
+  --accent-red: #B23A48;
+  --accent-blue: #2B5B84;
+  background: #FAF8F4;
+  border-radius: 16px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas .svg-wrapper { background: transparent; }
+  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas .protocol-inner { background: #FAF8F4 !important; }
+  :root:not([data-theme="dark"]):not([data-theme="light"]) #panel-atlas .primary-btn.active { color: var(--accent-jade); }
+}
+
 </style>
 </head>
-<body>
+<body class="on-cover">
+
+  <!-- 封面主視覺（預設只呈現封面） -->
+  <section id="omnibusCover" class="book-cover" aria-label="合訂本封面">
+    <div class="book-cover-inner">
+      <div class="cover-edition">合 訂 本</div>
+      <h1 class="cover-main-title">《穴位按摩小幫手》</h1>
+      <div class="cover-divider"></div>
+      <div class="cover-volumes">
+        <button type="button" id="openSelfcareBtn" class="volume-btn">
+          <span class="volume-sub">(網頁互動版上篇)</span>
+          <span class="volume-title">隨手保健・舒緩調養</span>
+        </button>
+        <button type="button" id="openAtlasBtn" class="volume-btn">
+          <span class="volume-sub">(網頁互動版下篇)</span>
+          <span class="volume-title">經絡穴點・手足反射區</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 進入上下篇後的合訂本導覽列 -->
+  <div id="omnibusBar" class="omnibus-bar" role="navigation" aria-label="合訂本篇章切換">
+    <div class="omnibus-bar-inner">
+      <button type="button" id="backToCoverBtn" class="omnibus-brand-btn">《穴位按摩小幫手》合訂本・封面</button>
+      <div class="omnibus-switch-group">
+        <button type="button" id="navToSelfcare" class="omnibus-tab">上篇：隨手保健・舒緩調養</button>
+        <button type="button" id="navToAtlas" class="omnibus-tab">下篇：經絡穴點・手足反射區</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上篇：隨手保健・舒緩調養 -->
+  <div id="panel-selfcare" role="tabpanel" aria-label="隨手保健・舒緩調養">
 <div class="wrap">
   <header class="hd">
     <div class="hd-title">
@@ -2550,8 +3505,161 @@ html[data-fs="xl"] { font-size: 125%; }
 
 <!-- 右下角回到頂部按鈕 -->
 <button type="button" class="back-top" id="backTopBtn" aria-label="回到頁面頂部" title="回到頂部">↑</button>
+  </div>
+
+  <!-- 下篇：經絡穴點・手足反射區 -->
+  <div id="panel-atlas" role="tabpanel" aria-label="經絡穴點・手足反射區">
+<header>
+    <div class="brand">
+        <h1>經絡穴位與手足反射區圖譜 <span class="brand-tag">雙模式整合</span></h1>
+        <p id="headerSubtitle">WHO標準經穴代碼 • 五輸穴與八脈交會理論 • 骨度分寸定位與四向手足反射區圖譜</p>
+    </div>
+
+
+    <div class="atlas-tools">
+        <button type="button" class="atlas-tool-btn" id="atlasFontToggle" aria-label="切換字體大小">
+            <span aria-hidden="true">字</span><span id="atlasFontLabel">標準</span>
+        </button>
+        <button type="button" class="atlas-tool-btn" id="atlasThemeToggle" aria-label="切換深墨綠／淺色主題">
+            <span id="atlasThemeIcon">🌲</span><span id="atlasThemeLabel">深墨綠</span>
+        </button>
+    </div>
+</header>
+
+<div class="atlas-subbar" id="atlasSubbar">
+    <div class="atlas-subbar-inner">
+        <span style="font-size:0.86rem; font-weight:700; color:var(--accent-jade);">圖譜分區檢視：</span>
+        <nav class="nav-tabs" id="modeTabs">
+            <button class="tab-btn active" data-mode="meridian">人體十二正經/奇經</button>
+            <button class="tab-btn" data-mode="foot">足部反射區與經穴 (4視角)</button>
+            <button class="tab-btn" data-mode="hand">手部掌背與經穴 (2視角)</button>
+        </nav>
+    </div>
+</div>
+
+<div class="control-bar">
+    <div class="filter-group" id="symptomFilter">
+        <span class="filter-label">情境 / 辨證篩選：</span>
+        <button class="symptom-chip active" data-symptom="all">全部穴區</button>
+        <button class="symptom-chip" data-symptom="失眠焦慮">睡不好 / 焦慮緊繃</button>
+        <button class="symptom-chip" data-symptom="腸胃消化">脹氣消化 / 腸胃調理</button>
+        <button class="symptom-chip" data-symptom="肩頸腰背">肩頸僵硬 / 腰背痠痛</button>
+        <button class="symptom-chip" data-symptom="疲勞排毒">疲勞代謝 / 水腫排毒</button>
+        <button class="symptom-chip" data-symptom="頭痛眼疲">頭痛眼脹 / 用眼過度</button>
+    </div>
+    <div class="search-box">
+        <input type="text" id="atlasSearchInput" placeholder="搜尋穴名、經絡、代碼（如：太衝、湧泉、商陽、少衝）...">
+    </div>
+</div>
+
+<main class="container">
+    <section class="diagram-card">
+        <div class="diagram-header">
+            <span class="diagram-title" id="diagramTitle">日常自我保健 • 常用穴位與反射區</span>
+            <div class="sub-toggle" id="subViewToggle"></div>
+        </div>
+
+        <div class="meridian-bar" id="meridianBar"></div>
+
+        <div class="svg-wrapper" id="svgContainer"></div>
+
+        <div class="point-list-grid" id="quickList"></div>
+    </section>
+
+    <section class="info-panel">
+        <div class="detail-card" id="detailCard"></div>
+
+        <div class="timer-card">
+            <div class="timer-info">
+                <h4>按壓計時器</h4>
+                <div class="timer-display" id="timerDisplay">03:00</div>
+                <div class="timer-sub" id="timerHint">建議單側穴位或反射區持續按壓 3 分鐘</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+                <div style="display:flex; gap:6px;">
+                    <button class="btn-preset" data-sec="60">1分 (快按)</button>
+                    <button class="btn-preset active" data-sec="180">3分 (標準)</button>
+                    <button class="btn-preset" data-sec="300">5分 (深層)</button>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn-timer" id="timerToggle">開始計時</button>
+                    <button class="btn-timer reset" id="timerReset">重設</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="protocol-banner">
+    <div class="protocol-inner" id="protocolBanner"></div>
+</div>
+
+<div class="protocol-banner" style="margin-top: 8px;">
+    <div class="protocol-inner" style="background: #FAF8F4; border-style: dashed;">
+        <strong style="color:var(--accent-jade);">經穴屬性與理療原則速查：</strong>
+        <div class="protocol-steps" style="font-size: 0.82rem; color: var(--text-muted);">
+            <span class="step-pill"><strong>五輸穴：</strong>井（開竅急救）/ 滎（清瀉實熱）/ 輸（體重節痛）/ 經（咳喘寒熱）/ 合（六腑內病）</span>
+            <span class="step-pill"><strong>原絡配穴：</strong>原穴（臟腑原氣所留）＋ 絡穴（表裡兩經溝通）</span>
+            <span class="step-pill"><strong>補瀉原則：</strong>虛證（輕揉慢按、順經為補）／ 實證（重按快撥、逆經為瀉）</span>
+        </div>
+    </div>
+</div>
+  </div>
+
 
 <script>
+(function () {
+  var coverEl = document.getElementById("omnibusCover");
+  var barEl = document.getElementById("omnibusBar");
+  var panelSelfcare = document.getElementById("panel-selfcare");
+  var panelAtlas = document.getElementById("panel-atlas");
+  var tabSelfcare = document.getElementById("navToSelfcare");
+  var tabAtlas = document.getElementById("navToAtlas");
+  var btnBackCover = document.getElementById("backToCoverBtn");
+  var openSelfcareBtn = document.getElementById("openSelfcareBtn");
+  var openAtlasBtn = document.getElementById("openAtlasBtn");
+
+  function showView(viewName) {
+    if (viewName === "selfcare") {
+      document.body.classList.remove("on-cover");
+      if (coverEl) coverEl.style.display = "none";
+      if (barEl) barEl.classList.add("active");
+      if (panelSelfcare) panelSelfcare.classList.add("active");
+      if (panelAtlas) panelAtlas.classList.remove("active");
+      if (tabSelfcare) tabSelfcare.classList.add("active");
+      if (tabAtlas) tabAtlas.classList.remove("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (viewName === "atlas") {
+      document.body.classList.remove("on-cover");
+      if (coverEl) coverEl.style.display = "none";
+      if (barEl) barEl.classList.add("active");
+      if (panelSelfcare) panelSelfcare.classList.remove("active");
+      if (panelAtlas) panelAtlas.classList.add("active");
+      if (tabSelfcare) tabSelfcare.classList.remove("active");
+      if (tabAtlas) tabAtlas.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      document.body.classList.add("on-cover");
+      if (coverEl) coverEl.style.display = "flex";
+      if (barEl) barEl.classList.remove("active");
+      if (panelSelfcare) panelSelfcare.classList.remove("active");
+      if (panelAtlas) panelAtlas.classList.remove("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  if (openSelfcareBtn) openSelfcareBtn.addEventListener("click", function () { showView("selfcare"); });
+  if (openAtlasBtn) openAtlasBtn.addEventListener("click", function () { showView("atlas"); });
+  if (tabSelfcare) tabSelfcare.addEventListener("click", function () { showView("selfcare"); });
+  if (tabAtlas) tabAtlas.addEventListener("click", function () { showView("atlas"); });
+  if (btnBackCover) btnBackCover.addEventListener("click", function () { showView("cover"); });
+})();
+</script>
+
+
+  <!-- 上篇原有腳本 -->
+  <script>
+
 (function () {
   "use strict";
 
@@ -5087,6 +6195,1798 @@ html[data-fs="xl"] { font-size: 125%; }
   renderCategories();
   renderChips();
   selectSymptom(0, false);
+})();
+
+  </script>
+
+  <!-- 下篇原有腳本 -->
+  <script>
+
+const database = {
+        meridian: {
+            protocol: [
+                "1. 望聞問切辨證歸經",
+                "2. 循經輕揉放鬆表層筋膜",
+                "3. 依骨度分寸取穴得氣",
+                "4. 依虛實行補瀉手法",
+                "5. 循經拍打收功並飲溫水"
+            ],
+            subViews: {
+                front: {
+                    label: "正面仰臥視圖 (任脈/手足陰陽經)",
+                    title: "人體正面經絡與核心穴位圖 (仰臥視圖)",
+                    viewBox: "0 0 360 500",
+                    meridians: [
+                        { id: "all", name: "全部經絡" },
+                        { id: "ren", name: "任脈 (CV)" },
+                        { id: "lung_heart", name: "手太陰肺/少陰心/厥陰心包" },
+                        { id: "large_intestine", name: "手陽明大腸經 (LI)" },
+                        { id: "stomach", name: "足陽明胃經 (ST)" },
+                        { id: "spleen_liver_kidney", name: "足太陰脾/厥陰肝/少陰腎" },
+                        { id: "gallbladder", name: "足少陽膽經 (GB)" }
+                    ],
+                    meridianPaths: [
+                        { id: "ren", d: "M180,96 L180,285" },
+                        { id: "lung_heart", d: "M145,126 L112,175 L84,248" },
+                        { id: "large_intestine", d: "M215,124 L252,175 L286,254" },
+                        { id: "stomach", d: "M162,82 L155,150 L155,265 L145,355 L140,445" },
+                        { id: "spleen_liver_kidney", d: "M198,270 L205,355 L216,445" },
+                        { id: "gallbladder", d: "M204,64 L228,140 L226,275 L228,380" }
+                    ],
+                    baseSvg: `
+                        <path class="body-outline" d="M180,28 C198,28 212,43 212,63 C212,80 200,94 188,98 L192,113 L245,128 C260,133 268,146 272,163 L295,258 C298,270 286,276 280,264 L252,173 L240,253 L252,448 C253,463 235,466 232,450 L195,288 L180,288 L165,288 L128,450 C125,466 107,463 108,450 L120,253 L108,173 L80,264 C74,276 62,270 65,258 L88,163 C92,146 100,133 115,130 L168,113 L172,98 C160,94 148,80 148,63 C148,43 162,28 180,28 Z" />
+                        <path class="body-detail" d="M152,135 Q180,148 208,135 M165,180 L195,180 M176,225 A4,4 0 1,0 184,225 A4,4 0 1,0 176,225" />
+                    `,
+                    points: [
+                        {
+                            id: "baihui",
+                            name: "百會穴",
+                            code: "GV20 • 督脈",
+                            meridianId: "ren",
+                            category: "督脈 / 諸陽之會",
+                            sequence: "頭頂醒腦首穴",
+                            type: "point",
+                            x: 180, y: 30,
+                            tool: "中指指腹疊按",
+                            direction: "垂直向下點按 + 順時針微揉",
+                            intensity: "輕中度（微熱感）",
+                            location: "【骨度分寸】前髮際正中直上 5 寸，兩耳尖直上連線與頭部正中線交點處。",
+                            technique: "【平補平瀉法】雙手中指指腹重疊，垂直向下均勻施力按壓 5 秒後緩慢放鬆，配合腹式深呼吸。",
+                            benefits: "升陽舉陷、醒腦開竅、鎮靜安神。主治頭頂痛、眩暈耳鳴、自律神經失調、健忘失眠及內臟下垂。",
+                            pairing: "配 湧泉穴（引火歸元治失眠）；配 風池穴（疏風清熱治偏頭痛）。",
+                            symptoms: ["頭痛眼疲", "失眠焦慮"],
+                            caution: "高血壓危象或腦出血急性期禁止重刺激；嬰幼兒囟門未閉禁用。"
+                        },
+                        {
+                            id: "taiyang",
+                            name: "太陽穴",
+                            code: "EX-HN5 • 經外奇穴",
+                            meridianId: "gallbladder",
+                            category: "頭面部經外奇穴",
+                            sequence: "頭側疏風止痛",
+                            type: "point",
+                            x: 205, y: 62,
+                            tool: "雙手中指指腹揉按",
+                            direction: "向後上方（耳尖方向）畫圈推揉",
+                            intensity: "輕中度（忌暴力頂壓）",
+                            location: "【解剖定位】頭部側面，眉梢與外眼角（目外眥）之間，向後約一橫指的凹陷處。",
+                            technique: "【輕揉推運法】雙手中指指腹置於太陽穴，先順時針輕揉 15 圈，再向耳尖與率谷穴方向推運 10 次。",
+                            benefits: "清肝明目、通絡止痛。主治偏頭痛、血管性頭痛、用眼過度、視力模糊及三叉神經痛。",
+                            pairing: "配 風池、合谷（緩解頑固偏頭痛）；配 攢竹、睛明（緩解眼疲勞與乾眼症）。",
+                            symptoms: ["頭痛眼疲"],
+                            caution: "太陽穴深處為顳骨翼點（骨質較薄）且有腦膜中動脈經過，嚴禁重擊或肘壓。"
+                        },
+                        {
+                            id: "danzhong",
+                            name: "膻中穴",
+                            code: "CV17 • 任脈",
+                            meridianId: "ren",
+                            category: "心包之募穴 / 八會穴之氣會",
+                            sequence: "胸部寬胸理氣",
+                            type: "point",
+                            x: 180, y: 156,
+                            tool: "拇指指腹 / 掌根上下推抹",
+                            direction: "由上往下推抹（降逆理氣）",
+                            intensity: "輕中度（寬胸順氣感）",
+                            location: "【解剖定位】前正中線上，兩乳頭連線之中點，平第 4 肋間隙。",
+                            technique: "【推抹點揉法】以拇指指腹點揉 1 分鐘後，用掌根由天突穴向下推抹至膻中穴 20 次，助氣機下降。",
+                            benefits: "寬胸理氣、止咳平喘、通乳消腫。主治情緒鬱結、胸悶氣短、心悸焦慮、咳嗽氣喘及乳腺增生。",
+                            pairing: "配 內關、太衝（疏肝解鬱、緩解壓力型胸悶）；配 乳根、少澤（產後通乳）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒"],
+                            caution: "胸骨體表皮下脂肪薄，按壓時宜柔和滲透，避免擦傷皮膚。"
+                        },
+                        {
+                            id: "zhongfu_yunmen",
+                            name: "中府穴 / 雲門穴",
+                            code: "LU1 / LU2 • 手太陰肺經",
+                            meridianId: "lung_heart",
+                            category: "肺之募穴 / 手足太陰交會",
+                            sequence: "胸肩交界理療",
+                            type: "point",
+                            x: 144, y: 128,
+                            tool: "拇指指腹外展撥揉",
+                            direction: "由內向外（向肩峰方向）推撥胸大肌",
+                            intensity: "中度（打開胸廓）",
+                            location: "【解剖定位】胸前壁外上方，鎖骨外端下緣凹陷處為雲門（LU2），直下 1 寸平第 1 肋間隙為中府（LU1）。",
+                            technique: "【開胸撥筋法】拇指指腹嵌入鎖骨下窩，向外側橫向撥動胸小肌與胸大肌止點，打開圓肩駝背。",
+                            benefits: "肅降肺氣、寬胸利氣、鬆解肩前肌群。主治咳嗽氣喘、胸悶、圓肩駝背及五十肩前側疼痛。",
+                            pairing: "配 太淵穴（俞募相配，補益肺氣）；配 肩井穴（前後同調解除肩頸僵硬）。",
+                            symptoms: ["肩頸腰背", "疲勞排毒"],
+                            caution: "鎖骨下窩深部有鎖骨下動靜脈與臂叢神經，不宜垂直暴力深插。"
+                        },
+                        {
+                            id: "quchi",
+                            name: "曲池穴",
+                            code: "LI11 • 手陽明大腸經",
+                            meridianId: "large_intestine",
+                            category: "合穴（五行屬土）",
+                            sequence: "肘部清熱降壓",
+                            type: "point",
+                            x: 256, y: 182,
+                            tool: "拇指指腹垂直點按",
+                            direction: "屈肘成直角，向肘關節骨緣深按",
+                            intensity: "中重度（痠脹傳至前臂）",
+                            location: "【解剖定位】肘區，屈肘成 90 度，在尺澤穴與肱骨外上髁連線中點（肘橫紋外側端盡頭）。",
+                            technique: "【屈肘點揉法】請患者微屈肘，理療師以拇指指腹嵌入肘橫紋外側凹陷處用力點揉 2-3 分鐘。",
+                            benefits: "清熱解表、疏經通絡、調和氣血、降血壓。主治高血壓頭暈、手臂痠痛、網球肘、皮膚濕疹蕁麻疹及便秘。",
+                            pairing: "配 合谷穴（疏風清熱、治上肢痺痛）；配 足三里（上下合穴相配，調理腸胃與降壓）。",
+                            symptoms: ["肩頸腰背", "頭痛眼疲", "腸胃消化"],
+                            caution: "降壓效果顯著，低血壓患者操作力度宜輕柔。"
+                        },
+                        {
+                            id: "neiguan",
+                            name: "內關穴",
+                            code: "PC6 • 手厥陰心包經",
+                            meridianId: "lung_heart",
+                            category: "絡穴 / 八脈交會穴",
+                            sequence: "前臂內側理療",
+                            type: "point",
+                            x: 92, y: 215,
+                            tool: "拇指指端垂直點按",
+                            direction: "嵌入兩筋之間向肘部微斜按壓",
+                            intensity: "中重度（得氣痠麻感）",
+                            location: "【解剖定位】前臂掌側，腕橫紋正中直上 2 寸（約三橫指），掌長肌腱與橈側腕屈肌腱之間。",
+                            technique: "【按揉得氣法】以拇指指端垂直嵌入兩筋之間按壓，同時請患者緩慢屈伸手腕以增強「得氣」感。",
+                            benefits: "寧心安神、理氣止痛、和胃降逆。主治心悸胸悶、焦慮失眠、胃痙攣嘔吐、暈車及腕管綜合症。",
+                            pairing: "配 公孫穴（八脈交會配穴，專治心胸胃病變）；配 神門穴（強化安神助眠）。",
+                            symptoms: ["失眠焦慮", "腸胃消化"],
+                            caution: "按壓時若出現向中指放射之麻電感為正中神經正常反應，勿過度用力掐破皮膚。"
+                        },
+                        {
+                            id: "taiyuan",
+                            name: "太淵穴 / 神門穴",
+                            code: "LU9 / HT7 • 肺經與心經原穴",
+                            meridianId: "lung_heart",
+                            category: "手太陰與手少陰原穴",
+                            sequence: "腕橫紋兩端理療",
+                            type: "point",
+                            x: 82, y: 246,
+                            tool: "拇指與食指對掐腕橫紋兩端",
+                            direction: "橈側按太淵（補肺氣）/ 尺側按神門（安神）",
+                            intensity: "輕中度（柔和滲透）",
+                            location: "【解剖定位】腕前區，腕掌側遠端橫紋橈側端（大拇指側，橈動脈搏動處）為太淵；尺側端（小指側）為神門。",
+                            technique: "【腕部雙原穴同調法】一手托住患者手背，另一手拇指按太淵、中指或食指按神門，同步輕柔點揉 2 分鐘。",
+                            benefits: "太淵補肺益氣、止咳化痰（脈會太淵）；神門養心安神、改善淺眠多夢與心悸健忘。",
+                            pairing: "太淵配足三里（培土生金、增強免疫力）；神門配三陰交（交通心腎治失眠）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒"],
+                            caution: "太淵穴緊鄰橈動脈，按壓時避開動脈搏動最強點，切勿用力猛掐。"
+                        },
+                        {
+                            id: "hegu",
+                            name: "合谷穴",
+                            code: "LI4 • 手陽明大腸經",
+                            meridianId: "large_intestine",
+                            category: "原穴 / 四總穴之一",
+                            sequence: "手背虎口理療",
+                            type: "point",
+                            x: 286, y: 254,
+                            tool: "拇指指腹對捏",
+                            direction: "朝向第二掌骨（食指側）骨緣用力",
+                            intensity: "重度（明顯痠脹感）",
+                            location: "【解剖定位】手背第 1、2 掌骨之間，約當第 2 掌骨橈側中點處。須貼近食指掌骨按壓。",
+                            technique: "【強刺激點按法】拇指指腹緊貼第二掌骨中點骨緣向內深壓，採間歇式按壓（按 6 秒放 2 秒）。",
+                            benefits: "「面口合谷收」— 疏風解表、鎮痛通絡。主治偏頭痛、牙痛、三叉神經痛、肩頸僵硬及腸胃蠕動異常。",
+                            pairing: "配 太衝穴（稱「開四關」，疏肝理氣、鎮靜止痛極佳）；配 曲池穴（清熱解表）。",
+                            symptoms: ["頭痛眼疲", "肩頸腰背", "腸胃消化"],
+                            caution: "【絕對禁忌】孕婦嚴禁按壓！合谷具有強效催產及促進子宮收縮作用。"
+                        },
+                        {
+                            id: "zhongwan",
+                            name: "中脘穴",
+                            code: "CV12 • 任脈",
+                            meridianId: "ren",
+                            category: "胃之募穴 / 八會穴之腑會",
+                            sequence: "上腹理療核心",
+                            type: "point",
+                            x: 180, y: 193,
+                            tool: "全掌掌心 / 疊指揉按",
+                            direction: "順時針摩腹（瀉積滯）/ 逆時針（補脾胃）",
+                            intensity: "輕柔滲透（忌暴力深壓）",
+                            location: "【骨度分寸】上腹部前正中線上，臍中直上 4 寸（胸骨劍突下端與肚臍連線之中點）。",
+                            technique: "【掌摩法與振法】先搓熱雙掌覆蓋上腹順時針摩腹 2 分鐘，再以三指指腹配合患者吐氣緩慢下壓並微振。",
+                            benefits: "和胃健脾、降逆利水、消食導滯。主治胃痛、胃脹氣、胃食道逆流、消化不良及食慾不振。",
+                            pairing: "配 足三里（俞募相配，健脾和胃第一組合）；配 內關穴（緩解急性胃痙攣）。",
+                            symptoms: ["腸胃消化"],
+                            caution: "飽餐後 30 分鐘內、胃潰瘍急性出血期及孕婦腹部禁用重壓。"
+                        },
+                        {
+                            id: "tianshu_guanyuan",
+                            name: "天樞穴 & 關元穴",
+                            code: "ST25 / CV4 • 胃經與任脈",
+                            meridianId: "ren",
+                            category: "大腸募穴 / 培元固本要穴",
+                            sequence: "下腹溫陽導滯",
+                            type: "point",
+                            x: 180, y: 254,
+                            tool: "掌心溫熨 / 三指按揉",
+                            direction: "肚臍旁開 2 寸為天樞；臍下 3 寸為關元",
+                            intensity: "輕中度（溫熱滲透下丹田）",
+                            location: "【骨度分寸】肚臍（神闕）左右旁開 2 寸（三橫指）為天樞（ST25）；肚臍正中直下 3 寸（四橫指）為關元（CV4）。",
+                            technique: "【摩腹溫熨法】先雙指點揉天樞疏通腸道，再將搓熱的掌心覆蓋關元穴順時針摩動 3 分鐘培補元氣。",
+                            benefits: "天樞調理腸腑、治便秘腹瀉；關元培補元氣、溫腎固精、改善手腳冰冷、宮寒痛經與夜尿頻多。",
+                            pairing: "天樞配足三里（治急慢性腸炎與便秘）；關元配三陰交（溫補下焦氣血）。",
+                            symptoms: ["腸胃消化", "疲勞排毒"],
+                            caution: "孕婦下腹部嚴禁按壓；經期經血量過大者關元穴宜輕柔溫敷。"
+                        },
+                        {
+                            id: "zusanli",
+                            name: "足三里穴",
+                            code: "ST36 • 足陽明胃經",
+                            meridianId: "stomach",
+                            category: "合穴 / 四總穴之一",
+                            sequence: "小腿前外側理療",
+                            type: "point",
+                            x: 145, y: 345,
+                            tool: "拇指指腹 / 肘尖滾壓",
+                            direction: "垂直深按並沿脛骨外緣上下撥動",
+                            intensity: "中重度（痠麻脹傳至足背）",
+                            location: "【解剖定位】小腿前外側，犢鼻（外膝眼）下 3 寸（四橫指），脛骨前嵴外一橫指（中指）處。",
+                            technique: "【點按彈撥法】拇指指腹垂直深按後，橫向撥動脛骨前肌肌腹，使痠脹感向下傳導至足背。",
+                            benefits: "「肚腹三里留」— 調理脾胃、補中益氣、通經活絡、增強免疫抗疲勞、改善下肢無力。",
+                            pairing: "配 中脘、天樞（調理全消化道）；配 三陰交（氣血雙補、延緩衰老）。",
+                            symptoms: ["腸胃消化", "疲勞排毒"],
+                            caution: "適合每日養生保健，體虛者宜用輕揉補法，實熱便秘者宜用重按瀉法。"
+                        },
+                        {
+                            id: "yanglingquan",
+                            name: "陽陵泉穴",
+                            code: "GB34 • 足少陽膽經",
+                            meridianId: "gallbladder",
+                            category: "合穴 / 八會穴之筋會",
+                            sequence: "小腿外側舒筋",
+                            type: "point",
+                            x: 226, y: 335,
+                            tool: "拇指指腹深按彈撥",
+                            direction: "腓骨小頭前下方凹陷處垂直點撥",
+                            intensity: "中重度（強烈痠脹感）",
+                            location: "【解剖定位】小腿外側，腓骨小頭前下方凹陷處（約與足三里穴同一水平高度，偏外側）。",
+                            technique: "【舒筋彈撥法】拇指指腹嵌入腓骨小頭前下方凹陷，前後撥動腓骨長肌肌腱，鬆解全身筋膜張力。",
+                            benefits: "「筋會陽陵泉」— 舒筋活絡、疏肝利膽。主治落枕、五十肩、坐骨神經痛、膝關節痛、抽筋及兩脅脹痛。",
+                            pairing: "配 懸鐘（髓會，筋骨並調）；配 肩井、落枕穴（治療急性頸肩筋膜攣縮）。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "深層有腓總神經經過，撥動時若出現足背電麻感屬正常，避免過度暴力掐按。"
+                        },
+                        {
+                            id: "sanyinjiao",
+                            name: "三陰交穴",
+                            code: "SP6 • 足太陰脾經",
+                            meridianId: "spleen_liver_kidney",
+                            category: "肝脾腎三陰經交會穴",
+                            sequence: "小腿內側養陰",
+                            type: "point",
+                            x: 210, y: 405,
+                            tool: "拇指指腹沿脛骨後緣推揉",
+                            direction: "緊貼脛骨內側緣後方由下往上推按",
+                            intensity: "中度（滲透痠脹感）",
+                            location: "【解剖定位】小腿內側，內踝尖直上 3 寸（四橫指），脛骨內側緣後方凹陷處。",
+                            technique: "【循骨推揉法】拇指指腹緊貼脛骨後緣凹陷處，垂直按壓並向上推揉 3 分鐘，同時調理肝脾腎三經。",
+                            benefits: "健脾利濕、調補肝腎、活血調經、安神助眠。主治失眠多夢、更年期綜合症、痛經月經不調及下肢水腫。",
+                            pairing: "配 神門穴（心腎相交治失眠）；配 足三里（氣血雙補）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒", "腸胃消化"],
+                            caution: "【絕對禁忌】孕婦嚴禁按壓！具有活血通經與催產作用。"
+                        },
+                        {
+                            id: "taichong",
+                            name: "太衝穴",
+                            code: "LR3 • 足厥陰肝經",
+                            meridianId: "spleen_liver_kidney",
+                            category: "輸穴 / 肝經原穴",
+                            sequence: "足背疏肝收功",
+                            type: "point",
+                            x: 218, y: 446,
+                            tool: "拇指指端推按",
+                            direction: "由足背向第 1、2 趾縫方向單向推按",
+                            intensity: "中重度（瀉肝火）",
+                            location: "【解剖定位】足背第 1、2 蹠骨結合部之前方凹陷處，觸摸可感足背動脈搏動處。",
+                            technique: "【循經推瀉法】拇指指端置於第 1、2 蹠骨間隙，由近端向遠端（行間穴方向）單向推按 30 次。",
+                            benefits: "疏肝理氣、平肝潛陽、清熱明目。主治壓力大易怒、高血壓頭暈、眼睛乾澀紅腫及經期不順。",
+                            pairing: "配 合谷穴（開四關，調理全身氣機）；配 湧泉穴（平肝滋腎、降壓助眠）。",
+                            symptoms: ["頭痛眼疲", "失眠焦慮"],
+                            caution: "肝火旺盛者按壓此穴痛感極為明顯，應循序漸進加力，避免挫傷足背筋膜。"
+                        }
+                    ]
+                },
+                back: {
+                    label: "背面俯臥視圖 (督脈/足太陽膀胱經)",
+                    title: "人體背面督脈與膀胱經背俞穴圖 (俯臥視圖)",
+                    viewBox: "0 0 360 500",
+                    meridians: [
+                        { id: "all", name: "全部經絡" },
+                        { id: "du", name: "督脈 (GV)" },
+                        { id: "bladder_inner", name: "膀胱經第一側線 (背俞穴)" },
+                        { id: "bladder_outer", name: "膀胱經第二側線 (膏肓/秩邊)" },
+                        { id: "gallbladder_si", name: "手太陽小腸/足少陽膽經" }
+                    ],
+                    meridianPaths: [
+                        { id: "du", d: "M180,82 L180,278" },
+                        { id: "bladder_inner", d: "M164,95 L164,275 L154,365 L146,445" },
+                        { id: "bladder_outer", d: "M198,118 L198,275 L208,365 L216,445" },
+                        { id: "gallbladder_si", d: "M135,122 L125,165 L105,220" }
+                    ],
+                    baseSvg: `
+                        <path class="body-outline" d="M180,28 C198,28 212,43 212,63 C212,80 200,94 188,98 L192,113 L245,128 C260,133 268,146 272,163 L295,258 C298,270 286,276 280,264 L252,173 L240,253 L252,448 C253,463 235,466 232,450 L195,288 L180,288 L165,288 L128,450 C125,466 107,463 108,450 L120,253 L108,173 L80,264 C74,276 62,270 65,258 L88,163 C92,146 100,133 115,130 L168,113 L172,98 C160,94 148,80 148,63 C148,43 162,28 180,28 Z" />
+                        <path class="body-detail" d="M138,142 L152,185 L132,185 Z M222,142 L208,185 L228,185 Z M145,275 Q180,295 215,275" />
+                    `,
+                    points: [
+                        {
+                            id: "fengchi",
+                            name: "風池穴",
+                            code: "GB20 • 足少陽膽經",
+                            meridianId: "gallbladder_si",
+                            category: "陽維脈交會穴",
+                            sequence: "枕下頸項關鍵",
+                            type: "point",
+                            x: 164, y: 92,
+                            tool: "雙手拇指指腹",
+                            direction: "向對側眼球方向斜上方頂按",
+                            intensity: "中重度（痠脹傳至頭頂眼眶）",
+                            location: "【解剖定位】項部枕骨之下，胸鎖乳突肌與斜方肌上端之間的凹陷處，平風府穴。",
+                            technique: "【雙拇指拿揉法】理療師立於頭側，雙手四指扶住患者前額，雙拇指指腹同時向對側眼眶方向深按並微揉。",
+                            benefits: "疏風清熱、醒腦明目、通利官竅。主治頸椎病、後頭痛、視力疲勞、落枕及感冒鼻塞。",
+                            pairing: "配 肩井穴（鬆解斜方肌與頸肩僵硬）；配 太陽穴（緩解偏頭痛與眼壓高）。",
+                            symptoms: ["肩頸腰背", "頭痛眼疲"],
+                            caution: "深層為延髓及椎動脈，嚴禁暴力向下或向內猛擊，力度須穩健柔和。"
+                        },
+                        {
+                            id: "dazhui",
+                            name: "大椎穴",
+                            code: "GV14 • 督脈",
+                            meridianId: "du",
+                            category: "手足三陽與督脈交會穴",
+                            sequence: "頸胸交界升陽",
+                            type: "point",
+                            x: 180, y: 114,
+                            tool: "三指指腹揉按 / 掌根擦熱",
+                            direction: "低頭最隆起棘突下凹陷處畫圈揉按",
+                            intensity: "中度（溫熱通陽感）",
+                            location: "【解剖定位】脊柱區，第 7 頸椎棘突下凹陷中，後正中線上（低頭時頸後最明顯骨突下方）。",
+                            technique: "【揉按配溫擦法】以食、中、無名三指指腹定點順時針揉按 2 分鐘，再用掌根橫向擦熱大椎區，驅散風寒。",
+                            benefits: "益氣壯陽、清熱解表、通督行氣。主治富貴包、頸椎僵硬、感冒發熱、免疫力低下及陽虛怕冷。",
+                            pairing: "配 風池、肩井（改善低頭族頸背僵硬）；配 曲池、合谷（疏風清熱解表）。",
+                            symptoms: ["肩頸腰背", "疲勞排毒"],
+                            caution: "頸椎棘突表淺，切忌使用肘尖或硬物直接重壓骨突。"
+                        },
+                        {
+                            id: "jianjing",
+                            name: "肩井穴",
+                            code: "GB21 • 足少陽膽經",
+                            meridianId: "gallbladder_si",
+                            category: "手足少陽、陽維交會穴",
+                            sequence: "肩部斜方肌首選",
+                            type: "point",
+                            x: 132, y: 124,
+                            tool: "拇指與食中指拿捏 / 肘尖滾壓",
+                            direction: "垂直向下按壓並提拿上斜方肌",
+                            intensity: "中度（避免過度重擊致暈厥）",
+                            location: "【骨度分寸】肩上大椎穴（第 7 頸椎棘突下）與肩峰端連線之中點，斜方肌最高處。",
+                            technique: "【拿法與滾法】先以滾法放鬆上斜方肌，再以拇指與其餘四指相對用力拿捏提拉肩井穴肌束。",
+                            benefits: "祛風清熱、活絡消腫、鬆解肩背。主治肩頸痠痛、五十肩、落枕、上肢麻木及乳腺不通。",
+                            pairing: "配 風池、天宗（完整鬆解肩胛與頸部肌群）；配 合谷（疏通上肢經氣）。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "【重要提醒】孕婦禁用！體虛或低血壓者重按肩井易引發「暈穴」（頭暈冷汗），應由輕至重。"
+                        },
+                        {
+                            id: "tianzong",
+                            name: "天宗穴",
+                            code: "SI11 • 手太陽小腸經",
+                            meridianId: "gallbladder_si",
+                            category: "肩胛區核心理療穴",
+                            sequence: "肩胛骨中心鬆解",
+                            type: "point",
+                            x: 139, y: 166,
+                            tool: "拇指指腹 / 肘尖垂直深壓",
+                            direction: "肩胛岡中點下窩處垂直點撥岡下肌",
+                            intensity: "重度（痠脹傳至整條手臂）",
+                            location: "【解剖定位】肩胛區，肩胛岡中點與肩胛骨下角連線的上 1/3 與下 2/3 交點凹陷中（岡下窩中央）。",
+                            technique: "【點撥鬆解法】以拇指指腹或肘尖垂直嵌入岡下窩最痠痛的激痛點，按壓 5 秒後橫向撥動肌纖維。",
+                            benefits: "舒筋活絡、理氣消腫。專治五十肩（肩周炎）、滑鼠手、上背膏肓痛、手臂舉高受限及胸脅痛。",
+                            pairing: "配 肩井、曲池（解除全上肢與肩關節沾黏）；配 膻中（理氣寬胸）。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "此穴深處為肩胛骨體，安全度高，但激痛點極為痠爽，需循序漸進加力。"
+                        },
+                        {
+                            id: "gaohuang",
+                            name: "膏肓穴 & 心俞穴",
+                            code: "BL43 / BL15 • 足太陽膀胱經",
+                            meridianId: "bladder_outer",
+                            category: "上背背俞穴與理療要穴",
+                            sequence: "上背雙側深層鬆解",
+                            type: "point",
+                            x: 198, y: 164,
+                            tool: "雙手拇指指腹 / 前臂滾法",
+                            direction: "沿肩胛骨內側緣由上往下分推撥揉",
+                            intensity: "中重度（撥散肩胛縫條索）",
+                            location: "【解剖定位】第 4 胸椎棘突下，後正中線旁開 3 寸（肩胛骨內側緣中點）為膏肓；旁開 1.5 寸為厥陰俞，第 5 胸椎旁開 1.5 寸為心俞。",
+                            technique: "【肩胛縫撥筋法】請患者雙手抱肩使肩胛骨外展，理療師以拇指沿肩胛骨內側緣由上往下點撥菱形肌結節。",
+                            benefits: "養陰清熱、寧心安神、補益虛損。主治久坐背痛（膏肓痛）、心悸失眠、焦慮抑鬱及慢性疲勞綜合症。",
+                            pairing: "配 神門、內關（治心悸失眠）；配 足三里（補氣血、改善長期過勞虛損）。",
+                            symptoms: ["肩頸腰背", "失眠焦慮", "疲勞排毒"],
+                            caution: "胸椎旁開區域不可暴力垂直猛踩，以免造成肋骨或胸椎橫突損傷。"
+                        },
+                        {
+                            id: "shenshu",
+                            name: "腎俞穴 & 命門穴",
+                            code: "BL23 / GV4 • 膀胱經與督脈",
+                            meridianId: "bladder_inner",
+                            category: "腎之背俞穴 / 生命之門",
+                            sequence: "腰部強腎核心",
+                            type: "point",
+                            x: 164, y: 224,
+                            tool: "雙手拇指按揉 / 掌根擦法",
+                            direction: "第 2 腰椎下（命門）與旁開 1.5 寸（腎俞）",
+                            intensity: "中度（溫熱痠脹感）",
+                            location: "【解剖定位】腰部第 2 腰椎棘突下（約與肚臍水平相當），正中為命門（GV4），旁開 1.5 寸（兩橫指）為腎俞（BL23）。",
+                            technique: "【按揉配擦法】雙拇指指腹按揉兩側腎俞穴 2 分鐘後，用小魚際或掌根快速橫擦腰部至透熱為止。",
+                            benefits: "益腎助陽、強腰利水、納氣平喘。主治慢性腰痛、腰肌勞損、腎虛耳鳴、頻尿水腫及失眠疲勞。",
+                            pairing: "配 委中穴（「腰背委中求」，治一切急慢性腰痛）；配 太溪穴（滋補腎陰腎陽）。",
+                            symptoms: ["肩頸腰背", "疲勞排毒", "失眠焦慮"],
+                            caution: "腎結石急性絞痛期或腰椎骨折未癒合者避免重壓。"
+                        },
+                        {
+                            id: "weizhong",
+                            name: "委中穴",
+                            code: "BL40 • 足太陽膀胱經",
+                            meridianId: "bladder_inner",
+                            category: "合穴 / 四總穴之一",
+                            sequence: "膕窩舒筋要穴",
+                            type: "point",
+                            x: 156, y: 345,
+                            tool: "中指指腹彈撥 / 空掌拍打",
+                            direction: "垂直輕柔點按或由上往下推按",
+                            intensity: "輕中度（忌暴力頂壓）",
+                            location: "【解剖定位】膝後區，膕橫紋中點，股二頭肌腱與半腱肌腱之中間。",
+                            technique: "【彈撥與拍打法】患者俯臥微屈膝，理療師以中指指腹輕柔按揉並橫向彈撥肌腱，或空掌輕拍膕窩。",
+                            benefits: "「腰背委中求」— 舒筋通絡、散瘀活血、清熱解毒。主治急性腰扭傷、坐骨神經痛及下肢抽筋。",
+                            pairing: "配 腎俞、大腸俞（治療腰背疼痛）；配 承山穴（緩解小腿腓腸肌痙攣）。",
+                            symptoms: ["肩頸腰背", "疲勞排毒"],
+                            caution: "膕窩深處有膕動靜脈與脛神經通過，嚴禁使用肘尖或硬物暴力深頂。"
+                        },
+                        {
+                            id: "chengshan",
+                            name: "承山穴 & 崑崙穴",
+                            code: "BL57 / BL60 • 足太陽膀胱經",
+                            meridianId: "bladder_outer",
+                            category: "小腿與足踝通絡要穴",
+                            sequence: "下肢背面收功",
+                            type: "point",
+                            x: 214, y: 412,
+                            tool: "拇指指腹向上頂按 / 雙指對捏",
+                            direction: "腓腸肌肌腹下緣（承山）與外踝跟腱間（崑崙）",
+                            intensity: "中重度（痠脹解除小腿緊繃）",
+                            location: "【解剖定位】小腿後區，腓腸肌兩肌腹之間凹陷的頂端為承山（BL57）；足踝外側，外踝尖與跟腱之間凹陷為崑崙（BL60）。",
+                            technique: "【頂按與拿跟腱法】拇指指腹向上頂按承山穴 1 分鐘，再以拇指與食指對捏外踝崑崙穴與內踝太溪穴（KI3）。",
+                            benefits: "舒筋活絡、理氣止痛、消腫。主治小腿抽筋、久站下肢痠脹、坐骨神經痛、腳跟痛及便秘痔瘡。",
+                            pairing: "崑崙配太溪（內外踝對捏，通調膀胱經與腎經，治足跟痛與腰痛）。",
+                            symptoms: ["肩頸腰背", "疲勞排毒"],
+                            caution: "孕婦禁用崑崙穴；小腿靜脈曲張嚴重處避免強力推刮。"
+                        }
+                    ]
+                }
+            }
+        },
+        foot: {
+            protocol: [
+                "1. 溫水泡腳 10 分鐘軟化角質與通絡",
+                "2. 先按基本反射區（腎→輸尿管→膀胱）",
+                "3. 依序操作足底反射區與湧泉穴",
+                "4. 推刮足背太衝/解谿與內外踝原經穴",
+                "5. 再次按壓基本反射區收功並飲水 300ml"
+            ],
+            subViews: {
+                sole: {
+                    label: "足底反射區與井穴",
+                    title: "足底反射區與井穴圖譜 (右足底視圖)",
+                    viewBox: "0 0 360 500",
+                    baseSvg: `
+                        <path class="body-outline" d="M145,455 C115,455 105,425 112,380 C118,340 122,295 110,250 C98,205 92,160 112,120 C128,90 165,83 195,97 C228,113 248,150 245,200 C242,250 225,300 222,355 C219,410 205,455 145,455 Z" />
+                        <ellipse class="body-outline" cx="128" cy="76" rx="18" ry="26" transform="rotate(-10 128 76)" />
+                        <ellipse class="body-outline" cx="160" cy="69" rx="10" ry="18" />
+                        <ellipse class="body-outline" cx="185" cy="76" rx="9" ry="16" transform="rotate(8 185 76)" />
+                        <ellipse class="body-outline" cx="208" cy="88" rx="8" ry="14" transform="rotate(15 208 88)" />
+                        <ellipse class="body-outline" cx="228" cy="106" rx="7" ry="12" transform="rotate(22 228 106)" />
+                    `,
+                    points: [
+                        {
+                            id: "foot_kidney_system",
+                            name: "腎臟→輸尿管→膀胱 (基本反射區)",
+                            code: "排毒核心 • 足心至內踝下",
+                            category: "基本反射區 (必按首尾)",
+                            sequence: "順序第 1 步 & 收功",
+                            type: "zone",
+                            shape: "path_kidney",
+                            x: 165, y: 245,
+                            tool: "食指第一指關節 / 按摩棒",
+                            direction: "腎臟定點深壓 → 沿輸尿管斜向足跟內側推刮 → 膀胱定點按壓",
+                            intensity: "中重度（排毒基礎）",
+                            location: "【解剖定位】腎臟位於足底中央偏上（第 2、3 蹠骨體中段）；輸尿管自腎臟斜向內側足跟上方呈弧線；膀胱位於內踝前下方。",
+                            technique: "【三連貫推壓法】每次足療開始與結束皆須操作！先定點頂壓腎臟 5 次，再塗油由腎臟向膀胱單向刮推 10 次，最後點按膀胱區。",
+                            benefits: "強化泌尿系統排泄功能、清除體內乳酸與代謝廢物、消除全身水腫與深層疲勞。",
+                            pairing: "所有足部理療的開頭與結尾必修流程，確保毒素順利排出體外。",
+                            symptoms: ["疲勞排毒"],
+                            caution: "嚴重腎功能衰竭或洗腎患者應採極輕柔撫觸，不可強力刮按。"
+                        },
+                        {
+                            id: "foot_head",
+                            name: "大腦、小腦與額竇區",
+                            code: "神經中樞 • 大拇趾腹",
+                            category: "頭部對應反射區",
+                            sequence: "順序第 2 步 (頭部)",
+                            type: "zone",
+                            shape: "ellipse", cx: 128, cy: 76, rx: 14, ry: 20,
+                            x: 128, y: 76,
+                            tool: "食指第一指關節",
+                            direction: "由趾尖向趾根方向單向刮按",
+                            intensity: "中度（趾腹神經敏感）",
+                            location: "【解剖定位】雙足大拇趾整個趾腹區域（左右交叉反射：左腦反射在右足，右腦在左足）。",
+                            technique: "【指關節刮壓法】一手固定大拇趾背，另一手食指指關節由上往下均勻刮按整個趾腹，額竇位於五趾趾尖頂端。",
+                            benefits: "調節大腦皮層興奮與抑制平衡、緩解偏頭痛、腦神經衰弱、用眼過度及高血壓頭暈。",
+                            pairing: "配 湧泉穴、失眠點（改善頑固性失眠）；配 眼反射區（第 2、3 趾根部）。",
+                            symptoms: ["頭痛眼疲", "失眠焦慮"],
+                            caution: "大腦反射區為「左右交叉」對應，左側偏頭痛應重點加強右足大拇趾。"
+                        },
+                        {
+                            id: "foot_eye_ear",
+                            name: "眼與耳反射區",
+                            code: "感官系統 • 第 2 至 5 趾根",
+                            category: "五官對應反射區",
+                            sequence: "順序第 2.5 步 (五官)",
+                            type: "zone",
+                            shape: "rect", rx: 8, x: 150, y: 95, width: 78, height: 18,
+                            x: 189, y: 104,
+                            tool: "食指第一指關節定點點揉",
+                            direction: "第 2、3 趾根部（眼）；第 4、5 趾根部（耳）",
+                            intensity: "中度（定點按壓）",
+                            location: "【解剖定位】雙足第 2、3 趾根部掌面為眼反射區；第 4、5 趾根部掌面為耳反射區（均為左右交叉反射）。",
+                            technique: "【趾根點揉法】一手握住腳趾向背側微扳使趾根繃緊，另一手食指指關節逐一在趾根橫紋處定點點揉。",
+                            benefits: "改善視力疲勞、乾眼症、飛蚊症、老花眼及耳鳴、重聽、內耳平衡失調（暈車暈船）。",
+                            pairing: "配 大腦反射區、太陽穴、風池穴（全方位護眼醒腦）。",
+                            symptoms: ["頭痛眼疲"],
+                            caution: "趾縫間皮膚薄嫩，避免指甲刮傷。"
+                        },
+                        {
+                            id: "foot_shoulder",
+                            name: "斜方肌與肩關節反射區",
+                            code: "上肢肌群 • 趾根橫帶",
+                            category: "運動系統反射區",
+                            sequence: "順序第 3 步 (肩頸)",
+                            type: "zone",
+                            shape: "rect", rx: 10, x: 118, y: 122, width: 110, height: 24,
+                            x: 173, y: 134,
+                            tool: "拇指指腹 / 指關節橫刮",
+                            direction: "由足內側向外側橫向推刮",
+                            intensity: "中重度（撥散結節）",
+                            location: "【解剖定位】足底前掌上方，眼、耳反射區下方，第 2 至第 5 趾根部橫向帶狀區域。",
+                            technique: "【橫向撥筋刮法】塗抹按摩油，以食指關節或拇指指腹從大拇趾側向小趾側橫向推壓，遇到「沙粒感」或硬結處加強點揉。",
+                            benefits: "放鬆緊繃的斜方肌、緩解長期使用電腦手機造成的肩頸僵硬、膏肓痛及五十肩。",
+                            pairing: "配 頸椎反射區（大拇趾根部內側緣，完整解除頸肩綜合症）。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "長期肩頸勞損者此區會出現明顯顆粒狀氣阻，推按時痛感較強。"
+                        },
+                        {
+                            id: "foot_yongquan",
+                            name: "湧泉穴 (足少陰腎經井穴)",
+                            code: "KI1 • 腎經井穴 / 腹腔神經叢",
+                            category: "經穴與自律神經雙重區",
+                            sequence: "順序第 4 步 (安神補腎)",
+                            type: "point",
+                            x: 172, y: 178,
+                            tool: "雙拇指重疊頂按",
+                            direction: "垂直向上深頂（朝向足背）",
+                            intensity: "中重度（痠脹溫熱感）",
+                            location: "【解剖定位】足底前部凹陷處，第 2、3 趾趾縫紋頭端與足跟連線的前 1/3 交點。",
+                            technique: "【雙拇指疊按法】雙手握住患者足部，兩拇指指腹重疊置於湧泉穴，配合吐氣垂直深頂 6 秒後緩放。",
+                            benefits: "滋陰降火、補腎益精、調節腹腔神經叢。主治虛火上炎、失眠多夢、高血壓、更年期潮熱及身心俱疲。",
+                            pairing: "配 失眠點（足跟中心，快速誘發睡意）；配 胃反射區（改善壓力型胃痛）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒"],
+                            caution: "空腹或極度疲勞時力度宜輕柔，避免過度刺激。"
+                        },
+                        {
+                            id: "foot_liver_gall",
+                            name: "肝臟與膽囊反射區 (右足專屬)",
+                            code: "肝膽代謝 • 右足前掌外側",
+                            category: "肝膽排毒反射區",
+                            sequence: "順序第 4.5 步 (解毒)",
+                            type: "zone",
+                            shape: "ellipse", cx: 212, cy: 205, rx: 22, ry: 34,
+                            x: 212, y: 205,
+                            tool: "食指第一指關節 / 按摩棒",
+                            direction: "由下往上或由外向內定點推壓",
+                            intensity: "中重度（熬夜者痛點明顯）",
+                            location: "【解剖定位】僅位於右足足底前掌外側，第 4、5 蹠骨體上半部（左足對應位置為心臟與脾臟反射區）。",
+                            technique: "【定點深壓推刮法】塗油後以食指第一指關節由下往上推刮肝臟區，膽囊點位於肝臟區內下方凹陷處。",
+                            benefits: "疏肝利膽、促進肝臟解毒代謝、改善熬夜疲勞、脂肪肝傾向、口苦脅痛及脂肪消化不良。",
+                            pairing: "配 太衝穴、陽陵泉（肝膽經與反射區雙向同調）。",
+                            symptoms: ["疲勞排毒", "腸胃消化", "頭痛眼疲"],
+                            caution: "急性肝炎發作期或膽結石急性絞痛期禁止重刺激。"
+                        },
+                        {
+                            id: "foot_stomach",
+                            name: "胃、胰、十二指腸反射區",
+                            code: "上消化道 • 足弓內側",
+                            category: "消化系統核心反射區",
+                            sequence: "順序第 5 步 (消化)",
+                            type: "zone",
+                            shape: "ellipse", cx: 144, cy: 238, rx: 22, ry: 38,
+                            x: 144, y: 238,
+                            tool: "拇指指腹 / 指關節",
+                            direction: "由足趾方向向足跟方向單向推按",
+                            intensity: "中度（順應胃腸蠕動）",
+                            location: "【解剖定位】雙足足底內側足弓上方，第一蹠骨體中段（胃）至第一蹠骨基底（胰、十二指腸）。",
+                            technique: "【單向推壓法】用拇指指腹或食指關節沿著足弓內側緣，由上（趾側）往下（跟側）單向連續推按。",
+                            benefits: "促進胃排空與消化酶分泌、緩解胃脹氣、胃酸逆流、慢性胃炎及食慾不振。",
+                            pairing: "配 小腸與結腸反射區（構成完整消化道調理）。",
+                            symptoms: ["腸胃消化"],
+                            caution: "飯後 1 小時內避免強力按壓胃反射區，以免引起胃部不適。"
+                        },
+                        {
+                            id: "foot_intestine",
+                            name: "小腸與結腸反射區",
+                            code: "下消化道 • 足心凹陷區",
+                            category: "腸道排泄反射區",
+                            sequence: "順序第 6 步 (排便)",
+                            type: "zone",
+                            shape: "rect", rx: 16, x: 135, y: 290, width: 72, height: 62,
+                            x: 171, y: 321,
+                            tool: "四指指關節握拳滾壓",
+                            direction: "順應結腸走向（右足升結腸向上→橫結腸向左）",
+                            intensity: "中重度（滾壓揉散）",
+                            location: "【解剖定位】足底中心偏下方的整個凹陷區域為小腸，外圍環繞升結腸（右足）、橫結腸與降結腸（左足）。",
+                            technique: "【握拳滾壓法】一手固定腳踝，另一手半握拳，用食、中、無名、小指四指第二指關節均勻滾壓足心凹陷區。",
+                            benefits: "促進腸道蠕動、改善習慣性便秘或腹瀉、減少宿便毒素吸收、緩解腹脹腸鳴。",
+                            pairing: "配 肛門與直腸反射區（左足跟內側上方），徹底解決頑固便秘。",
+                            symptoms: ["腸胃消化", "疲勞排毒"],
+                            caution: "結腸反射區具有方向性，右足升結腸由下往上推，左足降結腸由上往下推至直腸。"
+                        },
+                        {
+                            id: "foot_insomnia",
+                            name: "失眠點與生殖腺反射區",
+                            code: "足部奇穴 • 足跟中心",
+                            category: "神經與內分泌調節區",
+                            sequence: "順序第 7 步 (收尾安神)",
+                            type: "point",
+                            x: 168, y: 408,
+                            tool: "食指指關節 / 圓頭按摩棒",
+                            direction: "垂直頂壓並定點旋揉",
+                            intensity: "重度（穿透足跟厚角質）",
+                            location: "【解剖定位】足底後跟正中央，跟骨結節前方凹陷處。",
+                            technique: "【定點頂揉法】使用食指第一指關節頂住足跟中心，施以穩定壓力並做小幅度旋轉揉按 2-3 分鐘。",
+                            benefits: "鎮靜中樞神經、調節內分泌與自律神經平衡。主治入睡困難、淺眠多夢、更年期失眠及焦慮。",
+                            pairing: "配 大腦反射區、湧泉穴（足部安神鐵三角）。",
+                            symptoms: ["失眠焦慮"],
+                            caution: "足跟皮膚角質較厚，需使用指關節或木質按摩棒方能將力道滲透至骨膜深層。"
+                        }
+                    ]
+                },
+                dorsum: {
+                    label: "足背三陽三陰經穴",
+                    title: "足背肝、胃、膽、膀胱經穴位圖 (右足背視圖)",
+                    viewBox: "0 0 360 500",
+                    baseSvg: `
+                        <path class="body-outline" d="M135,130 C165,115 205,122 232,148 C252,175 245,250 238,325 C232,385 225,435 180,445 C135,435 128,385 122,325 C115,250 112,175 135,130 Z" />
+                        <ellipse class="body-outline" cx="132" cy="95" rx="17" ry="26" transform="rotate(-8 132 95)" />
+                        <ellipse class="body-outline" cx="162" cy="86" rx="9" ry="18" />
+                        <ellipse class="body-outline" cx="186" cy="92" rx="8.5" ry="16" transform="rotate(6 186 92)" />
+                        <ellipse class="body-outline" cx="208" cy="104" rx="8" ry="14" transform="rotate(12 208 104)" />
+                        <ellipse class="body-outline" cx="228" cy="122" rx="7" ry="12" transform="rotate(18 228 122)" />
+                        <path class="body-detail" d="M138,145 L145,330 M164,140 L166,335 M188,145 L186,335 M210,155 L205,335" />
+                        <line class="meridian-line" x1="142" y1="125" x2="152" y2="385" />
+                        <line class="meridian-line" x1="175" y1="120" x2="180" y2="395" />
+                        <line class="meridian-line" x1="205" y1="135" x2="205" y2="385" />
+                    `,
+                    points: [
+                        {
+                            id: "fd_dadun_yinbai",
+                            name: "大敦穴 & 隱白穴 (井穴雙星)",
+                            code: "LR1 / SP1 • 肝經與脾經井穴",
+                            category: "大拇趾兩側五輸井穴",
+                            sequence: "足趾末梢開竅調經",
+                            type: "point",
+                            x: 132, y: 98,
+                            tool: "拇指與食指對掐趾甲角",
+                            direction: "大拇趾外側（大敦）與內側（隱白）距甲角 0.1 寸",
+                            intensity: "中重度（掐按酸痛感）",
+                            location: "【解剖定位】足大趾末節外側，距趾甲角 0.1 寸為大敦（LR1，肝經井穴）；大趾末節內側，距趾甲角 0.1 寸為隱白（SP1，脾經井穴）。",
+                            technique: "【對掐井穴法】以拇指與食指指尖同時掐按大拇趾甲根部內外兩側 1 分鐘，疏通肝脾兩經之氣。",
+                            benefits: "大敦疏肝理氣、醒神開竅、治疝氣與經期不順；隱白健脾統血、治腹脹便血、月經過多及多夢失眠。",
+                            pairing: "大敦配太衝（強化疏肝解鬱）；隱白配三陰交（健脾統血調經）。",
+                            symptoms: ["失眠焦慮", "腸胃消化"],
+                            caution: "孕婦避免強刺激；操作時修剪指甲以免掐破皮膚。"
+                        },
+                        {
+                            id: "fd_xingjian",
+                            name: "行間穴 (足厥陰肝經滎穴)",
+                            code: "LR2 • 滎穴（五行屬火）",
+                            category: "肝經瀉火第一要穴",
+                            sequence: "第 1、2 趾縫清肝火",
+                            type: "point",
+                            x: 147, y: 126,
+                            tool: "拇指指端點掐",
+                            direction: "第 1、2 趾間，趾蹼緣後方赤白肉際處",
+                            intensity: "中重度（瀉實火）",
+                            location: "【解剖定位】足背側，第 1、2 趾之間，趾蹼緣的後方赤白肉際處（太衝穴前方約 1.5 寸）。",
+                            technique: "【推瀉清火法】由太衝穴向行間穴方向單向推按 30 次，將肝經鬱火向末梢疏散。",
+                            benefits: "「滎主身熱」— 清肝瀉火、涼血安神。專治肝火旺盛引起的眼睛紅腫痛、口苦咽乾、暴躁易怒、偏頭痛及高血壓。",
+                            pairing: "配 太衝穴、風池穴（清肝明目、平肝潛陽極佳組合）。",
+                            symptoms: ["頭痛眼疲", "失眠焦慮"],
+                            caution: "體質虛寒者不宜過度重瀉，宜以柔和點揉為主。"
+                        },
+                        {
+                            id: "fd_taichong",
+                            name: "太衝穴 (足厥陰肝經原穴)",
+                            code: "LR3 • 輸穴 / 肝經原穴",
+                            category: "四關穴之一（下關）",
+                            sequence: "足背疏肝理氣核心",
+                            type: "point",
+                            x: 150, y: 188,
+                            tool: "拇指指腹深按推揉",
+                            direction: "第 1、2 蹠骨結合部前方凹陷處",
+                            intensity: "中重度（明顯痠脹感）",
+                            location: "【解剖定位】足背第 1、2 蹠骨結合部之前方凹陷處，可觸及足背動脈搏動。",
+                            technique: "【定點深按推運法】拇指指腹嵌入第 1、2 蹠骨間隙，按壓 5 秒後向趾縫方向推運 20 次。",
+                            benefits: "疏肝解鬱、調暢氣血、鎮靜止痛。主治高壓力焦慮、胸脅脹痛、梅核氣、偏頭痛、痛經及下肢抽筋。",
+                            pairing: "配 手背合谷穴（「開四關」，調理全身氣血與情緒壓力）。",
+                            symptoms: ["失眠焦慮", "頭痛眼疲", "肩頸腰背"],
+                            caution: "按壓時避開動脈搏動最強點，力量向第二蹠骨側微斜滲透。"
+                        },
+                        {
+                            id: "fd_neiting",
+                            name: "內庭穴 & 陷谷穴 (足陽明胃經)",
+                            code: "ST44 / ST43 • 胃經滎穴與輸穴",
+                            category: "清胃火與消水腫要穴",
+                            sequence: "第 2、3 趾間清胃熱",
+                            type: "point",
+                            x: 173, y: 138,
+                            tool: "食指指端點按",
+                            direction: "第 2、3 趾縫紋端（內庭）與第 2、3 蹠骨間凹陷（陷谷）",
+                            intensity: "中度",
+                            location: "【解剖定位】足背第 2、3 趾間，趾蹼緣後方赤白肉際處為內庭（ST44）；其後方第 2、3 蹠骨結合部前方凹陷為陷谷（ST43）。",
+                            technique: "【循經點推法】以食指指端由陷谷穴向內庭穴方向推按 20 次，疏泄陽明胃經積熱。",
+                            benefits: "清胃瀉火、理氣止痛、通調水道。主治胃火牙痛、口臭口腔潰瘍、暴飲暴食胃脹、便秘及顏面浮腫。",
+                            pairing: "配 合谷穴（治上牙痛與胃火口臭）；配 足三里（調理脾胃運化）。",
+                            symptoms: ["腸胃消化", "頭痛眼疲"],
+                            caution: "脾胃虛寒、容易腹瀉者不宜過度重按。"
+                        },
+                        {
+                            id: "fd_zulinqi",
+                            name: "足臨泣穴 & 俠溪穴 (足少陽膽經)",
+                            code: "GB41 / GB43 • 八脈交會穴與滎穴",
+                            category: "通帶脈 / 偏頭痛特效穴",
+                            sequence: "足背外側疏膽經",
+                            type: "point",
+                            x: 204, y: 185,
+                            tool: "拇指指端垂直點撥",
+                            direction: "第 4、5 蹠骨結合部前方凹陷處",
+                            intensity: "中重度（痠脹感明顯）",
+                            location: "【解剖定位】足背外側，第 4、5 蹠骨結合部的前方，小趾伸肌腱外側凹陷處為足臨泣（GB41）；第 4、5 趾縫間為俠溪（GB43）。",
+                            technique: "【點撥通經法】以拇指指端嵌入第 4、5 蹠骨間隙，垂直點按並橫向撥動肌腱 2 分鐘。",
+                            benefits: "疏肝利膽、清頭目、通帶脈。專治偏頭痛、外眼角痛、耳鳴、落枕、脅肋痛、足背腫痛及帶下病。",
+                            pairing: "配 外關穴（八脈交會配穴，專治偏頭痛、耳鳴及肩背側痛）。",
+                            symptoms: ["頭痛眼疲", "肩頸腰背"],
+                            caution: "此處肌腱表淺，點撥時注意力量控制，勿挫傷伸肌腱。"
+                        },
+                        {
+                            id: "fd_jiexi",
+                            name: "解谿穴 & 丘墟穴 (足踝前側雙原經穴)",
+                            code: "ST41 / GB40 • 胃經經穴與膽經原穴",
+                            category: "踝關節前側通絡樞紐",
+                            sequence: "足踝前側收功",
+                            type: "point",
+                            x: 180, y: 365,
+                            tool: "拇指指腹點揉",
+                            direction: "踝關節前橫紋中點兩筋間（解谿）與外踝前下方凹陷（丘墟）",
+                            intensity: "中度",
+                            location: "【解剖定位】踝區，踝關節前面中央凹陷處，拇長伸肌腱與趾長伸肌腱之間為解谿（ST41）；外踝前下方凹陷處為丘墟（GB40）。",
+                            technique: "【踝前點揉法】一手托住足跟，另一手拇指點揉解谿穴 1 分鐘，再移至外踝前下方點揉丘墟穴 1 分鐘。",
+                            benefits: "解谿健脾化濕、清胃安神、治足下垂與踝關節痛；丘墟疏肝利膽、治胸脅脹痛、坐骨神經痛及踝扭傷後遺症。",
+                            pairing: "解谿配足三里（調理脾胃與下肢無力）；丘墟配陽陵泉（疏利肝膽）。",
+                            symptoms: ["腸胃消化", "肩頸腰背", "頭痛眼疲"],
+                            caution: "踝關節急性扭傷紅腫熱痛期（48 小時內）禁止直接重揉患處。"
+                        }
+                    ]
+                },
+                arch: {
+                    label: "足內側脊椎與腎脾經",
+                    title: "足內側脊椎反射區與腎經、脾經穴位圖 (右足內側面)",
+                    viewBox: "0 0 360 500",
+                    baseSvg: `
+                        <path class="body-outline" d="M60,340 C60,310 95,295 145,285 C195,275 235,235 255,150 L295,155 C285,245 295,310 305,355 C312,385 285,405 245,405 C205,405 175,380 125,380 C85,380 60,365 60,340 Z" />
+                        <circle class="body-detail" cx="255" cy="340" r="22" />
+                        <path class="meridian-line" d="M85,350 Q145,355 215,385" />
+                    `,
+                    points: [
+                        {
+                            id: "arch_cervical",
+                            name: "頸椎反射區",
+                            code: "脊椎對應 • 大拇趾內側",
+                            category: "脊椎反射帶第 1 段",
+                            sequence: "脊椎調理起點",
+                            type: "zone",
+                            shape: "rect", rx: 8, x: 75, y: 325, width: 45, height: 22,
+                            x: 97, y: 336,
+                            tool: "拇指指腹推刮",
+                            direction: "由趾端向足跟方向沿骨緣推按",
+                            intensity: "中度（貼骨緣推壓）",
+                            location: "【解剖定位】雙足大拇趾近節趾骨內側緣（第一蹠趾關節前方）。",
+                            technique: "【貼骨推刮法】用拇指指腹緊貼大拇趾內側骨緣，由前向後單向推按 15-20 次。",
+                            benefits: "緩解頸椎生理曲度變直、低頭族頸痛、落枕、富貴包及頸源性頭暈手麻。",
+                            pairing: "配 斜方肌反射區（足底），解除頸肩周圍軟組織沾黏。",
+                            symptoms: ["肩頸腰背", "頭痛眼疲"],
+                            caution: "頸椎嚴重骨刺或椎動脈型頸椎病患者，按壓力度宜循序漸進。"
+                        },
+                        {
+                            id: "arch_taibai_gongsun",
+                            name: "太白穴 & 公孫穴 (足太陰脾經)",
+                            code: "SP3 / SP4 • 脾經原穴與絡穴",
+                            category: "脾胃與心胸腹核心穴",
+                            sequence: "足弓內側健脾和胃",
+                            type: "point",
+                            x: 145, y: 342,
+                            tool: "拇指指腹貼骨緣推揉",
+                            direction: "第一蹠骨小頭後方（太白）與基底前下方（公孫）",
+                            intensity: "中度（痠脹滲透）",
+                            location: "【解剖定位】足內側緣，第 1 蹠趾關節近端赤白肉際凹陷處為太白（SP3，脾經原穴）；第 1 蹠骨基底部前下方赤白肉際處為公孫（SP4，八脈交會穴）。",
+                            technique: "【循骨雙穴推揉法】拇指指腹緊貼第一蹠骨下緣，在太白與公孫之間來回推揉 2 分鐘。",
+                            benefits: "健脾化濕、和胃理氣、通調衝脈。主治胃痛胃脹、消化不良、腹瀉便秘、身體困重濕氣重及痛經。",
+                            pairing: "公孫配內關（八脈交會經典組合，統治心、胸、胃一切疾患）；太白配足三里（健脾第一方）。",
+                            symptoms: ["腸胃消化", "疲勞排毒"],
+                            caution: "脾虛濕重者按壓此二穴常有明顯痠痛或條索感，揉散後腸胃即感輕鬆。"
+                        },
+                        {
+                            id: "arch_lumbar",
+                            name: "腰椎與薦椎反射區",
+                            code: "脊椎對應 • 楔骨至跟骨內側",
+                            category: "脊椎反射帶第 3-4 段",
+                            sequence: "脊椎調理下段",
+                            type: "zone",
+                            shape: "rect", rx: 8, x: 185, y: 352, width: 55, height: 24,
+                            x: 210, y: 364,
+                            tool: "食指第一指關節",
+                            direction: "由足弓中段向足跟內側後方推刮",
+                            intensity: "中重度（腰疾患者痛點明顯）",
+                            location: "【解剖定位】第一楔骨、舟骨內側下方（腰椎）延續至跟骨內側前方（薦椎）。",
+                            technique: "【關節深推法】以食指第一指關節緊貼足內側骨緣下緣，向足跟方向分段推按，痛點處停留點揉 10 秒。",
+                            benefits: "緩解久坐腰痛、腰椎間盤突出不適、坐骨神經痛、骨盆前傾及女性經期腰痠。",
+                            pairing: "配 腎俞穴（背俞穴）與崑崙穴，標本兼治腰痛。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "腰椎間盤急性脫出伴隨下肢劇烈放射痛時，應先就醫評估。"
+                        },
+                        {
+                            id: "arch_rangu",
+                            name: "然谷穴 (足少陰腎經滎穴)",
+                            code: "KI2 • 滎穴（五行屬火）",
+                            category: "滋陰降虛火要穴",
+                            sequence: "舟骨粗隆下清虛熱",
+                            type: "point",
+                            x: 192, y: 344,
+                            tool: "拇指指腹點揉",
+                            direction: "足舟骨粗隆下方赤白肉際凹陷處",
+                            intensity: "中度",
+                            location: "【解剖定位】足內側緣，足舟骨粗隆下方，赤白肉際處（公孫穴後方約 1 寸）。",
+                            technique: "【點揉降火法】拇指指腹嵌入足舟骨粗隆下方凹陷處，垂直按揉 2 分鐘，引虛火下行。",
+                            benefits: "益氣固腎、清熱利濕、滋陰降火。主治陰虛咽喉腫痛、口乾舌燥、盜汗失眠、消渴（血糖偏高）及月經不調。",
+                            pairing: "配 太溪穴、湧泉穴（強化滋補腎陰、改善更年期潮熱失眠）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒"],
+                            caution: "適合熬夜上火、口乾心煩者睡前按壓。"
+                        },
+                        {
+                            id: "arch_taixi",
+                            name: "太溪穴 & 照海穴 (內踝滋陰雙穴)",
+                            code: "KI3 / KI6 • 腎經原穴與八脈交會穴",
+                            category: "滋陰安神第一組合",
+                            sequence: "內踝滋陰安神",
+                            type: "point",
+                            x: 248, y: 368,
+                            tool: "拇指指腹點揉",
+                            direction: "內踝尖與跟腱之間（太溪）/ 內踝下緣凹陷（照海）",
+                            intensity: "中度（溫潤滋養感）",
+                            location: "【解剖定位】踝區，內踝尖與跟腱之間的凹陷處為太溪（KI3）；內踝尖正下方 1 寸凹陷處為照海（KI6）。",
+                            technique: "【滋陰點揉法】拇指指腹在太溪與照海之間上下推揉 2 分鐘，配合深長呼吸。",
+                            benefits: "滋陰益腎、壯陽強腰、清熱利咽。主治陰虛火旺型失眠、耳鳴脫髮、咽喉乾痛、足跟痛及腰膝痠軟。",
+                            pairing: "照海配申脈（八脈交會配穴，專治失眠與睡眠節律紊亂）；太溪配腎俞（補腎第一組合）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒", "肩頸腰背"],
+                            caution: "孕婦操作宜輕柔，避免過度強刺激。"
+                        },
+                        {
+                            id: "arch_fuliu",
+                            name: "復溜穴 & 商丘穴 (內踝上方通絡)",
+                            code: "KI7 / SP5 • 腎經經穴與脾經經穴",
+                            category: "調節汗液與消水腫要穴",
+                            sequence: "內踝上緣收功",
+                            type: "point",
+                            x: 256, y: 292,
+                            tool: "拇指指腹向上推揉",
+                            direction: "太溪穴直上 2 寸跟腱前緣（復溜）與內踝前下方凹陷（商丘）",
+                            intensity: "中度",
+                            location: "【解剖定位】小腿內側，太溪穴直上 2 寸，跟腱的前方為復溜（KI7）；足內踝前下方凹陷中，舟骨粗隆與內踝尖連線中點為商丘（SP5）。",
+                            technique: "【循經推揉法】拇指指腹沿跟腱前緣由太溪穴向上推揉至復溜穴 20 次。",
+                            benefits: "復溜補腎益陰、溫陽利水、雙向調節汗液（多汗可止、無汗可發）；商丘健脾化濕、治腹脹腸鳴與足踝痛。",
+                            pairing: "復溜配合谷（經典止汗/發汗雙向調節配穴）。",
+                            symptoms: ["疲勞排毒", "腸胃消化"],
+                            caution: "下肢水腫者加強復溜與三陰交，利水消腫效果顯著。"
+                        }
+                    ]
+                },
+                lateral: {
+                    label: "足外側膽經與膀胱經",
+                    title: "足外側膽經、膀胱經與下肢反射區圖 (右足外側面)",
+                    viewBox: "0 0 360 500",
+                    baseSvg: `
+                        <path class="body-outline" d="M300,340 C300,310 265,295 215,285 C165,275 125,235 105,150 L65,155 C75,245 65,310 55,355 C48,385 75,405 115,405 C155,405 185,380 235,380 C275,380 300,365 300,340 Z" />
+                        <circle class="body-detail" cx="105" cy="340" r="22" />
+                        <path class="meridian-line" d="M275,350 Q215,355 145,385" />
+                    `,
+                    points: [
+                        {
+                            id: "lat_zhiyin_zuqiaoyin",
+                            name: "至陰穴 & 足竅陰穴 (外側井穴)",
+                            code: "BL67 / GB44 • 膀胱經與膽經井穴",
+                            category: "小趾與第四趾末梢井穴",
+                            sequence: "足外側末梢開竅",
+                            type: "point",
+                            x: 282, y: 346,
+                            tool: "拇指與食指指尖掐按",
+                            direction: "足小趾外側趾甲角旁 0.1 寸（至陰）與第四趾外側（足竅陰）",
+                            intensity: "中重度",
+                            location: "【解剖定位】足小趾末節外側，距趾甲角 0.1 寸處為至陰（BL67）；足第 4 趾末節外側，距趾甲角 0.1 寸處為足竅陰（GB44）。",
+                            technique: "【指尖點掐法】以拇指與食指指尖捏住足小趾與第 4 趾末節外側甲角，定點掐按 1 分鐘。",
+                            benefits: "至陰疏風清熱、通利頭目、治後頭痛與鼻塞；足竅陰清肝膽實火、治偏頭痛、耳鳴及多夢。",
+                            pairing: "配 風池、太陽（疏泄足太陽與足少陽經氣，緩解頑固頭痛）。",
+                            symptoms: ["頭痛眼疲", "失眠焦慮"],
+                            caution: "【重要禁忌】至陰穴具轉胎催產作用，孕婦嚴禁重刺激！"
+                        },
+                        {
+                            id: "lat_jinggu_shugu",
+                            name: "京骨穴 & 束骨穴 (足太陽膀胱經)",
+                            code: "BL64 / BL65 • 膀胱經原穴與輸穴",
+                            category: "足外側赤白肉際要穴",
+                            sequence: "足外側緣舒筋通絡",
+                            type: "point",
+                            x: 205, y: 365,
+                            tool: "拇指指腹沿第五蹠骨下緣推揉",
+                            direction: "第五蹠骨粗隆下方（京骨）與小趾本節後方（束骨）",
+                            intensity: "中重度",
+                            location: "【解剖定位】足外側緣，第 5 蹠骨粗隆前下方，赤白肉際處為京骨（BL64，膀胱經原穴）；第 5 蹠趾關節後方凹陷處為束骨（BL65）。",
+                            technique: "【貼骨推刮法】拇指指腹緊貼第五蹠骨外側下緣，由前向後推揉至足跟方向 20 次。",
+                            benefits: "祛風通絡、強腰脊、清頭目。主治項強落枕、腰背痠痛、坐骨神經痛、後頭痛及足外側冷痛。",
+                            pairing: "配 腎俞、委中（強化足太陽膀胱經氣血運行，治療慢性腰背痛）。",
+                            symptoms: ["肩頸腰背", "頭痛眼疲"],
+                            caution: "第五蹠骨粗隆骨突明顯，推按時應順著骨緣下方凹陷施力，避免直接壓迫骨突。"
+                        },
+                        {
+                            id: "lat_shenmai_kunlun",
+                            name: "申脈穴 & 崑崙穴 (外踝通絡雙穴)",
+                            code: "BL62 / BL60 • 八脈交會穴與膀胱經經穴",
+                            category: "外踝與跟腱核心穴位",
+                            sequence: "外踝舒筋安神",
+                            type: "point",
+                            x: 112, y: 368,
+                            tool: "拇指指腹點揉 / 雙指對捏跟腱",
+                            direction: "外踝尖正下方凹陷（申脈）與外踝跟腱間凹陷（崑崙）",
+                            intensity: "中重度",
+                            location: "【解剖定位】踝區，外踝尖直下凹陷處（外踝下緣與跟骨之間）為申脈（BL62）；外踝尖與跟腱之間凹陷處為崑崙（BL60）。",
+                            technique: "【外踝點揉配對捏法】拇指點揉申脈 1 分鐘後，以拇指按崑崙、食指按內踝太溪，內外踝同步對捏 2 分鐘。",
+                            benefits: "申脈通陽蹻脈、安神定志、治失眠（尤其白天嗜睡、夜間難眠）與項背強痛；崑崙舒筋活絡、治腰痛坐骨神經痛與足跟痛。",
+                            pairing: "申脈配照海（陰陽蹻脈相配，調節睡眠節律第一方）；申脈配後溪（治頸肩腰背痛）。",
+                            symptoms: ["失眠焦慮", "肩頸腰背"],
+                            caution: "【絕對禁忌】孕婦禁用崑崙穴！"
+                        },
+                        {
+                            id: "lat_knee_hip",
+                            name: "膝關節與髖關節反射區",
+                            code: "下肢關節 • 外踝前下方三角區",
+                            category: "運動系統對應反射區",
+                            sequence: "下肢關節保養收功",
+                            type: "zone",
+                            shape: "ellipse", cx: 145, cy: 348, rx: 22, ry: 18,
+                            x: 145, y: 348,
+                            tool: "拇指指腹畫圈推揉",
+                            direction: "外踝前下方（膝關節）與外踝下方環形帶（髖關節）",
+                            intensity: "中度",
+                            location: "【解剖定位】足外側跟骨前緣凹陷處為膝關節反射區；環繞外踝下緣呈半月形為髖關節反射區。",
+                            technique: "【環踝推揉法】以拇指指腹沿外踝下緣做半月形推揉，並定點按壓跟骨前緣凹陷處 2 分鐘。",
+                            benefits: "促進下肢關節滑液循環、緩解退化性膝關節炎、上下樓梯膝蓋痠軟、髖關節緊繃及坐骨神經痛。",
+                            pairing: "配 陽陵泉、足三里（筋骨並調，強化下肢肌力與關節穩定度）。",
+                            symptoms: ["肩頸腰背", "疲勞排毒"],
+                            caution: "曾有外踝韌帶拉傷史者，施力應輕柔均勻。"
+                        }
+                    ]
+                }
+            }
+        },
+        hand: {
+            protocol: [
+                "1. 雙手互搓 30 秒激活勞宮與大魚際",
+                "2. 依序捻揉六經井穴（少商/商陽/中衝/關衝/少衝/少澤）",
+                "3. 針對掌心/魚際臟腑區深壓調理",
+                "4. 撥揉手背合谷、落枕穴、後溪與陽池",
+                "5. 按壓腕部神門、太淵、內關、外關收功"
+            ],
+            subViews: {
+                palm: {
+                    label: "掌心臟腑與手三陰經穴",
+                    title: "手掌反射區與肺、心包、心經穴位圖 (掌心視圖)",
+                    viewBox: "0 0 360 500",
+                    baseSvg: `
+                        <path class="body-outline" d="M135,445 L130,365 C105,350 85,315 62,280 C52,265 68,253 82,265 L115,300 L112,160 C112,145 132,145 134,160 L142,250 L152,130 C154,113 176,113 176,130 L178,245 L195,140 C198,123 218,125 216,143 L206,253 L228,173 C232,159 250,163 246,179 L224,290 C220,325 212,350 202,370 L198,445 Z" />
+                        <path class="body-detail" d="M122,268 Q165,278 215,253 M125,292 Q168,312 185,358 M168,248 L165,355" />
+                        <line class="meridian-line" x1="168" y1="130" x2="168" y2="430" />
+                        <line class="meridian-line" x1="125" y1="265" x2="132" y2="430" />
+                        <line class="meridian-line" x1="235" y1="175" x2="196" y2="430" />
+                    `,
+                    points: [
+                        {
+                            id: "hand_shaoshang",
+                            name: "少商穴 (手太陰肺經井穴)",
+                            code: "LU11 • 肺經井穴（五行屬木）",
+                            category: "咽喉急救第一井穴",
+                            sequence: "拇指末梢清肺利咽",
+                            type: "point",
+                            x: 62, y: 268,
+                            tool: "對側拇指與食指指尖掐按",
+                            direction: "大拇指末節橈側，距指甲角 0.1 寸處",
+                            intensity: "中重度（微痛醒神）",
+                            location: "【解剖定位】手指，拇指末節橈側（外側），指甲根角側上方 0.1 寸處。",
+                            technique: "【定點掐按法】用另一手拇指指甲緣或指端垂直掐按少商穴 1 分鐘，左右手交替。",
+                            benefits: "清熱利咽、醒腦開竅、宣肺止咳。專治急性咽喉腫痛、扁桃體發炎、聲音沙啞、感冒發熱及鼻出血。",
+                            pairing: "配 合谷穴、魚際穴（清肺熱、緩解急性喉嚨痛特效組合）。",
+                            symptoms: ["頭痛眼疲", "疲勞排毒"],
+                            caution: "咽喉腫痛時用力掐按此穴至微熱發紅，能迅速緩解吞嚥疼痛。"
+                        },
+                        {
+                            id: "hand_zhongchong",
+                            name: "中衝穴 & 十宣穴 (指尖開竅)",
+                            code: "PC9 / EX-UE11 • 心包經井穴",
+                            category: "五指指尖急救與循環區",
+                            sequence: "指尖末梢微循環",
+                            type: "point",
+                            x: 164, y: 120,
+                            tool: "對側拇指與食指對捏指尖",
+                            direction: "中指尖正中（中衝）及十指指尖（十宣）",
+                            intensity: "中重度（瞬間醒腦感）",
+                            location: "【解剖定位】手中指末節尖端中央為中衝（PC9）；十指指尖正中央距指甲游離緣 0.1 寸處為十宣（EX-UE11）。",
+                            technique: "【逐指掐捏法】用另一手拇指與食指指腹用力掐捏每根手指指尖及兩側，每指持續 10 秒，十指輪流操作。",
+                            benefits: "清心瀉火、開竅醒腦、促進末梢微循環、改善手腳冰冷、緩解中暑頭暈、血壓驟升及用腦過度。",
+                            pairing: "配 勞宮穴（快速改善末梢冰冷與自律神經緊張）。",
+                            symptoms: ["頭痛眼疲", "失眠焦慮", "疲勞排毒"],
+                            caution: "辦公久坐腦袋昏沉時隨時可做，按壓後指尖發熱為氣血通暢之象。"
+                        },
+                        {
+                            id: "hand_shaochong",
+                            name: "少衝穴 (手少陰心經井穴)",
+                            code: "HT9 • 心經井穴（五行屬木）",
+                            category: "小指內側清心寧神穴",
+                            sequence: "小指末梢清心火",
+                            type: "point",
+                            x: 236, y: 168,
+                            tool: "對側拇指與食指對掐小指",
+                            direction: "小指末節橈側（靠無名指側），距指甲角 0.1 寸",
+                            intensity: "中度（微痠痛感）",
+                            location: "【解剖定位】手指，小指末節橈側，指甲根角側上方 0.1 寸處（與外側少澤穴相對）。",
+                            technique: "【小指雙井對掐法】以拇指按小指內側少衝穴、食指按小指外側少澤穴，同步掐揉 1 分鐘。",
+                            benefits: "生發心氣、清心瀉火、鎮靜安神。主治心悸胸悶、情緒激動焦慮、失眠多夢、口舌生瘡及眩暈。",
+                            pairing: "配 神門穴、內關穴（全方位安神定悸）。",
+                            symptoms: ["失眠焦慮"],
+                            caution: "心悸緊張時掐按雙手小指末梢，有助於平緩心率。"
+                        },
+                        {
+                            id: "hand_sifeng",
+                            name: "四縫穴 (指節消積理療奇穴)",
+                            code: "EX-UE10 • 經外奇穴",
+                            category: "四指掌側橫紋奇穴",
+                            sequence: "指節消積通絡",
+                            type: "point",
+                            x: 124, y: 205,
+                            tool: "拇指指端逐指點掐",
+                            direction: "食、中、無名、小指近端指間關節橫紋中點",
+                            intensity: "中度（微痠脹感）",
+                            location: "【解剖定位】第 2 至第 5 指掌側，近端指間關節（第一指關節）的中央橫紋中點，一手四穴。",
+                            technique: "【逐指掐揉法】用對側拇指指甲緣或指端，依次掐揉食指、中指、無名指、小指的四縫穴，每指 15 次。",
+                            benefits: "消食導滯、健脾和胃、活血止痛。主治腹脹消化不良、食慾不振、手指關節僵硬及小兒疳積。",
+                            pairing: "配 大魚際（魚際穴）、足三里（強化脾胃運化與消積滯）。",
+                            symptoms: ["腸胃消化"],
+                            caution: "力道以產生微痠感為宜，避免過度用力掐傷關節橫紋皮膚。"
+                        },
+                        {
+                            id: "hand_neck",
+                            name: "頸椎與咽喉反射區",
+                            code: "手部對應 • 拇指近節",
+                            category: "脊椎與上呼吸道反射",
+                            sequence: "手部肩頸調理",
+                            type: "zone",
+                            shape: "ellipse", cx: 95, cy: 295, rx: 14, ry: 22,
+                            x: 95, y: 295,
+                            tool: "對側拇指與食指螺旋揉捏",
+                            direction: "沿大拇指根部環形揉按並向指尖推",
+                            intensity: "中重度",
+                            location: "【解剖定位】大拇指第二指節掌側（咽喉）及拇指根部內外側緣（頸椎）。",
+                            technique: "【螺旋揉捏法】以對側拇指與食指捏住大拇指根部，做螺旋狀深層揉按，同時請患者緩慢左右轉動頸部。",
+                            benefits: "快速緩解低頭族頸椎僵硬、肩頸痠痛、喉嚨乾癢緊繃及初期咽喉不適。",
+                            pairing: "配 手背「落枕穴」（經外奇穴，第 2、3 掌骨間，專治急性頸痛）。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "按壓時配合緩慢轉頸（動氣療法），鬆解筋膜效果倍增。"
+                        },
+                        {
+                            id: "hand_laogong",
+                            name: "勞宮穴 (心包經滎穴)",
+                            code: "PC8 • 滎穴（五行屬火）",
+                            category: "掌心瀉火安神核心",
+                            sequence: "掌心瀉火安神",
+                            type: "point",
+                            x: 168, y: 278,
+                            tool: "拇指指腹垂直點揉",
+                            direction: "垂直深按並順時針畫圈",
+                            intensity: "中度（掌心發熱感）",
+                            location: "【解剖定位】手掌心正中央，在第 2、3 掌骨之間偏於第 3 掌骨，握拳屈指時中指尖所指處。",
+                            technique: "【點揉配熨法】先以拇指指腹點揉勞宮穴 1 分鐘，再雙掌快速對搓至發燙，將熱掌覆蓋於雙眼或後腰（腎俞）。",
+                            benefits: "清心瀉火、除煩安神、緩解焦慮心悸、手心出汗、口腔潰瘍及用眼疲勞。",
+                            pairing: "勞宮搓熱敷眼（緩解眼疲勞）；勞宮貼湧泉（心腎相交治頑固失眠）。",
+                            symptoms: ["失眠焦慮", "頭痛眼疲", "疲勞排毒"],
+                            caution: "心火旺、工作高壓焦慮時按壓此穴，能迅速平復交感神經過度興奮。"
+                        },
+                        {
+                            id: "hand_yuji_stomach",
+                            name: "魚際穴 & 胃脾大腸反射區",
+                            code: "LU10 • 肺經滎穴與大魚際反射區",
+                            category: "清肺利咽 / 消化反射",
+                            sequence: "大魚際脾胃調理",
+                            type: "zone",
+                            shape: "ellipse", cx: 126, cy: 325, rx: 18, ry: 30,
+                            x: 126, y: 325,
+                            tool: "雙手魚際對搓 / 拇指按壓",
+                            direction: "沿第一掌骨中點（魚際穴）向掌心推揉",
+                            intensity: "中度",
+                            location: "【解剖定位】手掌大拇指根部肌肉豐厚處（大魚際，第一掌骨中點橈側赤白肉際為魚際穴 LU10）及掌心中央胃腸區。",
+                            technique: "【魚際對搓與點按】雙手大魚際快速上下摩擦生熱 1 分鐘，再以拇指指腹深按大魚際中點及掌心胃區。",
+                            benefits: "清肺熱、利咽喉、健脾和胃。主治咽喉乾痛、咳嗽氣喘、胃脹氣、消化不良及提升免疫力。",
+                            pairing: "配 掌心小腸大腸區（順時針摩掌心，改善便秘與腹脹）。",
+                            symptoms: ["腸胃消化", "疲勞排毒"],
+                            caution: "大魚際肌肉飽滿度亦可反映脾胃氣血盛衰，肌肉鬆軟凹陷者宜多揉補。"
+                        },
+                        {
+                            id: "hand_shaofu",
+                            name: "少府穴 (手少陰心經滎穴)",
+                            code: "HT8 • 滎穴（五行屬火）",
+                            category: "小魚際掌心清心火要穴",
+                            sequence: "掌心尺側寧心",
+                            type: "point",
+                            x: 196, y: 282,
+                            tool: "拇指指腹點揉",
+                            direction: "第 4、5 掌骨之間，握拳時小指尖所指處",
+                            intensity: "中度",
+                            location: "【解剖定位】手掌面，第 4、5 掌骨之間，掌橫紋上，握拳屈指時小指尖所指處（勞宮穴尺側）。",
+                            technique: "【點揉清心法】以拇指指腹嵌入第 4、5 掌骨間隙定點按揉 2 分鐘，疏泄心經鬱熱。",
+                            benefits: "發散心火、寧心安神、理氣活血。主治心悸胸痛、心煩失眠、手小指拘攣及泌尿道濕熱不適。",
+                            pairing: "配 勞宮穴、神門穴（雙重清心安神，緩解高壓焦慮）。",
+                            symptoms: ["失眠焦慮"],
+                            caution: "力道以產生微痠脹感為宜。"
+                        },
+                        {
+                            id: "hand_wrist_three",
+                            name: "太淵、大陵、神門 (腕橫紋三原穴)",
+                            code: "LU9 / PC7 / HT7 • 肺、心包、心經原穴",
+                            category: "手三陰經原穴總樞紐",
+                            sequence: "腕部安神補氣收功",
+                            type: "point",
+                            x: 168, y: 368,
+                            tool: "拇指指腹橫向推揉腕橫紋",
+                            direction: "橈側太淵（肺）→ 中央大陵（心包）→ 尺側神門（心）",
+                            intensity: "輕中度（柔和滲透）",
+                            location: "【解剖定位】腕掌側遠端橫紋上：橈側端（拇指側）為太淵（LU9）；正中央兩筋間為大陵（PC7）；尺側端（小指側）為神門（HT7）。",
+                            technique: "【腕橫紋三原穴同調法】一手托住手背，另一手拇指依次點揉神門、大陵、太淵各 1 分鐘，同步調理心肺與自律神經。",
+                            benefits: "太淵補肺益氣；大陵清心和胃、治口臭與腕管綜合症；神門養心安神、治入睡困難與淺眠多夢。",
+                            pairing: "配 內關穴（腕臂安神黃金組合，睡前操作極佳）。",
+                            symptoms: ["失眠焦慮", "疲勞排毒", "腸胃消化"],
+                            caution: "太淵穴緊鄰橈動脈，按壓時避開動脈搏動最強點，切勿用力猛掐。"
+                        }
+                    ]
+                },
+                dorsum: {
+                    label: "手背經絡與奇穴視圖",
+                    title: "手背陽經（大腸/三焦/小腸經）與奇穴圖譜 (手背視圖)",
+                    viewBox: "0 0 360 500",
+                    baseSvg: `
+                        <path class="body-outline" d="M135,445 L130,365 C105,350 85,315 62,280 C52,265 68,253 82,265 L115,300 L112,160 C112,145 132,145 134,160 L142,250 L152,130 C154,113 176,113 176,130 L178,245 L195,140 C198,123 218,125 216,143 L206,253 L228,173 C232,159 250,163 246,179 L224,290 C220,325 212,350 202,370 L198,445 Z" />
+                        <path class="body-detail" d="M128,255 L135,345 M158,248 L158,345 M188,250 L182,345 M212,260 L198,345" />
+                        <line class="meridian-line" x1="122" y1="155" x2="132" y2="435" />
+                        <line class="meridian-line" x1="170" y1="245" x2="170" y2="435" />
+                        <line class="meridian-line" x1="236" y1="175" x2="198" y2="435" />
+                    `,
+                    points: [
+                        {
+                            id: "dorsum_shangyang",
+                            name: "商陽穴 (手陽明大腸經井穴)",
+                            code: "LI1 • 大腸經井穴（五行屬金）",
+                            category: "食指末梢清熱利咽穴",
+                            sequence: "食指井穴開竅",
+                            type: "point",
+                            x: 114, y: 158,
+                            tool: "對側拇指與食指指尖掐按",
+                            direction: "食指末節橈側（靠拇指側），距指甲角 0.1 寸",
+                            intensity: "中重度",
+                            location: "【解剖定位】手指，食指末節橈側，指甲根角側上方 0.1 寸處。",
+                            technique: "【定點掐按法】以對側拇指指端垂直掐按食指外側甲角 1 分鐘，疏泄大腸經實熱。",
+                            benefits: "清熱解表、蘇厥開竅、利咽止痛。主治咽喉腫痛、牙痛、耳鳴耳聾、手指麻木及熱病昏沉。",
+                            pairing: "配 合谷穴、少商穴（清瀉肺與大腸實熱，緩解牙痛與喉痛）。",
+                            symptoms: ["頭痛眼疲"],
+                            caution: "修剪指甲避免掐破甲溝皮膚。"
+                        },
+                        {
+                            id: "dorsum_guanchong_shaoze",
+                            name: "關衝穴 & 少澤穴 (三焦與小腸井穴)",
+                            code: "TE1 / SI1 • 無名指與小指井穴",
+                            category: "手少陽與手太陽末梢井穴",
+                            sequence: "尺側雙井穴疏風",
+                            type: "point",
+                            x: 242, y: 174,
+                            tool: "對側拇指與食指對掐指尖甲角",
+                            direction: "無名指尺側（關衝）與小指尺側（少澤）距甲角 0.1 寸",
+                            intensity: "中重度",
+                            location: "【解剖定位】無名指末節尺側（靠小指側），距指甲角 0.1 寸為關衝（TE1）；小指末節尺側（外側），距指甲角 0.1 寸為少澤（SI1）。",
+                            technique: "【雙指對掐法】依次掐按無名指與小指外側甲角各 1 分鐘，疏通三焦與小腸經氣。",
+                            benefits: "關衝清三焦熱、治偏頭痛、目赤耳鳴與喉痛；少澤清熱利咽、通乳催乳、治肩臂外側痛。",
+                            pairing: "關衝配外關（治偏頭痛與耳鳴）；少澤配膻中（產後通乳第一組合）。",
+                            symptoms: ["頭痛眼疲", "肩頸腰背"],
+                            caution: "力量以產生清晰痠痛感為度。"
+                        },
+                        {
+                            id: "dorsum_hegu",
+                            name: "合谷穴 (手背大腸經原穴)",
+                            code: "LI4 • 原穴 / 四總穴之一",
+                            category: "面口與鎮痛總穴",
+                            sequence: "手背開通首選",
+                            type: "point",
+                            x: 112, y: 292,
+                            tool: "對側拇指指腹貼骨深按",
+                            direction: "貼第二掌骨（食指側）中點骨緣向內用力",
+                            intensity: "重度（明顯痠脹感）",
+                            location: "【解剖定位】手背第 1、2 掌骨之間，約當第 2 掌骨橈側中點處。",
+                            technique: "【貼骨深按法】拇指指腹緊貼第二掌骨骨緣向食指方向深按 6 秒放 2 秒，重複 20 次。",
+                            benefits: "「面口合谷收」— 疏風解表、鎮痛通絡。主治偏頭痛、牙痛、肩頸僵硬、感冒鼻塞及腸胃痙攣。",
+                            pairing: "配 太衝穴（開四關）；配 落枕穴、後溪穴（鬆解頸肩與上背肌群）。",
+                            symptoms: ["頭痛眼疲", "肩頸腰背", "腸胃消化"],
+                            caution: "【絕對禁忌】孕婦嚴禁按壓！合谷具有強效催產及促進子宮收縮作用。"
+                        },
+                        {
+                            id: "dorsum_luozhen",
+                            name: "落枕穴 (外勞宮)",
+                            code: "EX-UE8 • 經外奇穴",
+                            category: "頸項急救奇穴",
+                            sequence: "急性頸痛首選",
+                            type: "point",
+                            x: 144, y: 266,
+                            tool: "拇指指端垂直點按",
+                            direction: "向掌心方向深壓並上下撥動",
+                            intensity: "重度（明顯痠痛感）",
+                            location: "【解剖定位】手背側，第 2、3 掌骨之間，掌指關節後約 0.5 寸（一橫指）凹陷處。",
+                            technique: "【動氣點按法】以拇指指端用力按壓落枕穴至產生明顯痠脹痛感，同時囑患者緩慢左右轉動、前屈後仰頸部 2 分鐘。",
+                            benefits: "舒筋活絡、通調督脈與太陽經氣。專治急性落枕、頸部轉動受限、肩背劇痛及手臂麻木。",
+                            pairing: "配 後溪穴（督脈八脈交會穴，專治項背強痛）。",
+                            symptoms: ["肩頸腰背"],
+                            caution: "左側落枕多按左手落枕穴（或雙側同按），配合轉頸動作療效立竿見影。"
+                        },
+                        {
+                            id: "dorsum_zhongzhu_yaotong",
+                            name: "中渚穴 & 腰痛點 (手背三焦經與奇穴)",
+                            code: "TE3 / EX-UE7 • 輸穴與急性腰痛奇穴",
+                            category: "耳鳴偏頭痛與閃腰特效穴",
+                            sequence: "手背掌骨間調理",
+                            type: "point",
+                            x: 192, y: 272,
+                            tool: "拇指指端嵌入掌骨間隙點撥",
+                            direction: "第 4、5 掌指關節後方凹陷（中渚）及第 2、3 與第 4、5 掌骨間（腰痛點）",
+                            intensity: "中重度（痠脹感明顯）",
+                            location: "【解剖定位】手背第 4、5 掌指關節後方凹陷處為中渚（TE3）；手背第 2、3 掌骨間及第 4、5 掌骨間，腕背橫紋與掌指關節中點處為腰痛點（EX-UE7，一手兩穴）。",
+                            technique: "【動氣點撥法】急性閃腰時用力點按雙手腰痛點，同時請患者雙手扶腰緩慢左右轉動、前俯後仰腰部 3 分鐘。",
+                            benefits: "中渚清熱通絡、治耳鳴耳聾、偏頭痛、手指不能屈伸；腰痛點活血止痛、專治急性腰扭傷（閃腰）與腰肌勞損。",
+                            pairing: "腰痛點配委中穴、後溪穴（急性閃腰三聯療法）。",
+                            symptoms: ["肩頸腰背", "頭痛眼疲"],
+                            caution: "按壓腰痛點時配合輕微活動腰部，止痛效果最為顯著。"
+                        },
+                        {
+                            id: "dorsum_houxi",
+                            name: "後溪穴 (通督脈奇穴)",
+                            code: "SI3 • 輸穴 / 八脈交會穴",
+                            category: "脊椎與眼疲調理",
+                            sequence: "掌尺側通督脈",
+                            type: "point",
+                            x: 222, y: 278,
+                            tool: "拇指指腹頂按 / 桌緣滾壓",
+                            direction: "貼第五掌骨小頭後方骨緣向掌心頂按",
+                            intensity: "中重度",
+                            location: "【解剖定位】手掌尺側（小指側），微握拳時，第 5 掌指關節後的遠側掌橫紋頭赤白肉際處。",
+                            technique: "【滾壓頂按法】久坐辦公時可將雙手後溪穴置於桌緣來回滾動 3 分鐘，或以拇指指腹緊貼掌骨骨緣深按。",
+                            benefits: "通督脈、調頸項、明目利竅。主治久坐腰背痠痛、頸椎病、電腦族眼睛乾澀疲勞及耳鳴。",
+                            pairing: "配 申脈穴（八脈交會配穴，專治頸項肩背與脊椎病變）。",
+                            symptoms: ["肩頸腰背", "頭痛眼疲"],
+                            caution: "非常適合上班族利用桌緣自我保健，每日 2-3 次。"
+                        },
+                        {
+                            id: "dorsum_yangchi_waiguan",
+                            name: "陽池穴 & 外關穴 (腕背三焦經雙穴)",
+                            code: "TE4 / TE5 • 三焦經原穴與絡穴",
+                            category: "改善手腳冰冷與通經絡",
+                            sequence: "手背腕臂收功",
+                            type: "point",
+                            x: 168, y: 378,
+                            tool: "拇指指腹垂直點揉",
+                            direction: "腕背橫紋中點凹陷（陽池）與腕背橫紋上 2 寸（外關）",
+                            intensity: "中度",
+                            location: "【解剖定位】腕背橫紋中，指總伸肌腱尺側緣凹陷處為陽池（TE4，三焦經原穴）；腕背橫紋上 2 寸（三橫指），尺骨與橈骨間隙中點為外關（TE5，與掌側內關相對）。",
+                            technique: "【腕背點揉配對捏法】先點揉陽池穴 1 分鐘生發陽氣，再以拇指按外關、食指按掌側內關，前後對捏按揉 2 分鐘。",
+                            benefits: "陽池生發陽氣、疏通三焦、專治手腳冰冷與滑鼠手；外關清熱解表、通經活絡、治偏頭痛、耳鳴與肩臂痠痛。",
+                            pairing: "外關配內關（貫通前臂陰陽經氣）；陽池配關元（溫陽散寒）。",
+                            symptoms: ["頭痛眼疲", "肩頸腰背", "疲勞排毒"],
+                            caution: "內外關對捏時力道需均勻穩定，避免夾傷前臂皮膚。"
+                        }
+                    ]
+                }
+            }
+        }
+    };
+
+
+    // Add curated quick self-care sub-views for primary mode "selfcare"
+    database.selfcare = {
+        protocol: [
+            "1. 挑一個最困擾的當下情境",
+            "2. 找準位置，用指腹或指關節輕柔按壓",
+            "3. 配合自然呼吸，痠脹適度不勉強",
+            "4. 按完喝杯溫水，讓身體慢慢放鬆"
+        ],
+        subViews: {
+            daily_body: {
+                label: "全身日常快按",
+                title: "日常自我保健 • 全身隨手按壓穴位",
+                viewBox: database.meridian.subViews.front.viewBox,
+                meridians: [
+                    { id: "all", name: "全部常用穴" },
+                    { id: "ren", name: "胸腹調理" },
+                    { id: "lung_heart", name: "手臂安神" },
+                    { id: "large_intestine", name: "消痛通絡" },
+                    { id: "stomach", name: "腸胃保健" },
+                    { id: "spleen_liver_kidney", name: "養陰疏肝" },
+                    { id: "gallbladder", name: "頭部舒緩" }
+                ],
+                meridianPaths: database.meridian.subViews.front.meridianPaths,
+                baseSvg: database.meridian.subViews.front.baseSvg,
+                points: [
+                    database.meridian.subViews.front.points.find(p => p.id === "baihui"),
+                    database.meridian.subViews.front.points.find(p => p.id === "taiyang"),
+                    database.meridian.subViews.front.points.find(p => p.id === "danzhong"),
+                    database.meridian.subViews.front.points.find(p => p.id === "neiguan"),
+                    database.meridian.subViews.front.points.find(p => p.id === "hegu"),
+                    database.meridian.subViews.front.points.find(p => p.id === "zhongwan"),
+                    database.meridian.subViews.front.points.find(p => p.id === "zusanli"),
+                    database.meridian.subViews.front.points.find(p => p.id === "sanyinjiao"),
+                    database.meridian.subViews.front.points.find(p => p.id === "taichong")
+                ]
+            },
+            daily_foot_hand: {
+                label: "睡前足底與手部自療",
+                title: "日常自我保健 • 睡前足底與手掌舒緩區",
+                viewBox: database.foot.subViews.sole.viewBox,
+                baseSvg: database.foot.subViews.sole.baseSvg,
+                points: [
+                    database.foot.subViews.sole.points.find(p => p.id === "foot_yongquan"),
+                    database.foot.subViews.sole.points.find(p => p.id === "foot_insomnia"),
+                    database.foot.subViews.sole.points.find(p => p.id === "foot_stomach"),
+                    database.foot.subViews.sole.points.find(p => p.id === "foot_intestine"),
+                    database.foot.subViews.sole.points.find(p => p.id === "foot_kidney_system"),
+                    database.foot.subViews.sole.points.find(p => p.id === "foot_shoulder")
+                ]
+            }
+        }
+    };
+
+    let primaryMode = 'atlas'; // 下篇僅保留圖譜模式
+    let currentMode = 'meridian';
+    let currentSubView = 'front';
+    let currentMeridianFilter = 'all';
+    let currentSymptom = 'all';
+    let searchQuery = '';
+    let selectedPointId = 'neiguan';
+
+    const primarySwitcher = document.getElementById('primarySwitcher');
+    const atlasSubbar = document.getElementById('atlasSubbar');
+    const headerSubtitle = document.getElementById('headerSubtitle');
+    const modeTabs = document.getElementById('modeTabs');
+    const subViewToggle = document.getElementById('subViewToggle');
+    const meridianBar = document.getElementById('meridianBar');
+    const symptomFilter = document.getElementById('symptomFilter');
+    const searchInput = document.getElementById('atlasSearchInput');
+    const diagramTitle = document.getElementById('diagramTitle');
+    const svgContainer = document.getElementById('svgContainer');
+    const quickList = document.getElementById('quickList');
+    const detailCard = document.getElementById('detailCard');
+    const protocolBanner = document.getElementById('protocolBanner');
+
+    function getActiveSubViewData() {
+        const modeObj = database[currentMode];
+        if (!modeObj.subViews[currentSubView]) {
+            currentSubView = Object.keys(modeObj.subViews)[0];
+        }
+        return modeObj.subViews[currentSubView];
+    }
+
+    function syncPrimaryChrome() {
+        document.querySelectorAll('.primary-btn').forEach(btn => {
+            const active = btn.dataset.primary === primaryMode;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (primaryMode === 'atlas') {
+            atlasSubbar.classList.add('visible');
+            headerSubtitle.textContent = 'WHO標準經穴代碼 • 五輸穴與八脈交會理論 • 骨度分寸定位與四向手足反射區圖譜';
+        } else {
+            atlasSubbar.classList.remove('visible');
+            headerSubtitle.textContent = '依當下身體狀況快速挑穴 • 搭配計時器隨時按壓舒緩';
+        }
+    }
+
+    function renderApp() {
+        syncPrimaryChrome();
+        const modeObj = database[currentMode];
+        const viewData = getActiveSubViewData();
+
+        diagramTitle.textContent = viewData.title;
+
+        subViewToggle.innerHTML = Object.entries(modeObj.subViews).map(([key, val]) => `
+            <button class="sub-btn ${key === currentSubView ? 'active' : ''}" onclick="switchSubView('${key}')">
+                ${val.label}
+            </button>
+        `).join('');
+
+        if (viewData.meridians) {
+            meridianBar.style.display = 'flex';
+            meridianBar.innerHTML = viewData.meridians.map(m => `
+                <button class="m-chip ${m.id === currentMeridianFilter ? 'active' : ''}" onclick="switchMeridianFilter('${m.id}')">
+                    ${m.name}
+                </button>
+            `).join('');
+        } else {
+            meridianBar.style.display = 'none';
+        }
+
+        if (!viewData.points.some(p => p.id === selectedPointId)) {
+            selectedPointId = viewData.points[0].id;
+        }
+
+        renderSvg(viewData);
+        renderQuickList(viewData);
+        renderDetail(viewData.points.find(p => p.id === selectedPointId));
+        renderProtocol(modeObj.protocol);
+    }
+
+    function matchesFilter(pt) {
+        const symptomMatch = currentSymptom === 'all' || pt.symptoms.includes(currentSymptom);
+        const meridianMatch = !pt.meridianId || currentMeridianFilter === 'all' || pt.meridianId === currentMeridianFilter;
+        if (!searchQuery.trim()) return symptomMatch && meridianMatch;
+        const q = searchQuery.toLowerCase();
+        const textMatch = pt.name.toLowerCase().includes(q) ||
+                          pt.code.toLowerCase().includes(q) ||
+                          pt.category.toLowerCase().includes(q) ||
+                          pt.benefits.toLowerCase().includes(q) ||
+                          pt.location.toLowerCase().includes(q);
+        return symptomMatch && meridianMatch && textMatch;
+    }
+
+    function renderSvg(viewData) {
+        let meridianLinesSvg = '';
+        if (viewData.meridianPaths) {
+            meridianLinesSvg = viewData.meridianPaths.map(mp => {
+                const isActive = currentMeridianFilter === mp.id;
+                return `<path class="meridian-line ${isActive ? 'active-meridian' : ''}" d="${mp.d}" />`;
+            }).join('');
+        }
+
+        let interactiveElements = '';
+        viewData.points.forEach(pt => {
+            const isSelected = pt.id === selectedPointId;
+            const isMatched = matchesFilter(pt);
+            const isHighlighted = (currentSymptom !== 'all' || currentMeridianFilter !== 'all' || searchQuery.trim() !== '') && isMatched;
+            const stateClass = `${isSelected ? 'selected' : ''} ${isHighlighted ? 'highlighted' : ''}`;
+            const opacityStyle = isMatched ? '1' : '0.3';
+
+            if (pt.type === 'zone') {
+                if (pt.shape === 'ellipse') {
+                    interactiveElements += `
+                        <ellipse class="reflex-zone ${stateClass}" style="opacity:${opacityStyle}"
+                            cx="${pt.cx}" cy="${pt.cy}" rx="${pt.rx}" ry="${pt.ry}"
+                            onclick="selectPoint('${pt.id}')" />
+                    `;
+                } else if (pt.shape === 'rect') {
+                    interactiveElements += `
+                        <rect class="reflex-zone ${stateClass}" style="opacity:${opacityStyle}"
+                            x="${pt.x}" y="${pt.y}" width="${pt.width}" height="${pt.height}" rx="${pt.rx}"
+                            onclick="selectPoint('${pt.id}')" />
+                    `;
+                } else if (pt.shape === 'path_kidney') {
+                    interactiveElements += `
+                        <path class="reflex-zone ${stateClass}" style="opacity:${opacityStyle}"
+                            d="M158,215 C148,215 144,230 152,242 L132,315 C124,322 122,338 134,342 C145,345 152,332 146,320 L166,248 C176,242 174,215 158,215 Z"
+                            onclick="selectPoint('${pt.id}')" />
+                    `;
+                }
+            }
+
+            const labelOffsetX = pt.x >= 180 ? 11 : -11;
+            const textAnchor = pt.x >= 180 ? 'start' : 'end';
+            const shortName = pt.name.split(' ')[0].split('→')[0];
+
+            interactiveElements += `
+                <g class="acupoint-group ${stateClass}" style="opacity:${opacityStyle}" onclick="selectPoint('${pt.id}')">
+                    ${isSelected ? `<circle class="acupoint-pulse" cx="${pt.x}" cy="${pt.y}" r="10" />` : ''}
+                    <circle class="acupoint-dot" cx="${pt.x}" cy="${pt.y}" r="5.5" />
+                    <text class="point-label" x="${pt.x + labelOffsetX}" y="${pt.y + 4}" text-anchor="${textAnchor}">
+                        ${shortName}
+                    </text>
+                </g>
+            `;
+        });
+
+        svgContainer.innerHTML = `
+            <svg viewBox="${viewData.viewBox}" xmlns="http://www.w3.org/2000/svg">
+                ${viewData.baseSvg}
+                ${meridianLinesSvg}
+                ${interactiveElements}
+            </svg>
+        `;
+    }
+
+    function renderQuickList(viewData) {
+        quickList.innerHTML = viewData.points.map(pt => {
+            const isSelected = pt.id === selectedPointId;
+            const isMatched = matchesFilter(pt);
+            const shortName = pt.name.split(' ')[0].split('→')[0];
+            return `
+                <button class="list-item-btn ${isSelected ? 'active' : ''}"
+                    style="opacity: ${isMatched ? '1' : '0.38'}"
+                    onclick="selectPoint('${pt.id}')">
+                    <span>${shortName}</span>
+                    <span style="font-size:0.7rem; opacity:0.85;">●</span>
+                </button>
+            `;
+        }).join('');
+    }
+
+    function renderDetail(pt) {
+        if (!pt) return;
+        const symptomTagsHtml = pt.symptoms.map(s => `<span class="s-tag"># ${s}</span>`).join('');
+
+        detailCard.innerHTML = `
+            <div class="badge-row">
+                <span class="badge meridian">${pt.category}</span>
+                <span class="badge sequence">${pt.sequence}</span>
+                <span class="badge">${pt.type === 'zone' ? '手足反射區' : '經絡穴位'}</span>
+            </div>
+            <h2 class="point-title">
+                ${pt.name}
+                <span class="point-code">${pt.code}</span>
+            </h2>
+
+            <div class="tech-metrics">
+                <div class="metric-box">
+                    <span class="metric-label">按壓方式</span>
+                    <span class="metric-val">${pt.tool}</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">操作方向</span>
+                    <span class="metric-val">${pt.direction}</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">力道參考</span>
+                    <span class="metric-val">${pt.intensity}</span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h4>位置怎麼找</h4>
+                <p>${pt.location}</p>
+            </div>
+
+            <div class="info-section">
+                <h4>怎麼按最順手</h4>
+                <p>${pt.technique}</p>
+            </div>
+
+            <div class="info-section">
+                <h4>適合什麼狀況與搭配</h4>
+                <p>${pt.benefits}</p>
+                <div class="pairing-box"><strong>搭配參考：</strong>${pt.pairing}</div>
+                <div class="symptom-tags">${symptomTagsHtml}</div>
+            </div>
+
+            <div class="caution-box">
+                <strong>貼心提醒與禁忌：</strong>${pt.caution}
+            </div>
+        `;
+    }
+
+    function renderProtocol(steps) {
+        const stepsHtml = steps.map((s, idx) =>
+            `<span class="step-pill">${s}</span>${idx < steps.length - 1 ? '<span class="step-arrow">➔</span>' : ''}`
+        ).join('');
+        protocolBanner.innerHTML = `
+            <strong style="color:var(--accent-jade);">${primaryMode === 'selfcare' ? '隨手按壓步驟：' : '標準理療操作程序：'}</strong>
+            <div class="protocol-steps">${stepsHtml}</div>
+        `;
+    }
+
+    window.selectPoint = function(id) {
+        selectedPointId = id;
+        renderApp();
+    };
+
+    window.switchSubView = function(subKey) {
+        currentSubView = subKey;
+        currentMeridianFilter = 'all';
+        renderApp();
+    };
+
+    window.switchMeridianFilter = function(mId) {
+        currentMeridianFilter = mId;
+        const viewData = getActiveSubViewData();
+        const match = viewData.points.find(p => matchesFilter(p));
+        if (match) selectedPointId = match.id;
+        renderApp();
+    };
+
+    if (primarySwitcher) primarySwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('.primary-btn');
+        if (!btn) return;
+        const nextPrimary = btn.dataset.primary;
+        if (nextPrimary === primaryMode) return;
+        primaryMode = nextPrimary;
+
+        if (primaryMode === 'selfcare') {
+            currentMode = 'daily_body';
+            currentSubView = 'daily_body';
+        } else {
+            currentMode = 'meridian';
+            currentSubView = 'front';
+            document.querySelectorAll('#modeTabs .tab-btn').forEach((tb, idx) => {
+                tb.classList.toggle('active', idx === 0);
+            });
+        }
+        currentMeridianFilter = 'all';
+        renderApp();
+    });
+
+    modeTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        document.querySelectorAll('#modeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        currentSubView = Object.keys(database[currentMode].subViews)[0];
+        currentMeridianFilter = 'all';
+        renderApp();
+    });
+
+    symptomFilter.addEventListener('click', (e) => {
+        const chip = e.target.closest('.symptom-chip');
+        if (!chip) return;
+        document.querySelectorAll('.symptom-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentSymptom = chip.dataset.symptom;
+
+        const viewData = getActiveSubViewData();
+        const match = viewData.points.find(p => matchesFilter(p));
+        if (match) selectedPointId = match.id;
+        renderApp();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        const viewData = getActiveSubViewData();
+        const match = viewData.points.find(p => matchesFilter(p));
+        if (match) selectedPointId = match.id;
+        renderApp();
+    });
+
+    let defaultSeconds = 180;
+    let timeLeft = 180;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerToggle = document.getElementById('timerToggle');
+    const timerReset = document.getElementById('timerReset');
+    const timerHint = document.getElementById('timerHint');
+
+    function updateTimerDisplay() {
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    document.querySelectorAll('.btn-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            clearInterval(timerInterval);
+            timerInterval = null;
+            defaultSeconds = parseInt(btn.dataset.sec, 10);
+            timeLeft = defaultSeconds;
+            updateTimerDisplay();
+            timerToggle.textContent = '開始計時';
+            timerHint.textContent = `目前設定單側按壓 ${defaultSeconds / 60} 分鐘`;
+        });
+    });
+
+    timerToggle.addEventListener('click', () => {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerToggle.textContent = '繼續計時';
+        } else {
+            timerToggle.textContent = '暫停計時';
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerToggle.textContent = '完成';
+                    alert('時間到囉！可以換邊按壓或喝杯溫開水休息一下。');
+                }
+            }, 1000);
+        }
+    });
+
+    timerReset.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timeLeft = defaultSeconds;
+        updateTimerDisplay();
+        timerToggle.textContent = '開始計時';
+    });
+
+    renderApp();
+
+  </script>
+
+
+<script>
+/* 下篇：字大小／背景深淺按鈕（沿用上篇的設定與儲存，兩篇同步） */
+(function () {
+  var pairs = [
+    { btn: "atlasFontToggle", src: "fontToggle", labels: [["atlasFontLabel", "fontLabel"]] },
+    { btn: "atlasThemeToggle", src: "themeToggle", labels: [["atlasThemeIcon", "themeIcon"], ["atlasThemeLabel", "themeLabel"]] }
+  ];
+  function sync(p) {
+    p.labels.forEach(function (l) {
+      var a = document.getElementById(l[0]), b = document.getElementById(l[1]);
+      if (a && b) a.textContent = b.textContent;
+    });
+  }
+  pairs.forEach(function (p) {
+    var btn = document.getElementById(p.btn), src = document.getElementById(p.src);
+    if (!btn || !src) return;
+    btn.addEventListener("click", function () { src.click(); sync(p); });
+    src.addEventListener("click", function () { setTimeout(function () { sync(p); }, 0); });
+    sync(p);
+  });
 })();
 </script>
 </body>
