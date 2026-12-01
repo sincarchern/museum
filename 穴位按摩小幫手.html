@@ -670,12 +670,12 @@ h2 {
   background: var(--card);
   border: 1px solid rgba(229, 207, 160, 0.35);
   border-radius: 14px;
-  padding: 11px 13px;
+  padding: 12px 14px;
   margin-bottom: 14px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .routine-subbar-top {
@@ -687,7 +687,7 @@ h2 {
 }
 
 .routine-subbar-title {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--gold);
   display: flex;
@@ -695,30 +695,9 @@ h2 {
   gap: 5px;
 }
 
-.routine-mode-btn {
-  min-height: 28px;
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.routine-mode-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.routine-mode-btn[aria-pressed="true"] {
-  border-color: var(--gold);
-  background: var(--gold-bg);
-  color: var(--gold);
-  font-weight: 700;
+.routine-subbar-hint {
+  font-size: 0.76rem;
+  color: var(--mute);
 }
 
 .routine-pills {
@@ -730,15 +709,15 @@ h2 {
 .routine-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 32px;
+  gap: 5px;
+  min-height: 34px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -755,6 +734,44 @@ h2 {
   color: #1a2422;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(229, 207, 160, 0.22);
+}
+
+.routine-guide-box {
+  background: var(--bg-soft);
+  border: 1px solid rgba(229, 207, 160, 0.3);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.55;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.routine-guide-box strong {
+  color: var(--gold);
+}
+
+.routine-reset-link {
+  border: 1px solid rgba(229, 207, 160, 0.5);
+  background: var(--gold-bg);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.routine-reset-link:hover {
+  background: var(--gold);
+  color: #1a2422;
 }
 
 .card.routine-match {
@@ -2810,11 +2827,36 @@ html[data-fs="xl"] { font-size: 125%; }
   };
 
   var DAILY_ROUTINES = [
-    { id: "all", label: "全部日常要穴", points: [] },
-    { id: "neck", label: "肩頸僵硬舒緩", points: ["合谷", "內關", "太衝"] },
-    { id: "eye", label: "用眼疲勞／頭面放鬆", points: ["合谷", "太衝", "湧泉"] },
-    { id: "sleep", label: "睡前安神／情緒調節", points: ["內關", "太衝", "湧泉"] },
-    { id: "gut", label: "脾胃調養／元氣補給", points: ["足三里", "內關", "湧泉"] }
+    {
+      id: "all",
+      label: "經典五大保健要穴",
+      points: ["合谷", "內關", "足三里", "太衝", "湧泉"],
+      guide: "涵蓋頭面氣機（合谷）、心神胸膈（內關）、脾胃元氣（足三里）、肝氣情緒（太衝）與腎氣末梢（湧泉），適合日常全身保養。"
+    },
+    {
+      id: "neck",
+      label: "肩頸僵硬舒緩",
+      points: ["風池", "肩井", "合谷"],
+      guide: "先按後頸「風池」與肩上「肩井」直接鬆解緊繃肌群，再搭配遠端「合谷」疏通頭頸氣血。久坐滑手機後最適用。"
+    },
+    {
+      id: "eye",
+      label: "用眼疲勞／頭面放鬆",
+      points: ["攢竹", "太陽", "合谷"],
+      guide: "閉眼後以指腹極輕柔按揉眉頭「攢竹」與太陽穴，放鬆眼周微循環，最後按壓「合谷」清頭明目。"
+    },
+    {
+      id: "sleep",
+      label: "睡前安神／情緒調節",
+      points: ["神門", "內關", "湧泉"],
+      guide: "睡前 30 分鐘調暗燈光，先按手腕「神門」與前臂「內關」定心安神，再搓熱足心「湧泉」引火歸元助眠。"
+    },
+    {
+      id: "gut",
+      label: "脾胃調養／元氣補給",
+      points: ["足三里", "中脘", "內關"],
+      guide: "建議飯後 1 小時進行：先按小腿「足三里」補益元氣，再以掌心順時針輕摩上腹「中脘」與按壓「內關」順氣消脹。"
+    }
   ];
 
   var CATEGORIES = [
@@ -2852,13 +2894,19 @@ html[data-fs="xl"] { font-size: 125%; }
   var SYMPTOMS = [
     {
       k: "日常保健", cat: "all",
-      d: "無明顯不適時亦可每天順手按壓的五大經典保健要穴，兼顧氣血、脾胃、情緒與元氣。",
+      d: "無明顯不適時亦可每天順手按壓的日常保養穴位；預設顯示五大經典要穴，亦可依下方生活情境直接切換對應組合。",
       p: [
         ["合谷", "LI4", "手背「虎口」處，在第一掌骨與第二掌骨之間（大拇指與食指掌骨之間）偏靠食指側的凹陷處。", "手背", "拇指向食指骨方向施力按壓（孕婦避免）", "疏風解表、通絡鎮痛。對應頭痛、牙痛、感冒鼻塞。", "孕婦避免", "LI"],
         ["內關", "PC6", "手腕橫紋往上三指寬（約兩寸），兩條肌腱之間。", "前臂內側", "拇指垂直按壓，雙手輪流進行。", "寬胸理氣、改善睡眠品質。對應失眠、噁心暈車、壓力焦慮。", "", "PC"],
         ["足三里", "ST36", "外膝眼下四指寬（約三寸），脛骨前緣外側一指處。", "小腿外側", "腿部肌肉較厚，拇指需稍微用力垂直按壓。", "健脾和胃、補中益氣。對應消化不良、便秘、疲勞乏力、腸胃不適。", "", "ST"],
         ["太衝", "LR3", "腳背，第一與第二蹠骨結合部前方的凹陷處。", "足背", "拇指由趾縫往腳踝方向推按，順氣舒緩。", "疏肝解鬱、平肝潛陽。對應壓力焦慮、經痛、眼睛疲勞、情緒煩躁。", "", "LR"],
-        ["湧泉", "KI1", "腳底前三分之一處，當用力捲腳趾時所出現的凹陷處。", "足底", "拇指按壓，或直接用手掌搓熱足心溫腎保養。", "滋陰益腎、溫通末梢循環。對應失眠、下班後放鬆、手腳冰冷。", "", "KI"]
+        ["湧泉", "KI1", "腳底前三分之一處，當用力捲腳趾時所出現的凹陷處。", "足底", "拇指按壓，或直接用手掌搓熱足心溫腎保養。", "滋陰益腎、溫通末梢循環。對應失眠、下班後放鬆、手腳冰冷。", "", "KI"],
+        ["風池", "GB20", "後頸髮際，兩條大筋外側的凹陷處", "後頸", "雙手拇指由下往上斜向頭頂按壓", "祛風散寒、疏通頸部氣血、緩解後頸僵直與緊繃", "", "GB"],
+        ["肩井", "GB21", "大椎穴與肩峰連線的中點，肩膀最高處", "肩上", "用對側手的中指與食指拿捏按壓（孕婦避免重按）", "活血通絡、放鬆斜方肌與肩膀沉重感", "孕婦避免重按", "GB"],
+        ["攢竹", "BL2", "眉頭內側的凹陷處", "眉頭", "閉眼後以拇指向上極輕柔按壓", "清熱明目、祛風通絡，緩解眉骨與眼周痠脹", "", "BL"],
+        ["太陽", "EX-HN5", "眉梢與外眼角連線中點，向後約一橫指的凹陷處", "頭部", "閉眼後以雙手指腹輕輕畫小圓按揉", "清肝明目、舒緩眼外肌群與太陽穴緊繃", "", ""],
+        ["神門", "HT7", "手腕橫紋靠小指側，肌腱旁的凹陷處", "手腕", "拇指輕按並搭配緩慢深呼吸", "養心安神、清心除煩，安定睡前思緒", "", "HT"],
+        ["中脘", "CV12", "肚臍上方四寸，約在胸骨下緣與肚臍連線的中點", "上腹", "掌心順時針輕柔摩腹", "和胃健脾、消食導滯，促進腸胃蠕動與消化", "", "CV"]
       ]
     },
     {
@@ -3542,7 +3590,6 @@ html[data-fs="xl"] { font-size: 125%; }
     activeMeridian: "PC",
     selectedPoint: null,
     activeRoutine: "all",
-    routineFilterOnly: false,
     soundOn: true,
     timers: {}
   };
@@ -4224,7 +4271,6 @@ html[data-fs="xl"] { font-size: 125%; }
   function selectSymptom(idx, shouldScroll) {
     if (state.currentIdx !== idx) {
       state.activeRoutine = "all";
-      state.routineFilterOnly = false;
     }
     state.currentIdx = idx;
     state.selectedPoint = null;
@@ -4238,29 +4284,18 @@ html[data-fs="xl"] { font-size: 125%; }
     var isDailyRoutine = sym.k === "日常保健";
     if (!isDailyRoutine) {
       state.activeRoutine = "all";
-      state.routineFilterOnly = false;
     }
 
     var activeRoutineObj = isDailyRoutine
       ? (DAILY_ROUTINES.find(function (r) { return r.id === state.activeRoutine; }) || DAILY_ROUTINES[0])
       : null;
-    var hasRoutineSub = !!(activeRoutineObj && activeRoutineObj.id !== "all");
-    var routineSet = {};
-    if (hasRoutineSub) {
-      activeRoutineObj.points.forEach(function (pName) { routineSet[pName] = true; });
-    }
+    var isSubScenario = !!(activeRoutineObj && activeRoutineObj.id !== "all");
 
     var displayPoints = sym.p.slice();
-    if (hasRoutineSub) {
-      if (state.routineFilterOnly) {
-        displayPoints = displayPoints.filter(function (pt) { return !!routineSet[pt[0]]; });
-      } else {
-        displayPoints.sort(function (a, b) {
-          var ma = routineSet[a[0]] ? 0 : 1;
-          var mb = routineSet[b[0]] ? 0 : 1;
-          return ma - mb;
-        });
-      }
+    if (isDailyRoutine && activeRoutineObj) {
+      displayPoints = activeRoutineObj.points.map(function (targetName) {
+        return sym.p.find(function (pt) { return pt[0] === targetName; });
+      }).filter(Boolean);
     }
 
     var highlightMap = {};
@@ -4269,10 +4304,7 @@ html[data-fs="xl"] { font-size: 125%; }
     var relatedMeridians = {};
 
     displayPoints.forEach(function (pt, n) {
-      var isHighlighted = !hasRoutineSub || !!routineSet[pt[0]];
-      if (isHighlighted) {
-        highlightMap[pt[0]] = true;
-      }
+      highlightMap[pt[0]] = true;
       numberMap[pt[0]] = n + 1;
       if (pt[7] && MERIDIANS[pt[7]]) {
         relatedMeridians[pt[7]] = true;
@@ -4311,11 +4343,9 @@ html[data-fs="xl"] { font-size: 125%; }
       ? '<button type="button" class="badge-meridian" id="symMeridianPill" title="點擊檢視涉及的 ' + relatedMeridianKeys.length + ' 條經絡循行圖">🧭 涉及 ' + relatedMeridianKeys.length + ' 經</button>'
       : '';
 
-    var countBadgeText = hasRoutineSub
-      ? (state.routineFilterOnly
-          ? activeRoutineObj.label + ' · 顯示 ' + displayPoints.length + ' 穴'
-          : activeRoutineObj.label + ' · 重點 ' + activeRoutineObj.points.length + ' / 共 ' + sym.p.length + ' 穴')
-      : ('推薦 ' + sym.p.length + ' 穴');
+    var countBadgeText = isDailyRoutine
+      ? (activeRoutineObj.label + ' · ' + displayPoints.length + ' 穴')
+      : ('推薦 ' + displayPoints.length + ' 穴');
 
     var html = '<div class="head"><h2>' + sym.k +
       '<span class="badge-count">' + countBadgeText + '</span>' +
@@ -4326,30 +4356,35 @@ html[data-fs="xl"] { font-size: 125%; }
     if (isDailyRoutine) {
       html += '<div class="routine-subbar" role="region" aria-label="日常保養情境篩選">';
       html += '<div class="routine-subbar-top">';
-      html += '<span class="routine-subbar-title">🌿 依日常情境快速挑選：</span>';
-      if (hasRoutineSub) {
-        html += '<button type="button" class="routine-mode-btn" id="routineOnlyToggle" aria-pressed="' + state.routineFilterOnly + '">' +
-                (state.routineFilterOnly ? '✓ 僅顯示符合穴位' : '顯示模式：優先排序') + '</button>';
-      }
+      html += '<span class="routine-subbar-title">🌿 依日常情境切換對應穴位組合：</span>';
+      html += '<span class="routine-subbar-hint">點選標籤即篩選出該情境專屬穴位</span>';
       html += '</div>';
       html += '<div class="routine-pills">';
       DAILY_ROUTINES.forEach(function (rt) {
         var isCurRt = state.activeRoutine === rt.id;
-        var rtCount = rt.id === "all" ? sym.p.length : rt.points.length;
         html += '<button type="button" class="routine-pill" data-routine="' + rt.id + '" aria-pressed="' + isCurRt + '">' +
-                rt.label + ' (' + rtCount + ')</button>';
+                rt.label + ' (' + rt.points.length + ')</button>';
       });
+      html += '</div>';
+      html += '<div class="routine-guide-box">';
+      html += '<div><strong>【' + escapeHtml(activeRoutineObj.label) + '】操作導引：</strong>' + escapeHtml(activeRoutineObj.guide) + '</div>';
+      if (isSubScenario) {
+        html += '<button type="button" class="routine-reset-link" data-routine="all">↩ 回到五大保健要穴</button>';
+      }
       html += '</div></div>';
     }
 
+    var recLabelText = isSubScenario
+      ? '📍 【' + activeRoutineObj.label + '】推薦順序（共 ' + displayPoints.length + ' 穴，點擊直達下方卡片）：'
+      : '📍 推薦穴位圖鑑索引（點擊直達下方卡片）：';
+
     html += '<div class="rec-bar" role="navigation" aria-label="推薦穴位快捷導覽">';
-    html += '<div class="rec-bar-label">📍 推薦穴位圖鑑索引（點擊直達下方卡片）：</div>';
+    html += '<div class="rec-bar-label">' + recLabelText + '</div>';
     html += '<div class="rec-bar-list">';
     displayPoints.forEach(function (pt, n) {
       var numStr = String(n + 1).padStart(2, "0");
-      var starPrefix = (hasRoutineSub && routineSet[pt[0]]) ? '✦ ' : '';
       html += '<button type="button" class="rec-jump-chip" data-recjump="' + n + '" data-ptname="' + pt[0] + '">' +
-              '<span class="rec-jump-num">' + numStr + '</span><span>' + starPrefix + pt[0] + '</span></button>';
+              '<span class="rec-jump-num">' + numStr + '</span><span>' + pt[0] + '</span></button>';
     });
     html += '</div></div>';
 
@@ -4372,9 +4407,9 @@ html[data-fs="xl"] { font-size: 125%; }
           '<button type="button" class="locate-btn" data-pt="' + pt[0] + '" data-view="' + ptRecord[1] + '">全圖定位 ↑</button></div>'
         : '';
 
-      var isRoutineHit = hasRoutineSub && !!routineSet[pt[0]];
-      var routineTagHtml = isRoutineHit
-        ? '<span class="routine-badge">✦ ' + escapeHtml(activeRoutineObj.label) + '</span>'
+      var isRoutineHit = isSubScenario;
+      var routineTagHtml = isSubScenario
+        ? '<span class="routine-badge">✦ ' + escapeHtml(activeRoutineObj.label) + ' · 第 ' + (n + 1) + ' 穴</span>'
         : '';
 
       html += `
@@ -4675,14 +4710,6 @@ html[data-fs="xl"] { font-size: 125%; }
         selectSymptom(state.currentIdx, false);
       });
     });
-
-    var routineOnlyBtn = document.getElementById("routineOnlyToggle");
-    if (routineOnlyBtn) {
-      routineOnlyBtn.addEventListener("click", function () {
-        state.routineFilterOnly = !state.routineFilterOnly;
-        selectSymptom(state.currentIdx, false);
-      });
-    }
 
     elOut.querySelectorAll("[data-recjump]").forEach(function (rBtn) {
       rBtn.addEventListener("click", function () {
