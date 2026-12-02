@@ -3143,6 +3143,15 @@ body.on-cover #backTopBtn {
 .m-nav:hover, .m-nav:focus-visible { background: var(--gold); color: #1a2422; outline: none; }
 :root[data-theme="light"] .m-nav { border-color: var(--gold); }
 
+
+/* 上篇標題列隨頁面捲動（原本會被頂部上／下篇導覽列蓋住，只露出一小截） */
+.hd { position: static; }
+
+
+/* 上篇標題列按鈕：不被擠扁，放不下時自動換行 */
+.hd-actions { flex-wrap: wrap; justify-content: flex-end; }
+.hd-actions .icon-btn { flex-shrink: 0; white-space: nowrap; }
+
 </style>
 </head>
 <body class="on-cover">
@@ -3192,6 +3201,9 @@ body.on-cover #backTopBtn {
       </h1>
     </div>
     <div class="hd-actions">
+      <button type="button" class="icon-btn" id="searchJumpBtn" aria-label="前往搜尋：症狀、穴位、經絡" title="前往搜尋">
+        <span aria-hidden="true">🔍</span><span>症狀•穴位•經絡</span>
+      </button>
       <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true" title="開啟或測試計時提示音">
         <span id="soundIcon">🔔</span><span id="soundLabel">提示音開</span>
       </button>
@@ -8007,7 +8019,8 @@ window.focusDiagram = function (onlyIfNeeded) {
       var e = document.querySelector(sel);
       if (!e) return;
       var r = e.getBoundingClientRect();
-      if (r.height && r.top <= top + 2 && r.bottom > top) top = r.bottom;
+      var pos = getComputedStyle(e).position;
+      if ((pos === "sticky" || pos === "fixed") && r.height && r.top <= top + 2 && r.bottom > top) top = r.bottom;
     });
     var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     var r = st.getBoundingClientRect();
@@ -8018,6 +8031,29 @@ window.focusDiagram = function (onlyIfNeeded) {
   }
   requestAnimationFrame(function () { requestAnimationFrame(go); });
 };
+</script>
+
+<script>
+/* 上篇：「症狀•穴位•經絡」→ 搜尋框移到畫面最上方並開始輸入 */
+(function () {
+  var btn = document.getElementById("searchJumpBtn");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var input = document.getElementById("searchInput");
+    if (!input) return;
+    var top = 0;
+    [".omnibus-bar", ".hd"].forEach(function (sel) {
+      var e = document.querySelector(sel);
+      if (!e) return;
+      var r = e.getBoundingClientRect();
+      var pos = getComputedStyle(e).position;
+      if ((pos === "sticky" || pos === "fixed") && r.height && r.top <= top + 2 && r.bottom > top) top = r.bottom;
+    });
+    var r = input.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top - top - 12, behavior: "auto" });
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+  });
+})();
 </script>
 </body>
 </html>
