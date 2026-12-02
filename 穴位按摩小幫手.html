@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="dark">
+
+<html data-theme="dark" lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>穴位按摩小幫手｜合訂本</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>穴位按摩小幫手｜三篇合訂本</title>
 <style>
 
 /* =========================================================
@@ -2661,7 +2662,14 @@ body.on-cover #backTopBtn {
                 width: 100%;
                 grid-template-columns: 1fr 1fr;
             }
-        }#panel-atlas .diagram-card {
+        }
+/* 下篇：捲動置中時的頂部留白，避免被頂部合訂本導覽列遮擋 */
+#panel-atlas .diagram-card,
+#panel-atlas .detail-card {
+  scroll-margin-top: 76px;
+}
+
+#panel-atlas .diagram-card {
             background: var(--bg-card);
             border-radius: 16px;
             padding: 24px;
@@ -3100,6 +3108,15 @@ body.on-cover #backTopBtn {
 #panel-atlas .m-chip.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
 #panel-atlas .badge.meridian { background: var(--gold-bg); color: var(--gold); }
 #panel-atlas .badge.sequence { background: var(--meridian-bg); color: var(--meridian); }
+#panel-atlas .badge.core-star {
+  background: var(--gold-bg);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold);
+  font-weight: 700;
+}
+#panel-atlas .list-item-btn.is-core {
+  border-color: var(--gold);
+}
 #panel-atlas .pairing-box { background: var(--accbg); border-color: var(--line); color: var(--acc); }
 #panel-atlas .caution-box { background: var(--dangerbg); color: var(--danger); }
 #panel-atlas .protocol-inner { background: var(--bg-soft) !important; }
@@ -3152,468 +3169,2088 @@ body.on-cover #backTopBtn {
 .hd-actions { flex-wrap: wrap; justify-content: flex-end; }
 .hd-actions .icon-btn { flex-shrink: 0; white-space: nowrap; }
 
+
+#panel-simple { display:none; padding:20px 14px 36px; }
+#panel-simple.active { display:block; }
+.simple-intro { max-width:1180px; margin:0 auto 14px; padding:20px 22px; border:1px solid var(--line); border-radius:18px; background:var(--card); color:var(--ink); box-shadow:var(--shadow-float); }
+.simple-kicker { color:var(--gold); font-size:.78rem; letter-spacing:.16em; font-weight:800; }
+.simple-intro h2 { margin:7px 0 8px; font-size:clamp(1.25rem,3vw,1.8rem); color:var(--ink); }
+.simple-intro p { margin:0; line-height:1.8; color:var(--mute); }
+.simple-safety { margin-top:12px; padding:11px 13px; border-left:4px solid #b56a42; border-radius:8px; background:rgba(181,106,66,.10); color:var(--ink); line-height:1.7; font-size:.9rem; }
+.simple-guide-frame { display:block; width:100%; height:min(1000px,120vh); min-height:780px; border:1px solid var(--line); border-radius:16px; background:#f6f2e9; }
+@media(max-width:640px){.simple-intro{padding:16px}.simple-guide-frame{height:calc(100dvh - 150px);min-height:680px;border-radius:12px}.omnibus-switch-group{overflow-x:auto}.omnibus-tab{font-size:.68rem;padding:5px 6px}}
+
+/* 簡易篇外框：與合訂本上下篇統一 */
+.simple-intro{max-width:1100px;margin:22px auto 12px;padding:22px 24px;border:1px solid rgba(154,116,50,.3);border-radius:18px;background:linear-gradient(135deg,rgba(36,92,80,.07),rgba(184,137,58,.07));box-shadow:0 8px 24px rgba(22,45,37,.05)}
+.simple-intro h2{letter-spacing:.04em}.simple-kicker{color:var(--gold);font-weight:800;letter-spacing:.16em;font-size:.78rem}.simple-guide-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:900px;border:1px solid var(--line);border-radius:18px;background:var(--bg);}
+@media(max-width:700px){.simple-intro{margin:14px 10px;padding:17px}.simple-guide-frame{height:calc(100vh - 120px);min-height:1100px;border-radius:12px}}
 </style>
 </head>
 <body class="on-cover">
-
-  <!-- 封面主視覺（預設只呈現封面） -->
-  <section id="omnibusCover" class="book-cover" aria-label="合訂本封面">
-    <div class="book-cover-inner">
-      <div class="cover-edition">合 訂 本</div>
-      <h1 class="cover-main-title">《穴位按摩小幫手》</h1>
-      <div class="cover-divider"></div>
-      <div class="cover-volumes">
-        <button type="button" id="openSelfcareBtn" class="volume-btn">
-          <span class="volume-sub">(網頁互動版上篇)</span>
-          <span class="volume-title">隨手保健・舒緩調養</span>
-        </button>
-        <button type="button" id="openAtlasBtn" class="volume-btn">
-          <span class="volume-sub">(網頁互動版下篇)</span>
-          <span class="volume-title">經絡穴點・手足反射區</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 進入上下篇後的合訂本導覽列 -->
-  <div id="omnibusBar" class="omnibus-bar" role="navigation" aria-label="合訂本篇章切換">
-    <div class="omnibus-bar-inner">
-      <button type="button" id="backToCoverBtn" class="omnibus-brand-btn">《穴位按摩小幫手》合訂本・封面</button>
-      <div class="omnibus-switch-group">
-        <button type="button" id="navToSelfcare" class="omnibus-tab">上篇：隨手保健・舒緩調養</button>
-        <button type="button" id="navToAtlas" class="omnibus-tab">下篇：經絡穴點・手足反射區</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 上篇：隨手保健・舒緩調養 -->
-  <div id="panel-selfcare" role="tabpanel" aria-label="隨手保健・舒緩調養">
+<!-- 封面主視覺（預設只呈現封面） -->
+<section aria-label="合訂本封面" class="book-cover" id="omnibusCover">
+<div class="book-cover-inner">
+<div class="cover-edition">合 訂 本</div>
+<h1 class="cover-main-title">《穴位按摩小幫手》</h1>
+<div class="cover-divider"></div>
+<div class="cover-volumes">
+<button class="volume-btn" id="openSelfcareBtn" type="button">
+<span class="volume-sub">(網頁互動版上篇)</span>
+<span class="volume-title">隨手保健・舒緩調養</span>
+</button>
+<button class="volume-btn" id="openAtlasBtn" type="button">
+<span class="volume-sub">(網頁互動版下篇)</span>
+<span class="volume-title">經絡穴點・手足反射區</span>
+</button>
+<button class="volume-btn" id="openSimpleBtn" type="button"><span class="volume-sub">(網頁互動版簡易篇)</span><span class="volume-title">常見症狀・穴位按摩指南</span></button>
+</div>
+</div>
+</section>
+<!-- 進入上下篇後的合訂本導覽列 -->
+<div aria-label="合訂本篇章切換" class="omnibus-bar" id="omnibusBar" role="navigation">
+<div class="omnibus-bar-inner">
+<button class="omnibus-brand-btn" id="backToCoverBtn" type="button">《穴位按摩小幫手》合訂本・封面</button>
+<div class="omnibus-switch-group">
+<button class="omnibus-tab" id="navToSelfcare" type="button">上篇：隨手保健・舒緩調養</button>
+<button class="omnibus-tab" id="navToAtlas" type="button">下篇：經絡穴點・手足反射區</button>
+<button class="omnibus-tab" id="navToSimple" type="button">簡易篇：常見症狀</button>
+</div>
+</div>
+</div>
+<!-- 上篇：隨手保健・舒緩調養 -->
+<div aria-label="隨手保健・舒緩調養" id="panel-selfcare" role="tabpanel">
 <div class="wrap">
-  <header class="hd">
-    <div class="hd-title">
-      <h1>
-        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.25"/>
-          <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
-        </svg>
+<header class="hd">
+<div class="hd-title">
+<h1>
+<svg aria-hidden="true" class="logo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<circle cx="12" cy="12" fill="currentColor" fill-opacity="0.25" r="3"></circle>
+<path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+</svg>
         穴位按摩小幫手
       </h1>
-    </div>
-    <div class="hd-actions">
-      <button type="button" class="icon-btn" id="searchJumpBtn" aria-label="前往搜尋：症狀、穴位、經絡" title="前往搜尋">
-        <span aria-hidden="true">🔍</span><span>症狀•穴位•經絡</span>
-      </button>
-      <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true" title="開啟或測試計時提示音">
-        <span id="soundIcon">🔔</span><span id="soundLabel">提示音開</span>
-      </button>
-      <button type="button" class="icon-btn" id="fontToggle" aria-label="切換字體大小">
-        <span aria-hidden="true">字</span><span id="fontLabel">標準</span>
-      </button>
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深墨綠／淺色主題">
-        <span id="themeIcon">🌲</span><span id="themeLabel">深墨綠</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- 主視覺封面横幅 -->
-  <section class="hero-banner" aria-label="現代人的口袋養生指南">
-    <div>
-      <h2 class="hero-title">穴位按摩小幫手：<br>現代人的口袋養生指南</h2>
-      <p class="hero-sub">順時養生，5 大經典保健要穴，找回身心自癒力。</p>
-      <div class="hero-caption">
-        <span class="hero-pill">結合時間醫學與日常自我照護的科學化圖解</span>
-        <span>• 金色光暈即為對應穴位</span>
-      </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 210 250" style="width:100%;max-width:205px;display:block">
-        <defs>
-          <radialGradient id="heroGlow">
-            <stop offset="0%" stop-color="#fff4d4" stop-opacity="1"/>
-            <stop offset="38%" stop-color="#e5cfa0" stop-opacity="0.65"/>
-            <stop offset="100%" stop-color="#e5cfa0" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="bodyFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e5cfa0" stop-opacity="0.11"/>
-            <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.04"/>
-            <stop offset="100%" stop-color="#e5cfa0" stop-opacity="0.09"/>
-          </linearGradient>
-          <pattern id="medGrid" width="12" height="12" patternUnits="userSpaceOnUse">
-            <path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(229,207,160,0.07)" stroke-width="0.5"/>
-          </pattern>
-        </defs>
-
-        <!-- 醫學刻度背景與經絡座標環 -->
-        <rect x="4" y="4" width="202" height="242" rx="12" fill="url(#medGrid)" stroke="rgba(229,207,160,0.16)" stroke-width="0.6"/>
-        <circle cx="105" cy="126" r="88" fill="none" stroke="rgba(229,207,160,0.12)" stroke-width="0.6" stroke-dasharray="2 3"/>
-        <circle cx="105" cy="126" r="66" fill="none" stroke="rgba(125,211,252,0.12)" stroke-width="0.6"/>
-        <line x1="105" y1="8" x2="105" y2="242" stroke="rgba(229,207,160,0.18)" stroke-width="0.55" stroke-dasharray="3 3"/>
-
-        <!-- 精密解剖人體輪廓（左半身定義並鏡像對稱） -->
-        <g id="heroAnatHalf">
-          <!-- 外輪廓：頭頸、斜方肌、三角肌、二頭肌、前臂、手掌、胸廓、腰胯、股四頭肌、膝蓋、小腿、足踝 -->
-          <path d="M105 37 L98 38 C98 43 96 47 90 50 C79 53 67 54 62 62 C57 70 55 84 52 102
+</div>
+<div class="hd-actions">
+<button aria-label="前往搜尋：症狀、穴位、經絡" class="icon-btn" id="searchJumpBtn" title="前往搜尋" type="button">
+<span aria-hidden="true">🔍</span><span>症狀•穴位•經絡</span>
+</button>
+<button aria-pressed="true" class="icon-btn" id="soundToggle" title="開啟或測試計時提示音" type="button">
+<span id="soundIcon">🔔</span><span id="soundLabel">提示音開</span>
+</button>
+<button aria-label="切換字體大小" class="icon-btn" id="fontToggle" type="button">
+<span aria-hidden="true">字</span><span id="fontLabel">標準</span>
+</button>
+<button aria-label="切換深墨綠／淺色主題" class="icon-btn" id="themeToggle" type="button">
+<span id="themeIcon">🌲</span><span id="themeLabel">深墨綠</span>
+</button>
+</div>
+</header>
+<!-- 主視覺封面横幅 -->
+<section aria-label="現代人的口袋養生指南" class="hero-banner">
+<div>
+<h2 class="hero-title">穴位按摩小幫手：<br/>現代人的口袋養生指南</h2>
+<p class="hero-sub">順時養生，5 大經典保健要穴，找回身心自癒力。</p>
+<div class="hero-caption">
+<span class="hero-pill">結合時間醫學與日常自我照護的科學化圖解</span>
+<span>• 金色光暈即為對應穴位</span>
+</div>
+</div>
+<div aria-hidden="true" class="hero-visual">
+<svg style="width:100%;max-width:205px;display:block" viewbox="0 0 210 250">
+<defs>
+<radialgradient id="heroGlow">
+<stop offset="0%" stop-color="#fff4d4" stop-opacity="1"></stop>
+<stop offset="38%" stop-color="#e5cfa0" stop-opacity="0.65"></stop>
+<stop offset="100%" stop-color="#e5cfa0" stop-opacity="0"></stop>
+</radialgradient>
+<lineargradient id="bodyFill" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#e5cfa0" stop-opacity="0.11"></stop>
+<stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.04"></stop>
+<stop offset="100%" stop-color="#e5cfa0" stop-opacity="0.09"></stop>
+</lineargradient>
+<pattern height="12" id="medGrid" patternunits="userSpaceOnUse" width="12">
+<path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(229,207,160,0.07)" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<!-- 醫學刻度背景與經絡座標環 -->
+<rect fill="url(#medGrid)" height="242" rx="12" stroke="rgba(229,207,160,0.16)" stroke-width="0.6" width="202" x="4" y="4"></rect>
+<circle cx="105" cy="126" fill="none" r="88" stroke="rgba(229,207,160,0.12)" stroke-dasharray="2 3" stroke-width="0.6"></circle>
+<circle cx="105" cy="126" fill="none" r="66" stroke="rgba(125,211,252,0.12)" stroke-width="0.6"></circle>
+<line stroke="rgba(229,207,160,0.18)" stroke-dasharray="3 3" stroke-width="0.55" x1="105" x2="105" y1="8" y2="242"></line>
+<!-- 精密解剖人體輪廓（左半身定義並鏡像對稱） -->
+<g id="heroAnatHalf">
+<!-- 外輪廓：頭頸、斜方肌、三角肌、二頭肌、前臂、手掌、胸廓、腰胯、股四頭肌、膝蓋、小腿、足踝 -->
+<path d="M105 37 L98 38 C98 43 96 47 90 50 C79 53 67 54 62 62 C57 70 55 84 52 102
                    C49 116 46 130 44 142 C42 148 39 156 41 162 C43 166 49 166 52 162 C54 158 55 151 56 143
                    C58 128 61 114 64 100 C66 91 67 83 68 74 C69 89 72 103 74 118
                    C71 128 65 139 65 149 C64 167 67 186 69 199 C67 217 70 233 75 239
                    C77 242 91 242 94 238 C95 231 95 224 95 217 C95 198 96 182 96 168
-                   C96 154 98 138 102 121 L105 115 Z"
-                fill="url(#bodyFill)" stroke="rgba(229,207,160,0.52)" stroke-width="0.95" stroke-linejoin="round"/>
-
-          <!-- 骨骼與肌理參考線（鎖骨、肋弓、腹直肌、髂骨、髕骨、脛骨） -->
-          <g fill="none" stroke="rgba(229,207,160,0.22)" stroke-width="0.6" stroke-linecap="round">
-            <!-- 鎖骨與胸骨柄 -->
-            <path d="M102 51 C94 50 84 51 75 55"/>
-            <!-- 胸大肌與肋弓輪廓 -->
-            <path d="M72 78 C80 84 93 86 103 84"/>
-            <path d="M76 92 C84 96 94 97 103 96"/>
-            <!-- 腹肌與骨盆線 -->
-            <path d="M97 86 L96 122"/>
-            <path d="M74 118 C83 125 94 128 103 127"/>
-            <!-- 股四頭肌與膝蓋髕骨 -->
-            <path d="M76 135 C74 155 76 172 80 185"/>
-            <ellipse cx="81" cy="191" rx="4.2" ry="5.2" stroke="rgba(229,207,160,0.34)"/>
-            <!-- 脛骨前嵴 -->
-            <path d="M81 198 L80 232"/>
-          </g>
-        </g>
-        <use href="#heroAnatHalf" transform="translate(210,0) scale(-1,1)"/>
-
-        <!-- 精密頭部與五官結構 -->
-        <g fill="url(#bodyFill)" stroke="rgba(229,207,160,0.55)" stroke-width="0.95">
-          <ellipse cx="105" cy="21" rx="14.5" ry="18.5"/>
-          <path d="M90.5 20 C87.8 20 87.8 27 90.5 27"/>
-          <path d="M119.5 20 C122.2 20 122.2 27 119.5 27"/>
-        </g>
-        <g fill="none" stroke="rgba(229,207,160,0.35)" stroke-width="0.65" stroke-linecap="round">
-          <path d="M95 16.5 Q99 15 103 16.5 M115 16.5 Q111 15 107 16.5"/>
-          <path d="M96 19.5 Q99.5 18 102.5 19.5 Q99.5 20.8 96 19.5 Z"/>
-          <path d="M114 19.5 Q110.5 18 107.5 19.5 Q110.5 20.8 114 19.5 Z"/>
-          <path d="M104 19.8 L103.4 25.2 Q105 26.4 106.6 25.2 L106 19.8"/>
-          <path d="M100.8 30 Q105 29 109.2 30 Q105 32 100.8 30 Z"/>
-        </g>
-
-        <!-- 十二經絡循行微光細線 -->
-        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <!-- 任脈中線 -->
-          <path d="M105 42 V126" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.48" stroke-dasharray="2 2"/>
-          <!-- 手陽明大腸經 (LI) -->
-          <path d="M44 156 L48 140 L54 114 L60 88 L66 60 L90 46 L98 28" stroke="#7dd3fc" stroke-width="0.85" stroke-opacity="0.62"/>
-          <!-- 手厥陰心包經 (PC) -->
-          <path d="M116 76 Q128 68 138 69 L145 98 L152 128 L158 152 L162 162" stroke="#7dd3fc" stroke-width="0.85" stroke-opacity="0.62"/>
-          <!-- 足陽明胃經 (ST) 雙側 -->
-          <path d="M96 48 L94 82 L96 112 L88 150 L81 191 L79 211 L78 236" stroke="#e5cfa0" stroke-width="0.8" stroke-opacity="0.52"/>
-          <path d="M114 48 L116 82 L114 112 L122 150 L129 191 L131 211 L132 236" stroke="#e5cfa0" stroke-width="0.8" stroke-opacity="0.52"/>
-          <!-- 足厥陰肝經 (LR) 與 足少陰腎經 (KI) -->
-          <path d="M89 238 L91 215 L93 185 L96 146 L94 108" stroke="#7dd3fc" stroke-width="0.75" stroke-opacity="0.52" stroke-dasharray="2.5 2"/>
-          <path d="M117 238 L114 218 L113 188 L111 146 L111 108 L113 58" stroke="#7dd3fc" stroke-width="0.75" stroke-opacity="0.52" stroke-dasharray="2.5 2"/>
-        </g>
-
-        <!-- 5 大經典保健要穴精準標示與導引線 -->
-        <!-- 1. 合谷 LI-4 -->
-        <g>
-          <polyline points="45,146 31,146 27,146" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
-          <circle cx="45" cy="146" r="8.5" fill="url(#heroGlow)"/>
-          <circle cx="45" cy="146" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
-          <circle cx="45" cy="146" r="2.1" fill="#fff4d4"/>
-          <text x="25" y="144.5" fill="#f2dfb3" font-size="7.2" text-anchor="end" font-weight="800">合谷</text>
-          <text x="25" y="152" fill="#9eb0aa" font-size="6" text-anchor="end" font-weight="600">LI-4</text>
-        </g>
-
-        <!-- 2. 內關 PC-6 -->
-        <g>
-          <polyline points="152,128 168,128 173,128" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
-          <circle cx="152" cy="128" r="8.5" fill="url(#heroGlow)"/>
-          <circle cx="152" cy="128" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
-          <circle cx="152" cy="128" r="2.1" fill="#fff4d4"/>
-          <text x="175" y="126.5" fill="#f2dfb3" font-size="7.2" text-anchor="start" font-weight="800">內關</text>
-          <text x="175" y="134" fill="#9eb0aa" font-size="6" text-anchor="start" font-weight="600">PC-6</text>
-        </g>
-
-        <!-- 3. 足三里 ST-36（左） -->
-        <g>
-          <polyline points="79,211 54,211 49,211" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
-          <circle cx="79" cy="211" r="8.5" fill="url(#heroGlow)"/>
-          <circle cx="79" cy="211" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
-          <circle cx="79" cy="211" r="2.1" fill="#fff4d4"/>
-          <text x="47" y="209.5" fill="#f2dfb3" font-size="7.2" text-anchor="end" font-weight="800">足三里</text>
-          <text x="47" y="217" fill="#9eb0aa" font-size="6" text-anchor="end" font-weight="600">ST-36</text>
-        </g>
-
-        <!-- 3b. 足三里 ST-36（右） -->
-        <g>
-          <polyline points="131,211 156,211 161,211" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
-          <circle cx="131" cy="211" r="8.5" fill="url(#heroGlow)"/>
-          <circle cx="131" cy="211" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
-          <circle cx="131" cy="211" r="2.1" fill="#fff4d4"/>
-          <text x="163" y="209.5" fill="#f2dfb3" font-size="7.2" text-anchor="start" font-weight="800">足三里</text>
-          <text x="163" y="217" fill="#9eb0aa" font-size="6" text-anchor="start" font-weight="600">ST-36</text>
-        </g>
-
-        <!-- 4. 太衝 LR-3（足背） -->
-        <g>
-          <polyline points="88,237 56,237 51,237" fill="none" stroke="#e5cfa0" stroke-width="0.65" stroke-opacity="0.85"/>
-          <circle cx="88" cy="237" r="8.5" fill="url(#heroGlow)"/>
-          <circle cx="88" cy="237" r="3.8" fill="none" stroke="#e5cfa0" stroke-width="0.7" stroke-opacity="0.85"/>
-          <circle cx="88" cy="237" r="2.1" fill="#fff4d4"/>
-          <text x="49" y="235.5" fill="#f2dfb3" font-size="7.2" text-anchor="end" font-weight="800">太衝</text>
-          <text x="49" y="243" fill="#9eb0aa" font-size="6" text-anchor="end" font-weight="600">LR-3</text>
-        </g>
-
-        <!-- 5. 湧泉 KI-1（足底透視標註） -->
-        <g>
-          <polyline points="118,238 154,238 159,238" fill="none" stroke="#7dd3fc" stroke-width="0.65" stroke-opacity="0.85"/>
-          <circle cx="118" cy="238" r="8.5" fill="url(#heroGlow)"/>
-          <circle cx="118" cy="238" r="3.8" fill="none" stroke="#7dd3fc" stroke-width="0.7" stroke-dasharray="1.4 1.2"/>
-          <circle cx="118" cy="238" r="2.1" fill="#7dd3fc"/>
-          <text x="161" y="236.5" fill="#f2dfb3" font-size="7.2" text-anchor="start" font-weight="800">湧泉<tspan fill="#7dd3fc" font-size="5.6">(足底)</tspan></text>
-          <text x="161" y="244" fill="#9eb0aa" font-size="6" text-anchor="start" font-weight="600">KI-1</text>
-        </g>
-      </svg>
-    </div>
-  </section>
-
-  <p class="sub2">標註：圖解位置為科學化線框示意，實際尋穴請以「精準定位」文字說明為準。</p>
-
-  <!-- 中醫時辰（子午流注）與二十四節氣智慧養生提醒 -->
-  <section class="chrono-card" id="chronoCard" aria-label="子午流注與二十四節氣養生提醒"></section>
-  <p class="theory-note">時辰經絡與節氣提醒屬傳統中醫養生觀念，作為文化與生活參考；不代表人體器官只在特定時段運作，也不是經醫學證實的治療時程。</p>
-
-  <!-- 搜尋與分類篩選區 -->
-  <section class="filter-panel" aria-label="症狀與穴位篩選">
-    <div class="search-box">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-      </svg>
-      <input type="search" id="searchInput" class="search-input" placeholder="搜尋症狀、經絡、穴位或代號（例如：日常保健、頭痛、心包經、合谷…）" aria-label="搜尋症狀、經絡或穴位">
-      <button type="button" id="clearSearch" class="clear-search" aria-label="清除搜尋">✕</button>
-    </div>
-    <div class="cat-tabs" id="catTabs" role="tablist" aria-label="部位與情境分類"></div>
-    <div class="chips" id="chips" role="group" aria-label="症狀選單"></div>
-  </section>
-
-  <!-- 個人化快捷區：收藏與最近使用紀錄儲存於本機 -->
-  <section class="personal-panel" aria-label="個人化工具">
-    <div class="personal-heading">
-      <div><strong>我的穴位工具箱</strong><small>收藏常用穴位，快速回看最近使用</small></div>
-      <span class="local-badge">僅存於此裝置</span>
-    </div>
-    <div class="personal-tabs">
-      <button type="button" class="personal-tab active" data-personal="favorites" aria-pressed="true">★ 我的收藏 <span id="favCount">0</span></button>
-      <button type="button" class="personal-tab" data-personal="history" aria-pressed="false">◷ 最近使用</button>
-    </div>
-    <div id="personalItems" class="personal-items"><span class="personal-empty">尚未收藏穴位。可在下方穴位卡片按「☆ 收藏」加入。</span></div>
-  </section>
-
-  <!-- 動態內容輸出區 -->
-  <main id="out"></main>
-
-  <!-- 折疊輔助指南 -->
-  <details>
-    <summary>尋穴小技巧：同身寸測量法</summary>
-    <div class="cun-grid">
-      <div class="cun-item">
-        <svg viewBox="0 0 90 70" aria-hidden="true">
-          <g class="sil">
-            <rect x="33" y="14" width="24" height="46" rx="11"/>
-            <path d="M35 34h20" class="anat-line"/>
-          </g>
-          <path d="M26 34h38" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="2 2"/>
-          <path d="M33 27v14M57 27v14" stroke="var(--gold)" stroke-width="1.8"/>
-        </svg>
-        <b>1 寸</b>
-        <span>拇指指節寬度</span>
-      </div>
-      <div class="cun-item">
-        <svg viewBox="0 0 90 70" aria-hidden="true">
-          <g class="sil">
-            <rect x="21" y="14" width="15" height="46" rx="7"/>
-            <rect x="37" y="10" width="16" height="50" rx="7.5"/>
-            <rect x="54" y="15" width="15" height="45" rx="7"/>
-          </g>
-          <path d="M16 36h58" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="2 2"/>
-          <path d="M21 29v14M69 29v14" stroke="var(--gold)" stroke-width="1.8"/>
-        </svg>
-        <b>2 寸</b>
-        <span>食、中、無名指併攏</span>
-      </div>
-      <div class="cun-item">
-        <svg viewBox="0 0 90 70" aria-hidden="true">
-          <g class="sil">
-            <rect x="15" y="15" width="14" height="45" rx="6.5"/>
-            <rect x="30" y="10" width="15" height="50" rx="7"/>
-            <rect x="46" y="14" width="15" height="46" rx="7"/>
-            <rect x="62" y="21" width="13" height="39" rx="6"/>
-          </g>
-          <path d="M10 38h70" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="2 2"/>
-          <path d="M15 31v14M75 31v14" stroke="var(--gold)" stroke-width="1.8"/>
-        </svg>
-        <b>3 寸</b>
-        <span>四指併攏的寬度</span>
-      </div>
-    </div>
-    <ul>
-      <li>拇指指節寬度約 1 寸</li>
-      <li>食指、中指、無名指併攏的寬度約 2 寸</li>
-      <li>四指併攏的寬度約 3 寸</li>
-      <li>以「自己」的手指量自己的身體，比例才準確</li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>正確按壓方法與安全須知</summary>
-    <ul>
-      <li>用拇指或指腹垂直按壓，力道以「痠、脹、微痛但舒服」為準，切勿蠻力硬壓</li>
-      <li>每穴按壓約 1 分鐘，慢慢加壓、慢慢放鬆，可搭配 4-6 深呼吸節奏（吸氣 4 秒加壓、吐氣 6 秒放鬆）</li>
-      <li><strong>左右對稱原則</strong>：人體經絡多為雙側對稱，左側按完，必須輪流按壓右側同位穴點以引導氣血均勻分布</li>
-      <li>飯後 30 分鐘內、空腹低血糖、過度疲勞或飲酒後不宜重按；皮膚破損、發炎紅腫處請避開</li>
-    </ul>
-  </details>
-
-  <div class="note">
-    <strong>重要安全提醒</strong><br>
-    本頁內容屬傳統穴位與一般舒緩資訊，僅供參考，不是醫療診斷，也不能取代治療；穴位按摩的效果因人而異，不能保證改善或治癒疾病。<br>
-    • 力道以舒適、輕柔為原則；出現疼痛加劇、麻木、暈眩、噁心或不適，請立即停止。<br>
-    • 傷口、感染、皮膚發炎、瘀青、急性紅腫熱痛處不要按壓；避免直接重壓頸部前側、頸動脈及眼球。<br>
-    • 孕期、服用抗凝血藥物、容易瘀青、感覺遲鈍或有特殊疾病者，先詢問醫療專業人員；孕婦尤其不要自行按壓合谷、三陰交、肩井、關元等穴位。<br>
+                   C96 154 98 138 102 121 L105 115 Z" fill="url(#bodyFill)" stroke="rgba(229,207,160,0.52)" stroke-linejoin="round" stroke-width="0.95"></path>
+<!-- 骨骼與肌理參考線（鎖骨、肋弓、腹直肌、髂骨、髕骨、脛骨） -->
+<g fill="none" stroke="rgba(229,207,160,0.22)" stroke-linecap="round" stroke-width="0.6">
+<!-- 鎖骨與胸骨柄 -->
+<path d="M102 51 C94 50 84 51 75 55"></path>
+<!-- 胸大肌與肋弓輪廓 -->
+<path d="M72 78 C80 84 93 86 103 84"></path>
+<path d="M76 92 C84 96 94 97 103 96"></path>
+<!-- 腹肌與骨盆線 -->
+<path d="M97 86 L96 122"></path>
+<path d="M74 118 C83 125 94 128 103 127"></path>
+<!-- 股四頭肌與膝蓋髕骨 -->
+<path d="M76 135 C74 155 76 172 80 185"></path>
+<ellipse cx="81" cy="191" rx="4.2" ry="5.2" stroke="rgba(229,207,160,0.34)"></ellipse>
+<!-- 脛骨前嵴 -->
+<path d="M81 198 L80 232"></path>
+</g>
+</g>
+<use href="#heroAnatHalf" transform="translate(210,0) scale(-1,1)"></use>
+<!-- 精密頭部與五官結構 -->
+<g fill="url(#bodyFill)" stroke="rgba(229,207,160,0.55)" stroke-width="0.95">
+<ellipse cx="105" cy="21" rx="14.5" ry="18.5"></ellipse>
+<path d="M90.5 20 C87.8 20 87.8 27 90.5 27"></path>
+<path d="M119.5 20 C122.2 20 122.2 27 119.5 27"></path>
+</g>
+<g fill="none" stroke="rgba(229,207,160,0.35)" stroke-linecap="round" stroke-width="0.65">
+<path d="M95 16.5 Q99 15 103 16.5 M115 16.5 Q111 15 107 16.5"></path>
+<path d="M96 19.5 Q99.5 18 102.5 19.5 Q99.5 20.8 96 19.5 Z"></path>
+<path d="M114 19.5 Q110.5 18 107.5 19.5 Q110.5 20.8 114 19.5 Z"></path>
+<path d="M104 19.8 L103.4 25.2 Q105 26.4 106.6 25.2 L106 19.8"></path>
+<path d="M100.8 30 Q105 29 109.2 30 Q105 32 100.8 30 Z"></path>
+</g>
+<!-- 十二經絡循行微光細線 -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- 任脈中線 -->
+<path d="M105 42 V126" stroke="#e5cfa0" stroke-dasharray="2 2" stroke-opacity="0.48" stroke-width="0.7"></path>
+<!-- 手陽明大腸經 (LI) -->
+<path d="M44 156 L48 140 L54 114 L60 88 L66 60 L90 46 L98 28" stroke="#7dd3fc" stroke-opacity="0.62" stroke-width="0.85"></path>
+<!-- 手厥陰心包經 (PC) -->
+<path d="M116 76 Q128 68 138 69 L145 98 L152 128 L158 152 L162 162" stroke="#7dd3fc" stroke-opacity="0.62" stroke-width="0.85"></path>
+<!-- 足陽明胃經 (ST) 雙側 -->
+<path d="M96 48 L94 82 L96 112 L88 150 L81 191 L79 211 L78 236" stroke="#e5cfa0" stroke-opacity="0.52" stroke-width="0.8"></path>
+<path d="M114 48 L116 82 L114 112 L122 150 L129 191 L131 211 L132 236" stroke="#e5cfa0" stroke-opacity="0.52" stroke-width="0.8"></path>
+<!-- 足厥陰肝經 (LR) 與 足少陰腎經 (KI) -->
+<path d="M89 238 L91 215 L93 185 L96 146 L94 108" stroke="#7dd3fc" stroke-dasharray="2.5 2" stroke-opacity="0.52" stroke-width="0.75"></path>
+<path d="M117 238 L114 218 L113 188 L111 146 L111 108 L113 58" stroke="#7dd3fc" stroke-dasharray="2.5 2" stroke-opacity="0.52" stroke-width="0.75"></path>
+</g>
+<!-- 5 大經典保健要穴精準標示與導引線 -->
+<!-- 1. 合谷 LI-4 -->
+<g>
+<polyline fill="none" points="45,146 31,146 27,146" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.65"></polyline>
+<circle cx="45" cy="146" fill="url(#heroGlow)" r="8.5"></circle>
+<circle cx="45" cy="146" fill="none" r="3.8" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.7"></circle>
+<circle cx="45" cy="146" fill="#fff4d4" r="2.1"></circle>
+<text fill="#f2dfb3" font-size="7.2" font-weight="800" text-anchor="end" x="25" y="144.5">合谷</text>
+<text fill="#9eb0aa" font-size="6" font-weight="600" text-anchor="end" x="25" y="152">LI-4</text>
+</g>
+<!-- 2. 內關 PC-6 -->
+<g>
+<polyline fill="none" points="152,128 168,128 173,128" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.65"></polyline>
+<circle cx="152" cy="128" fill="url(#heroGlow)" r="8.5"></circle>
+<circle cx="152" cy="128" fill="none" r="3.8" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.7"></circle>
+<circle cx="152" cy="128" fill="#fff4d4" r="2.1"></circle>
+<text fill="#f2dfb3" font-size="7.2" font-weight="800" text-anchor="start" x="175" y="126.5">內關</text>
+<text fill="#9eb0aa" font-size="6" font-weight="600" text-anchor="start" x="175" y="134">PC-6</text>
+</g>
+<!-- 3. 足三里 ST-36（左） -->
+<g>
+<polyline fill="none" points="79,211 54,211 49,211" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.65"></polyline>
+<circle cx="79" cy="211" fill="url(#heroGlow)" r="8.5"></circle>
+<circle cx="79" cy="211" fill="none" r="3.8" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.7"></circle>
+<circle cx="79" cy="211" fill="#fff4d4" r="2.1"></circle>
+<text fill="#f2dfb3" font-size="7.2" font-weight="800" text-anchor="end" x="47" y="209.5">足三里</text>
+<text fill="#9eb0aa" font-size="6" font-weight="600" text-anchor="end" x="47" y="217">ST-36</text>
+</g>
+<!-- 3b. 足三里 ST-36（右） -->
+<g>
+<polyline fill="none" points="131,211 156,211 161,211" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.65"></polyline>
+<circle cx="131" cy="211" fill="url(#heroGlow)" r="8.5"></circle>
+<circle cx="131" cy="211" fill="none" r="3.8" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.7"></circle>
+<circle cx="131" cy="211" fill="#fff4d4" r="2.1"></circle>
+<text fill="#f2dfb3" font-size="7.2" font-weight="800" text-anchor="start" x="163" y="209.5">足三里</text>
+<text fill="#9eb0aa" font-size="6" font-weight="600" text-anchor="start" x="163" y="217">ST-36</text>
+</g>
+<!-- 4. 太衝 LR-3（足背） -->
+<g>
+<polyline fill="none" points="88,237 56,237 51,237" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.65"></polyline>
+<circle cx="88" cy="237" fill="url(#heroGlow)" r="8.5"></circle>
+<circle cx="88" cy="237" fill="none" r="3.8" stroke="#e5cfa0" stroke-opacity="0.85" stroke-width="0.7"></circle>
+<circle cx="88" cy="237" fill="#fff4d4" r="2.1"></circle>
+<text fill="#f2dfb3" font-size="7.2" font-weight="800" text-anchor="end" x="49" y="235.5">太衝</text>
+<text fill="#9eb0aa" font-size="6" font-weight="600" text-anchor="end" x="49" y="243">LR-3</text>
+</g>
+<!-- 5. 湧泉 KI-1（足底透視標註） -->
+<g>
+<polyline fill="none" points="118,238 154,238 159,238" stroke="#7dd3fc" stroke-opacity="0.85" stroke-width="0.65"></polyline>
+<circle cx="118" cy="238" fill="url(#heroGlow)" r="8.5"></circle>
+<circle cx="118" cy="238" fill="none" r="3.8" stroke="#7dd3fc" stroke-dasharray="1.4 1.2" stroke-width="0.7"></circle>
+<circle cx="118" cy="238" fill="#7dd3fc" r="2.1"></circle>
+<text fill="#f2dfb3" font-size="7.2" font-weight="800" text-anchor="start" x="161" y="236.5">湧泉<tspan fill="#7dd3fc" font-size="5.6">(足底)</tspan></text>
+<text fill="#9eb0aa" font-size="6" font-weight="600" text-anchor="start" x="161" y="244">KI-1</text>
+</g>
+</svg>
+</div>
+</section>
+<p class="sub2">標註：圖解位置為科學化線框示意，實際尋穴請以「精準定位」文字說明為準。</p>
+<!-- 中醫時辰（子午流注）與二十四節氣智慧養生提醒 -->
+<section aria-label="子午流注與二十四節氣養生提醒" class="chrono-card" id="chronoCard"></section>
+<p class="theory-note">時辰經絡與節氣提醒屬傳統中醫養生觀念，作為文化與生活參考；不代表人體器官只在特定時段運作，也不是經醫學證實的治療時程。</p>
+<!-- 搜尋與分類篩選區 -->
+<section aria-label="症狀與穴位篩選" class="filter-panel">
+<div class="search-box">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+</svg>
+<input aria-label="搜尋症狀、經絡或穴位" class="search-input" id="searchInput" placeholder="搜尋症狀、經絡、穴位或代號（例如：日常保健、頭痛、心包經、合谷…）" type="search"/>
+<button aria-label="清除搜尋" class="clear-search" id="clearSearch" type="button">✕</button>
+</div>
+<div aria-label="部位與情境分類" class="cat-tabs" id="catTabs" role="tablist"></div>
+<div aria-label="症狀選單" class="chips" id="chips" role="group"></div>
+</section>
+<!-- 個人化快捷區：收藏與最近使用紀錄儲存於本機 -->
+<section aria-label="個人化工具" class="personal-panel">
+<div class="personal-heading">
+<div><strong>我的穴位工具箱</strong><small>收藏常用穴位，快速回看最近使用</small></div>
+<span class="local-badge">僅存於此裝置</span>
+</div>
+<div class="personal-tabs">
+<button aria-pressed="true" class="personal-tab active" data-personal="favorites" type="button">★ 我的收藏 <span id="favCount">0</span></button>
+<button aria-pressed="false" class="personal-tab" data-personal="history" type="button">◷ 最近使用</button>
+</div>
+<div class="personal-items" id="personalItems"><span class="personal-empty">尚未收藏穴位。可在下方穴位卡片按「☆ 收藏」加入。</span></div>
+</section>
+<!-- 動態內容輸出區 -->
+<main id="out"></main>
+<!-- 折疊輔助指南 -->
+<details>
+<summary>尋穴小技巧：同身寸測量法</summary>
+<div class="cun-grid">
+<div class="cun-item">
+<svg aria-hidden="true" viewbox="0 0 90 70">
+<g class="sil">
+<rect height="46" rx="11" width="24" x="33" y="14"></rect>
+<path class="anat-line" d="M35 34h20"></path>
+</g>
+<path d="M26 34h38" stroke="var(--gold)" stroke-dasharray="2 2" stroke-width="1.6"></path>
+<path d="M33 27v14M57 27v14" stroke="var(--gold)" stroke-width="1.8"></path>
+</svg>
+<b>1 寸</b>
+<span>拇指指節寬度</span>
+</div>
+<div class="cun-item">
+<svg aria-hidden="true" viewbox="0 0 90 70">
+<g class="sil">
+<rect height="46" rx="7" width="15" x="21" y="14"></rect>
+<rect height="50" rx="7.5" width="16" x="37" y="10"></rect>
+<rect height="45" rx="7" width="15" x="54" y="15"></rect>
+</g>
+<path d="M16 36h58" stroke="var(--gold)" stroke-dasharray="2 2" stroke-width="1.6"></path>
+<path d="M21 29v14M69 29v14" stroke="var(--gold)" stroke-width="1.8"></path>
+</svg>
+<b>2 寸</b>
+<span>食、中、無名指併攏</span>
+</div>
+<div class="cun-item">
+<svg aria-hidden="true" viewbox="0 0 90 70">
+<g class="sil">
+<rect height="45" rx="6.5" width="14" x="15" y="15"></rect>
+<rect height="50" rx="7" width="15" x="30" y="10"></rect>
+<rect height="46" rx="7" width="15" x="46" y="14"></rect>
+<rect height="39" rx="6" width="13" x="62" y="21"></rect>
+</g>
+<path d="M10 38h70" stroke="var(--gold)" stroke-dasharray="2 2" stroke-width="1.6"></path>
+<path d="M15 31v14M75 31v14" stroke="var(--gold)" stroke-width="1.8"></path>
+</svg>
+<b>3 寸</b>
+<span>四指併攏的寬度</span>
+</div>
+</div>
+<ul>
+<li>拇指指節寬度約 1 寸</li>
+<li>食指、中指、無名指併攏的寬度約 2 寸</li>
+<li>四指併攏的寬度約 3 寸</li>
+<li>以「自己」的手指量自己的身體，比例才準確</li>
+</ul>
+</details>
+<details>
+<summary>正確按壓方法與安全須知</summary>
+<ul>
+<li>用拇指或指腹垂直按壓，力道以「痠、脹、微痛但舒服」為準，切勿蠻力硬壓</li>
+<li>每穴按壓約 1 分鐘，慢慢加壓、慢慢放鬆，可搭配 4-6 深呼吸節奏（吸氣 4 秒加壓、吐氣 6 秒放鬆）</li>
+<li><strong>左右對稱原則</strong>：人體經絡多為雙側對稱，左側按完，必須輪流按壓右側同位穴點以引導氣血均勻分布</li>
+<li>飯後 30 分鐘內、空腹低血糖、過度疲勞或飲酒後不宜重按；皮膚破損、發炎紅腫處請避開</li>
+</ul>
+</details>
+<div class="note">
+<strong>重要安全提醒</strong><br/>
+    本頁內容屬傳統穴位與一般舒緩資訊，僅供參考，不是醫療診斷，也不能取代治療；穴位按摩的效果因人而異，不能保證改善或治癒疾病。<br/>
+    • 力道以舒適、輕柔為原則；出現疼痛加劇、麻木、暈眩、噁心或不適，請立即停止。<br/>
+    • 傷口、感染、皮膚發炎、瘀青、急性紅腫熱痛處不要按壓；避免直接重壓頸部前側、頸動脈及眼球。<br/>
+    • 孕期、服用抗凝血藥物、容易瘀青、感覺遲鈍或有特殊疾病者，先詢問醫療專業人員；孕婦尤其不要自行按壓合谷、三陰交、肩井、關元等穴位。<br/>
     • 若有胸痛、呼吸困難、突然劇烈頭痛、單側肢體無力或麻木、意識改變等警訊，請立即就醫，不要以按摩處理。症狀持續、反覆或惡化也應就醫評估。
   </div>
-
-  <footer class="footer-credit">小路_Joseph工作室&nbsp;&nbsp;整理/製作</footer>
+<footer class="footer-credit">小路_Joseph工作室  整理/製作</footer>
 </div>
-
 <!-- 底部懸浮迷你計時條 -->
-<div class="floating-timer" id="floatingTimer" role="region" aria-label="進行中的穴位計時器">
-  <div class="ft-info">
-    <div class="ft-title">
-      <span class="breath-orb" id="ftOrb"></span>
-      <span id="ftName">按壓計時中</span>
-      <span class="sec-num" id="ftSec" style="color:var(--gold)">60s</span>
-    </div>
-    <div class="ft-sub" id="ftCue">吸氣 (4s) · 緩緩加壓</div>
-  </div>
-  <div class="ft-actions">
-    <button type="button" class="ft-btn" id="ftToggleBtn">暫停</button>
-    <button type="button" class="ft-btn stop" id="ftStopBtn">結束</button>
-  </div>
+<div aria-label="進行中的穴位計時器" class="floating-timer" id="floatingTimer" role="region">
+<div class="ft-info">
+<div class="ft-title">
+<span class="breath-orb" id="ftOrb"></span>
+<span id="ftName">按壓計時中</span>
+<span class="sec-num" id="ftSec" style="color:var(--gold)">60s</span>
 </div>
-
+<div class="ft-sub" id="ftCue">吸氣 (4s) · 緩緩加壓</div>
+</div>
+<div class="ft-actions">
+<button class="ft-btn" id="ftToggleBtn" type="button">暫停</button>
+<button class="ft-btn stop" id="ftStopBtn" type="button">結束</button>
+</div>
+</div>
 <!-- 右下角回到頂部按鈕 -->
-<button type="button" class="back-top" id="backTopBtn" aria-label="回到頁面頂部" title="回到頂部">↑</button>
-  </div>
-
-  <!-- 下篇：經絡穴點・手足反射區 -->
-  <div id="panel-atlas" role="tabpanel" aria-label="經絡穴點・手足反射區">
+<button aria-label="回到頁面頂部" class="back-top" id="backTopBtn" title="回到頂部" type="button">↑</button>
+</div>
+<!-- 下篇：經絡穴點・手足反射區 -->
+<div aria-label="經絡穴點・手足反射區" id="panel-atlas" role="tabpanel">
 <header>
-    <div class="brand">
-        <h1>經絡穴位與手足反射區圖譜 <span class="brand-tag">雙模式整合</span></h1>
-        <p id="headerSubtitle">WHO標準經穴代碼 • 五輸穴與八脈交會理論 • 骨度分寸定位與四向手足反射區圖譜</p>
-    </div>
-
-
-    <div class="atlas-tools">
-        <button type="button" class="atlas-tool-btn" id="atlasFontToggle" aria-label="切換字體大小">
-            <span aria-hidden="true">字</span><span id="atlasFontLabel">標準</span>
-        </button>
-        <button type="button" class="atlas-tool-btn" id="atlasThemeToggle" aria-label="切換深墨綠／淺色主題">
-            <span id="atlasThemeIcon">🌲</span><span id="atlasThemeLabel">深墨綠</span>
-        </button>
-    </div>
+<div class="brand">
+<h1>經絡穴位與手足反射區圖譜 <span class="brand-tag">雙模式整合</span></h1>
+<p id="headerSubtitle">WHO標準經穴代碼 • 五輸穴與八脈交會理論 • 骨度分寸定位與四向手足反射區圖譜</p>
+</div>
+<div class="atlas-tools">
+<button aria-label="切換字體大小" class="atlas-tool-btn" id="atlasFontToggle" type="button">
+<span aria-hidden="true">字</span><span id="atlasFontLabel">標準</span>
+</button>
+<button aria-label="切換深墨綠／淺色主題" class="atlas-tool-btn" id="atlasThemeToggle" type="button">
+<span id="atlasThemeIcon">🌲</span><span id="atlasThemeLabel">深墨綠</span>
+</button>
+</div>
 </header>
-
 <div class="atlas-subbar" id="atlasSubbar">
-    <div class="atlas-subbar-inner">
-        <span style="font-size:0.86rem; font-weight:700; color:var(--accent-jade);">圖譜分區檢視：</span>
-        <nav class="nav-tabs" id="modeTabs">
-            <button class="tab-btn active" data-mode="meridian">人體十二正經/奇經</button>
-            <button class="tab-btn" data-mode="foot">足部反射區與經穴 (4視角)</button>
-            <button class="tab-btn" data-mode="hand">手部掌背與經穴 (2視角)</button>
-        </nav>
-    </div>
+<div class="atlas-subbar-inner">
+<span style="font-size:0.86rem; font-weight:700; color:var(--accent-jade);">圖譜分區檢視：</span>
+<nav class="nav-tabs" id="modeTabs">
+<button class="tab-btn active" data-mode="meridian">人體十二正經/奇經</button>
+<button class="tab-btn" data-mode="foot">足部反射區與經穴 (4視角)</button>
+<button class="tab-btn" data-mode="hand">手部掌背與經穴 (2視角)</button>
+</nav>
 </div>
-
+</div>
 <div class="control-bar">
-    <div class="filter-group" id="symptomFilter">
-        <span class="filter-label">情境 / 辨證篩選：</span>
-        <button class="symptom-chip active" data-symptom="all">全部穴區</button>
-        <button class="symptom-chip" data-symptom="失眠焦慮">睡不好 / 焦慮緊繃</button>
-        <button class="symptom-chip" data-symptom="腸胃消化">脹氣消化 / 腸胃調理</button>
-        <button class="symptom-chip" data-symptom="肩頸腰背">肩頸僵硬 / 腰背痠痛</button>
-        <button class="symptom-chip" data-symptom="疲勞排毒">疲勞代謝 / 水腫排毒</button>
-        <button class="symptom-chip" data-symptom="頭痛眼疲">頭痛眼脹 / 用眼過度</button>
-    </div>
-    <div class="search-box">
-        <input type="text" id="atlasSearchInput" placeholder="搜尋穴名、經絡、代碼（如：太衝、湧泉、商陽、少衝）...">
-    </div>
+<div class="filter-group" id="symptomFilter">
+<span class="filter-label">情境 / 辨證篩選：</span>
+<button class="symptom-chip active" data-symptom="all">全部穴區</button>
+<button class="symptom-chip" data-symptom="失眠焦慮">睡不好 / 焦慮緊繃</button>
+<button class="symptom-chip" data-symptom="腸胃消化">脹氣消化 / 腸胃調理</button>
+<button class="symptom-chip" data-symptom="肩頸腰背">肩頸僵硬 / 腰背痠痛</button>
+<button class="symptom-chip" data-symptom="疲勞排毒">疲勞代謝 / 水腫排毒</button>
+<button class="symptom-chip" data-symptom="頭痛眼疲">頭痛眼脹 / 用眼過度</button>
 </div>
-
+<div class="search-box">
+<input id="atlasSearchInput" placeholder="搜尋穴名、經絡、代碼（如：太衝、湧泉、商陽、少衝）..." type="text"/>
+</div>
+</div>
 <main class="container">
-    <section class="diagram-card">
-        <div class="diagram-header">
-            <span class="diagram-title" id="diagramTitle">日常自我保健 • 常用穴位與反射區</span>
-            <div class="sub-toggle" id="subViewToggle"></div>
-        </div>
-
-        <div class="meridian-bar" id="meridianBar"></div>
-
-        <div class="svg-wrapper" id="svgContainer"></div>
-
-        <div class="point-list-grid" id="quickList"></div>
-    </section>
-
-    <section class="info-panel">
-        <div class="detail-card" id="detailCard"></div>
-
-        <div class="timer-card">
-            <div class="timer-info">
-                <h4>按壓計時器</h4>
-                <div class="timer-display" id="timerDisplay">03:00</div>
-                <div class="timer-sub" id="timerHint">建議單側穴位或反射區持續按壓 3 分鐘</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
-                <div style="display:flex; gap:6px;">
-                    <button class="btn-preset" data-sec="60">1分 (快按)</button>
-                    <button class="btn-preset active" data-sec="180">3分 (標準)</button>
-                    <button class="btn-preset" data-sec="300">5分 (深層)</button>
-                </div>
-                <div class="timer-controls">
-                    <button class="btn-timer" id="timerToggle">開始計時</button>
-                    <button class="btn-timer reset" id="timerReset">重設</button>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="diagram-card">
+<div class="diagram-header">
+<span class="diagram-title" id="diagramTitle">日常自我保健 • 常用穴位與反射區</span>
+<div class="sub-toggle" id="subViewToggle"></div>
+</div>
+<div class="meridian-bar" id="meridianBar"></div>
+<div class="svg-wrapper" id="svgContainer"></div>
+<div class="point-list-grid" id="quickList"></div>
+</section>
+<section class="info-panel">
+<div class="detail-card" id="detailCard"></div>
+<div class="timer-card">
+<div class="timer-info">
+<h4>按壓計時器</h4>
+<div class="timer-display" id="timerDisplay">03:00</div>
+<div class="timer-sub" id="timerHint">建議單側穴位或反射區持續按壓 3 分鐘</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+<div style="display:flex; gap:6px;">
+<button class="btn-preset" data-sec="60">1分 (快按)</button>
+<button class="btn-preset active" data-sec="180">3分 (標準)</button>
+<button class="btn-preset" data-sec="300">5分 (深層)</button>
+</div>
+<div class="timer-controls">
+<button class="btn-timer" id="timerToggle">開始計時</button>
+<button class="btn-timer reset" id="timerReset">重設</button>
+</div>
+</div>
+</div>
+</section>
 </main>
-
 <div class="protocol-banner">
-    <div class="protocol-inner" id="protocolBanner"></div>
+<div class="protocol-inner" id="protocolBanner"></div>
 </div>
-
 <div class="protocol-banner" style="margin-top: 8px;">
-    <div class="protocol-inner" style="background: #FAF8F4; border-style: dashed;">
-        <strong style="color:var(--accent-jade);">經穴屬性與理療原則速查：</strong>
-        <div class="protocol-steps" style="font-size: 0.82rem; color: var(--text-muted);">
-            <span class="step-pill"><strong>五輸穴：</strong>井（開竅急救）/ 滎（清瀉實熱）/ 輸（體重節痛）/ 經（咳喘寒熱）/ 合（六腑內病）</span>
-            <span class="step-pill"><strong>原絡配穴：</strong>原穴（臟腑原氣所留）＋ 絡穴（表裡兩經溝通）</span>
-            <span class="step-pill"><strong>補瀉原則：</strong>虛證（輕揉慢按、順經為補）／ 實證（重按快撥、逆經為瀉）</span>
-        </div>
-    </div>
+<div class="protocol-inner" style="background: #FAF8F4; border-style: dashed;">
+<strong style="color:var(--accent-jade);">經穴屬性與理療原則速查：</strong>
+<div class="protocol-steps" style="font-size: 0.82rem; color: var(--text-muted);">
+<span class="step-pill"><strong>五輸穴：</strong>井（開竅急救）/ 滎（清瀉實熱）/ 輸（體重節痛）/ 經（咳喘寒熱）/ 合（六腑內病）</span>
+<span class="step-pill"><strong>原絡配穴：</strong>原穴（臟腑原氣所留）＋ 絡穴（表裡兩經溝通）</span>
+<span class="step-pill"><strong>補瀉原則：</strong>虛證（輕揉慢按、順經為補）／ 實證（重按快撥、逆經為瀉）</span>
 </div>
-  </div>
+</div>
+</div>
+</div>
+<section aria-label="簡易篇：常見症狀與穴位按摩指南" id="panel-simple">
+<div class="simple-intro"><div class="simple-kicker">第三篇・日常查詢</div><h2>常見症狀與穴位經絡按摩指南</h2><p>依常見不適查找相關穴位、經絡位置與按摩方式。本篇保留原指南的互動圖解與操作內容，並以獨立頁面嵌入，避免與合訂本既有程式互相干擾。</p><div class="simple-safety"><strong>使用提醒：</strong>本篇內容僅供一般保健資訊參考，不能用來診斷或取代醫療。若有胸痛、呼吸困難、突然劇烈頭痛、單側無力或意識改變等情況，請立即就醫，不要先自行按摩。孕期、慢性病、服用抗凝血藥物或容易瘀青者，使用前請先詢問醫療專業人員。</div></div>
+<iframe class="simple-guide-frame" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant-TW&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;常見症狀與穴位經絡按摩指南｜人體穴道圖下篇&lt;/title&gt;
+  &lt;!-- 載入 Tailwind CSS --&gt;
+  &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+  &lt;!-- 載入 Google Fonts: Noto Serif TC (標題水墨書卷氣息) 與 Noto Sans TC (內文高可讀性) --&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+
+  &lt;script&gt;
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: &#x27;#F6F2E9&#x27;,        // 宣紙米白底色
+            paperDark: &#x27;#ECE5D5&#x27;,    // 深宣紙層次
+            indigoInk: &#x27;#1E3A5F&#x27;,    // 靛青主色
+            indigoDeep: &#x27;#13263E&#x27;,   // 深靛墨色
+            terracotta: &#x27;#B85038&#x27;,   // 赤陶棕強調色
+            terracottaLight: &#x27;#D9735B&#x27;,
+            inkText: &#x27;#2B2B2B&#x27;,      // 水墨炭黑文字
+            inkMuted: &#x27;#5C5852&#x27;,     // 淡墨輔助文字
+            sage: &#x27;#4A6B5D&#x27;,         // 草本青綠
+            ochre: &#x27;#C58F43&#x27;         // 琥珀黃
+          },
+          fontFamily: {
+            serif: [&#x27;&quot;Noto Serif TC&quot;&#x27;, &#x27;serif&#x27;],
+            sans: [&#x27;&quot;Noto Sans TC&quot;&#x27;, &#x27;sans-serif&#x27;]
+          }
+        }
+      }
+    };
+  &lt;/script&gt;
+
+  &lt;style&gt;
+    /* 宣紙細膩紋理與水墨漸層背景 */
+    body {
+      background-color: #F6F2E9;
+      background-image: 
+        radial-gradient(circle at 12% 8%, rgba(30, 58, 95, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(184, 80, 56, 0.045) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(74, 107, 93, 0.04) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(43, 43, 43, 0.012) 0px, rgba(43, 43, 43, 0.012) 1px, transparent 1px, transparent 4px);
+      color: #2B2B2B;
+      font-family: &#x27;Noto Sans TC&#x27;, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 隱藏分類橫向捲動條但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 穴位閃爍光環動畫 */
+    @keyframes acupointPulse {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+      }
+      70% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+
+    .acupoint-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: acupointPulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* 經絡氣血流動虛線動畫 */
+    @keyframes meridianFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .meridian-line-animated {
+      stroke-dasharray: 6 6;
+      animation: meridianFlow 1.8s linear infinite;
+    }
+
+    /* 面板平滑展開進場 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-panel {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 中醫印章視覺效果 */
+    .tcm-seal {
+      border: 1.5px solid #B85038;
+      color: #B85038;
+      box-shadow: inset 0 0 0 1px rgba(184, 80, 56, 0.25);
+    }
+
+    /* 合訂本簡易篇：與上下篇一致的墨綠、暖金細線圖鑑風格 */
+    html { font-size:16px; transition:font-size .18s ease; }
+    .simple-tools { max-width:64rem; width:calc(100% - 2rem); margin:14px auto 0; padding:10px 13px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border:1px solid rgba(154,116,50,.28); border-radius:15px; background:rgba(255,255,255,.76); box-shadow:0 4px 16px rgba(24,45,38,.045); }
+    .simple-tools-label,.simple-tools-actions,.font-tools { display:flex; align-items:center; gap:7px; }
+    .simple-tools-label { color:#245c50; font-weight:800; letter-spacing:.06em; font-size:.82rem; }
+    .simple-tools-label svg,.theme-toggle svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+    .tool-caption { color:#6d716d;font-size:.78rem;margin-right:2px; }
+    .font-tools button,.theme-toggle { border:1px solid #d8d0bf; background:#fffdf8; color:#245c50; border-radius:9px; min-width:34px; min-height:34px; padding:5px 9px; font-weight:750; cursor:pointer; transition:.18s ease; }
+    .font-tools button:hover,.theme-toggle:hover { border-color:#9a7432; background:#f4efe3; }
+    .font-tools button[aria-pressed=&quot;true&quot;] { background:#245c50;color:white;border-color:#245c50; }
+    .theme-toggle { display:flex;align-items:center;gap:7px;padding:6px 11px;font-size:.8rem; }
+    .theme-toggle .sun-icon { color:#9a7432; }
+    /* 圖示徽章：症狀卡片增加精緻線條識別 */
+    .symptom-icon-badge { width:31px;height:31px; flex:0 0 31px; display:grid;place-items:center;border-radius:10px;background:rgba(154,116,50,.11);border:1px solid rgba(154,116,50,.24);color:#96702f; }
+    .symptom-icon-badge svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round; }
+    #symptom-grid button { min-height:94px; }
+    #symptom-grid button:focus-visible,.simple-tools button:focus-visible { outline:3px solid rgba(184,137,58,.48);outline-offset:2px; }
+    /* 深色模式 */
+    body.simple-dark { background:#17231f!important;color:#e8e7df!important;background-image:radial-gradient(circle at 15% 8%,rgba(184,137,58,.08),transparent 42%),linear-gradient(135deg,#17231f,#202c27)!important; }
+    body.simple-dark header { background:linear-gradient(180deg,#24342e,#1b2924)!important;border-color:#46554d!important; }
+    body.simple-dark header h1,body.simple-dark header .text-indigoDeep,body.simple-dark main h2,body.simple-dark .text-indigoDeep { color:#e8dfc8!important; }
+    body.simple-dark header p,body.simple-dark .text-inkMuted { color:#c0c6bd!important; }
+    body.simple-dark .simple-tools { background:#24342e;border-color:#66715e; }
+    body.simple-dark .simple-tools-label { color:#d6bd83; }
+    body.simple-dark .tool-caption { color:#c2c7bd; }
+    body.simple-dark .font-tools button,body.simple-dark .theme-toggle { background:#1b2924;color:#e9dfc8;border-color:#657267; }
+    body.simple-dark .font-tools button[aria-pressed=&quot;true&quot;] { background:#9a7432;border-color:#c19a52;color:#fff; }
+    body.simple-dark #category-tabs button { background:#263831!important;color:#e5e4da!important;border-color:#526258!important; }
+    body.simple-dark #category-tabs button[aria-selected=&quot;true&quot;] { background:#9a7432!important;color:#fff!important;border-color:#c29b54!important; }
+    body.simple-dark #category-tabs button span:last-child { background:rgba(255,255,255,.12)!important;color:#f3ead7!important; }
+    body.simple-dark #symptom-count-badge { background:#34443c!important;color:#e4ddca!important; }
+    body.simple-dark #symptom-grid button { background:#263831!important;color:#ece9df!important;border-color:#526258!important; }
+    body.simple-dark #symptom-grid button .symptom-title-text { color:#e9dfc8!important; }
+    body.simple-dark #symptom-grid button p { color:#c1c9c0!important; }
+    body.simple-dark #symptom-grid button .symptom-icon-badge { background:#3b4536;border-color:#87734b;color:#e1c17c; }
+    body.simple-dark #detail-panel &gt; div { background:#24342e!important;border-color:#526258!important; }
+    body.simple-dark #detail-panel .bg-paper\/75,body.simple-dark #detail-panel .bg-paper\/80,body.simple-dark #detail-panel .bg-paper\/60 { background:#1d2b26!important;border-color:#536158!important; }
+    body.simple-dark #detail-panel .bg-white\/85,body.simple-dark #detail-panel .bg-white\/80,body.simple-dark #detail-panel .bg-white\/75,body.simple-dark #detail-panel .bg-white\/60 { background:#2a3a33!important; }
+    body.simple-dark #detail-panel .text-inkText,body.simple-dark #detail-panel .text-inkMuted,body.simple-dark #detail-panel .text-indigoInk { color:#d6ddd4!important; }
+    body.simple-dark #detail-panel .text-indigoDeep { color:#eadfc7!important; }
+    body.simple-dark #detail-panel .border-indigoInk\/10,body.simple-dark #detail-panel .border-indigoInk\/15 { border-color:#536158!important; }
+    body.simple-dark #detail-panel input,body.simple-dark #detail-panel button:not(.bg-indigoInk):not(.bg-terracotta) { color:#e9e5d9; }
+    body.simple-dark #detail-panel .bg-paperDark { background:#3a493f!important;color:#e8dfc8!important; }
+    body.simple-dark #detail-panel .acupoint-card,body.simple-dark #detail-panel [class*=&quot;bg-white&quot;] { color:#e7e5dc; }
+    body.simple-dark .tcm-seal { border-color:#d18a70;color:#e4a08a; }
+    /* 深色模式完整對比修正：涵蓋安全提醒、穴位卡片、輔助文字與動態標籤 */
+    body.simple-dark main { color:#e9e7df!important; }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] { background:#263831!important;border-color:#526258!important; }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] h2,
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] .text-indigoDeep { color:#eadfc7!important; }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] .text-inkMuted,
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] p { color:#d0d7ce!important; }
+    body.simple-dark #detail-panel { color:#e9e7df!important; }
+    body.simple-dark #detail-panel .text-indigoDeep,
+    body.simple-dark #detail-panel h4,
+    body.simple-dark #detail-panel h5 { color:#f0e5cd!important; }
+    body.simple-dark #detail-panel .text-inkText,
+    body.simple-dark #detail-panel .text-inkMuted,
+    body.simple-dark #detail-panel .text-indigoInk { color:#d7dfd6!important; }
+    body.simple-dark #detail-panel .text-terracotta { color:#f0a58d!important; }
+    body.simple-dark #detail-panel [class*=&quot;border-indigoInk&quot;] { border-color:#586a5e!important; }
+    body.simple-dark #detail-panel [class*=&quot;bg-indigoInk/10&quot;],
+    body.simple-dark #detail-panel [class*=&quot;bg-indigoInk/5&quot;] { background:#34483e!important;color:#e5e9df!important; }
+    body.simple-dark #detail-panel [class*=&quot;bg-terracotta/10&quot;] { background:#543b32!important;color:#ffd2bd!important; }
+    body.simple-dark #detail-panel .bg-paper,
+    body.simple-dark #detail-panel [class*=&quot;bg-paper/&quot;] { background:#1e2d27!important; }
+    body.simple-dark #detail-panel .bg-white,
+    body.simple-dark #detail-panel [class*=&quot;bg-white/&quot;] { background:#2a3a33!important; }
+    body.simple-dark #detail-panel button:not(.bg-terracotta):not(.bg-indigoInk) { color:#e8e6dc!important; }
+    body.simple-dark #view-hint-banner { background:#34483e!important;color:#f0d49a!important; }
+    body.simple-dark #acupoint-cards-container article { background:#293a33!important;border-color:#596b5f!important;color:#e8e6dc!important; }
+    body.simple-dark #acupoint-cards-container article h5 { color:#f2e6cc!important; }
+    body.simple-dark #acupoint-cards-container article p,
+    body.simple-dark #acupoint-cards-container article .text-inkMuted { color:#d5ddd3!important; }
+    body.simple-dark #acupoint-cards-container article .bg-paperDark { background:#435247!important;color:#f0e4c9!important; }
+    body.simple-dark #symptom-grid button[aria-current=&quot;true&quot;],
+    body.simple-dark #symptom-grid button:focus-visible { outline-color:#d8b56d!important; }
+    body.simple-dark footer, body.simple-dark .text-slate-500 { color:#cbd3ca!important; }
+    /* 深色模式下，人體示意圖仍保留淺色紙感底圖，確保穴點與標籤清晰 */
+    body.simple-dark #body-meridian-svg { background:rgba(246,242,233,.035);border-radius:12px; }
+    @media(max-width:560px){ .simple-tools { width:calc(100% - 1.25rem);padding:9px 10px; } .simple-tools-label { width:100%; } .simple-tools-actions { width:100%;justify-content:space-between; } .theme-toggle { margin-left:auto; } }
+    @media(prefers-reduced-motion:reduce){ .acupoint-ring,.meridian-line-animated,.animate-panel { animation:none!important; } }
+
+  
+    /* 安全須知以下區域：深色模式高對比專項修正 */
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] {
+      background:#1d2b26!important;
+      border:1px solid #718174!important;
+      color:#f0eee6!important;
+      box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+    }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] h2 {
+      color:#f4dfb0!important;
+    }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] &gt; div.grid &gt; div {
+      background:#2b3b34!important;
+      border:1px solid #65766a!important;
+      color:#f0eee7!important;
+      box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+    }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] &gt; div.grid &gt; div p,
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] &gt; div.grid &gt; div p:not([class]) {
+      color:#e2e8df!important;
+    }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] &gt; div.grid &gt; div p.font-semibold {
+      color:#f2d69b!important;
+    }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] &gt; div.grid &gt; div p.text-terracotta {
+      color:#ffb69e!important;
+    }
+    body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] strong {
+      color:#ffe0a8!important;
+    }
+    body.simple-dark footer.border-t {
+      background:#182520!important;
+      border-color:#52645a!important;
+      color:#dce4db!important;
+    }
+    body.simple-dark footer.border-t p,
+    body.simple-dark footer.border-t span,
+    body.simple-dark footer.border-t .text-inkMuted,
+    body.simple-dark footer.border-t .text-indigoInk\/80 {
+      color:#dce4db!important;
+    }
+    body.simple-dark footer.border-t p:last-child span:last-child {
+      color:#f0d49a!important;
+    }
+    body.simple-dark footer.border-t .bg-terracotta {
+      background:#e39a7e!important;
+    }
+    @media (max-width:640px) {
+      body.simple-dark main section[aria-label=&quot;穴位按摩注意事項&quot;] &gt; div.grid &gt; div { padding:14px!important; }
+      body.simple-dark footer.border-t { line-height:1.75!important; }
+    }
+
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;min-h-screen flex flex-col antialiased selection:bg-terracotta selection:text-white&quot;&gt;
+
+  &lt;section class=&quot;simple-tools&quot; aria-label=&quot;簡易篇顯示設定&quot;&gt;
+    &lt;div class=&quot;simple-tools-label&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 19h16M6 16l6-12 6 12M9 11h6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;閱讀設定&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;simple-tools-actions&quot;&gt;
+      &lt;div class=&quot;font-tools&quot; role=&quot;group&quot; aria-label=&quot;字體大小&quot;&gt;
+        &lt;span class=&quot;tool-caption&quot;&gt;字體&lt;/span&gt;
+        &lt;button type=&quot;button&quot; id=&quot;fontDown&quot; aria-label=&quot;縮小字體&quot; title=&quot;縮小字體&quot;&gt;A−&lt;/button&gt;
+        &lt;button type=&quot;button&quot; id=&quot;fontNormal&quot; aria-label=&quot;恢復標準字體&quot; title=&quot;標準字體&quot;&gt;A&lt;/button&gt;
+        &lt;button type=&quot;button&quot; id=&quot;fontUp&quot; aria-label=&quot;放大字體&quot; title=&quot;放大字體&quot;&gt;A＋&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;button&quot; id=&quot;themeToggle&quot; class=&quot;theme-toggle&quot; aria-pressed=&quot;false&quot;&gt;
+        &lt;svg class=&quot;sun-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42&quot;/&gt;&lt;/svg&gt;
+        &lt;span id=&quot;themeLabel&quot;&gt;深色螢幕&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 
 
+  &lt;!-- 頂部水墨標題區 --&gt;
+  &lt;header class=&quot;relative border-b border-indigoInk/15 bg-gradient-to-b from-[#EFE9DC]/90 to-paper/80 backdrop-blur-sm&quot;&gt;
+    &lt;!-- 頂部裝飾細線 --&gt;
+    &lt;div class=&quot;h-1.5 w-full bg-gradient-to-r from-indigoInk via-terracotta to-indigoInk&quot;&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-5 sm:pt-8 sm:pb-7&quot;&gt;
+      &lt;div class=&quot;flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3&quot;&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;inline-flex items-center gap-2 mb-2&quot;&gt;
+            &lt;span class=&quot;tcm-seal font-serif text-xs font-bold px-2 py-0.5 rounded tracking-widest&quot;&gt;人體穴道圖・下篇&lt;/span&gt;
+            &lt;span class=&quot;text-xs font-medium text-indigoInk/80 tracking-wider&quot;&gt;對症循經 ・ 居家養生&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;h1 class=&quot;font-serif text-2xl sm:text-3xl md:text-4xl font-black text-indigoDeep tracking-tight leading-snug&quot;&gt;
+            常見症狀與穴位經絡按摩指南
+          &lt;/h1&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 裝飾性太極水墨徽章 (桌機版顯示) --&gt;
+        &lt;div class=&quot;hidden sm:flex items-center gap-3 bg-white/60 border border-indigoInk/10 rounded-2xl px-3.5 py-2 shadow-sm&quot;&gt;
+          &lt;svg class=&quot;w-9 h-9 text-indigoInk shrink-0&quot; viewBox=&quot;0 0 40 40&quot; fill=&quot;none&quot;&gt;
+            &lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;18&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-dasharray=&quot;3 2&quot;/&gt;
+            &lt;path d=&quot;M20 4C11.163 4 4 11.163 4 20s7.163 16 16 16c4.418 0 8-3.582 8-8s-3.582-8-8-8-8-3.582-8-8 3.582-8 8-8z&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.14&quot;/&gt;
+            &lt;circle cx=&quot;20&quot; cy=&quot;12&quot; r=&quot;2.2&quot; fill=&quot;#B85038&quot;/&gt;
+            &lt;circle cx=&quot;20&quot; cy=&quot;28&quot; r=&quot;2.2&quot; fill=&quot;#1E3A5F&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;div class=&quot;text-xs leading-relaxed text-inkMuted&quot;&gt;
+            &lt;p class=&quot;font-semibold text-indigoDeep&quot;&gt;「通則不痛，痛則不通」&lt;/p&gt;
+            &lt;p&gt;點按下方不適症狀，即時檢視對應經絡與取穴圖解&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;p class=&quot;mt-2.5 text-sm sm:text-base text-inkMuted leading-relaxed max-w-3xl&quot;&gt;
+        針對日常常見的 12 種身心不適，整理對應穴位、位置與按摩方式。點選症狀卡片即可查看人體定位圖；例如眼睛不適可查看攢竹、睛明與光明穴。亦提供 3 分鐘計時輔助。
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- 主內容區 --&gt;
+  &lt;main class=&quot;flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6&quot;&gt;
+
+    &lt;!-- 1. 症狀分類篩選標籤列 --&gt;
+    &lt;section aria-label=&quot;症狀分類篩選&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between mb-2.5&quot;&gt;
+        &lt;h2 class=&quot;font-serif text-base sm:text-lg font-bold text-indigoDeep flex items-center gap-2&quot;&gt;
+          &lt;span class=&quot;w-1.5 h-4 rounded-full bg-terracotta inline-block&quot;&gt;&lt;/span&gt;
+          第一步：選擇不適類別與症狀
+        &lt;/h2&gt;
+        &lt;span id=&quot;symptom-count-badge&quot; class=&quot;text-xs font-medium text-inkMuted bg-paperDark px-2.5 py-1 rounded-full&quot;&gt;
+          共 12 項常見症狀
+        &lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 橫向可滑動分類膠囊按鈕 (適配窄螢幕手機) --&gt;
+      &lt;div id=&quot;category-tabs&quot; class=&quot;flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5&quot; role=&quot;tablist&quot;&gt;
+        &lt;!-- 由 JS 動態生成分類標籤 --&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 2. 12項常見症狀網格按鈕 --&gt;
+      &lt;div id=&quot;symptom-grid&quot; class=&quot;mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3&quot;&gt;
+        &lt;!-- 由 JS 動態生成症狀卡片 --&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 3. 點按症狀後的動態顯示區（核心互動面板） --&gt;
+    &lt;section id=&quot;detail-panel&quot; aria-live=&quot;polite&quot; class=&quot;scroll-mt-4&quot;&gt;
+      &lt;div class=&quot;bg-white/85 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-indigoInk/15 shadow-lg shadow-indigoInk/5 overflow-hidden&quot;&gt;
+        
+        &lt;!-- 面板頂部：當前選定症狀橫幅與計時器 --&gt;
+        &lt;div class=&quot;bg-gradient-to-r from-indigoInk to-indigoDeep text-white p-4 sm:p-6&quot;&gt;
+          &lt;div class=&quot;flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4&quot;&gt;
+            
+            &lt;!-- 左側：症狀標題與中醫病機簡析 --&gt;
+            &lt;div class=&quot;space-y-1.5&quot;&gt;
+              &lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+                &lt;span id=&quot;active-category-tag&quot; class=&quot;text-xs font-medium bg-white/15 text-amber-200 px-2.5 py-0.5 rounded-full border border-white/15&quot;&gt;
+                  頭面五官
+                &lt;/span&gt;
+                &lt;span class=&quot;text-xs text-white/75&quot;&gt;建議搭配深長呼吸按揉&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;h3 id=&quot;active-symptom-title&quot; class=&quot;font-serif text-xl sm:text-2xl font-bold tracking-wide text-white&quot;&gt;
+                偏頭痛／頭脹
+              &lt;/h3&gt;
+              &lt;p id=&quot;active-symptom-desc&quot; class=&quot;text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl&quot;&gt;
+                多因風邪上擾、肝陽上亢或氣血阻滯頭面經絡所致，疏通少陽與陽明經氣可有效緩解緊繃脹痛。
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 右側：貼心 3 分鐘按摩倒數計時器 --&gt;
+            &lt;div class=&quot;bg-white/10 border border-white/20 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between sm:justify-start gap-3 sm:gap-4 shrink-0&quot;&gt;
+              &lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+                &lt;div class=&quot;w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center shadow-inner shrink-0&quot;&gt;
+                  &lt;svg class=&quot;w-5 h-5 text-white&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+                    &lt;circle cx=&quot;12&quot; cy=&quot;13&quot; r=&quot;8&quot;&gt;&lt;/circle&gt;
+                    &lt;path stroke-linecap=&quot;round&quot; d=&quot;M12 9v4l2.5 2.5M9 2h6&quot;&gt;&lt;/path&gt;
+                  &lt;/svg&gt;
+                &lt;/div&gt;
+                &lt;div&gt;
+                  &lt;div class=&quot;flex items-center gap-1.5&quot;&gt;
+                    &lt;span id=&quot;timer-display&quot; class=&quot;font-mono text-xl sm:text-2xl font-bold tracking-wider text-white&quot;&gt;03:00&lt;/span&gt;
+                    &lt;span id=&quot;timer-rhythm-badge&quot; class=&quot;text-[11px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 font-medium&quot;&gt;
+                      準備就緒
+                    &lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;p id=&quot;timer-guide-text&quot; class=&quot;text-[11px] text-slate-300&quot;&gt;單穴按揉約 1.5～3 分鐘&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;div class=&quot;flex items-center gap-1.5&quot;&gt;
+                &lt;button id=&quot;timer-toggle-btn&quot; type=&quot;button&quot; class=&quot;px-3 py-2 rounded-xl bg-terracotta hover:bg-terracottaLight active:scale-95 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer&quot;&gt;
+                  開始計時
+                &lt;/button&gt;
+                &lt;button id=&quot;timer-reset-btn&quot; type=&quot;button&quot; title=&quot;重置計時器&quot; class=&quot;p-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white transition cursor-pointer&quot; aria-label=&quot;重置計時器&quot;&gt;
+                  &lt;svg class=&quot;w-4 h-4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+                    &lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15&quot;&gt;&lt;/path&gt;
+                  &lt;/svg&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 面板主體：左側互動人體經絡圖 + 右側穴位詳解卡片 --&gt;
+        &lt;div class=&quot;p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start&quot;&gt;
+          
+          &lt;!-- 左欄 (5 cols)：互動式人體部位與經絡示意圖 (SVG) --&gt;
+          &lt;div class=&quot;lg:col-span-5 bg-paper/75 rounded-2xl border border-indigoInk/10 p-3.5 sm:p-4 flex flex-col items-center&quot;&gt;
+            &lt;div class=&quot;w-full flex items-center justify-between mb-2&quot;&gt;
+              &lt;span class=&quot;font-serif text-sm font-bold text-indigoDeep flex items-center gap-1.5&quot;&gt;
+                &lt;svg class=&quot;w-4 h-4 text-terracotta&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+                  &lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M15 10.5a3 3 0 11-6 0 3 3 0 016 0z&quot; /&gt;
+                  &lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z&quot; /&gt;
+                &lt;/svg&gt;
+                互動經絡取穴圖
+              &lt;/span&gt;
+
+              &lt;!-- 正面 / 背面視角切換按鈕 --&gt;
+              &lt;div class=&quot;inline-flex rounded-xl bg-paperDark p-0.5 border border-indigoInk/10&quot; role=&quot;group&quot; aria-label=&quot;人體視角切換&quot;&gt;
+                &lt;button id=&quot;view-front-btn&quot; type=&quot;button&quot; class=&quot;px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer&quot;&gt;
+                  正面視角
+                &lt;/button&gt;
+                &lt;button id=&quot;view-back-btn&quot; type=&quot;button&quot; class=&quot;px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer&quot;&gt;
+                  背面視角
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 視角提示訊息 (若穴位分布在另一面時提示) --&gt;
+            &lt;div id=&quot;view-hint-banner&quot; class=&quot;w-full mb-2 text-center text-[11px] py-1 px-2 rounded-lg bg-indigoInk/5 text-indigoInk font-medium&quot;&gt;
+              點擊圖上閃爍穴點，可同步高亮右側穴位說明
+            &lt;/div&gt;
+
+            &lt;!-- SVG 人體輪廓與動態經絡層 --&gt;
+            &lt;div class=&quot;relative w-full max-w-[270px] sm:max-w-[290px] aspect-[260/460] select-none&quot;&gt;
+              &lt;svg id=&quot;body-meridian-svg&quot; viewBox=&quot;0 0 260 460&quot; class=&quot;w-full h-full drop-shadow-sm overflow-visible&quot; role=&quot;img&quot; aria-label=&quot;人體穴位與經絡分布示意圖&quot;&gt;
+                &lt;defs&gt;
+                  &lt;!-- 宣紙水墨人物漸層 --&gt;
+                  &lt;linearGradient id=&quot;bodyFillGrad&quot; x1=&quot;0%&quot; y1=&quot;0%&quot; x2=&quot;100%&quot; y2=&quot;100%&quot;&gt;
+                    &lt;stop offset=&quot;0%&quot; stop-color=&quot;#EAE2D3&quot; /&gt;
+                    &lt;stop offset=&quot;50%&quot; stop-color=&quot;#DFD4C0&quot; /&gt;
+                    &lt;stop offset=&quot;100%&quot; stop-color=&quot;#D2C4AC&quot; /&gt;
+                  &lt;/linearGradient&gt;
+                  &lt;!-- 穴點發光濾鏡 --&gt;
+                  &lt;filter id=&quot;glowPoint&quot; x=&quot;-50%&quot; y=&quot;-50%&quot; width=&quot;200%&quot; height=&quot;200%&quot;&gt;
+                    &lt;feGaussianBlur stdDeviation=&quot;2.5&quot; result=&quot;blur&quot; /&gt;
+                    &lt;feComposite in=&quot;SourceGraphic&quot; in2=&quot;blur&quot; operator=&quot;over&quot; /&gt;
+                  &lt;/filter&gt;
+                &lt;/defs&gt;
+
+                &lt;!-- 背景經緯輔助淡線 --&gt;
+                &lt;line x1=&quot;130&quot; y1=&quot;12&quot; x2=&quot;130&quot; y2=&quot;448&quot; stroke=&quot;#1E3A5F&quot; stroke-opacity=&quot;0.12&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 3&quot; /&gt;
+                &lt;ellipse cx=&quot;130&quot; cy=&quot;445&quot; rx=&quot;58&quot; ry=&quot;6&quot; fill=&quot;#1E3A5F&quot; fill-opacity=&quot;0.08&quot; /&gt;
+
+                &lt;!-- 人體正面輪廓群組 --&gt;
+                &lt;g id=&quot;silhouette-front&quot;&gt;
+                  &lt;!-- 頭部與頸部 --&gt;
+                  &lt;path d=&quot;M130 22 C115 22, 107 34, 108 50 C109 62, 115 70, 121 73 L120 86 L140 86 L139 73 C145 70, 151 62, 152 50 C153 34, 145 22, 130 22 Z&quot; fill=&quot;url(#bodyFillGrad)&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.4&quot; /&gt;
+                  &lt;!-- 雙耳 --&gt;
+                  &lt;path d=&quot;M108 46 C104 46, 103 55, 108 58&quot; fill=&quot;none&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.3&quot; stroke-linecap=&quot;round&quot;/&gt;
+                  &lt;path d=&quot;M152 46 C156 46, 157 55, 152 58&quot; fill=&quot;none&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.3&quot; stroke-linecap=&quot;round&quot;/&gt;
+                  &lt;!-- 正面五官極簡水墨線條 --&gt;
+                  &lt;path d=&quot;M118 45 Q122 43 125 45 M135 45 Q138 43 142 45&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.1&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+                  &lt;path d=&quot;M130 46 L128 55 L131 56&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+                  &lt;path d=&quot;M125 63 Q130 65 135 63&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.1&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+                  &lt;!-- 軀幹、雙臂與雙腿 --&gt;
+                  &lt;path d=&quot;M120 86 L92 94 C82 97, 77 106, 73 125 L55 186 L42 226 C39 233, 43 238, 47 236 L54 224 L51 240 C51 243, 55 244, 57 240 L63 222 L83 166 L93 134 L96 185 L93 226 L94 318 L97 416 L84 434 C81 438, 86 442, 95 442 L112 442 C116 442, 117 437, 115 432 L113 416 L123 318 L128 242 L132 242 L137 318 L147 416 L145 432 C143 437, 144 442, 148 442 L165 442 C174 442, 179 438, 176 434 L163 416 L166 318 L167 226 L164 185 L167 134 L177 166 L197 222 L203 240 C205 244, 209 243, 209 240 L206 224 L213 236 C217 238, 221 233, 218 226 L205 186 L187 125 C183 106, 178 97, 168 94 L140 86 Z&quot; fill=&quot;url(#bodyFillGrad)&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.4&quot; stroke-linejoin=&quot;round&quot; /&gt;
+                  &lt;!-- 鎖骨、胸廓與肚臍解剖標誌 --&gt;
+                  &lt;path d=&quot;M104 97 Q118 103 127 98 M156 97 Q142 103 133 98&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; /&gt;
+                  &lt;circle cx=&quot;130&quot; cy=&quot;184&quot; r=&quot;2&quot; fill=&quot;#8C8070&quot; /&gt;
+                  &lt;path d=&quot;M114 218 Q130 226 146 218&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;0.9&quot; fill=&quot;none&quot; stroke-dasharray=&quot;2 2&quot;/&gt;
+                  &lt;!-- 膝蓋線條 --&gt;
+                  &lt;path d=&quot;M102 315 Q109 312 116 315 M144 315 Q151 312 158 315&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 人體背面輪廓群組 (預設隱藏，切換至背面時顯示) --&gt;
+                &lt;g id=&quot;silhouette-back&quot; class=&quot;hidden&quot;&gt;
+                  &lt;!-- 後腦與頸部 --&gt;
+                  &lt;path d=&quot;M130 22 C115 22, 107 34, 108 50 C109 62, 115 70, 121 73 L120 86 L140 86 L139 73 C145 70, 151 62, 152 50 C153 34, 145 22, 130 22 Z&quot; fill=&quot;url(#bodyFillGrad)&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.4&quot; /&gt;
+                  &lt;!-- 髮際線與風池凹陷提示 --&gt;
+                  &lt;path d=&quot;M112 62 Q130 68 148 62&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1.1&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+                  &lt;!-- 軀幹、雙臂與雙腿背面 --&gt;
+                  &lt;path d=&quot;M120 86 L92 94 C82 97, 77 106, 73 125 L55 186 L42 226 C39 233, 43 238, 47 236 L54 224 L51 240 C51 243, 55 244, 57 240 L63 222 L83 166 L93 134 L96 185 L93 226 L94 318 L97 416 L84 434 C81 438, 86 442, 95 442 L112 442 C116 442, 117 437, 115 432 L113 416 L123 318 L128 242 L132 242 L137 318 L147 416 L145 432 C143 437, 144 442, 148 442 L165 442 C174 442, 179 438, 176 434 L163 416 L166 318 L167 226 L164 185 L167 134 L177 166 L197 222 L203 240 C205 244, 209 243, 209 240 L206 224 L213 236 C217 238, 221 233, 218 226 L205 186 L187 125 C183 106, 178 97, 168 94 L140 86 Z&quot; fill=&quot;url(#bodyFillGrad)&quot; stroke=&quot;#7A7062&quot; stroke-width=&quot;1.4&quot; stroke-linejoin=&quot;round&quot; /&gt;
+                  &lt;!-- 脊椎中線、肩胛骨與膕窩標誌 --&gt;
+                  &lt;line x1=&quot;130&quot; y1=&quot;76&quot; x2=&quot;130&quot; y2=&quot;215&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1.1&quot; stroke-dasharray=&quot;3 2&quot; /&gt;
+                  &lt;path d=&quot;M103 108 L116 104 L114 134 Z M157 108 L144 104 L146 134 Z&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;0.9&quot; fill=&quot;none&quot; /&gt;
+                  &lt;path d=&quot;M98 220 Q114 232 130 222 Q146 232 162 220&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; /&gt;
+                  &lt;line x1=&quot;101&quot; y1=&quot;316&quot; x2=&quot;117&quot; y2=&quot;316&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1&quot; /&gt;
+                  &lt;line x1=&quot;143&quot; y1=&quot;316&quot; x2=&quot;159&quot; y2=&quot;316&quot; stroke=&quot;#8C8070&quot; stroke-width=&quot;1&quot; /&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 動態經絡走向線條層 (由 JS 注入) --&gt;
+                &lt;g id=&quot;meridian-paths-layer&quot;&gt;&lt;/g&gt;
+
+                &lt;!-- 動態穴位光點與標籤層 (由 JS 注入) --&gt;
+                &lt;g id=&quot;acupoint-markers-layer&quot;&gt;&lt;/g&gt;
+              &lt;/svg&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 圖例說明 --&gt;
+            &lt;div class=&quot;w-full mt-2 pt-2.5 border-t border-indigoInk/10 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-inkMuted&quot;&gt;
+              &lt;span class=&quot;inline-flex items-center gap-1.5&quot;&gt;
+                &lt;span class=&quot;w-2.5 h-2.5 rounded-full bg-terracotta inline-block ring-2 ring-terracotta/30&quot;&gt;&lt;/span&gt;
+                當前視角穴位
+              &lt;/span&gt;
+              &lt;span class=&quot;inline-flex items-center gap-1.5&quot;&gt;
+                &lt;span class=&quot;w-4 h-0.5 border-t-2 border-dashed border-indigoInk inline-block&quot;&gt;&lt;/span&gt;
+                經絡氣血循行
+              &lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;!-- 右欄 (7 cols)：推薦按摩穴位與所屬經絡卡片列表 --&gt;
+          &lt;div class=&quot;lg:col-span-7 space-y-3.5&quot;&gt;
+            &lt;div class=&quot;flex items-center justify-between&quot;&gt;
+              &lt;h4 class=&quot;font-serif text-base sm:text-lg font-bold text-indigoDeep flex items-center gap-2&quot;&gt;
+                &lt;span&gt;推薦核心穴位與取穴手法&lt;/span&gt;
+                &lt;span id=&quot;acupoint-count-label&quot; class=&quot;text-xs font-sans font-semibold bg-terracotta/10 text-terracotta px-2 py-0.5 rounded-md&quot;&gt;
+                  3 個穴位
+                &lt;/span&gt;
+              &lt;/h4&gt;
+              &lt;span class=&quot;text-xs text-inkMuted hidden sm:inline&quot;&gt;點擊卡片可定位圖上穴點&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 穴位詳解卡片容器 --&gt;
+            &lt;div id=&quot;acupoint-cards-container&quot; class=&quot;space-y-3.5&quot;&gt;
+              &lt;!-- 由 JS 動態生成 2~3 個核心穴位卡片 --&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 4. 中醫穴位按摩注意事項區塊 --&gt;
+    &lt;section aria-label=&quot;穴位按摩注意事項&quot; class=&quot;bg-paperDark/70 rounded-2xl border border-indigoInk/12 p-4 sm:p-6&quot;&gt;
+      &lt;div class=&quot;flex items-center gap-2 mb-3&quot;&gt;
+        &lt;span class=&quot;w-6 h-6 rounded-lg bg-indigoInk text-white flex items-center justify-center text-xs font-serif font-bold&quot;&gt;忌&lt;/span&gt;
+        &lt;h2 class=&quot;font-serif text-base sm:text-lg font-bold text-indigoDeep&quot;&gt;中醫居家穴位按摩安全須知&lt;/h2&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm text-inkMuted leading-relaxed&quot;&gt;
+        &lt;div class=&quot;bg-white/65 rounded-xl p-3 border border-indigoInk/5&quot;&gt;
+          &lt;p class=&quot;font-semibold text-indigoDeep mb-1&quot;&gt;1. 力度以「酸麻脹」為宜&lt;/p&gt;
+          &lt;p&gt;按揉時應由輕漸重，感覺局部微酸、微脹或微熱即可，切忌暴力猛按導致皮下瘀青或筋膜發炎。&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;bg-white/65 rounded-xl p-3 border border-indigoInk/5&quot;&gt;
+          &lt;p class=&quot;font-semibold text-indigoDeep mb-1&quot;&gt;2. 飯後與酒後避開重按&lt;/p&gt;
+          &lt;p&gt;飽餐後 1 小時內、過度飢餓、醉酒或劇烈運動後氣血未定，不宜進行深層穴位強刺激。&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;bg-white/65 rounded-xl p-3 border border-indigoInk/5&quot;&gt;
+          &lt;p class=&quot;font-semibold text-terracotta mb-1&quot;&gt;3. 孕婦與特殊體質禁忌&lt;/p&gt;
+          &lt;p&gt;懷孕期間禁按&lt;strong&gt;合谷、三陰交、肩井、崑崙&lt;/strong&gt;等活血催產要穴；皮膚破損、發炎或骨折處亦應避開。&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;bg-white/65 rounded-xl p-3 border border-indigoInk/5&quot;&gt;
+          &lt;p class=&quot;font-semibold text-indigoDeep mb-1&quot;&gt;4. 按後飲溫水助代謝&lt;/p&gt;
+          &lt;p&gt;按摩後經絡氣血循環加快，建議飲用一杯 35～40°C 溫開水，並注意頸背保暖、避免吹冷風。&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;!-- 頁尾與「小路_Joseph工作室」落款 --&gt;
+  &lt;footer class=&quot;border-t border-indigoInk/10 bg-[#ECE5D5]/60 py-5 px-4 text-center text-xs text-inkMuted&quot;&gt;
+    &lt;div class=&quot;max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2&quot;&gt;
+      &lt;p&gt;本指南僅供日常經絡保健參考，若症狀持續或劇烈不適，請諮詢專業中醫師診治。&lt;/p&gt;
+      &lt;p class=&quot;font-serif tracking-wider text-indigoInk/80 flex items-center gap-1.5&quot;&gt;
+        &lt;span class=&quot;inline-block w-1.5 h-1.5 rounded-full bg-terracotta&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;企劃設計｜小路_Joseph工作室&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- 核心互動邏輯與完整12項症狀穴位資料庫 --&gt;
+  &lt;script&gt;
+    /**
+     * 經絡顏色標記系統：依據中醫陰陽五行與經絡屬性配置沉穩色標
+     */
+    const MERIDIAN_COLORS = {
+      &#x27;手陽明大腸經&#x27;: { hex: &#x27;#B85038&#x27;, badgeBg: &#x27;bg-[#B85038]/12&#x27;, badgeText: &#x27;text-[#9E3F29]&#x27;, border: &#x27;border-[#B85038]/30&#x27; },
+      &#x27;足少陽膽經&#x27;:   { hex: &#x27;#3B6E5C&#x27;, badgeBg: &#x27;bg-[#3B6E5C]/12&#x27;, badgeText: &#x27;text-[#2D5748]&#x27;, border: &#x27;border-[#3B6E5C]/30&#x27; },
+      &#x27;手少陽三焦經&#x27;: { hex: &#x27;#C27D38&#x27;, badgeBg: &#x27;bg-[#C27D38]/12&#x27;, badgeText: &#x27;text-[#9E6225]&#x27;, border: &#x27;border-[#C27D38]/30&#x27; },
+      &#x27;足太陽膀胱經&#x27;: { hex: &#x27;#1E3A5F&#x27;, badgeBg: &#x27;bg-[#1E3A5F]/12&#x27;, badgeText: &#x27;text-[#1E3A5F]&#x27;, border: &#x27;border-[#1E3A5F]/30&#x27; },
+      &#x27;經外奇穴&#x27;:     { hex: &#x27;#7A4988&#x27;, badgeBg: &#x27;bg-[#7A4988]/12&#x27;, badgeText: &#x27;text-[#633870]&#x27;, border: &#x27;border-[#7A4988]/30&#x27; },
+      &#x27;足陽明胃經&#x27;:   { hex: &#x27;#B58536&#x27;, badgeBg: &#x27;bg-[#B58536]/12&#x27;, badgeText: &#x27;text-[#8F6724]&#x27;, border: &#x27;border-[#B58536]/30&#x27; },
+      &#x27;手太陰肺經&#x27;:   { hex: &#x27;#4B6B7C&#x27;, badgeBg: &#x27;bg-[#4B6B7C]/12&#x27;, badgeText: &#x27;text-[#395361]&#x27;, border: &#x27;border-[#4B6B7C]/30&#x27; },
+      &#x27;手太陽小腸經&#x27;: { hex: &#x27;#A64B4B&#x27;, badgeBg: &#x27;bg-[#A64B4B]/12&#x27;, badgeText: &#x27;text-[#873838]&#x27;, border: &#x27;border-[#A64B4B]/30&#x27; },
+      &#x27;督脈&#x27;:         { hex: &#x27;#2B4C7E&#x27;, badgeBg: &#x27;bg-[#2B4C7E]/12&#x27;, badgeText: &#x27;text-[#213B63]&#x27;, border: &#x27;border-[#2B4C7E]/30&#x27; },
+      &#x27;任脈&#x27;:         { hex: &#x27;#8C5A3C&#x27;, badgeBg: &#x27;bg-[#8C5A3C]/12&#x27;, badgeText: &#x27;text-[#6E452C]&#x27;, border: &#x27;border-[#8C5A3C]/30&#x27; },
+      &#x27;手厥陰心包經&#x27;: { hex: &#x27;#9E3B5A&#x27;, badgeBg: &#x27;bg-[#9E3B5A]/12&#x27;, badgeText: &#x27;text-[#7D2C45]&#x27;, border: &#x27;border-[#9E3B5A]/30&#x27; },
+      &#x27;手少陰心經&#x27;:   { hex: &#x27;#B03A3A&#x27;, badgeBg: &#x27;bg-[#B03A3A]/12&#x27;, badgeText: &#x27;text-[#8C2B2B]&#x27;, border: &#x27;border-[#B03A3A]/30&#x27; },
+      &#x27;足太陰脾經&#x27;:   { hex: &#x27;#9C7834&#x27;, badgeBg: &#x27;bg-[#9C7834]/12&#x27;, badgeText: &#x27;text-[#7A5D25]&#x27;, border: &#x27;border-[#9C7834]/30&#x27; },
+      &#x27;足少陰腎經&#x27;:   { hex: &#x27;#283B4E&#x27;, badgeBg: &#x27;bg-[#283B4E]/12&#x27;, badgeText: &#x27;text-[#1D2B3A]&#x27;, border: &#x27;border-[#283B4E]/30&#x27; },
+      &#x27;足厥陰肝經&#x27;:   { hex: &#x27;#3E6B48&#x27;, badgeBg: &#x27;bg-[#3E6B48]/12&#x27;, badgeText: &#x27;text-[#2E5236]&#x27;, border: &#x27;border-[#3E6B48]/30&#x27; }
+    };
+
+    /**
+     * 12 項常見日常症狀完整中醫穴位資料庫
+     * 座標系統對應 SVG viewBox=&quot;0 0 260 460&quot;
+     */
+    const SYMPTOMS_DATA = [
+      {
+        id: &#x27;migraine&#x27;,
+        category: &#x27;頭面五官&#x27;,
+        title: &#x27;偏頭痛／頭脹&#x27;,
+        shortHint: &#x27;兩側太陽穴抽痛、緊繃頭重&#x27;,
+        description: &#x27;多因風邪上擾、肝膽氣鬱或緊繃壓力導致頭側少陽經氣阻滯，疏風清熱、通絡止痛可快速舒緩。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;taiyang&#x27;,
+            name: &#x27;太陽穴&#x27;,
+            meridian: &#x27;經外奇穴&#x27;,
+            view: &#x27;front&#x27;,
+            x: 109, y: 44,
+            meridianPath: &#x27;M 109 32 Q 106 44 109 58&#x27;,
+            location: &#x27;位於前額兩側，眉梢與外眼角連線中點，向後約一橫指的凹陷處。&#x27;,
+            method: &#x27;雙手中指指腹輕柔順時針按揉 2～3 分鐘，力道適中至微酸脹。&#x27;,
+            effect: &#x27;疏風散熱、清利頭目，專治偏頭痛、用眼過度引起的太陽穴脹痛。&#x27;
+          },
+          {
+            id: &#x27;hegu&#x27;,
+            name: &#x27;合谷穴&#x27;,
+            meridian: &#x27;手陽明大腸經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 52, y: 228,
+            meridianPath: &#x27;M 92 94 L 73 125 L 55 186 L 52 228&#x27;,
+            location: &#x27;手背虎口處，第一、二掌骨之間，約當第二掌骨橈側中點（拇食指併攏時肌肉最高點）。&#x27;,
+            method: &#x27;以對側拇指指腹垂直向食指掌骨側按壓揉動 3 分鐘（孕婦禁按）。&#x27;,
+            effect: &#x27;「面口合谷收」，總治頭面五官諸痛，能快速疏散頭面風邪與緊繃感。&#x27;
+          },
+          {
+            id: &#x27;fengchi&#x27;,
+            name: &#x27;風池穴&#x27;,
+            meridian: &#x27;足少陽膽經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 118, y: 68,
+            meridianPath: &#x27;M 114 54 L 118 68 L 106 92&#x27;,
+            location: &#x27;後頸部枕骨之下，兩條大筋（斜方肌與胸鎖乳突肌）外側緣的明顯凹陷處，與耳垂齊平。&#x27;,
+            method: &#x27;雙手掌心抱頭，拇指指腹向對側眼睛方向斜上方按揉 3 分鐘。&#x27;,
+            effect: &#x27;祛風解表、通絡止痛，改善後腦勺緊痛、肩頸連帶頭痛及頭暈目眩。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;eyestrain&#x27;,
+        category: &#x27;頭面五官&#x27;,
+        title: &#x27;眼睛不適／酸澀疲勞&#x27;,
+        shortHint: &#x27;乾澀疲勞、眉頭緊繃、久看螢幕&#x27;,
+        description: &#x27;眼睛乾澀、疲勞或眉頭緊繃時，可先認識攢竹穴（眉頭內側）、睛明穴（內眼角旁）與小腿外側的光明穴。長時間用眼也應適時休息；按摩僅作日常保健參考。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;zanzhu&#x27;,
+            name: &#x27;攢竹穴&#x27;,
+            meridian: &#x27;足太陽膀胱經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 123, y: 45,
+            meridianPath: &#x27;M 123 31 L 123 45 L 124 50&#x27;,
+            location: &#x27;面部眉頭內側邊緣的凹陷處（左右各一）。&#x27;,
+            method: &#x27;雙手拇指或食指指腹輕柔點按，由內向外微推 2 分鐘，切忌壓迫眼球。&#x27;,
+            effect: &#x27;清熱明目、祛風通絡，有效緩解眼眶脹痛、迎風流淚與眉心緊繃。&#x27;
+          },
+          {
+            id: &#x27;jingming&#x27;,
+            name: &#x27;睛明穴&#x27;,
+            meridian: &#x27;足太陽膀胱經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 128, y: 53,
+            meridianPath: &#x27;M 123 45 L 128 53 L 126 60&#x27;,
+            location: &#x27;目內眥角（內眼角）稍上方約 0.1 寸的靠眼眶骨內側凹陷處。&#x27;,
+            method: &#x27;閉目，用食指指腹輕輕向鼻樑方向點壓 1.5～2 分鐘，切勿用力揉搓。&#x27;,
+            effect: &#x27;匯聚五臟六腑精氣於目，快速改善眼睛乾澀、疲勞與視力模糊。&#x27;
+          },
+          {
+            id: &#x27;guangming&#x27;,
+            name: &#x27;光明穴&#x27;,
+            meridian: &#x27;足少陽膽經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 96, y: 382,
+            meridianPath: &#x27;M 94 318 L 96 382 L 94 424&#x27;,
+            location: &#x27;小腿外側，外踝尖直上 5 寸（約七橫指），腓骨前緣處。&#x27;,
+            method: &#x27;拇指指腹垂直按壓並上下撥揉 3 分鐘，至局部有明顯酸脹感。&#x27;,
+            effect: &#x27;膽經絡穴，肝膽相表裡，能疏肝明目、清泄肝火，從根本滋養雙眼。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;nasal&#x27;,
+        category: &#x27;頭面五官&#x27;,
+        title: &#x27;鼻塞／過敏性鼻炎&#x27;,
+        shortHint: &#x27;晨起噴嚏連連、鼻翼不通&#x27;,
+        description: &#x27;肺開竅於鼻，風寒襲肺或肺脾氣虛易致鼻竅不利，宣通手陽明大腸經與督脈可即時通鼻竅。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;yingxiang&#x27;,
+            name: &#x27;迎香穴&#x27;,
+            meridian: &#x27;手陽明大腸經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 124, y: 56,
+            meridianPath: &#x27;M 116 64 L 124 56&#x27;,
+            location: &#x27;鼻翼外緣中點旁開約 0.5 寸，當鼻唇溝（法令紋）中。&#x27;,
+            method: &#x27;雙手食指指腹按壓並沿鼻翼兩側上下推擦 2～3 分鐘，至鼻腔有溫熱通暢感。&#x27;,
+            effect: &#x27;疏散風熱、通利鼻竅，是緩解鼻塞、流鼻水與嗅覺減退的首選要穴。&#x27;
+          },
+          {
+            id: &#x27;yintang&#x27;,
+            name: &#x27;印堂穴&#x27;,
+            meridian: &#x27;經外奇穴&#x27;,
+            view: &#x27;front&#x27;,
+            x: 130, y: 42,
+            meridianPath: &#x27;M 130 28 L 130 42 L 130 55&#x27;,
+            location: &#x27;前額部，兩眉頭連線的正中點。&#x27;,
+            method: &#x27;中指指腹按住印堂，向上推至髮際線或順時針點揉 2 分鐘。&#x27;,
+            effect: &#x27;清頭明目、通鼻開竅，舒緩鼻竇悶脹及鼻過敏引起的額頭昏沉。&#x27;
+          },
+          {
+            id: &#x27;hegu_nasal&#x27;,
+            name: &#x27;合谷穴&#x27;,
+            meridian: &#x27;手陽明大腸經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 208, y: 228,
+            meridianPath: &#x27;M 168 94 L 187 125 L 205 186 L 208 228&#x27;,
+            location: &#x27;手背虎口處，第一、二掌骨之間中點（左右手皆可交替按壓）。&#x27;,
+            method: &#x27;拇指指腹朝第二掌骨方向深按 3 分鐘，配合深吸氣效果更佳（孕婦禁按）。&#x27;,
+            effect: &#x27;陽明經循行挾鼻孔，按合谷能鼓舞陽氣、宣通肺氣，助鼻竅通暢。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;stiffneck&#x27;,
+        category: &#x27;肩頸背痛&#x27;,
+        title: &#x27;落枕／肩頸僵硬&#x27;,
+        shortHint: &#x27;轉頭受限、斜方肌緊繃酸痛&#x27;,
+        description: &#x27;多因睡姿不當、受風寒或久坐低頭，導致太陽、少陽經氣凝滯筋脈，宜遠近配穴舒筋活絡。&#x27;,
+        defaultView: &#x27;back&#x27;,
+        acupoints: [
+          {
+            id: &#x27;jianjing&#x27;,
+            name: &#x27;肩井穴&#x27;,
+            meridian: &#x27;足少陽膽經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 103, y: 92,
+            meridianPath: &#x27;M 118 68 L 103 92 L 94 115&#x27;,
+            location: &#x27;肩上最高處，大椎穴（低頭時頸後最凸骨頭下）與肩峰連線的中點。&#x27;,
+            method: &#x27;用對側中指或拇指指腹拿捏按揉 2～3 分鐘，肩部放鬆下垂（孕婦禁按）。&#x27;,
+            effect: &#x27;祛風清熱、活絡消腫，快速鬆解斜方肌僵硬與肩頸沉重感。&#x27;
+          },
+          {
+            id: &#x27;houxi&#x27;,
+            name: &#x27;後溪穴&#x27;,
+            meridian: &#x27;手太陽小腸經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 46, y: 232,
+            meridianPath: &#x27;M 96 105 L 74 135 L 55 188 L 46 232&#x27;,
+            location: &#x27;微握拳，手掌尺側（小指側）第五掌指關節後方掌橫紋頭赤白肉際處。&#x27;,
+            method: &#x27;以另一手拇指指腹按壓並左右撥動 3 分鐘，同時緩慢左右轉動頸部。&#x27;,
+            effect: &#x27;八脈交會穴通督脈，專治落枕、頸項強痛與久坐電腦族肩背酸痛。&#x27;
+          },
+          {
+            id: &#x27;luozhen&#x27;,
+            name: &#x27;落枕穴（外勞宮）&#x27;,
+            meridian: &#x27;經外奇穴&#x27;,
+            view: &#x27;back&#x27;,
+            x: 205, y: 229,
+            meridianPath: &#x27;M 202 216 L 205 229 L 207 238&#x27;,
+            location: &#x27;手背側，第二、三掌骨之間，掌指關節後約 0.5 寸凹陷處。&#x27;,
+            method: &#x27;指腹垂直用力點按 3 分鐘，痠脹感明顯時輕輕活動僵硬的脖子。&#x27;,
+            effect: &#x27;經驗特效奇穴，專門針對急性落枕、頸部轉動不利有立竿見影之效。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;backpain&#x27;,
+        category: &#x27;肩頸背痛&#x27;,
+        title: &#x27;腰酸背痛&#x27;,
+        shortHint: &#x27;久坐久站下背沉重、腰肌勞損&#x27;,
+        description: &#x27;「腰為腎之府」，久坐勞損或寒濕侵襲易阻滯足太陽膀胱經氣血，強腰補腎與通經並重。&#x27;,
+        defaultView: &#x27;back&#x27;,
+        acupoints: [
+          {
+            id: &#x27;shenshu&#x27;,
+            name: &#x27;腎俞穴&#x27;,
+            meridian: &#x27;足太陽膀胱經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 118, y: 184,
+            meridianPath: &#x27;M 118 110 L 118 184 L 116 235&#x27;,
+            location: &#x27;腰部，第二腰椎棘突下（約與肚臍水平高度相當）旁開 1.5 寸（約兩橫指）。&#x27;,
+            method: &#x27;雙手叉腰，拇指指腹按住兩側腎俞穴打圈按揉 3 分鐘，或掌心搓熱腰部。&#x27;,
+            effect: &#x27;益腎助陽、強健腰脊，緩解慢性腰肌勞損、下背酸軟無力。&#x27;
+          },
+          {
+            id: &#x27;weizhong&#x27;,
+            name: &#x27;委中穴&#x27;,
+            meridian: &#x27;足太陽膀胱經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 109, y: 316,
+            meridianPath: &#x27;M 116 235 L 111 280 L 109 316 L 108 385&#x27;,
+            location: &#x27;膝蓋後方膕橫紋（膝窩橫紋）的正中點，兩條肌腱之間。&#x27;,
+            method: &#x27;坐姿雙腿微屈，中指指腹垂直點按或輕拍膕窩 2～3 分鐘至微熱。&#x27;,
+            effect: &#x27;「腰背委中求」，疏通膀胱經瘀滯，改善急性閃腰、坐骨神經不適與腰背緊繃。&#x27;
+          },
+          {
+            id: &#x27;yaoyangguan&#x27;,
+            name: &#x27;腰陽關穴&#x27;,
+            meridian: &#x27;督脈&#x27;,
+            view: &#x27;back&#x27;,
+            x: 130, y: 198,
+            meridianPath: &#x27;M 130 140 L 130 198 L 130 220&#x27;,
+            location: &#x27;腰部正中線上，第四腰椎棘突下凹陷中（約兩側髂骨最高點連線中點）。&#x27;,
+            method: &#x27;中指或指節按揉 2～3 分鐘，配合熱敷效果更佳。&#x27;,
+            effect: &#x27;振奮督脈陽氣、祛寒除濕，調理腰骶部冷痛與下肢酸麻。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;bloating&#x27;,
+        category: &#x27;腸胃消化&#x27;,
+        title: &#x27;胃脹氣／消化不良&#x27;,
+        shortHint: &#x27;餐後腹脹打嗝、胃脘悶堵&#x27;,
+        description: &#x27;飲食過快、思慮過度或脾胃氣機升降失調，易致胃氣上逆與食積，和胃降逆、理氣消脹為要。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;zhongwan&#x27;,
+            name: &#x27;中脘穴&#x27;,
+            meridian: &#x27;任脈&#x27;,
+            view: &#x27;front&#x27;,
+            x: 130, y: 158,
+            meridianPath: &#x27;M 130 128 L 130 158 L 130 184&#x27;,
+            location: &#x27;上腹部正中線上，肚臍正上方 4 寸（胸骨下端與肚臍連線的中點）。&#x27;,
+            method: &#x27;掌心或併攏三指指腹順時針輕柔摩腹 3 分鐘（飯後需間隔 1 小時再按）。&#x27;,
+            effect: &#x27;胃之募穴、八會穴之腑會，健脾和胃、消食導滯，快速排出胃部脹氣。&#x27;
+          },
+          {
+            id: &#x27;zusanli&#x27;,
+            name: &#x27;足三里穴&#x27;,
+            meridian: &#x27;足陽明胃經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 103, y: 342,
+            meridianPath: &#x27;M 109 315 L 103 342 L 101 415&#x27;,
+            location: &#x27;小腿前外側，外膝眼（犢鼻穴）下 3 寸（約四橫指），脛骨前緣外一橫指處。&#x27;,
+            method: &#x27;拇指指腹用力按壓並上下揉動 3 分鐘，產生明顯酸脹感傳導至足背為佳。&#x27;,
+            effect: &#x27;「肚腹三里留」，調理脾胃第一大穴，促進腸胃蠕動、增強消化與免疫力。&#x27;
+          },
+          {
+            id: &#x27;neiguan_stomach&#x27;,
+            name: &#x27;內關穴&#x27;,
+            meridian: &#x27;手厥陰心包經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 59, y: 205,
+            meridianPath: &#x27;M 88 125 L 72 168 L 59 205 L 52 226&#x27;,
+            location: &#x27;前臂掌側，腕橫紋上 2 寸（約三橫指），兩條肌腱（掌長肌腱與橈側腕屈肌腱）之間。&#x27;,
+            method: &#x27;拇指指腹垂直按壓 2～3 分鐘，同時配合緩慢深呼吸。&#x27;,
+            effect: &#x27;寬胸理氣、降逆止嘔，緩解胃脹氣頂心、打嗝反酸與暈車噁心。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;constipation&#x27;,
+        category: &#x27;腸胃消化&#x27;,
+        title: &#x27;便秘／排便不暢&#x27;,
+        shortHint: &#x27;腸道蠕動遲緩、腹滿排便費力&#x27;,
+        description: &#x27;大腸傳導失司、津液不足或久坐氣滯皆可引起便秘，疏調大腸經與三焦經氣機可促進腸道蠕動。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;tianshu&#x27;,
+            name: &#x27;天樞穴&#x27;,
+            meridian: &#x27;足陽明胃經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 115, y: 184,
+            meridianPath: &#x27;M 115 150 L 115 184 L 115 225&#x27;,
+            location: &#x27;腹部，肚臍左右兩旁各 2 寸（約三橫指寬）處。&#x27;,
+            method: &#x27;雙手食中指指腹按壓兩側天樞，並以肚臍為中心順時針揉腹 3 分鐘。&#x27;,
+            effect: &#x27;大腸之募穴，雙向調節腸道功能，促進結腸蠕動、改善腹脹與排便不暢。&#x27;
+          },
+          {
+            id: &#x27;zhigou&#x27;,
+            name: &#x27;支溝穴&#x27;,
+            meridian: &#x27;手少陽三焦經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 57, y: 196,
+            meridianPath: &#x27;M 88 115 L 71 160 L 57 196 L 49 224&#x27;,
+            location: &#x27;前臂背側，腕背橫紋上 3 寸（約四橫指），尺骨與橈骨之間。&#x27;,
+            method: &#x27;拇指指腹深按並揉動 3 分鐘，左右手交替進行。&#x27;,
+            effect: &#x27;通調三焦水道與氣機，是中醫治療習慣性便秘與氣滯便秘的經典經驗穴。&#x27;
+          },
+          {
+            id: &#x27;shangjuxu&#x27;,
+            name: &#x27;上巨虛穴&#x27;,
+            meridian: &#x27;足陽明胃經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 157, y: 365,
+            meridianPath: &#x27;M 151 315 L 157 342 L 157 365 L 159 415&#x27;,
+            location: &#x27;小腿前外側，足三里穴直下 3 寸（外膝眼下 6 寸），脛骨前緣外一橫指。&#x27;,
+            method: &#x27;拇指指腹或指節按揉 3 分鐘，至局部微熱酸脹。&#x27;,
+            effect: &#x27;大腸之下合穴，直接調理大腸腑氣、潤腸通便，改善腸鳴腹脹。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;insomnia&#x27;,
+        category: &#x27;情緒與睡眠&#x27;,
+        title: &#x27;失眠多夢&#x27;,
+        shortHint: &#x27;入睡困難、淺眠易醒思緒多&#x27;,
+        description: &#x27;心主神明，思慮勞神過度或心腎不交則神不守舍，睡前按揉心經、心包經與安眠奇穴可寧心安神。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;shenmen&#x27;,
+            name: &#x27;神門穴&#x27;,
+            meridian: &#x27;手少陰心經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 52, y: 221,
+            meridianPath: &#x27;M 86 135 L 68 180 L 52 221&#x27;,
+            location: &#x27;手腕掌側橫紋的尺側端（小指側），肌腱（尺側腕屈肌腱）的橈側凹陷處。&#x27;,
+            method: &#x27;睡前 30 分鐘，用另一手拇指指腹輕柔按揉 3 分鐘，左右腕交替。&#x27;,
+            effect: &#x27;心經原穴，「神氣出入之門戶」，清心除煩、寧心安神，助快速入睡。&#x27;
+          },
+          {
+            id: &#x27;anmian&#x27;,
+            name: &#x27;安眠穴&#x27;,
+            meridian: &#x27;經外奇穴&#x27;,
+            view: &#x27;back&#x27;,
+            x: 112, y: 66,
+            meridianPath: &#x27;M 106 58 L 112 66 L 118 68&#x27;,
+            location: &#x27;項部，耳後高骨（乳突）後方凹陷與風池穴連線的中點。&#x27;,
+            method: &#x27;雙手中指指腹輕柔打圈按揉 2～3 分鐘，力道舒緩勿過重。&#x27;,
+            effect: &#x27;顧名思義專治失眠，鎮靜安神、平肝息風，減少多夢與半夜驚醒。&#x27;
+          },
+          {
+            id: &#x27;yongquan&#x27;,
+            name: &#x27;湧泉穴&#x27;,
+            meridian: &#x27;足少陰腎經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 102, y: 434,
+            meridianPath: &#x27;M 102 434 L 110 416 L 114 375&#x27;,
+            location: &#x27;足底前部凹陷處，第二、三趾趾縫紋頭端與足跟連線的前三分之一處。&#x27;,
+            method: &#x27;睡前溫水泡腳後，雙手拇指交疊用力按揉湧泉穴 3 分鐘，或掌心搓熱足底。&#x27;,
+            effect: &#x27;腎經井穴，「引火歸元」，交通心腎、滋陰降火，改善虛火上炎導致的失眠。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;anxiety&#x27;,
+        category: &#x27;情緒與睡眠&#x27;,
+        title: &#x27;焦慮心悸／胸悶&#x27;,
+        shortHint: &#x27;緊張心跳快、胸口憋悶嘆氣&#x27;,
+        description: &#x27;情志不遂、肝氣鬱結或壓力過大易致氣機鬱滯胸中，寬胸理氣、鎮靜心神可快速平復情緒波動。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;danzhong&#x27;,
+            name: &#x27;膻中穴&#x27;,
+            meridian: &#x27;任脈&#x27;,
+            view: &#x27;front&#x27;,
+            x: 130, y: 124,
+            meridianPath: &#x27;M 130 98 L 130 124 L 130 155&#x27;,
+            location: &#x27;胸部正中線上，兩乳頭連線的中點（平第四肋間隙）。&#x27;,
+            method: &#x27;掌根或中指指腹上下輕柔推擦，或順時針摩揉 2～3 分鐘，配合深吐氣。&#x27;,
+            effect: &#x27;氣會膻中，寬胸理氣、宣通心肺，瞬間舒緩焦慮胸悶、愛嘆氣與壓抑感。&#x27;
+          },
+          {
+            id: &#x27;neiguan_anxiety&#x27;,
+            name: &#x27;內關穴&#x27;,
+            meridian: &#x27;手厥陰心包經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 201, y: 205,
+            meridianPath: &#x27;M 172 125 L 188 168 L 201 205 L 208 226&#x27;,
+            location: &#x27;前臂掌側，腕橫紋上 2 寸（約三橫指），兩條肌腱正中間。&#x27;,
+            method: &#x27;拇指指腹穩健按壓 3 分鐘，默數呼吸節奏（吸 4 秒、吐 6 秒）。&#x27;,
+            effect: &#x27;心包經絡穴，寧心安神、理氣鎮痛，穩定自律神經與緊張心悸。&#x27;
+          },
+          {
+            id: &#x27;taichong&#x27;,
+            name: &#x27;太衝穴&#x27;,
+            meridian: &#x27;足厥陰肝經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 106, y: 432,
+            meridianPath: &#x27;M 106 432 L 114 405 L 122 330&#x27;,
+            location: &#x27;足背側，第一、二蹠骨結合部之前方凹陷處（大腳趾與二腳趾縫向上約兩橫指）。&#x27;,
+            method: &#x27;拇指指腹向足跟方向推按揉動 3 分鐘，常有明顯酸痛感（消氣穴）。&#x27;,
+            effect: &#x27;肝經原穴，疏肝解鬱、平肝潛陽，釋放累積的焦慮、煩躁與生氣情緒。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;coldlimbs&#x27;,
+        category: &#x27;婦科與疲勞調理&#x27;,
+        title: &#x27;手腳冰冷／氣血不足&#x27;,
+        shortHint: &#x27;末梢循環差、畏寒神疲乏力&#x27;,
+        description: &#x27;陽氣虛弱或氣血運行無力達於四末，易致手足不溫、疲倦易累，培補元氣與溫通經脈為調理核心。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;qihai&#x27;,
+            name: &#x27;氣海穴&#x27;,
+            meridian: &#x27;任脈&#x27;,
+            view: &#x27;front&#x27;,
+            x: 130, y: 196,
+            meridianPath: &#x27;M 130 184 L 130 196 L 130 222&#x27;,
+            location: &#x27;下腹部正中線上，肚臍正下方 1.5 寸（約兩橫指寬）處。&#x27;,
+            method: &#x27;掌心疊放於下腹，順時針溫熱摩揉 3 分鐘，感受暖意滲入丹田。&#x27;,
+            effect: &#x27;「氣海一穴暖全身」，培元固本、補益元氣，改善體虛畏寒與精神萎靡。&#x27;
+          },
+          {
+            id: &#x27;guanyuan&#x27;,
+            name: &#x27;關元穴&#x27;,
+            meridian: &#x27;任脈&#x27;,
+            view: &#x27;front&#x27;,
+            x: 130, y: 208,
+            meridianPath: &#x27;M 130 184 L 130 208 L 130 226&#x27;,
+            location: &#x27;下腹部正中線上，肚臍正下方 3 寸（約四橫指寬）處。&#x27;,
+            method: &#x27;指腹輕柔按揉或掌心搓熱敷貼 3 分鐘，忌暴力重壓。&#x27;,
+            effect: &#x27;小腸募穴、元陰元陽交關之處，溫腎壯陽、補益精血，改善下肢冰冷。&#x27;
+          },
+          {
+            id: &#x27;sanyinjiao_cold&#x27;,
+            name: &#x27;三陰交穴&#x27;,
+            meridian: &#x27;足太陰脾經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 113, y: 392,
+            meridianPath: &#x27;M 108 428 L 113 392 L 118 330&#x27;,
+            location: &#x27;小腿內側，內踝尖直上 3 寸（約四橫指），脛骨內側緣後方凹陷處。&#x27;,
+            method: &#x27;拇指指腹按揉 3 分鐘，至局部酸脹微熱（孕婦禁按）。&#x27;,
+            effect: &#x27;肝、脾、腎三條陰經交會要穴，健脾益血、調補肝腎，促進全身末梢循環。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;earlycold&#x27;,
+        category: &#x27;頭面五官&#x27;,
+        title: &#x27;感冒初期／咽喉不適&#x27;,
+        shortHint: &#x27;微惡風寒、喉嚨乾癢微痛&#x27;,
+        description: &#x27;外感風邪初襲肌表與肺系，趁邪氣尚未深入時疏風解表、清利咽喉，有助縮短不適病程。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;lieque&#x27;,
+            name: &#x27;列缺穴&#x27;,
+            meridian: &#x27;手太陰肺經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 54, y: 211,
+            meridianPath: &#x27;M 94 102 L 75 155 L 54 211 L 47 232&#x27;,
+            location: &#x27;前臂橈側緣（大拇指側），腕橫紋上 1.5 寸（兩手虎口自然交叉，食指尖所到之骨縫凹陷處）。&#x27;,
+            method: &#x27;拇指指腹掐揉 2～3 分鐘，至局部有微酸麻感。&#x27;,
+            effect: &#x27;「頭項尋列缺」，肺經絡穴，宣肺解表、祛風通絡，緩解感冒初期頭痛、咳嗽與喉癢。&#x27;
+          },
+          {
+            id: &#x27;dazhui&#x27;,
+            name: &#x27;大椎穴&#x27;,
+            meridian: &#x27;督脈&#x27;,
+            view: &#x27;back&#x27;,
+            x: 130, y: 84,
+            meridianPath: &#x27;M 130 65 L 130 84 L 130 120&#x27;,
+            location: &#x27;後頸部正中線上，低頭時頸後最隆起的骨頭（第七頸椎棘突）下方凹陷處。&#x27;,
+            method: &#x27;食中無名三指併攏快速上下摩擦大椎穴 2～3 分鐘，至後頸發熱出微汗為佳。&#x27;,
+            effect: &#x27;手足三陽經與督脈之會，振奮全身陽氣、驅散表寒，預防及緩解風寒感冒。&#x27;
+          },
+          {
+            id: &#x27;shaoshang&#x27;,
+            name: &#x27;少商穴&#x27;,
+            meridian: &#x27;手太陰肺經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 43, y: 234,
+            meridianPath: &#x27;M 54 211 L 48 224 L 43 234&#x27;,
+            location: &#x27;手拇指末節橈側（外側），距指甲角約 0.1 寸處。&#x27;,
+            method: &#x27;用另一手拇指指甲輕掐或指腹點按 1.5～2 分鐘，左右手交替。&#x27;,
+            effect: &#x27;肺經井穴，清肺利咽、開竅醒神，對急性咽喉腫痛、聲音沙啞尤為有效。&#x27;
+          }
+        ]
+      },
+      {
+        id: &#x27;dysmenorrhea&#x27;,
+        category: &#x27;婦科與疲勞調理&#x27;,
+        title: &#x27;經痛／生理期不適&#x27;,
+        shortHint: &#x27;下腹冷痛墜脹、腰酸情緒緊繃&#x27;,
+        description: &#x27;多因寒凝血瘀或肝鬱氣滯導致胞宮氣血運行不暢，「不通則痛」，溫經散寒、活血調經可顯著舒緩。&#x27;,
+        defaultView: &#x27;front&#x27;,
+        acupoints: [
+          {
+            id: &#x27;sanyinjiao_gyn&#x27;,
+            name: &#x27;三陰交穴&#x27;,
+            meridian: &#x27;足太陰脾經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 147, y: 392,
+            meridianPath: &#x27;M 152 428 L 147 392 L 142 330&#x27;,
+            location: &#x27;小腿內側，內踝尖直上 3 寸（約四橫指），脛骨內側緣後方凹陷處。&#x27;,
+            method: &#x27;經期前 3 天至經期中，拇指指腹按揉 3 分鐘，力道柔和透達深層（孕婦禁按）。&#x27;,
+            effect: &#x27;婦科第一要穴，統調肝脾腎三經氣血，活血調經、緩解子宮痙攣疼痛。&#x27;
+          },
+          {
+            id: &#x27;xuehai&#x27;,
+            name: &#x27;血海穴&#x27;,
+            meridian: &#x27;足太陰脾經&#x27;,
+            view: &#x27;front&#x27;,
+            x: 116, y: 292,
+            meridianPath: &#x27;M 118 330 L 116 292 L 118 245&#x27;,
+            location: &#x27;大腿內側，屈膝時髕骨（膝蓋骨）內上緣上 2 寸（約三橫指），股四頭肌內側頭隆起處。&#x27;,
+            method: &#x27;雙手拇指指腹按壓兩側血海穴 3 分鐘，至有明顯酸脹感。&#x27;,
+            effect: &#x27;脾經氣血匯聚之海，活血化瘀、補血養血，改善經血不暢與小腹悶痛。&#x27;
+          },
+          {
+            id: &#x27;ciliao&#x27;,
+            name: &#x27;次髎穴&#x27;,
+            meridian: &#x27;足太陽膀胱經&#x27;,
+            view: &#x27;back&#x27;,
+            x: 123, y: 214,
+            meridianPath: &#x27;M 118 184 L 123 214 L 120 245&#x27;,
+            location: &#x27;骶部（尾椎上方骨盆平處），髂後上棘內下方，約當第二骶後孔中。&#x27;,
+            method: &#x27;雙手握空拳，用指關節或掌根上下揉擦骶部兩側 3 分鐘，至骨盆區溫熱。&#x27;,
+            effect: &#x27;理下焦、調經止痛，專門緩解生理期連帶的腰骶部深層酸墜痛。&#x27;
+          }
+        ]
+      }
+    ];
+
+    // 狀態管理
+    const CATEGORIES = [&#x27;全部&#x27;, &#x27;頭面五官&#x27;, &#x27;肩頸背痛&#x27;, &#x27;腸胃消化&#x27;, &#x27;情緒與睡眠&#x27;, &#x27;婦科與疲勞調理&#x27;];
+    let currentCategory = &#x27;全部&#x27;;
+    let activeSymptomId = SYMPTOMS_DATA[0].id;
+    let activeAcupointId = SYMPTOMS_DATA[0].acupoints[0].id;
+    let currentBodyView = SYMPTOMS_DATA[0].defaultView; // &#x27;front&#x27; | &#x27;back&#x27;
+
+    // 3 分鐘計時器狀態 (180 秒)
+    const INITIAL_SECONDS = 180;
+    let timerSeconds = INITIAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    // DOM 元素參照
+    const categoryTabsEl = document.getElementById(&#x27;category-tabs&#x27;);
+    const symptomGridEl = document.getElementById(&#x27;symptom-grid&#x27;);
+    const symptomCountBadgeEl = document.getElementById(&#x27;symptom-count-badge&#x27;);
+    const detailPanelEl = document.getElementById(&#x27;detail-panel&#x27;);
+
+    const activeCategoryTagEl = document.getElementById(&#x27;active-category-tag&#x27;);
+    const activeSymptomTitleEl = document.getElementById(&#x27;active-symptom-title&#x27;);
+    const activeSymptomDescEl = document.getElementById(&#x27;active-symptom-desc&#x27;);
+    const acupointCountLabelEl = document.getElementById(&#x27;acupoint-count-label&#x27;);
+    const acupointCardsContainerEl = document.getElementById(&#x27;acupoint-cards-container&#x27;);
+
+    const viewFrontBtnEl = document.getElementById(&#x27;view-front-btn&#x27;);
+    const viewBackBtnEl = document.getElementById(&#x27;view-back-btn&#x27;);
+    const viewHintBannerEl = document.getElementById(&#x27;view-hint-banner&#x27;);
+    const silhouetteFrontEl = document.getElementById(&#x27;silhouette-front&#x27;);
+    const silhouetteBackEl = document.getElementById(&#x27;silhouette-back&#x27;);
+    const meridianPathsLayerEl = document.getElementById(&#x27;meridian-paths-layer&#x27;);
+    const acupointMarkersLayerEl = document.getElementById(&#x27;acupoint-markers-layer&#x27;);
+
+    const timerDisplayEl = document.getElementById(&#x27;timer-display&#x27;);
+    const timerRhythmBadgeEl = document.getElementById(&#x27;timer-rhythm-badge&#x27;);
+    const timerGuideTextEl = document.getElementById(&#x27;timer-guide-text&#x27;);
+    const timerToggleBtnEl = document.getElementById(&#x27;timer-toggle-btn&#x27;);
+    const timerResetBtnEl = document.getElementById(&#x27;timer-reset-btn&#x27;);
+
+    // 依症狀類別配置細線圖示，保持整體圖鑑視覺一致
+    function getCategoryIcon(category) {
+      const icons = {
+        &#x27;頭面五官&#x27;:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M5 21c.5-4 2.8-6 7-6s6.5 2 7 6M9.5 8h.01M14.5 8h.01&quot;/&gt;&lt;/svg&gt;&#x27;,
+        &#x27;肩頸背痛&#x27;:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M8 3c0 3 1.5 4 4 4s4-1 4-4M8 7l-3 3 2 4-1 7m10-14 3 3-2 4 1 7M9 9l3 2 3-2M9 14h6&quot;/&gt;&lt;/svg&gt;&#x27;,
+        &#x27;腸胃消化&#x27;:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M8 3v5c0 2 1 3 3 3h2c2 0 3 1 3 3v2a4 4 0 0 1-8 0v-2M8 8H5m11 4h3M8 20h8&quot;/&gt;&lt;/svg&gt;&#x27;,
+        &#x27;情緒與睡眠&#x27;:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M19 15.5A8 8 0 0 1 8.5 5 8.5 8.5 0 1 0 19 15.5Z&quot;/&gt;&lt;path d=&quot;m16 4 .6 1.4L18 6l-1.4.6L16 8l-.6-1.4L14 6l1.4-.6L16 4Z&quot;/&gt;&lt;/svg&gt;&#x27;,
+        &#x27;婦科與疲勞調理&#x27;:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;3.5&quot;/&gt;&lt;path d=&quot;M12 11.5v5m-4-2 4 2 4-2M12 16.5V21m-3-2h6&quot;/&gt;&lt;/svg&gt;&#x27;
+      };
+      return icons[category] || &#x27;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8&quot;/&gt;&lt;path d=&quot;M12 8v8m-4-4h8&quot;/&gt;&lt;/svg&gt;&#x27;;
+    }
+
+    /**
+     * 渲染頂部分類篩選標籤
+     */
+    function renderCategories() {
+      categoryTabsEl.innerHTML = CATEGORIES.map(cat =&gt; {
+        const isActive = cat === currentCategory;
+        const count = cat === &#x27;全部&#x27;
+          ? SYMPTOMS_DATA.length
+          : SYMPTOMS_DATA.filter(s =&gt; s.category === cat).length;
+
+        return `
+          &lt;button
+            type=&quot;button&quot;
+            role=&quot;tab&quot;
+            aria-selected=&quot;${isActive}&quot;
+            data-category=&quot;${cat}&quot;
+            class=&quot;shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
+              isActive
+                ? &#x27;bg-indigoInk text-white border-indigoInk shadow-sm&#x27;
+                : &#x27;bg-white/75 text-inkMuted border-indigoInk/15 hover:bg-white hover:text-indigoDeep&#x27;
+            }&quot;
+          &gt;
+            &lt;span&gt;${cat}&lt;/span&gt;
+            &lt;span class=&quot;text-[11px] px-1.5 py-0.2 rounded-full ${
+              isActive ? &#x27;bg-white/20 text-white&#x27; : &#x27;bg-paperDark text-inkMuted&#x27;
+            }&quot;&gt;${count}&lt;/span&gt;
+          &lt;/button&gt;
+        `;
+      }).join(&#x27;&#x27;);
+
+      // 綁定分類點擊事件
+      categoryTabsEl.querySelectorAll(&#x27;button&#x27;).forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+          currentCategory = btn.dataset.category;
+          renderCategories();
+          renderSymptomGrid();
+        });
+      });
+    }
+
+    /**
+     * 渲染症狀選擇卡片網格
+     */
+    function renderSymptomGrid() {
+      const filtered = currentCategory === &#x27;全部&#x27;
+        ? SYMPTOMS_DATA
+        : SYMPTOMS_DATA.filter(s =&gt; s.category === currentCategory);
+
+      symptomCountBadgeEl.textContent = `顯示 ${filtered.length} 項症狀`;
+
+      symptomGridEl.innerHTML = filtered.map(symptom =&gt; {
+        const isSelected = symptom.id === activeSymptomId;
+        return `
+          &lt;button
+            type=&quot;button&quot;
+            data-symptom-id=&quot;${symptom.id}&quot;
+            class=&quot;group text-left p-3 sm:p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[78px] ${
+              isSelected
+                ? &#x27;bg-indigoInk text-white border-indigoInk shadow-md ring-2 ring-terracotta/50 -translate-y-0.5&#x27;
+                : &#x27;bg-white/80 hover:bg-white text-inkText border-indigoInk/12 hover:border-terracotta/50 hover:shadow-sm&#x27;
+            }&quot;
+          &gt;
+            &lt;div class=&quot;flex items-start justify-between gap-1.5 w-full&quot;&gt;
+              &lt;span class=&quot;symptom-icon-badge&quot; aria-hidden=&quot;true&quot;&gt;${getCategoryIcon(symptom.category)}&lt;/span&gt;
+              &lt;span class=&quot;font-serif font-bold text-sm sm:text-base leading-snug flex-1 symptom-title-text ${
+                isSelected ? &#x27;text-white&#x27; : &#x27;text-indigoDeep group-hover:text-terracotta transition-colors&#x27;
+              }&quot;&gt;
+                ${symptom.title}
+              &lt;/span&gt;
+              &lt;span class=&quot;w-2 h-2 rounded-full mt-1.5 shrink-0 transition-transform ${
+                isSelected ? &#x27;bg-terracottaLight scale-125&#x27; : &#x27;bg-indigoInk/20 group-hover:bg-terracotta/60&#x27;
+              }&quot;&gt;&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;p class=&quot;mt-1 text-[11px] sm:text-xs line-clamp-1 ${
+              isSelected ? &#x27;text-slate-200&#x27; : &#x27;text-inkMuted&#x27;
+            }&quot;&gt;
+              ${symptom.shortHint}
+            &lt;/p&gt;
+          &lt;/button&gt;
+        `;
+      }).join(&#x27;&#x27;);
+
+      // 綁定症狀卡片點擊事件
+      symptomGridEl.querySelectorAll(&#x27;button&#x27;).forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+          selectSymptom(btn.dataset.symptomId, true);
+        });
+      });
+    }
+
+    /**
+     * 選擇症狀並更新整個互動面板
+     */
+    function selectSymptom(symptomId, shouldScroll = false) {
+      const symptom = SYMPTOMS_DATA.find(s =&gt; s.id === symptomId);
+      if (!symptom) return;
+
+      activeSymptomId = symptom.id;
+      activeAcupointId = symptom.acupoints[0].id;
+      currentBodyView = symptom.defaultView;
+
+      renderSymptomGrid();
+      renderDetailPanel();
+
+      // 手機或窄螢幕下平滑捲動至動態結果面板
+      if (shouldScroll &amp;&amp; window.innerWidth &lt; 1024) {
+        detailPanelEl.scrollIntoView({ behavior: &#x27;smooth&#x27;, block: &#x27;nearest&#x27; });
+      }
+    }
+
+    /**
+     * 切換高亮穴位（同時同步圖上視角與卡片狀態）
+     */
+    function selectAcupoint(acupointId) {
+      const symptom = SYMPTOMS_DATA.find(s =&gt; s.id === activeSymptomId);
+      if (!symptom) return;
+
+      const targetPoint = symptom.acupoints.find(a =&gt; a.id === acupointId);
+      if (!targetPoint) return;
+
+      activeAcupointId = targetPoint.id;
+      // 自動切換至該穴位所在的人體正/背面視角
+      currentBodyView = targetPoint.view;
+
+      renderBodySVG(symptom);
+      renderAcupointCards(symptom);
+    }
+
+    /**
+     * 渲染詳情面板（標題、SVG 人體圖、穴位卡片）
+     */
+    function renderDetailPanel() {
+      const symptom = SYMPTOMS_DATA.find(s =&gt; s.id === activeSymptomId);
+      if (!symptom) return;
+
+      // 重新觸發進場動畫
+      const cardWrapper = detailPanelEl.firstElementChild;
+      cardWrapper.classList.remove(&#x27;animate-panel&#x27;);
+      void cardWrapper.offsetWidth; // 強制 reflow
+      cardWrapper.classList.add(&#x27;animate-panel&#x27;);
+
+      activeCategoryTagEl.textContent = symptom.category;
+      activeSymptomTitleEl.textContent = symptom.title;
+      activeSymptomDescEl.textContent = symptom.description;
+      acupointCountLabelEl.textContent = `${symptom.acupoints.length} 個核心穴位`;
+
+      renderBodySVG(symptom);
+      renderAcupointCards(symptom);
+    }
+
+    /**
+     * 渲染互動式人體 SVG（切換正背面、繪製經絡路徑、閃爍光點與點擊互動）
+     */
+    function renderBodySVG(symptom) {
+      const isFront = currentBodyView === &#x27;front&#x27;;
+
+      // 更新正/背面按鈕樣式
+      viewFrontBtnEl.className = `px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+        isFront ? &#x27;bg-indigoInk text-white shadow-sm&#x27; : &#x27;text-inkMuted hover:text-indigoDeep&#x27;
+      }`;
+      viewBackBtnEl.className = `px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+        !isFront ? &#x27;bg-indigoInk text-white shadow-sm&#x27; : &#x27;text-inkMuted hover:text-indigoDeep&#x27;
+      }`;
+
+      // 切換人體底圖
+      if (isFront) {
+        silhouetteFrontEl.classList.remove(&#x27;hidden&#x27;);
+        silhouetteBackEl.classList.add(&#x27;hidden&#x27;);
+      } else {
+        silhouetteFrontEl.classList.add(&#x27;hidden&#x27;);
+        silhouetteBackEl.classList.remove(&#x27;hidden&#x27;);
+      }
+
+      // 篩選目前視角的穴位與另一面的穴位
+      const visiblePoints = symptom.acupoints.filter(p =&gt; p.view === currentBodyView);
+      const otherViewPoints = symptom.acupoints.filter(p =&gt; p.view !== currentBodyView);
+
+      if (otherViewPoints.length &gt; 0) {
+        const otherLabel = isFront ? &#x27;背面&#x27; : &#x27;正面&#x27;;
+        const names = otherViewPoints.map(p =&gt; p.name.replace(&#x27;穴&#x27;, &#x27;&#x27;)).join(&#x27;、&#x27;);
+        viewHintBannerEl.innerHTML = `提示：&lt;span class=&quot;text-terracotta font-semibold&quot;&gt;${names}&lt;/span&gt; 位於${otherLabel}，可切換視角或點擊右側卡片查看`;
+      } else {
+        viewHintBannerEl.textContent = &#x27;點擊圖上閃爍穴點，可同步高亮右側穴位說明&#x27;;
+      }
+
+      // 1. 繪製經絡走向線條
+      meridianPathsLayerEl.innerHTML = visiblePoints.map(point =&gt; {
+        const mStyle = MERIDIAN_COLORS[point.meridian] || { hex: &#x27;#1E3A5F&#x27; };
+        const isFocused = point.id === activeAcupointId;
+        return `
+          &lt;path
+            d=&quot;${point.meridianPath}&quot;
+            fill=&quot;none&quot;
+            stroke=&quot;${mStyle.hex}&quot;
+            stroke-width=&quot;${isFocused ? &#x27;2.8&#x27; : &#x27;1.8&#x27;}&quot;
+            stroke-opacity=&quot;${isFocused ? &#x27;0.9&#x27; : &#x27;0.45&#x27;}&quot;
+            stroke-linecap=&quot;round&quot;
+            class=&quot;meridian-line-animated transition-all&quot;
+          /&gt;
+        `;
+      }).join(&#x27;&#x27;);
+
+      // 2. 繪製穴位光點與懸浮文字標籤
+      acupointMarkersLayerEl.innerHTML = visiblePoints.map((point, idx) =&gt; {
+        const isFocused = point.id === activeAcupointId;
+        const mStyle = MERIDIAN_COLORS[point.meridian] || { hex: &#x27;#B85038&#x27; };
+        const dotColor = isFocused ? &#x27;#B85038&#x27; : mStyle.hex;
+
+        // 智慧計算標籤左右偏移避免超出邊界
+        const labelOnLeft = point.x &gt; 145;
+        const labelX = labelOnLeft ? point.x - 12 : point.x + 12;
+        const labelY = point.id === &#x27;zanzhu&#x27; ? point.y - 9 : point.id === &#x27;jingming&#x27; ? point.y + 10 : point.y;
+        const textAnchor = labelOnLeft ? &#x27;end&#x27; : &#x27;start&#x27;;
+
+        return `
+          &lt;g class=&quot;cursor-pointer group&quot; data-svg-acupoint=&quot;${point.id}&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;${point.name}&quot;&gt;
+            &lt;!-- 擴大觸控感應熱區 (適配手機手指點擊) --&gt;
+            &lt;circle cx=&quot;${point.x}&quot; cy=&quot;${point.y}&quot; r=&quot;18&quot; fill=&quot;transparent&quot; /&gt;
+
+            &lt;!-- 脈衝閃爍外環 --&gt;
+            &lt;circle
+              cx=&quot;${point.x}&quot;
+              cy=&quot;${point.y}&quot;
+              r=&quot;${isFocused ? 11 : 8}&quot;
+              fill=&quot;none&quot;
+              stroke=&quot;${dotColor}&quot;
+              stroke-width=&quot;${isFocused ? 2.2 : 1.5}&quot;
+              class=&quot;acupoint-ring&quot;
+            /&gt;
+
+            &lt;!-- 穴位核心圓點 --&gt;
+            &lt;circle
+              cx=&quot;${point.x}&quot;
+              cy=&quot;${point.y}&quot;
+              r=&quot;${isFocused ? 6.5 : 4.8}&quot;
+              fill=&quot;${dotColor}&quot;
+              stroke=&quot;#FFFFFF&quot;
+              stroke-width=&quot;1.8&quot;
+              filter=&quot;url(#glowPoint)&quot;
+            /&gt;
+
+            &lt;!-- 穴位名稱膠囊標籤 --&gt;
+            &lt;g transform=&quot;translate(${labelX}, ${labelY})&quot;&gt;
+              &lt;rect
+                x=&quot;${labelOnLeft ? -56 : 0}&quot;
+                y=&quot;-10&quot;
+                width=&quot;56&quot;
+                height=&quot;20&quot;
+                rx=&quot;6&quot;
+                fill=&quot;${isFocused ? &#x27;#1E3A5F&#x27; : &#x27;rgba(255,255,255,0.92)&#x27;}&quot;
+                stroke=&quot;${isFocused ? &#x27;#B85038&#x27; : &#x27;#1E3A5F&#x27;}&quot;
+                stroke-opacity=&quot;${isFocused ? &#x27;1&#x27; : &#x27;0.25&#x27;}&quot;
+                stroke-width=&quot;1&quot;
+              /&gt;
+              &lt;text
+                x=&quot;${labelOnLeft ? -28 : 28}&quot;
+                y=&quot;3.5&quot;
+                text-anchor=&quot;middle&quot;
+                font-size=&quot;10.5&quot;
+                font-weight=&quot;700&quot;
+                fill=&quot;${isFocused ? &#x27;#FFFFFF&#x27; : &#x27;#1E3A5F&#x27;}&quot;
+                class=&quot;font-serif&quot;
+              &gt;
+                ${point.name.replace(&#x27;（外勞宮）&#x27;, &#x27;&#x27;)}
+              &lt;/text&gt;
+            &lt;/g&gt;
+          &lt;/g&gt;
+        `;
+      }).join(&#x27;&#x27;);
+
+      // 綁定 SVG 穴點點擊事件
+      acupointMarkersLayerEl.querySelectorAll(&#x27;[data-svg-acupoint]&#x27;).forEach(el =&gt; {
+        el.addEventListener(&#x27;click&#x27;, () =&gt; {
+          selectAcupoint(el.getAttribute(&#x27;data-svg-acupoint&#x27;));
+        });
+      });
+    }
+
+    /**
+     * 渲染右側推薦穴位詳解卡片
+     */
+    function renderAcupointCards(symptom) {
+      acupointCardsContainerEl.innerHTML = symptom.acupoints.map((point, index) =&gt; {
+        const isFocused = point.id === activeAcupointId;
+        const mStyle = MERIDIAN_COLORS[point.meridian] || {
+          badgeBg: &#x27;bg-indigoInk/10&#x27;,
+          badgeText: &#x27;text-indigoInk&#x27;,
+          border: &#x27;border-indigoInk/20&#x27;
+        };
+        const viewBadge = point.view === &#x27;front&#x27; ? &#x27;正面&#x27; : &#x27;背面&#x27;;
+
+        return `
+          &lt;article
+            data-card-acupoint=&quot;${point.id}&quot;
+            class=&quot;rounded-2xl p-4 sm:p-5 border transition-all duration-200 cursor-pointer ${
+              isFocused
+                ? &#x27;bg-paper border-terracotta shadow-md ring-1 ring-terracotta/40&#x27;
+                : &#x27;bg-white hover:bg-paper/50 border-indigoInk/12 hover:border-indigoInk/30&#x27;
+            }&quot;
+          &gt;
+            &lt;!-- 卡片標頭：序號 + 穴位名稱 + 經絡顏色標籤 --&gt;
+            &lt;div class=&quot;flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-indigoInk/10&quot;&gt;
+              &lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+                &lt;span class=&quot;w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+                  isFocused ? &#x27;bg-terracotta text-white&#x27; : &#x27;bg-indigoInk/10 text-indigoInk&#x27;
+                }&quot;&gt;
+                  ${index + 1}
+                &lt;/span&gt;
+                &lt;h5 class=&quot;font-serif text-lg sm:text-xl font-bold text-indigoDeep&quot;&gt;
+                  ${point.name}
+                &lt;/h5&gt;
+                &lt;span class=&quot;text-[11px] font-medium px-2 py-0.5 rounded bg-paperDark text-inkMuted&quot;&gt;
+                  ${viewBadge}
+                &lt;/span&gt;
+              &lt;/div&gt;
+
+              &lt;!-- 所屬經絡標籤 --&gt;
+              &lt;span class=&quot;inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${mStyle.badgeBg} ${mStyle.badgeText} ${mStyle.border}&quot;&gt;
+                &lt;span class=&quot;w-1.5 h-1.5 rounded-full bg-current&quot;&gt;&lt;/span&gt;
+                ${point.meridian}
+              &lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 穴位三維度詳解 --&gt;
+            &lt;div class=&quot;mt-3 space-y-2 text-xs sm:text-sm leading-relaxed&quot;&gt;
+              &lt;div class=&quot;flex items-start gap-2&quot;&gt;
+                &lt;span class=&quot;shrink-0 font-semibold text-indigoInk bg-indigoInk/8 px-2 py-0.5 rounded text-xs mt-0.5&quot;&gt;取穴位置&lt;/span&gt;
+                &lt;p class=&quot;text-inkText&quot;&gt;${point.location}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;flex items-start gap-2&quot;&gt;
+                &lt;span class=&quot;shrink-0 font-semibold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded text-xs mt-0.5&quot;&gt;按摩手法&lt;/span&gt;
+                &lt;p class=&quot;text-inkText&quot;&gt;${point.method}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;flex items-start gap-2&quot;&gt;
+                &lt;span class=&quot;shrink-0 font-semibold text-sage bg-sage/10 px-2 py-0.5 rounded text-xs mt-0.5&quot;&gt;主要功效&lt;/span&gt;
+                &lt;p class=&quot;text-inkMuted&quot;&gt;${point.effect}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+        `;
+      }).join(&#x27;&#x27;);
+
+      // 綁定卡片點擊聯動圖表穴點
+      acupointCardsContainerEl.querySelectorAll(&#x27;[data-card-acupoint]&#x27;).forEach(card =&gt; {
+        card.addEventListener(&#x27;click&#x27;, () =&gt; {
+          selectAcupoint(card.getAttribute(&#x27;data-card-acupoint&#x27;));
+        });
+      });
+    }
+
+    /**
+     * 3 分鐘按摩倒數計時器邏輯（附呼吸與左右換邊節奏提示）
+     */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, &#x27;0&#x27;);
+      const s = (sec % 60).toString().padStart(2, &#x27;0&#x27;);
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplayEl.textContent = formatTime(timerSeconds);
+
+      if (!isTimerRunning &amp;&amp; timerSeconds === INITIAL_SECONDS) {
+        timerRhythmBadgeEl.textContent = &#x27;準備就緒&#x27;;
+        timerGuideTextEl.textContent = &#x27;單穴按揉約 1.5～3 分鐘&#x27;;
+        timerToggleBtnEl.textContent = &#x27;開始計時&#x27;;
+        return;
+      }
+
+      if (!isTimerRunning &amp;&amp; timerSeconds &gt; 0) {
+        timerRhythmBadgeEl.textContent = &#x27;已暫停&#x27;;
+        timerToggleBtnEl.textContent = &#x27;繼續計時&#x27;;
+        return;
+      }
+
+      if (timerSeconds === 0) {
+        timerRhythmBadgeEl.textContent = &#x27;按摩完成&#x27;;
+        timerGuideTextEl.textContent = &#x27;已完成 3 分鐘！建議喝杯溫開水&#x27;;
+        timerToggleBtnEl.textContent = &#x27;重新開始&#x27;;
+        return;
+      }
+
+      timerToggleBtnEl.textContent = &#x27;暫停&#x27;;
+
+      // 依據剩餘秒數給予貼心節奏引導
+      if (timerSeconds === 90) {
+        timerRhythmBadgeEl.textContent = &#x27;過半提示&#x27;;
+        timerGuideTextEl.textContent = &#x27;已過 1.5 分鐘，雙側穴位可換邊按揉&#x27;;
+      } else if (timerSeconds &gt; 90) {
+        const breathPhase = (timerSeconds % 8) &gt;= 4 ? &#x27;緩慢深吸氣&#x27; : &#x27;輕柔按壓吐氣&#x27;;
+        timerRhythmBadgeEl.textContent = &#x27;前半段&#x27;;
+        timerGuideTextEl.textContent = `節奏提示：${breathPhase}，微酸脹即可`;
+      } else {
+        const breathPhase = (timerSeconds % 8) &gt;= 4 ? &#x27;緩慢深吸氣&#x27; : &#x27;輕柔按壓吐氣&#x27;;
+        timerRhythmBadgeEl.textContent = &#x27;後半段&#x27;;
+        timerGuideTextEl.textContent = `節奏提示：${breathPhase}，放鬆肩頸`;
+      }
+    }
+
+    function toggleTimer() {
+      if (timerSeconds === 0) {
+        timerSeconds = INITIAL_SECONDS;
+      }
+
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        updateTimerUI();
+      } else {
+        isTimerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() =&gt; {
+          if (timerSeconds &gt; 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = INITIAL_SECONDS;
+      updateTimerUI();
+    }
+
+    // 綁定視角切換與計時器控制事件
+    viewFrontBtnEl.addEventListener(&#x27;click&#x27;, () =&gt; {
+      currentBodyView = &#x27;front&#x27;;
+      const symptom = SYMPTOMS_DATA.find(s =&gt; s.id === activeSymptomId);
+      if (symptom) renderBodySVG(symptom);
+    });
+
+    viewBackBtnEl.addEventListener(&#x27;click&#x27;, () =&gt; {
+      currentBodyView = &#x27;back&#x27;;
+      const symptom = SYMPTOMS_DATA.find(s =&gt; s.id === activeSymptomId);
+      if (symptom) renderBodySVG(symptom);
+    });
+
+    timerToggleBtnEl.addEventListener(&#x27;click&#x27;, toggleTimer);
+    timerResetBtnEl.addEventListener(&#x27;click&#x27;, resetTimer);
+
+    // 閱讀輔助：字級與深淺螢幕（設定保留於本次頁面使用期間）
+    (function setupReadingTools(){
+      const root = document.documentElement;
+      const down = document.getElementById(&#x27;fontDown&#x27;);
+      const normal = document.getElementById(&#x27;fontNormal&#x27;);
+      const up = document.getElementById(&#x27;fontUp&#x27;);
+      const themeBtn = document.getElementById(&#x27;themeToggle&#x27;);
+      const themeLabel = document.getElementById(&#x27;themeLabel&#x27;);
+      let fontSize = 16;
+      function applyFont(){ root.style.fontSize = fontSize + &#x27;px&#x27;; [down,normal,up].forEach(b=&gt;b?.setAttribute(&#x27;aria-pressed&#x27;,&#x27;false&#x27;)); (fontSize===14?down:fontSize===18?up:normal)?.setAttribute(&#x27;aria-pressed&#x27;,&#x27;true&#x27;); }
+      down?.addEventListener(&#x27;click&#x27;,()=&gt;{fontSize=Math.max(14,fontSize-1);applyFont();});
+      normal?.addEventListener(&#x27;click&#x27;,()=&gt;{fontSize=16;applyFont();});
+      up?.addEventListener(&#x27;click&#x27;,()=&gt;{fontSize=Math.min(20,fontSize+1);applyFont();});
+      themeBtn?.addEventListener(&#x27;click&#x27;,()=&gt;{const dark=document.body.classList.toggle(&#x27;simple-dark&#x27;);themeBtn.setAttribute(&#x27;aria-pressed&#x27;,String(dark));themeLabel.textContent=dark?&#x27;淺色螢幕&#x27;:&#x27;深色螢幕&#x27;;});
+      applyFont();
+    })();
+
+    // 頁面載入初始化
+    window.addEventListener(&#x27;DOMContentLoaded&#x27;, () =&gt; {
+      renderCategories();
+      renderSymptomGrid();
+      renderDetailPanel();
+      updateTimerUI();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" title="常見症狀與穴位經絡按摩指南互動內容"></iframe>
+</section>
 <script>
 (function () {
   var coverEl = document.getElementById("omnibusCover");
   var barEl = document.getElementById("omnibusBar");
   var panelSelfcare = document.getElementById("panel-selfcare");
   var panelAtlas = document.getElementById("panel-atlas");
+  var panelSimple = document.getElementById("panel-simple");
   var tabSelfcare = document.getElementById("navToSelfcare");
   var tabAtlas = document.getElementById("navToAtlas");
+  var tabSimple = document.getElementById("navToSimple");
   var btnBackCover = document.getElementById("backToCoverBtn");
   var openSelfcareBtn = document.getElementById("openSelfcareBtn");
   var openAtlasBtn = document.getElementById("openAtlasBtn");
+  var openSimpleBtn = document.getElementById("openSimpleBtn");
 
   function showView(viewName) {
     if (viewName === "selfcare") {
@@ -3622,8 +5259,10 @@ body.on-cover #backTopBtn {
       if (barEl) barEl.classList.add("active");
       if (panelSelfcare) panelSelfcare.classList.add("active");
       if (panelAtlas) panelAtlas.classList.remove("active");
+      if (panelSimple) panelSimple.classList.remove("active");
       if (tabSelfcare) tabSelfcare.classList.add("active");
       if (tabAtlas) tabAtlas.classList.remove("active");
+      if (tabSimple) tabSimple.classList.remove("active");
       window.scrollTo({ top: 0, behavior: "instant" });
     } else if (viewName === "atlas") {
       document.body.classList.remove("on-cover");
@@ -3631,8 +5270,21 @@ body.on-cover #backTopBtn {
       if (barEl) barEl.classList.add("active");
       if (panelSelfcare) panelSelfcare.classList.remove("active");
       if (panelAtlas) panelAtlas.classList.add("active");
+      if (panelSimple) panelSimple.classList.remove("active");
       if (tabSelfcare) tabSelfcare.classList.remove("active");
       if (tabAtlas) tabAtlas.classList.add("active");
+      if (tabSimple) tabSimple.classList.remove("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (viewName === "simple") {
+      document.body.classList.remove("on-cover");
+      if (coverEl) coverEl.style.display = "none";
+      if (barEl) barEl.classList.add("active");
+      if (panelSelfcare) panelSelfcare.classList.remove("active");
+      if (panelAtlas) panelAtlas.classList.remove("active");
+      if (panelSimple) panelSimple.classList.add("active");
+      if (tabSelfcare) tabSelfcare.classList.remove("active");
+      if (tabAtlas) tabAtlas.classList.remove("active");
+      if (tabSimple) tabSimple.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
     } else {
       document.body.classList.add("on-cover");
@@ -3640,21 +5292,25 @@ body.on-cover #backTopBtn {
       if (barEl) barEl.classList.remove("active");
       if (panelSelfcare) panelSelfcare.classList.remove("active");
       if (panelAtlas) panelAtlas.classList.remove("active");
+      if (panelSimple) panelSimple.classList.remove("active");
+      if (tabSelfcare) tabSelfcare.classList.remove("active");
+      if (tabAtlas) tabAtlas.classList.remove("active");
+      if (tabSimple) tabSimple.classList.remove("active");
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
 
   if (openSelfcareBtn) openSelfcareBtn.addEventListener("click", function () { showView("selfcare"); });
   if (openAtlasBtn) openAtlasBtn.addEventListener("click", function () { showView("atlas"); });
+  if (openSimpleBtn) openSimpleBtn.addEventListener("click", function () { showView("simple"); });
   if (tabSelfcare) tabSelfcare.addEventListener("click", function () { showView("selfcare"); });
   if (tabAtlas) tabAtlas.addEventListener("click", function () { showView("atlas"); });
+  if (tabSimple) tabSimple.addEventListener("click", function () { showView("simple"); });
   if (btnBackCover) btnBackCover.addEventListener("click", function () { showView("cover"); });
 })();
 </script>
-
-
-  <!-- 上篇原有腳本 -->
-  <script>
+<!-- 上篇原有腳本 -->
+<script>
 
 (function () {
   "use strict";
@@ -6216,9 +7872,8 @@ body.on-cover #backTopBtn {
 })();
 
   </script>
-
-  <!-- 下篇原有腳本 -->
-  <script>
+<!-- 下篇原有腳本 -->
+<script>
 
 const database = {
         meridian: {
@@ -7563,6 +9218,57 @@ const database = {
     };
 
 
+    // 5 大症狀核心主力穴對照表（對應各視圖穴位 ID）
+    const CORE_ACUPOINTS_MAP = {
+        "失眠焦慮": [
+            "shenmen", "palm_taiyuan_daling_shenmen",
+            "neiguan",
+            "sanyinjiao",
+            "taichong", "dorsum_taichong",
+            "foot_yongquan"
+        ],
+        "腸胃消化": [
+            "zusanli",
+            "zhongwan",
+            "tianshu",
+            "neiguan",
+            "foot_stomach", "medial_taibai_gongsun"
+        ],
+        "肩頸腰背": [
+            "fengchi",
+            "jianjing",
+            "weizhong",
+            "shenshu_mingmen",
+            "foot_shoulder", "dorsum_luozhen", "dorsum_houxi"
+        ],
+        "疲勞排毒": [
+            "zusanli",
+            "sanyinjiao",
+            "foot_kidney_system",
+            "medial_taixi_zhaohai",
+            "dazhui"
+        ],
+        "頭痛眼疲": [
+            "taiyang",
+            "fengchi",
+            "hegu", "dorsum_hegu",
+            "taichong", "dorsum_taichong",
+            "foot_eye_ear"
+        ]
+    };
+
+    // 自動將 coreFor 注入全庫所有穴區物件
+    Object.values(database).forEach(mode => {
+        if (!mode.subViews) return;
+        Object.values(mode.subViews).forEach(view => {
+            (view.points || []).forEach(pt => {
+                pt.coreFor = Object.keys(CORE_ACUPOINTS_MAP).filter(sym =>
+                    CORE_ACUPOINTS_MAP[sym].includes(pt.id)
+                );
+            });
+        });
+    });
+
     // Add curated quick self-care sub-views for primary mode "selfcare"
     database.selfcare = {
         protocol: [
@@ -7772,16 +9478,27 @@ const database = {
         `;
     }
 
+    function isCoreForCurrentSymptom(pt) {
+        return currentSymptom !== 'all' && Array.isArray(pt.coreFor) && pt.coreFor.includes(currentSymptom);
+    }
+
     function renderQuickList(viewData) {
-        quickList.innerHTML = viewData.points.map(pt => {
+        const sortedPoints = [...viewData.points].sort((a, b) => {
+            const aCore = isCoreForCurrentSymptom(a) ? 1 : 0;
+            const bCore = isCoreForCurrentSymptom(b) ? 1 : 0;
+            return bCore - aCore;
+        });
+
+        quickList.innerHTML = sortedPoints.map(pt => {
             const isSelected = pt.id === selectedPointId;
             const isMatched = matchesFilter(pt);
+            const isCore = isCoreForCurrentSymptom(pt);
             const shortName = pt.name.split(' ')[0].split('→')[0];
             return `
-                <button class="list-item-btn ${isSelected ? 'active' : ''}"
+                <button class="list-item-btn ${isSelected ? 'active' : ''} ${isCore ? 'is-core' : ''}"
                     style="opacity: ${isMatched ? '1' : '0.38'}"
                     onclick="selectPoint('${pt.id}')">
-                    <span>${shortName}</span>
+                    <span>${isCore ? '⭐ ' : ''}${shortName}</span>
                     <span style="font-size:0.7rem; opacity:0.85;">●</span>
                 </button>
             `;
@@ -7790,10 +9507,21 @@ const database = {
 
     function renderDetail(pt) {
         if (!pt) return;
-        const symptomTagsHtml = pt.symptoms.map(s => `<span class="s-tag"># ${s}</span>`).join('');
+        const isCore = isCoreForCurrentSymptom(pt);
+        const coreBadgeHtml = isCore
+            ? `<span class="badge core-star">⭐ ${currentSymptom}・核心首選</span>`
+            : (pt.coreFor && pt.coreFor.length
+                ? `<span class="badge core-star">⭐ 核心主力（${pt.coreFor.join('／')}）</span>`
+                : '');
+
+        const symptomTagsHtml = pt.symptoms.map(s => {
+            const starred = pt.coreFor && pt.coreFor.includes(s);
+            return `<span class="s-tag">${starred ? '⭐ ' : '# '}${s}</span>`;
+        }).join('');
 
         detailCard.innerHTML = `
             <div class="badge-row">
+                ${coreBadgeHtml}
                 <span class="badge meridian">${pt.category}</span>
                 <span class="badge sequence">${pt.sequence}</span>
                 <span class="badge">${pt.type === 'zone' ? '手足反射區' : '經絡穴位'}</span>
@@ -7983,8 +9711,6 @@ const database = {
     renderApp();
 
   </script>
-
-
 <script>
 /* 下篇：字大小／背景深淺按鈕（沿用上篇的設定與儲存，兩篇同步） */
 (function () {
@@ -8007,7 +9733,6 @@ const database = {
   });
 })();
 </script>
-
 <script>
 /* 上篇：按鈕跳到圖示，並把圖示置於手機可視區域中央（避開頂部固定列） */
 window.focusDiagram = function (onlyIfNeeded) {
@@ -8032,7 +9757,6 @@ window.focusDiagram = function (onlyIfNeeded) {
   requestAnimationFrame(function () { requestAnimationFrame(go); });
 };
 </script>
-
 <script>
 /* 上篇：「症狀•穴位•經絡」→ 搜尋框移到畫面最上方並開始輸入 */
 (function () {
@@ -8052,6 +9776,55 @@ window.focusDiagram = function (onlyIfNeeded) {
     var r = input.getBoundingClientRect();
     window.scrollTo({ top: window.scrollY + r.top - top - 12, behavior: "auto" });
     try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+  });
+})();
+</script>
+<script>
+/* 下篇：點按選項鈕時，將對應的連結內容（圖解卡或詳情卡）移至螢幕中央 */
+(function () {
+  var atlasRoot = document.getElementById("panel-atlas");
+  if (!atlasRoot) return;
+
+  function centerAtlasElement(targetEl) {
+    if (!targetEl) return;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var topOffset = 0;
+        var bar = document.getElementById("omnibusBar");
+        if (bar) {
+          var br = bar.getBoundingClientRect();
+          if (br.height > 0 && br.bottom > 0) topOffset = br.bottom;
+        }
+        var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        var avail = vh - topOffset;
+        var rect = targetEl.getBoundingClientRect();
+        var wantTop = rect.height >= avail - 16
+          ? topOffset + 10
+          : topOffset + (avail - rect.height) / 2;
+
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + rect.top - wantTop),
+          behavior: "smooth"
+        });
+      });
+    });
+  }
+
+  atlasRoot.addEventListener("click", function (e) {
+    // 1. 圖譜分區、情境篩選、子視角切換、經絡標籤 -> 將圖解卡移至螢幕中央
+    var diagramBtn = e.target.closest(".tab-btn, .symptom-chip, .sub-btn, .m-chip");
+    if (diagramBtn) {
+      var diagramCard = atlasRoot.querySelector(".diagram-card");
+      centerAtlasElement(diagramCard);
+      return;
+    }
+
+    // 2. 穴位清單鈕 或 SVG 穴點/反射區 -> 將穴位詳情卡移至螢幕中央
+    var pointBtn = e.target.closest(".list-item-btn, .acupoint-group, .reflex-zone");
+    if (pointBtn) {
+      var detailCard = document.getElementById("detailCard") || atlasRoot.querySelector(".detail-card");
+      centerAtlasElement(detailCard);
+    }
   });
 })();
 </script>
