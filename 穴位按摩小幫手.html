@@ -3132,6 +3132,17 @@ body.on-cover #backTopBtn {
   overflow: hidden; text-overflow: ellipsis;
 }
 
+
+/* 經絡循行圖：上一經／下一經 */
+.meridian-nav { display: flex; gap: 8px; margin-top: 10px; }
+.m-nav {
+  flex: 1; min-height: 40px; padding: 6px 10px; border-radius: 999px;
+  background: transparent; color: var(--gold); border: 1px solid rgba(229, 207, 160, 0.55);
+  font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.m-nav:hover, .m-nav:focus-visible { background: var(--gold); color: #1a2422; outline: none; }
+:root[data-theme="light"] .m-nav { border-color: var(--gold); }
+
 </style>
 </head>
 <body class="on-cover">
@@ -4840,7 +4851,7 @@ body.on-cover #backTopBtn {
         window._renderActiveDiagram();
       }
       var dBox = document.getElementById("diagramBox");
-      if (dBox) dBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (window.focusDiagram) window.focusDiagram();
     }
   }
 
@@ -4907,7 +4918,7 @@ body.on-cover #backTopBtn {
           window._renderActiveDiagram();
         }
         var dBox = document.getElementById("diagramBox");
-        if (dBox) dBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (window.focusDiagram) window.focusDiagram();
       });
     }
 
@@ -5608,6 +5619,10 @@ body.on-cover #backTopBtn {
             </div>
             <div class="meridian-row"><span>循行路線：</span>${curM.route}</div>
             <div class="meridian-row"><span>主治概要：</span>${curM.indications}</div>
+            <div class="meridian-nav">
+              <button type="button" class="m-nav" data-mnav="-1">‹ 上一經</button>
+              <button type="button" class="m-nav" data-mnav="1">下一經 ›</button>
+            </div>
           </div>
         `;
       }
@@ -5730,6 +5745,21 @@ body.on-cover #backTopBtn {
           state.activeMeridian = mBtn.getAttribute("data-mid");
           state.selectedPoint = null;
           renderDiagram();
+          if (window.focusDiagram) window.focusDiagram(true);
+        });
+      });
+
+      box.querySelectorAll("[data-mnav]").forEach(function (navBtn) {
+        navBtn.addEventListener("click", function () {
+          var ids = [];
+          MERIDIAN_GROUPS.forEach(function (g) { ids = ids.concat(g.ids); });
+          var at = ids.indexOf(state.activeMeridian);
+          if (at < 0) at = ids.indexOf("PC");
+          var d = Number(navBtn.getAttribute("data-mnav"));
+          state.activeMeridian = ids[(at + d + ids.length) % ids.length];
+          state.selectedPoint = null;
+          renderDiagram();
+          if (window.focusDiagram) window.focusDiagram(true);
         });
       });
 
@@ -5779,9 +5809,12 @@ body.on-cover #backTopBtn {
     if (symMPill) {
       symMPill.addEventListener("click", function () {
         state.activeView = "meridian";
+        if (relatedMeridianKeys.length && !relatedMeridians[state.activeMeridian]) {
+          state.activeMeridian = relatedMeridianKeys[0];
+        }
         state.selectedPoint = null;
         renderDiagram();
-        document.getElementById("diagramBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (window.focusDiagram) window.focusDiagram();
       });
     }
 
@@ -5814,7 +5847,7 @@ body.on-cover #backTopBtn {
         state.activeMeridian = mc;
         state.selectedPoint = pn;
         renderDiagram();
-        document.getElementById("diagramBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (window.focusDiagram) window.focusDiagram();
       });
     });
 
@@ -5825,7 +5858,7 @@ body.on-cover #backTopBtn {
         state.activeView = targetView;
         state.selectedPoint = ptName;
         renderDiagram();
-        document.getElementById("diagramBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (window.focusDiagram) window.focusDiagram();
       });
     });
 
@@ -7961,6 +7994,30 @@ const database = {
     sync(p);
   });
 })();
+</script>
+
+<script>
+/* 上篇：按鈕跳到圖示，並把圖示置於手機可視區域中央（避開頂部固定列） */
+window.focusDiagram = function (onlyIfNeeded) {
+  var st = document.querySelector("#diagramBox .svg-stage") || document.getElementById("diagramBox");
+  if (!st) return;
+  function go() {
+    var top = 0;
+    [".omnibus-bar", ".hd"].forEach(function (sel) {
+      var e = document.querySelector(sel);
+      if (!e) return;
+      var r = e.getBoundingClientRect();
+      if (r.height && r.top <= top + 2 && r.bottom > top) top = r.bottom;
+    });
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var r = st.getBoundingClientRect();
+    var avail = vh - top;
+    if (onlyIfNeeded && r.top >= top && r.bottom <= vh) return;
+    var want = r.height >= avail ? top + 8 : top + (avail - r.height) / 2;
+    window.scrollTo({ top: window.scrollY + r.top - want, behavior: "smooth" });
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(go); });
+};
 </script>
 </body>
 </html>
