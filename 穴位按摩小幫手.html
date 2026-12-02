@@ -2302,7 +2302,7 @@ html[data-fs="xl"] { font-size: 125%; }
   letter-spacing: 0.08em;
   color: var(--gold-bright);
   line-height: 1.25;
-  margin: 0 auto 28px;
+  margin: 0 auto 10px;
   /* 封面主題置中：覆蓋全域 h1 的 inline-flex / nowrap，字級隨螢幕寬度縮放，固定單行 */
   display: block;
   width: 100%;
@@ -2310,6 +2310,15 @@ html[data-fs="xl"] { font-size: 125%; }
   white-space: nowrap;
   /* 抵銷字距在末字後多出的空白，讓視覺真正居中 */
   padding-left: 0.08em;
+}
+
+.cover-credit {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  opacity: 0.85;
+  margin: 0 auto 26px;
+  text-align: center;
 }
 
 .cover-divider {
@@ -3192,6 +3201,7 @@ body.on-cover #backTopBtn {
 <div class="book-cover-inner">
 <div class="cover-edition">合 訂 本</div>
 <h1 class="cover-main-title">《穴位按摩小幫手》</h1>
+<p class="cover-credit">企劃設計｜小路_Joseph工作室</p>
 <div class="cover-divider"></div>
 <div class="cover-volumes">
 <button class="volume-btn" id="openSelfcareBtn" type="button">
