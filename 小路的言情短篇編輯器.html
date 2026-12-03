@@ -50,24 +50,28 @@ legend{padding:0 8px 0 0;font-weight:600;font-size:1rem}
 .sc-dawn{color:#3a2a33;text-shadow:0 1px 4px rgba(255,255,255,.6);background:radial-gradient(circle at 50% 100%,#fff4c9 0 30px,rgba(255,244,201,.4) 31px 70px,transparent 72px),linear-gradient(#9fc4dc,#f6b8a8 70%,#fbe7c6)}
 .sc-star{background:radial-gradient(1.5px 1.5px at 10% 20%,#fff,transparent),radial-gradient(2px 2px at 28% 45%,#fff,transparent),radial-gradient(1px 1px at 46% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 50%,#fff,transparent),radial-gradient(2px 2px at 78% 22%,#fff,transparent),radial-gradient(1px 1px at 90% 58%,#fff,transparent),radial-gradient(1px 1px at 38% 70%,#fff,transparent),linear-gradient(#0a0f24,#1f2860)}
 .sc-sakura{color:#4a2a36;text-shadow:0 1px 4px rgba(255,255,255,.6);background:radial-gradient(5px 3px at 12% 30%,#fff,transparent),radial-gradient(5px 3px at 38% 62%,#f08fab,transparent),radial-gradient(4px 3px at 64% 24%,#fff,transparent),radial-gradient(5px 3px at 82% 56%,#f08fab,transparent),radial-gradient(4px 3px at 52% 82%,#fff,transparent),linear-gradient(#fde8ee,#f3b7c8)}
+html{font-size:calc(100% * var(--fs,1))}.vol{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mute)}.vol input{accent-color:var(--acc);width:120px}.story .ph{text-align:center;font-size:1rem;font-weight:600;color:var(--acc);margin:16px 0 4px;letter-spacing:.12em;text-indent:0}.poem{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);text-align:center}.poem h3{font-size:1.05rem;font-weight:600;margin:0 0 10px;letter-spacing:.2em}.story .poem p{text-indent:0;white-space:pre-line;max-width:none;margin:0 0 1em;color:var(--acc)}
 </style>
 </head>
 <body>
 <main class="wrap">
 <section>
-<div class="theme" role="group" aria-label="螢幕背景">螢幕背景<button class="tb" data-th="light" aria-pressed="false">淺</button><button class="tb" data-th="dark" aria-pressed="false">暗</button><button class="tb" data-th="auto" aria-pressed="true">跟隨系統</button></div>
+<div class="theme" role="group" aria-label="螢幕背景">螢幕背景<button class="tb" data-th="light" aria-pressed="false">淺</button><button class="tb" data-th="dark" aria-pressed="false">暗</button><button class="tb" data-th="auto" aria-pressed="true">跟隨系統</button><span style="margin-left:8px">字大小</span><button class="tb" data-fs="-1" aria-label="縮小字體">A-</button><button class="tb" data-fs="0" aria-label="預設字體">A</button><button class="tb" data-fs="1" aria-label="放大字體">A+</button></div>
 <h1>《小路的言情短篇編輯器》</h1>
-<p class="sub">點選下方選項，右側即時組成一篇短篇小說。</p>
+<p class="sub">點選下方選項（時代背景、場景、男女配角皆可自選），右側即時組成短篇小說（可切換「凄美瓊瑤」調性與「七世夫妻」前世緣）；書名、名字、作者留空會自動補上；每個項目旁的 🎲 可單獨重擬，各章自動配上詩意章名；選項與名字會自動保存。</p>
 <div class="names">
-<label>女主角名字<input id="nf" value="林晚" maxlength="6"></label>
-<label>男主角名字<input id="nm" value="周序" maxlength="6"></label>
-<label>文（作者）<input id="na" placeholder="填入你的名字" maxlength="12"></label>
+<label style="flex:1 1 100%">小說名稱<input id="nt" placeholder="留空則隨機取名" maxlength="20"></label>
+<label>女主角名字<input id="nf" placeholder="留空自動補" maxlength="6"></label>
+<label>男主角名字<input id="nm" placeholder="留空自動補" maxlength="6"></label>
+<label>男配角名字<input id="ny" placeholder="留空自動補" maxlength="6"></label>
+<label>女配角名字<input id="nz" placeholder="留空自動補" maxlength="6"></label>
+<label>文（作者）<input id="na" placeholder="留空自動補筆名" maxlength="12"></label>
 </div>
 <div id="groups"></div>
 <div class="btns">
 <button class="btn" id="rand">隨機一篇</button>
 <button class="btn ghost" id="copy">複製全文</button>
-<button class="btn ghost" id="mus">♪ 播放配樂</button>
+<button class="btn ghost" id="rn">重擬名稱</button>
 </div>
 <p class="msg" id="msg" role="status"></p>
 </section>
@@ -76,11 +80,26 @@ legend{padding:0 8px 0 0;font-weight:600;font-size:1rem}
 <script>
 var D=[
 {k:"v",t:"背景圖",o:[["月夜","sc-moon"],["雨夜","sc-rain"],["黃昏","sc-dusk"],["雪夜","sc-snow"],["晨光","sc-dawn"],["星空","sc-star"],["櫻花","sc-sakura"]]},
-{k:"g",t:"背景情境",o:[
-["現代都會","這是一座節奏很快的城市，人人低頭看著手機，卻很少有人抬頭看見彼此。"],
-["九〇年代","那是九〇年代，公共電話亭前還排著隊，寫信和等電話都還是浪漫的事。"],
-["民國亂世","那是民國三十年代，世道不太平，人與人的相遇總帶著幾分來不及的意味。"],
-["近未來","那是不遠的將來，機器替人做了大部分的事，唯獨心動，還是得人自己來。"]]},
+{k:"n",t:"調性",o:[
+["日常溫柔","",""],
+["凄美瓊瑤","人說，今生的擦肩而過，是前世五百次的回眸。可{F}不知道，那五百次的回眸換來的，竟是這樣長的一場雨。","窗外的雨一直下，落在屋簷，也落在心上，像有人壓低了聲音，反覆唸著一個再也喚不回的名字。"]]},
+{k:"w",t:"前世緣",o:[
+["不安排","",""],
+["前世今生","他們之間，似乎早有一段說不清的前緣。{F}第一次見到{M}，心口竟莫名一酸，像是在很久很久以前，就已經認識了這個人。","輪迴的盡頭，似乎有誰輕輕嘆了一口氣，不知是惋惜，還是釋然。"],
+["三世糾纏","傳說他們已糾纏了三世：第一世錯過，第二世誤會，這一世，是最後的機會。{F}不知道，只是每次看見{M}，眼底總會先一步泛起淚光。","三世的糾纏，不知這一次，是否真的有了了結。"],
+["七世夫妻","傳說他們已做了六世夫妻，每一世，都是{M}先離去，{F}在原地等到白髮。這一世是第七世，上天立下了最殘酷的規矩：若再錯過，生生世世永不相見。","第七世了。月老的紅線在暗處輕輕收緊，像是在替六世的等待，說一聲辛苦。"],
+["孟婆橋前","{F}偶爾夢見一座橋，橋邊有人遞來一碗湯，而她回頭，看見的總是{M}。夢醒時，枕上一片濕，卻怎麼也想不起，自己為誰而哭。","忘川的水聲遠遠響起，彷彿有一碗沒喝完的湯，還在橋邊等著。"],
+["月老紅線","老人們說，月老的紅線一旦繫上，便是三生三世，剪也剪不斷。偏偏{F}與{M}的那一條，打了太多死結，繫得苦，也繫得深。","那一縷看不見的紅線，在風裡輕輕顫動，像是終於肯鬆開一個結。"],
+["彼岸花","傳說彼岸花開，花不見葉，葉不見花，如同相愛的人，生生世世相念，卻永不相見。{F}不信命，可每回看見{M}，總想起這個故事。","遠處的花開了又落，彷彿是千年前的誓言，在今生又輕輕應了一聲。"]]},
+{k:"g",t:"時代背景",o:[
+["現代都會","這是一座節奏很快的城市，人人低頭看著手機，卻很少有人抬頭看見彼此。","捷運的廣播、便利商店的白光與外送騎士的引擎聲，是城市日夜不歇的背景音。"],
+["九〇年代","那是九〇年代，公共電話亭前還排著隊，寫信和等電話都還是浪漫的事。","BB Call 在腰間震動，租書店的老闆愛聽廣播，錄音帶轉啊轉，把整個夏天都轉慢了。"],
+["民國亂世","那是民國三十年代，世道不太平，人與人的相遇總帶著幾分來不及的意味。","報童在街口叫賣號外，電車叮噹駛過，遠處偶爾傳來悶悶的聲響。"],
+["近未來","那是不遠的將來，機器替人做了大部分的事，唯獨心動，還是得人自己來。","全息廣告在高樓間流動，雨水被穹頂過濾成柔和的白噪音。"],
+["八〇年代","那是八〇年代，錄音機、黑膠唱片與一封要走三天的信，把思念拉得很長。","電風扇吱呀地轉，電視裡播著連續劇，鄰居的收音機總是開得太大聲。"],
+["日治大稻埕","那是日治時期的大稻埕，茶香、布莊與洋樓並肩而立，新舊思潮在街上擦肩而過。","茶行伙計吆喝著，人力車穿過亭仔腳，空氣裡浮著烏龍茶與檜木的味道。"],
+["千禧年代","那是千禧年之交，網咖剛剛興起，大家用 MSN 說話，用燒錄的 CD 送歌給喜歡的人。","滑蓋手機、撥接上網的聲音，和一首在耳機裡反覆聽的流行歌。"],
+["宋朝汴京","那是宋朝的汴京，夜市徹夜不休，勾欄瓦舍裡的說書人，講著別人的悲歡離合。","燈籠一盞連著一盞，叫賣聲、琵琶聲與酒旗在風裡交纏。"]]},
 {k:"f",t:"女主角",o:[
 ["冷靜的編輯","{F}是個習慣把情緒折進標點裡的編輯，三十歲，一天要刪掉別人幾千個字，卻刪不掉自己心裡的那幾句。"],
 ["開朗的花店老闆","{F}笑起來眼睛會彎成月牙，開了一間小花店，什麼人都能聊上兩句，只有談到自己時會突然安靜。"],
@@ -89,7 +108,10 @@ var D=[
 ["夜貓子插畫家","{F}白天睡覺，夜裡畫畫，筆下的人都很熱鬧，自己的日子卻安靜得能聽見鉛筆的沙沙聲。"],
 ["接手家業的老闆娘","{F}從父親手上接下了這間店，二十幾歲就學會了精打細算，也學會了把委屈嚥進肚子裡。"],
 ["鋼琴老師","{F}教孩子彈琴，自己的曲子卻很久沒碰了，她總說，人生有一個主旋律就夠了。"],
-["失業的記者","{F}丟了工作，卻意外輕鬆，像一個背了很久重物的人，突然發現自己可以走得這麼快。"]]},
+["失業的記者","{F}丟了工作，卻意外輕鬆，像一個背了很久重物的人，突然發現自己可以走得這麼快。"],
+["鄰家女孩","{F}是人人口中的鄰家女孩，笑起來有兩個小小的酒窩，誰家有事都愛幫一把，唯獨自己的心事從不麻煩別人。"],
+["工廠女操作員","{F}是工廠裡的女操作員，一天站十個鐘頭，手上有細細的繭，下班後把薪水一半寄回家，另一半仔細地存起來。"],
+["進城打工的農村女孩","{F}從農村來到城市打工，行李只有一只舊帆布袋，說話帶著鄉音，眼睛卻乾淨得像故鄉雨後的天空。"]]},
 {k:"m",t:"男主角",o:[
 ["沉默的木工","{M}是做木工的，話不多，手卻很穩，說不出口的事都刨進了木頭的紋路裡。"],
 ["溫和的咖啡師","{M}總把杯子遞得剛剛好，記得每個客人的口味，卻從來沒人問過他自己喜歡什麼。"],
@@ -98,7 +120,26 @@ var D=[
 ["愛說笑的送貨員","{M}是個愛說笑的送貨員，跑遍了整座城市，把別人的包裹準時送到，自己的心事卻總是晚到。"],
 ["寡言的攝影師","{M}習慣躲在鏡頭後面，替別人留住笑容，自己的照片卻幾乎找不到一張正面。"],
 ["外冷內熱的律師","{M}談吐利落，在法庭上從不退讓，唯獨面對在乎的人，總是不知道該怎麼措辭。"],
-["回鄉種田的男人","{M}離開了辦公室，回鄉種田，手上有了繭，臉上有了曬痕，笑起來卻比從前更真。"]]},
+["回鄉種田的男人","{M}離開了辦公室，回鄉種田，手上有了繭，臉上有了曬痕，笑起來卻比從前更真。"],
+["科技男","{M}是寫程式的科技男，滿腦子演算法，能把一行行代碼寫得漂亮，卻怎麼也寫不出一句對人說的情話。"],
+["窮學生","{M}是個窮學生，白天上課，夜裡打工，口袋裡常常只剩幾個硬幣，卻把最後一個便當讓給了別人。"],
+["浪子回頭","{M}曾是人人口中的浪子，輕易許諾、輕易離開，直到有一天，他第一次害怕起「失去」這兩個字。"]]},
+{k:"y",t:"男配角",o:[
+["不安排","",""],
+["摯友","{A}是{M}多年的摯友，嘴上總愛損他，卻比誰都清楚他心裡那點不肯說的事。","{A}靠在一旁，笑著搖頭：「終於。」"],
+["情敵","{A}條件好，笑容也好，總在恰好的時候出現在{F}身邊，讓{M}第一次嘗到了不安的滋味。","{A}看了他們一眼，笑得有點苦，把手裡的花默默收了回去。"],
+["老街坊","{A}是看著{M}長大的老街坊，什麼都不問，只在他發呆時遞上一杯熱茶。","{A}遠遠看著，哼了一聲：「這小子，總算開竅了。」"],
+["鬼靈精弟弟","{A}是{F}的弟弟，一臉無辜，卻一眼看穿了姊姊的口是心非，還常故意把話說一半。","{A}在旁邊吹了聲口哨：「我就說吧。」"],
+["前輩","{A}是{M}的前輩，見過太多遺憾，最愛用一句話勸人：「該說的，別等到來不及。」","{A}舉起杯子，什麼也沒說，只是眼角有一點濕。"],
+["熱心同事","{A}是{F}的同事，愛八卦也愛熱心，總是第一個發現氣氛不對，第一個把話題轉開。","{A}在群組裡傳來一串驚嘆號，下一則是：「請客！」"]]},
+{k:"z",t:"女配角",o:[
+["不安排","",""],
+["閨蜜","{B}是{F}的閨蜜，說話直來直往：「你再說沒事，我就把你鎖在家裡。」","{B}紅著眼眶，笑著捶了{F}一下：「你這個傻瓜。」"],
+["舊識","{B}是{M}的舊識，來去如風，一個眼神就讓{F}明白，有些過去並不像想像中那麼遠。","{B}輕輕嘆了口氣，只說：「這次，你們別再弄丟彼此。」"],
+["母親","{B}是{F}的母親，電話裡總問吃飽沒，卻一句也不問感情，只是話尾多了一聲嘆氣。","{B}在電話那頭沉默了一下，說：「帶他回家吃頓飯吧。」"],
+["隔壁老闆娘","{B}是隔壁的老闆娘，嗓門大，心卻軟，什麼八卦都知道，偏偏最愛替人牽線。","{B}叉著腰在門口喊：「我就說嘛，我的眼光什麼時候錯過！」"],
+["小妹妹","{B}是{M}的妹妹，年紀小小，卻已經是這段故事最誠實的旁觀者。","{B}躲在門後偷看，抿著嘴笑，不敢笑出聲。"],
+["直率學妹","{B}是{F}的學妹，崇拜又直率，總在不該開口的時候問出最關鍵的問題。","{B}悄悄遞來一包面紙：「學姊，哭出來沒關係。」"]]},
 {k:"s",t:"舞台",o:[
 ["巷口早餐店","巷口的早餐店","天還沒亮透，{P}的蒸氣已從鐵門縫裡冒出來，豆漿的香氣替整條街開了場。"],
 ["雨夜老書店","老書店","那天夜裡雨下得很固執，{P}的燈是整條街上唯一亮著的，像一句沒說完的話。"],
@@ -107,7 +148,12 @@ var D=[
 ["末班電車","末班電車","最後一班{P}搖搖晃晃地駛過城市，車廂裡只剩寥寥幾人，窗外的燈火一盞一盞往後退。"],
 ["山上老民宿","山上的民宿","霧把{P}整個吞了進去，連鳥叫聲都顯得遙遠，彷彿世界只剩這幾間亮著燈的屋子。"],
 ["夏日校園","大學校園","夏天的{P}蟬聲震天，樹影在石板路上晃啊晃，畢業的人與留下的人，在同一個午後告別。"],
-["異國小旅館","異國的小旅館","在遠離家鄉的{P}，窗外是聽不懂的語言，人反而比平常更誠實。"]]},
+["異國小旅館","異國的小旅館","在遠離家鄉的{P}，窗外是聽不懂的語言，人反而比平常更誠實。"],
+["老電影院","老電影院","散場後，{P}的紅色座椅一排排空著，銀幕還留著一點餘光，像一場不願醒的夢。"],
+["熱鬧夜市","夜市","{P}的燈泡一盞接一盞，油煙與笑聲混在一起，人擠人的地方，反而最容易遇見一個人。"],
+["河畔渡口","河畔渡口","{P}的水面浮著碎月，船槳劃開的漣漪一圈圈散開，遠處傳來幾聲不知是誰的歌。"],
+["深夜食堂","深夜食堂","{P}打烊前最後一盞燈還亮著，砂鍋咕嘟作響，有些話，要在熱湯面前才說得出口。"],
+["老街天台","老街天台","{P}望得見整條老街的屋頂，晾著的衣服在風裡鼓起來，像一面面不肯投降的小旗。"]]},
 {k:"t",t:"相遇",o:[
 ["借傘","{F}忘了帶傘，站在屋簷下發愁，一把傘忽然從旁邊遞了過來。「我不急。」{M}說完就走進雨裡，連名字都沒留。"],
 ["認錯人","{M}在人群裡喊了一個別人的名字，{F}回頭，兩人都愣住了。「對不起，認錯人了。」「沒關係。」那句沒關係，後來成了他們之間的第一個玩笑。"],
@@ -117,6 +163,13 @@ var D=[
 ["走錯地方","{F}推開門才發現走錯了地方，{M}抬起頭，兩人隔著幾步的距離尷尬地對望。「我……」「沒關係，」{M}說，「這裡常有人走錯。」"],
 ["被迫相親","{F}是被朋友硬拉去赴約的，{M}也是。兩個都不想來的人面對面坐著，認真地互相道歉，又認真地聊了一整晚。"],
 ["打錯的電話","半夜裡，{F}的手機響了，是個陌生的號碼。{M}在那頭小聲說：「對不起，打錯了……不過，能不能陪我說幾句話？」"]]},
+{k:"h",t:"升溫",o:[
+["漸漸熟了","那之後，{F}與{M}常在同一時刻碰見，沒人約定，卻次次剛好。他們聊天氣、聊吃飯，聊到最後，竟連沉默都不覺得尷尬了。"],
+["深夜長談","有天夜裡，兩人在{P}一直聊到天亮。{F}說起故鄉與兒時的夢，{M}靜靜聽著，第一次覺得，原來被人認真聽見，是這麼暖的事。"],
+["互相照應","日子久了，他們成了彼此的習慣：{F}記得{M}不吃蔥，{M}記得{F}怕冷，誰也沒說破，心卻早已悄悄靠在了一起。"],
+["並肩走一段路","他們常並肩走一段沒有目的的路。路燈把影子拉得很長，兩個影子偶爾重疊，又很快分開，像一句欲言又止的話。"],
+["第一次牽手","那天人潮擁擠，{M}忽然握住了{F}的手，又像被燙到似地想鬆開。{F}沒有抽走，只是低著頭，耳根紅得藏不住。"],
+["小小的秘密","他們有了只屬於彼此的小秘密：一句暗號、一個座位、一首只有兩人聽得懂的歌。世界很大，那一小塊卻剛好容得下他們。"]]},
 {k:"o",t:"信物",o:[
 ["舊傘","那把舊傘","傘","{O}一直放在門邊，沒人提起，也沒人收走。每次下雨，兩個人都會不約而同地看它一眼。"],
 ["寄丟的信","那封寄丟的信","寄丟的信","{O}繞了一大圈才回到{F}手上，信封都皺了，字跡卻還清楚，每一行都比當年勇敢。"],
@@ -125,7 +178,7 @@ var D=[
 ["舊車票","那張舊車票","舊車票","{O}被夾在書頁之間，邊角已經磨白，上面的日期是一個誰都沒有說破的紀念日。"],
 ["一把鑰匙","那把鑰匙","鑰匙","{O}掛在{F}的包包上，不知道該開哪一扇門，卻總捨不得拆下來。"],
 ["一條圍巾","那條圍巾","圍巾","{O}還留著淡淡的味道，{F}洗過兩次，卻怎麼也洗不掉那一點屬於{M}的溫度。"],
-["拍立得","那張拍立得","拍立得","{O}裡的兩個人都笑得很傻，沒有人知道是誰按下的快門，只知道那一刻，什麼都還來得及。"]]},
+]},
 {k:"b",t:"阻礙",o:[
 ["舊情未了","只是{M}心裡還住著一個過去的人，{F}看得出來，卻裝作沒看出來。有些位置明明空著，卻不是留給自己的。"],
 ["誤會","一個小小的誤會，像一粒沙落進鞋裡，起初不覺得，走久了才痛。兩個人都在等對方先解釋，誰也沒有先開口。"],
@@ -134,7 +187,16 @@ var D=[
 ["家人反對","家裡人的意見像一堵牆，一邊是親情，一邊是心動，{F}夾在中間，連呼吸都覺得吃力。"],
 ["第三者出現","這時，一個很好的人出現了。{M}看著他們並肩的背影，才知道原來自己也會嫉妒。"],
 ["事業與愛情","一個難得的機會擺在眼前，要走，就得離開這裡；要留，就得放下夢想。他們誰也不願為了對方放棄自己。"],
-["說不出口的秘密","{M}心裡藏著一個秘密，每次想說，話到嘴邊又吞了回去。{F}感覺得到，兩人之間隔著一層薄薄的、說不清的霧。"]]},
+["說不出口的秘密","{M}心裡藏著一個秘密，每次想說，話到嘴邊又吞了回去。{F}感覺得到，兩人之間隔著一層薄薄的、說不清的霧。"],
+["命定的離別","{M}終於知道，他們的緣分是被寫好了期限的。他把這個秘密藏得很深，只在{F}熟睡時，才敢多看她一眼。"],
+["身世之謎","一封來歷不明的信揭開了身世的秘密，原來兩家的恩怨，早在他們出生以前就已埋下。他們之間隔著的，是整整一代人的淚。"]]},
+{k:"l",t:"低谷",o:[
+["冷戰","接下來的日子，{P}靜得像一場無人敢驚動的雪。他們擦肩而過，只剩客氣的點頭，心卻在各自的房間裡，一遍遍把對方的名字唸成了刺。"],
+["獨自想念","{F}把自己埋進日子裡，卻在每個空下來的瞬間想起{M}。她才知道，想念是最不講理的東西，偏偏在深夜、雨天與某首歌響起時，一齊湧上來。"],
+["他的徬徨","另一頭，{M}一遍遍寫好又刪掉訊息。他怕自己給不起一個像樣的未來，怕說了出口，連現在這點溫柔也一併失去。"],
+["淚濕枕巾","那一夜，{F}終於哭了。她哭得很安靜，怕吵醒牆那一邊的人，也怕吵醒自己心裡那個一直假裝堅強的小孩。"],
+["雨中徘徊","{M}在{F}的窗下站了很久，雨把肩膀淋得透濕，燈亮了又滅。他終究沒有敲門，只留下一句沒有人聽見的「對不起」。"],
+["各自轉身","他們各自轉過身去，走向相反的方向。每走一步，都像踩在碎玻璃上，卻誰也不肯回頭，因為一回頭，就再也走不開了。"]]},
 {k:"r",t:"轉折",o:[
 ["一通電話","直到那晚，電話響了。沒有寒暄，{M}只說了一句：「你現在有空嗎？我在你樓下。」"],
 ["一場大雨","那天又下起大雨，{F}站在門口，看見{M}渾身濕透地站在對面，什麼也沒帶，只帶著一句憋了很久的話。"],
@@ -152,13 +214,12 @@ var D=[
 ["小小的婚禮","後來，他們在{P}辦了一場很小的婚禮，沒有排場，只有最親近的幾個人。{O}被放在桌上，像一個見證，也像一句終於說出口的誓言。"],
 ["各自安好","後來，他們各自走上了自己的路，偶爾在朋友的訊息裡看見對方的近況。沒有怨，也沒有再聯絡，只是{O}仍被好好收著。"],
 ["雨後告白","雨停了，{P}的上空露出一小片藍天。{M}把{O}遞給{F}，說：「我想過很多開場白，最後只剩這一句——別再走了。」"],
-["餘生很長","他們沒有轟轟烈烈，只是從此一起吃早餐、一起吵嘴、一起變老。{O}偶爾被翻出來，成了日常裡最溫柔的一則往事。"]]},
-{k:"u",t:"配樂",o:[
-["鋼琴獨奏","那段日子裡，{P}的角落總流淌著一首鋼琴曲，音符稀稀落落，像怕驚擾什麼。{F}後來才知道，那是{M}最常聽的一首。","鋼琴獨奏、慢板、留白很多的小調"],
-["老式爵士","收音機裡傳來慵懶的爵士，薩克斯風拖著長長的尾音。他們誰也沒說話，卻都跟著節拍，輕輕點著指尖。","老式爵士、薩克斯風、低沉的人聲"],
-["民謠吉他","有人在遠處彈著吉他，唱著一首很簡單的歌，歌詞平白得像日記。{F}聽著聽著，竟也輕輕跟著哼了。","民謠、木吉他、口語化的歌詞"],
-["國語老歌","留聲機轉著一首國語老歌，沙沙的雜音裡，一個女聲唱著等待與思念。{M}說，這首歌他母親也愛聽。","國語老歌、懷舊弦樂、帶沙沙質感的錄音"],
-["城市流行","耳機裡放著節奏輕快的城市流行樂，鼓點很輕，貝斯很暖。{F}說，這種歌聽起來像夜裡的霓虹。","City Pop、暖調貝斯、夜晚霓虹感"]]}
+["餘生很長","他們沒有轟轟烈烈，只是從此一起吃早餐、一起吵嘴、一起變老。{O}偶爾被翻出來，成了日常裡最溫柔的一則往事。"],
+["輪迴再約","他們終究沒能等到天亮。{M}握著{F}的手，輕聲說：「這一世欠你的，下一世，我從第一天就守著你。」{F}笑了，眼淚卻落在{O}上，一滴一滴，像在替來生預先蓋章。"],
+["奈何橋前","後來，{F}走到了奈何橋前，孟婆遞來一碗湯，她搖頭不喝。「我要記得他，」她說，「哪怕記得，是這世上最苦的事。」橋下的水聲嗚咽，像在替誰回答。"],
+["化作蝶","{M}走後，{P}的花開得特別盛。有人說，那些蝴蝶是他化成的，一年一年，圍著{F}飛，不肯散去。{O}仍被她貼身收著，像收著一整個沒說完的來世。"]]},
+
+{k:"p",t:"詩的視角",o:[["依故事決定"],["女致男"],["男致女"],["男女互答"]]}
 ];
 var S={};
 var $=function(i){return document.getElementById(i)};
@@ -166,72 +227,77 @@ function build(){
  var h=$("groups");
  D.forEach(function(g){
   var fs=document.createElement("fieldset"),lg=document.createElement("legend"),c=document.createElement("div");
-  lg.textContent=g.t;c.className="chips";
+  lg.textContent=g.t+" ";var rb=document.createElement("button");rb.className="tb";rb.textContent="🎲";rb.title="重擬此項";rb.setAttribute("aria-label","重擬"+g.t);rb.onclick=function(){var n=g.o.length,j=S[g.k];if(n>1)while(j==S[g.k])j=Math.floor(Math.random()*n);S[g.k]=j;sync();render()};lg.appendChild(rb);c.className="chips";
   g.o.forEach(function(o,i){
    var b=document.createElement("button");
    b.className="chip";b.textContent=o[0];b.setAttribute("aria-pressed","false");b.dataset.k=g.k;b.dataset.i=i;
    b.onclick=function(){S[g.k]=i;sync();render()};
    c.appendChild(b)});
   fs.appendChild(lg);fs.appendChild(c);h.appendChild(fs);
-  S[g.k]=0});
+  S[g.k]=("yznw".indexOf(g.k)>=0)?1:0});
  sync();
 }
 function sync(){
  document.querySelectorAll(".chip").forEach(function(b){
   b.setAttribute("aria-pressed",S[b.dataset.k]==b.dataset.i?"true":"false")})}
 function pick(k){return D.filter(function(g){return g.k==k})[0].o[S[k]]}
-function fill(t,v){return t.replace(/\{F\}/g,v.F).replace(/\{M\}/g,v.M).replace(/\{P\}/g,v.P).replace(/\{O\}/g,v.O)}
+function fill(t,v){return t.replace(/\{F\}/g,v.F).replace(/\{M\}/g,v.M).replace(/\{P\}/g,v.P).replace(/\{O\}/g,v.O).replace(/\{A\}/g,v.A||"").replace(/\{B\}/g,v.B||"")}
 var text="";
 function render(){
- musSwitch();var s=pick("s"),o=pick("o");
- var v={F:$("nf").value.trim()||"她",M:$("nm").value.trim()||"他",P:s[1],O:o[1]};
- var paras=[fill(pick("g")[1],v)+fill(s[2],v),fill(pick("f")[1],v)+fill(pick("m")[1],v),fill(pick("t")[1],v),fill(pick("u")[1],v),fill(o[3],v),fill(pick("b")[1],v),fill(pick("r")[1],v),fill(pick("e")[1],v)];
- var title="《"+o[2]+"》";
- var tags=["v","g","f","m","s","t","u","o","b","r","e"].map(function(k){return pick(k)[0]});
+ var s=pick("s"),o=pick("o");
+ var v={F:$("nf").value.trim()||A.f,M:$("nm").value.trim()||A.m,P:s[1],O:o[1]};
+ v.A=$("ny").value.trim()||A.y;v.B=$("nz").value.trim()||A.z;var g=pick("g"),y=pick("y"),z=pick("z");
+ var n=pick("n"),w=pick("w"),f=pick("f"),m=pick("m"),tt1=pick("t"),h=pick("h"),bb=pick("b"),l=pick("l"),r=pick("r"),e=pick("e"),heads=[],paras=[],a=function(c,x){if(x){heads.push(c);paras.push(fill(x,v))}};
+ a(0,n[1]);a(0,g[1]+g[2]+s[2]);a(0,f[1]+m[1]);a(0,y[1]+z[1]);a(0,tt1[1]);a(1,w[1]);a(1,h[1]);a(1,NMO[S.n]);a(1,o[3]);a(2,bb[1]);a(2,l[1]);a(2,WF[S.w]);a(3,r[1]+y[2]+z[2]);a(3,e[1]);a(3,w[2]);a(3,n[2]);
+ var CT=[TA[S.t],TB[S.h],TC[S.l],TD[S.e]];
+ var au=$("na").value.trim()||A.a,tt=$("nt").value.trim().replace(/[《》]/g,"");var title="《"+(tt||TT(o[2],v))+"》";
+ var tags=["v","n","w","g","f","m","y","z","s","t","h","o","b","l","r","e"].map(function(k){return pick(k)[0]}).filter(function(x){return x!="不安排"});
  var el=$("story");
  el.innerHTML="";
- var bn=document.createElement("div");bn.className="banner "+pick("v")[1];var h=document.createElement("h2");h.textContent=title;bn.appendChild(h);var by=document.createElement("div");by.className="by";by.textContent="文："+($("na").value.trim()||"（　　）");bn.appendChild(by);el.appendChild(bn);
+ var bn=document.createElement("div");bn.className="banner "+pick("v")[1];var h=document.createElement("h2");h.textContent=title;bn.appendChild(h);var by=document.createElement("div");by.className="by";by.textContent="文："+au;bn.appendChild(by);el.appendChild(bn);
  var tg=document.createElement("p");tg.className="tags";
  tags.forEach(function(t){var sp=document.createElement("span");sp.className="tag";sp.textContent=t;tg.appendChild(sp)});
  el.appendChild(tg);
- paras.forEach(function(p){var e=document.createElement("p");e.textContent=p;el.appendChild(e)});
- var kw="配樂建議："+pick("u")[2];var fp=document.createElement("p");fp.className="kw";fp.textContent=kw;el.appendChild(fp);
- text=title+"\n文："+($("na").value.trim()||"（　　）")+"\n\n"+paras.join("\n\n")+"\n\n"+kw;
+ paras.forEach(function(p,i){if(i==0||heads[i]!=heads[i-1]){var hh=document.createElement("h3");hh.className="ph";hh.textContent=CT[heads[i]];el.appendChild(hh)}var e=document.createElement("p");e.textContent=p;el.appendChild(e)});
+ var pm=POEM(v,o,s);var pd=document.createElement("div");pd.className="poem";var ph=document.createElement("h3");ph.textContent=pm.title;pd.appendChild(ph);pm.st.forEach(function(st){var q=document.createElement("p");q.textContent=st.join("\n");pd.appendChild(q)});el.appendChild(pd);var kw="全文約"+paras.join("").length+"字";var fp=document.createElement("p");fp.className="kw";fp.textContent=kw;el.appendChild(fp);
+ text=title+"\n文："+au+"\n\n"+paras.map(function(p,i){return ((i==0||heads[i]!=heads[i-1])?"【"+CT[heads[i]]+"】\n":"")+p}).join("\n\n")+"\n\n"+pm.title+"\n"+pm.st.map(function(x){return x.join("\n")}).join("\n\n")+"\n\n"+kw;save();
 }
 function setTh(v){var r=document.documentElement;if(v=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",v);document.querySelectorAll("[data-th]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.th==v?"true":"false")});try{localStorage.setItem("th",v)}catch(e){}}
 document.querySelectorAll("[data-th]").forEach(function(b){b.onclick=function(){setTh(b.dataset.th)}});
 var t0="auto";try{t0=localStorage.getItem("th")||"auto"}catch(e){}setTh(t0);
-var AC,master,NB,timer,nextT=0,stp=0,playing=false,lastU=-1;
-function mf(n){return 440*Math.pow(2,(n-69)/12)}
-function tone(n,t,d,type,g,lp,a){a=a||.01;var o=AC.createOscillator(),e=AC.createGain(),f=AC.createBiquadFilter();o.type=type;o.frequency.value=mf(n);f.type="lowpass";f.frequency.value=lp||3000;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f);f.connect(e);e.connect(master);o.start(t);o.stop(t+d+.05)}
-function hat(t,g){var b=AC.createBufferSource(),f=AC.createBiquadFilter(),e=AC.createGain();b.buffer=NB;f.type="highpass";f.frequency.value=6000;e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.0001,t+.05);b.connect(f);f.connect(e);e.connect(master);b.start(t);b.stop(t+.06)}
-var ST=[
-{bpm:60,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],p:function(s,c,t){if(s==0)tone(c[0]-24,t,3.5,"sine",.22,800);if(s%2==0)tone(c[(s/2)%3]+12,t,2.4,"triangle",.16,2400);if(s==6)tone(c[2]+24,t,2,"sine",.07,3000)}},
-{bpm:84,ch:[[62,65,69,72],[59,62,65,67],[60,64,67,71],[61,64,67,69]],p:function(s,c,t,sd){if(s%2)t+=sd*.33;if(s%2==0)tone(c[(s/2)%4]-24,t,.5,"triangle",.3,700);if(s==3||s==6)c.forEach(function(n){tone(n,t,.35,"triangle",.07,1800)});if(s%2==0)hat(t,.03)}},
-{bpm:76,ch:[[55,59,62],[52,55,59],[48,52,55],[50,54,57]],p:function(s,c,t){var P=[0,2,1,2,0,2,1,2];if(s==0)tone(c[0]-12,t,1.2,"triangle",.25,600);tone(c[P[s]]+12,t,.9,"sawtooth",.07,1700)}},
-{bpm:68,ch:[[60,64,67],[57,60,64],[62,65,69],[55,59,62]],p:function(s,c,t,sd,bar){if(s==0)c.forEach(function(n){tone(n,t,3.6,"sine",.07,1300,.5)});if(s==0||s==3||s==6)tone(c[(Math.floor(s/3)+bar)%3]+12,t,1.4,"triangle",.1,2000);if(Math.random()<.25)hat(t,.02)}},
-{bpm:104,ch:[[65,69,72,76],[64,67,71,74],[62,65,69,72],[60,64,67,71]],p:function(s,c,t){tone(c[0]-24+(s%2?12:0),t,.22,"sawtooth",s%2?.1:.2,500);if(s==0||s==3||s==6)c.forEach(function(n){tone(n,t,.3,"sawtooth",.04,2200)});hat(t,.03)}}
-];
-function sched(){var st=ST[S.u],sd=60/st.bpm/2;while(nextT<AC.currentTime+.3){var bar=Math.floor(stp/8);st.p(stp%8,st.ch[bar%4],nextT,sd,bar);nextT+=sd;stp++}}
-function musSwitch(){if(playing&&AC&&lastU!==S.u){stp=0;nextT=AC.currentTime+.1}lastU=S.u}
-$("mus").onclick=function(){
- var b=$("mus"),m=$("msg");
- if(playing){playing=false;clearInterval(timer);master.gain.setTargetAtTime(0,AC.currentTime,.15);b.textContent="♪ 播放配樂";m.textContent="";return}
- try{
-  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.connect(AC.destination);NB=AC.createBuffer(1,Math.floor(AC.sampleRate/10),AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  AC.resume();master.gain.cancelScheduledValues(0);master.gain.setValueAtTime(.8,AC.currentTime);
-  stp=0;nextT=AC.currentTime+.1;lastU=S.u;playing=true;timer=setInterval(sched,100);
-  b.textContent="■ 停止配樂";m.textContent="配樂為即時合成的簡易音色，會隨「配樂」選項切換；手機請確認未開靜音。"
- }catch(e){m.textContent="此瀏覽器無法播放音訊"}
-};
-$("rand").onclick=function(){D.forEach(function(g){S[g.k]=Math.floor(Math.random()*g.o.length)});sync();render()};
+var FS=1;function setFs(x){FS=Math.max(.8,Math.min(1.6,x));document.documentElement.style.setProperty("--fs",FS);try{localStorage.setItem("fs",FS)}catch(e){}}
+document.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){var d=+b.dataset.fs;setFs(d==0?1:FS+d*.1)}});
+try{setFs(parseFloat(localStorage.getItem("fs"))||1)}catch(e){}
+$("rn").onclick=function(){gen();render()};
+var TA=["一傘微雨","錯喚的名字","十年風起","針鋒相對","讓座之間","誤入春深","對坐無言","夜半一線"],TB=["漸暖","徹夜長談","相惜","並肩影","初牽","只有我們知道"],TC=["雪封","相思無處","徬徨","枕上淚","窗下雨","背向而行"],TD=["歸處","未了","半掩的門","經年","紅燭","天涯各安","雨後天青","餘生漫長","來世再約","奈何橋邊","化蝶"];
+$("rand").onclick=function(){gen();D.forEach(function(g){S[g.k]=Math.floor(Math.random()*g.o.length)});sync();render()};
 $("copy").onclick=function(){
  var m=$("msg");
  function ok(){m.textContent="已複製全文"}
  function no(){m.textContent="複製失敗，請手動選取右側文字"}
  try{navigator.clipboard.writeText(text).then(ok,no)}catch(e){no()}};
-$("nf").oninput=render;$("na").oninput=render;$("nm").oninput=render;
-build();render();
+$("nf").oninput=$("na").oninput=$("nm").oninput=$("ny").oninput=$("nz").oninput=$("nt").oninput=render;
+build();
+var PF=["林晚","沈知意","蘇念","顧清歡","江映雪","宋南枝","許昭昭","唐若溪","葉微涼","陸星眠"],PM=["周序","陸承舟","江野","顧北辰","沈硯","程景行","蕭寒","謝停雲","秦牧","裴聞"],PA=["夜行人","半盞燈","雨聲","北窗","隔岸","小舟","清和","無名氏"],
+TL=["{T}與來世","第七個春天","別來無恙，{M}","忘川邊的{T}","{F}與{M}的三生","那年{T}","雨停之前","{M}，請記得我","三生石上的{T}","{T}未了緣"],
+NMO=["","{F}常想，人這一生究竟要欠下多少，才會遇見一個讓心口發疼的人？她不信命，可每當{M}靠近，她就信了。"],
+WF=["","那夜，{F}做了一個很長的夢：夢裡是另一個年代，{M}披著舊衣站在渡口，一遍遍回頭望她。她想喊他，卻發不出聲音。醒來時，天已微亮，枕邊濕了一片。","夢裡，{F}看見了前兩世：第一世，她在人群裡錯過了他的背影；第二世，她握著一封遲到的信，哭得說不出話。醒來才明白，原來那些痛，她早已經歷過兩次。","{F}夢見了第六世的結局：{M}在病榻上握著她的手，說：「別怕，下一世，我先找到你。」可她在夢裡等了一輩子，等來的卻是一場又一場的落空。","夢裡，她又走到了那座橋。這一回，{M}就站在橋的另一頭，隔著白茫茫的霧，輕輕對她說：「再等我一次。」她拚命點頭，淚卻先落了下來。","{F}夢見自己手腕上繫著一條紅線，線的另一端隱沒在很遠的霧裡。她沿著線一直走，走到盡頭，看見{M}也握著線的那一端，正朝她走來。","夢裡漫山遍野都是紅得發燙的彼岸花。{F}與{M}分站花海兩端，看得見彼此，卻怎麼也走不到對方身邊，只有風，替他們傳了一句沒有名字的話。"];
+var PT=["你把一場雨，借給了我，","你喊錯了名字，我卻回了頭，","隔了十年的風，才吹到你的肩頭，","我們吵到最後，才發現笑意早已走漏，","你說你先坐，我說你先坐，謙讓成了最初的溫柔，","我走錯一扇門，卻走進了你的世界，","兩個不想赴約的人，認真聊了整夜，","一通打錯的電話，接住了我整個深夜，"],
+PW=["若時間肯慢一點，讓我把你看得更久、更長，","若說今生是初見，為何心口先認得你的樣貌，","三世的錯過，原來只為這一世的凝望，","六世的離散，換這一世短短的天光，","忘川的湯我不曾飲，只為把你記得清楚、記得綿長，","紅線打了太多結，我仍一寸一寸握在掌中央，","花開不見葉，葉生不見花，我卻在人海裡找了你千年的荒涼，"],
+PE=[["後來有你並肩，日子慢慢有了甜的形狀，","往後{P}的燈，都為我們而亮。"],["我們終究沒有同行，在岐路各自成了風景，","{T}留在抽屜深處，是我不敢說出口的願望。"],["故事停在半掩的門前，風來，誰先推開都還說不定，","我願那個人，是你，也是我自己的勇敢。"],["若這一世仍來不及，我便把名字刻進來生的月光，","下一世，我從第一天，就站在你必經的地方。"]],
+PEI={0:0,4:0,6:0,7:0,1:1,5:1,9:1,2:2,3:2,8:3,10:3};
+function POEM(v,o,s){var T=o[2],P=v.P,r=function(x){return x.replace(/\{P\}/g,P).replace(/\{T\}/g,T)},k=PEI[S.e]||0,e=PE[k],pv=S.p;if(!pv)pv=k==0?3:k==1?1:k==2?2:(S.e==8?2:1);
+var sw=function(x){return x.replace(/你/g,"\u0001").replace(/我/g,"你").replace(/\u0001/g,"我")};
+var a=[r("在{P}，有一盞燈替我們留著，"),pv==2?sw(PT[S.t]):PT[S.t],"我把"+T+"收進掌心，","像收起一個不敢說破的名字。"],b=[PW[S.w],"我不說，你也不問，可心都知道。"].concat(e.map(r));
+if(pv==3)return{title:"〈"+v.F+"與"+v.M+"〉",st:[["【"+v.F+"】"].concat(a),["【"+v.M+"】"].concat(b)]};
+return{title:"〈致"+(pv==2?v.F:v.M)+"〉",st:[a,b]}}
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+var A={};function gen(){var f=sh(PF),m=sh(PM);A={f:f[0],z:f[1],m:m[0],y:m[1],a:sh(PA)[0],t:Math.floor(Math.random()*TL.length)}}
+function TT(t,v){return TL[A.t].replace(/\{T\}/g,t).replace(/\{F\}/g,v.F).replace(/\{M\}/g,v.M)}
+gen();
+try{var d0=JSON.parse(localStorage.getItem("xl")||"null");if(d0){D.forEach(function(g){if(d0.S&&d0.S[g.k]<g.o.length)S[g.k]=d0.S[g.k]});["nf","nm","ny","nz","na","nt"].forEach(function(id,i){if(d0.n&&d0.n[i]&&["林晚","周序","江野","蘇念"].indexOf(d0.n[i])<0)$(id).value=d0.n[i]})}}catch(e){}
+function save(){try{localStorage.setItem("xl",JSON.stringify({S:S,n:["nf","nm","ny","nz","na","nt"].map(function(id){return $(id).value})}))}catch(e){}}
+sync();render();
 </script>
 </body>
 </html>
