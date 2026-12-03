@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>武俠小說產生器｜小路創作</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;900&display=swap">
+<style>
+:root{--bg:#e4e9e5;--card:#f3f5f1;--ink:#1c282b;--mute:#5d6e70;--acc:#2f4a6b;--line:#bcc8c4;--seal:#a63a32;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171a;--card:#192226;--ink:#dbe3df;--mute:#8fa1a2;--acc:#93b6d0;--line:#2f3d42;--seal:#c4574d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11171a;--card:#192226;--ink:#dbe3df;--mute:#8fa1a2;--acc:#93b6d0;--line:#2f3d42;--seal:#c4574d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.9;font-size:var(--fs,17px)}
+main{max-width:560px;margin:0 auto;padding:16px 18px 12px}
+h1{font-weight:900;font-size:24px;letter-spacing:.12em;margin:0 0 4px;line-height:1.5}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15px}
+.tools{display:flex;gap:8px;margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:560px;margin:0 auto;padding:6px 18px 10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tools button{padding:6px 14px;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.tools .sp{flex:1}
+.fsz{display:flex}
+.fsz button{border-radius:0;margin-left:-1px}
+.fsz button:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.fsz button:last-child{border-radius:0 4px 4px 0}
+.fsz button[aria-pressed="true"]{background:var(--acc);color:var(--card);border-color:var(--acc);position:relative}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select{display:block;width:100%;margin-top:3px;padding:9px 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{width:100%;padding:12px;font-size:18px;letter-spacing:.3em;font-weight:900;color:var(--card);background:var(--ink);border:0;border-radius:4px;cursor:pointer}
+.card{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 20px 20px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 8px;padding:2px 0 2px 14px;border-left:3px solid var(--acc);font-size:15px}
+.prof dt{color:var(--mute)}.prof dd{margin:0}
+.chap{margin-top:26px;padding-top:6px;border-top:1px solid var(--line)}
+.chap h2{margin:14px 0 10px;text-align:center;font-size:15px;font-weight:400;color:var(--mute);letter-spacing:.3em}
+.couplet{display:flex;flex-direction:row-reverse;justify-content:center;gap:18px;margin:0 0 20px}
+.couplet span{writing-mode:vertical-rl;font-size:28px;font-weight:900;letter-spacing:.18em;line-height:1.3;color:var(--acc)}
+.card p{margin:0 0 14px;text-align:justify}
+.book{text-align:center;margin:0 0 18px}
+.bt{margin:0;font-size:1.5em;font-weight:900;letter-spacing:.15em}
+.au{margin-top:2px;font-size:.88em;color:var(--mute)}
+.stamp{display:inline-block;margin-top:4px;padding:2px 6px;font-size:14px;font-weight:900;line-height:1.2;color:var(--seal);border:2px solid var(--seal);border-radius:3px}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts button{flex:1;padding:10px 0;font-size:16px;color:var(--acc);background:transparent;border:1px solid var(--acc);border-radius:4px;cursor:pointer}
+.acts .next{flex:2;color:var(--card);background:var(--acc);font-weight:900;letter-spacing:.1em}
+footer{max-width:560px;margin:0 auto;padding:18px 18px 34px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+footer a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px}
+footer a small{color:var(--mute);margin-left:8px}
+footer .credit{margin:6px 0 0;text-align:center;font-size:14px;color:var(--mute);letter-spacing:.1em}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+<h1>武俠小說產生器</h1>
+<div class="tools" role="group" aria-label="閱讀設定"><span class="fsz" id="fsz" role="group" aria-label="字體大小"><button data-s="14" aria-pressed="false">A-</button><button data-s="17" aria-pressed="true">A</button><button data-s="22" aria-pressed="false">A+</button></span><span class="sp"></span><button id="th" aria-label="切換背景深淺"></button></div>
+</div></header>
+<main>
+<p class="sub">選好設定，填上男女主角，江湖一回接一回。</p>
+<div class="grid">
+<label>小說名<input id="bk" maxlength="16" placeholder="留空則自動命名" autocomplete="off"></label>
+<label>作者<input id="au" maxlength="12" placeholder="留空則不署名" autocomplete="off"></label>
+<label>男主角<input id="he" maxlength="6" placeholder="留空則隨機" autocomplete="off"></label>
+<label>女主角<input id="sh" maxlength="6" placeholder="留空則隨機" autocomplete="off"></label>
+<label>男配角<input id="he2" maxlength="6" placeholder="留空則隨機" autocomplete="off"></label>
+<label>女配角<input id="sh2" maxlength="6" placeholder="留空則隨機" autocomplete="off"></label>
+<label>反派<input id="vl" maxlength="6" placeholder="留空則隨機" autocomplete="off"></label>
+<label>時代背景<select id="era"></select></label>
+<label>地名<select id="place"></select></label>
+<label>門派<select id="sect"></select></label>
+<label>武功秘笈<select id="sec"></select></label>
+<label>招式<select id="mv"></select></label>
+<label>調性<select id="tone"></select></label>
+</div>
+<button class="pri" id="go">提筆開寫</button>
+<article class="card" id="out" aria-live="polite"></article>
+<div class="acts"><button class="next" id="next">續寫下一回</button><button id="share">複製全文</button></div>
+</main>
+<footer>
+<a href="https://www.youtube.com/@joseph-littlepath" target="_blank" rel="noopener">小路創作<small>@joseph-littlepath</small></a>
+<a href="https://www.youtube.com/@wego-littlepath" target="_blank" rel="noopener">小路創作<small>@wego-littlepath</small></a>
+<p class="credit">企劃設計：小路(Joseph)工作室</p>
+</footer>
+<script>
+const D={
+era:[["唐末五代","藩鎮割據，烽煙四起"],["北宋","汴京繁華，邊關卻戰雲未散"],["南宋","臨安偏安，江湖暗潮洶湧"],["元末","天下將亂，群雄蠢蠢欲動"],["明初","新朝初立，舊恨未消"],["明末","朝綱敗壞，狼煙遍野"],["清初","江山易主，義士匿跡"],["清中葉","盛世之下，鏢局與幫會暗中角力"],["民初","軍閥林立，武林與新世道正面相撞"]],
+place:[["江南水鄉","煙雨迷濛的江南渡口"],["塞外大漠","黃沙漫天的塞外客棧"],["蜀中棧道","雲霧纏繞的蜀中棧道"],["華山絕頂","寒風凜冽的華山絕頂"],["洞庭湖畔","波光瀲灩的洞庭湖畔"],["長安古道","落葉滿徑的長安古道"],["西域絲路","駝鈴聲聲的西域絲路"],["漠北雪原","大雪封天的漠北雪原"],["東海孤島","潮聲不息的東海孤島"],["苗疆深山","瘴氣氤氳的苗疆深山"],["嵩山古寺","月照殘垣的嵩山古寺"],["燕京長街","燈火通明的燕京長街"]],
+sect:["青雲劍派","蒼山派","寒煙閣","無相寺","天機門","落霞谷","聽潮山莊","白石書院","雲夢劍閣","玄冰宮","烈火堂","滄浪幫"],
+sec:[["落雁劍譜","落雁劍法"],["沉星心經","沉星心法"],["斷水刀訣","斷水刀法"],["驚雷掌譜","驚雷掌"],["流雲身法圖","流雲身法"],["寒梅指錄","寒梅指"],["孤月劍經","孤月劍法"],["回風輕功訣","回風身法"],["無相神功","無相神功"],["天機錄","天機步"],["青蓮劍典","青蓮劍法"],["長風刀經","長風刀法"]],
+mv:["落花流水","孤鴻照影","長虹貫日","寒潭渡鶴","春雷乍響","回雪凌波","驚濤拍岸","清風徐來","星河倒懸","劍氣凌霄","白雲出岫","暗香浮動","秋水長天"],
+tone:["熱血","淒美","詼諧"],
+he:["蕭寒江","葉長風","沈清河","顧驚鴻","楚臨川","陸無痕","謝折柳","燕聽雪"],
+she:["白清漪","柳如煙","慕雲裳","蘇晚晴","江映雪","林若溪","夏知秋","顧南絮"],
+he2:["宋鐵衣","何一鳴","江小舟","秦老七","程九歌","魏青山"],
+she2:["沈青禾","許明月","阿棠","方知意","唐小漁","柳含煙"],
+vl:["玄冥子","厲千山","公孫燼","司徒策","鬼面先生","裴無咎"],
+role:["被逐出師門的棄徒","藥鋪裡搗藥的少年","鏢局的落魄少東","屢試不第的書生","酒肆裡溫酒的夥計","掌門的遺孤","說書人的獨子"],
+ev:["在枯井旁拾得一卷殘破書冊","救下一位身受重傷的老乞丐","撿到半塊刻著奇異花紋的玉珮","誤飲了一壺藏了百年的烈酒","替陌生人送出一封不能拆的信"],
+foe:["血影樓","黑風寨","朝中權貴的鷹犬","昔日同門的師兄","蒙面的神秘劍客"],
+ch:["風雪夜歸","孤燈照劍","舊夢江南","月下尋盟","斷橋逢故","千山獨行","烈酒煮雪","殘劍問心","寒潭驚鴻","長街夜雨","青衫負劍","古道西風","孤城落日","一劍霜寒","故人入夢","江湖路遠"],
+end:[
+["他握緊長劍，胸中熱血翻湧，只覺前路再險，也要走下去。","劍鳴如龍吟，眼中燃起了從未有過的光。","「來吧！」他朗聲一笑，衣袂獵獵作響。"],
+["雪落無聲，彷彿天地都在為這一夜默哀。","劍光散去，只剩一地月色，冷得像一句沒說出口的話。","遠處燈火明滅，他忽然想起很久以前，也有人這樣等過他。"],
+["他摸了摸扁扁的肚子，心想：先吃飽再報仇，江湖規矩不就是這樣嗎？","對方抱拳：「好劍法！」他連忙回禮：「過獎，其實我只是來避雨的。」","他嘆了口氣：「打打殺殺的，怎麼就沒人先請我喝杯茶？」"]]
+};
+const T=[
+({H,F,S,K,M,X,E,P,role,ev})=>[
+ E+"。"+P+"，"+H+"原是"+role+"，與"+S+"淵源頗深，如今一身舊衣，腰間一柄未曾出鞘的劍。",
+ "是夜，他"+ev+"，得見"+K+"半卷。尚未細看，門外腳步聲逼近——"+F+"推門而入，神色冷峻：「"+X+"的人已經到了，想活命，就跟我走。」",
+ H+"拔劍相迎，使出「"+M+"」，劍光如水，逼退來人三步。"+F+"微微一怔，低聲道：「"+S+"……原來還有人活著。」"],
+({H,F,K,S,X,P})=>[
+ "天亮後，"+H+"與"+F+"同行，轉赴"+P+"。一路上"+F+"寡言，只在夜深時望著遠方出神，"+H+"幾次想問，終究沒有開口。",
+ "行至半途，"+X+"的追兵再度現身。"+F+"施展身法掩護，"+H+"趁隙翻開"+K+"，才發現其中心法與"+S+"的根基竟暗暗相通。"],
+({H,F,K,A,M,P})=>[
+ "為避風頭，兩人隱於"+P+"的一處山居。"+H+"日夜參悟"+K+"，終於練成「"+A+"」，「"+M+"」一式出手，山間落葉竟隨劍勢盤旋不落。",
+ F+"在一旁看著，忽然說：「你的劍，比我想的要乾淨。」那是她第一次笑。"],
+({H,F,K,S,X})=>[
+ X+"的首領現身，揭開一樁舊事：當年"+S+"覆滅，並非外敵所致，而是有人為奪"+K+"，從內部下手。",
+ F+"臉色驟變——原來她正是當年那樁案子唯一的見證。"+H+"握劍的手微微發顫，不知該信誰。"],
+({H,F,X,M,P})=>[
+ "決戰之夜，"+P+"月色如霜。"+H+"獨對"+X+"，劍出「"+M+"」，一往無前。"+F+"在遠處布下退路，只等他一聲令下。",
+ "一戰良久，勝負將分。"+H+"忽然收劍，說：「冤有頭，債有主，我只要一個說法。」"],
+({H,F,S,X,V,P})=>[
+ "對決過後，"+X+"退入暗處，"+V+"負傷遁走。"+H+"在"+P+"的一間小屋裡養傷，"+F+"日夜守候，替他換藥，兩人再沒提起那夜的事。",
+ H+"傷癒前夜，夢見"+S+"的舊日山門，雪落滿庭，師長們站在階前，一言不發。醒來時，枕邊竟濕了一片。"],
+({H,K,S})=>[
+ "消息傳開，"+S+"失散多年的舊部陸續尋來，三三兩兩，衣衫襤褸，卻都背著舊日的兵刃。他們望著"+H+"，彷彿望著一面久違的旗。",
+ H+"心中一沉："+K+"裡的心法，只有他一人練全。這份擔子，他不想扛，卻又不得不扛。"],
+({H,F,K,P})=>[
+ P+"的一場雨裡，"+F+"終於開口：「我接近你，起初是有目的的。」"+H+"沒有說話，只是把傘往她那邊傾了傾。",
+ "她說，當年她奉命查探"+K+"的下落，卻在見到"+H+"的那一刻，忘了自己是誰。雨聲很大，足以蓋過所有未說完的話。"],
+({H,F,V,M,P})=>[
+ V+"捲土重來，這回帶來的人，多得數不清。"+P+"的長街一夜之間燈火盡滅，唯有刀光在暗處流動。",
+ H+"與"+F+"背靠背，「"+M+"」連出三式，仍被逼得節節後退。他第一次明白，天下之大，原來還有這麼多他不知道的劍。"],
+({H,K,A})=>[
+ H+"突圍之後獨自閉關，將"+K+"翻到最後一頁，竟發現末頁空白，只有一行小字：「劍至極處，無劍。」",
+ "他在石壁前坐了四十九日，悟了「"+A+"」，也悟了放下，終於明白：這一路，他練的不是武功，是心。"],
+({H,F,S})=>[
+ "出關那日，"+F+"正在門外等候，身後是"+S+"的舊部，也是願意同行的故人。夜裡眾人圍坐，沒人說話，只聽見火堆裡柴枝輕輕爆裂。",
+ H+"舉起酒杯：「明日之後，若有人不在了，剩下的人替他把酒喝完。」"+F+"與眾人一一碰杯，杯聲清脆，像極了某種告別。"],
+({H,F,K,S,E})=>[
+ "塵埃落定，"+E.split("，")[0]+"的風還在吹。"+H+"把"+K+"埋在"+S+"舊址，不再練，也不再傳。",
+ F+"問他往後去哪，他望向遠山，說：「江湖很大，先陪妳走完這一段。」（全書告一段落，可繼續番外）"],
+({H,F,S,X,M,P})=>[
+ "番外。"+P+"又起風波，"+X+"的餘黨打著"+S+"的旗號四處作亂。"+H+"與"+F+"聞訊趕去，「"+M+"」一出，亂象立平。",
+ F+"笑道：「才說陪我走完這一段，這一段怎麼又長出一段來？」"+H+"只是笑，把劍重新繫回腰間。"]
+];
+const U=[
+({H,H2,F2})=>"角落裡，"+H2+"把酒碗放下，看了"+H+"一眼，淡淡道：「這小子的劍，有點意思。」另一邊，"+F2+"悄悄把一封密信收進袖中，誰也沒注意。",
+({F,H2,V,X})=>"途中遇上"+H2+"，他自稱是"+F+"的舊識，嘴上說順路，卻一路跟著。此時"+X+"的主事者"+V+"已得知兩人行蹤，下令追殺。",
+({H,H2,F2})=>"山居的日子裡，"+F2+"時常送來糧食與消息，只說是路過。"+H2+"則在一旁指點"+H+"拆招，笑說：「你這劍，缺一點壞心眼。」",
+({S,V,F2})=>V+"親自出面，冷笑道：「"+S+"的舊事，你們知道得太晚了。」"+F2+"在人群中低下頭——那封密信，原來是寫給"+V+"的。",
+({H,H2,F2,V})=>H2+"拔刀擋在"+H+"身前，大喊：「先走！」"+F2+"卻臨陣倒戈，一把截斷"+V+"的退路，眾人這才明白她真正的立場。",
+({H2,F2})=>H2+"提著一壺酒翻牆而入，把酒放在床頭：「傷好之前，酒我替你守著。」"+F2+"送來幾帖藥方，只留一句：「欠你們的，我慢慢還。」",
+({H2,F2,S})=>H2+"混在人群中嘀咕：「這些人看著比我還窮，卻個個眼睛發亮。」"+F2+"在角落替眾人包紮，輕聲說：「"+S+"的人，從來不缺骨氣。」",
+({H2,F2})=>F2+"在遠處撐傘望著那兩人，低聲對"+H2+"說：「有些話，說出口是解脫，不說出口是一輩子。」"+H2+"難得沒有接話。",
+({H2,F2,V})=>V+"一聲令下，刀光四合。"+H2+"拖著"+F2+"殺出缺口，邊跑邊喊：「這筆帳我記下了，等活下來再算！」",
+({H2,F2})=>H2+"和"+F2+"守在洞外，輪流添柴。"+H2+"把乾糧遞過去：「他要是出不來，我替他把酒喝完。」"+F2+"瞪他一眼：「他會出來的。」",
+({H2,F2,V})=>H2+"磨亮了刀，"+F2+"把那封舊密信投入火中。「從今往後，」她說，「我只為自己的選擇出手。」遠處，"+V+"的燈火已在山下亮起。",
+({H2,F2,V})=>V+"敗後只留下一句：「你們以為結束了？」"+H2+"舉起酒碗，笑道：「結束不結束，先喝一碗再說。」"+F2+"站在遠處，默默向兩人點了點頭。",
+({H2,F2,V,P})=>V+"的舊部又在"+P+"現身，這次連"+H2+"與"+F2+"也被捲了進來，四人再度並肩。"
+];
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const $=id=>document.getElementById(id);
+const N="一二三四五六七八九十";
+let cur=null;
+function fill(id,arr,rnd){const s=$(id);if(rnd)s.appendChild(new Option("隨機",""));arr.forEach((x,i)=>s.appendChild(new Option(Array.isArray(x)?x[0]:x,i)))}
+fill("era",D.era,1);fill("place",D.place,1);fill("sect",D.sect,1);fill("sec",D.sec,1);fill("mv",D.mv,1);fill("tone",D.tone,0);
+function g(id,a){const v=$(id).value;return a[v===""?Math.floor(Math.random()*a.length):+v]}
+function start(){
+  const e=g("era",D.era),sc=g("sec",D.sec),pl=g("place",D.place);
+  cur={era:e[0],E:e[0]+"年間，"+e[1],pl:pl[1],S:g("sect",D.sect),K:"《"+sc[0]+"》",A:sc[1],M:g("mv",D.mv),X:pk(D.foe),
+    H:$("he").value.trim()||pk(D.he),F:$("sh").value.trim()||pk(D.she),H2:$("he2").value.trim()||pk(D.he2),F2:$("sh2").value.trim()||pk(D.she2),V:$("vl").value.trim()||pk(D.vl),tone:+$("tone").value,ch:[],used:[]};
+  cur.bk=$("bk").value.trim()||cur.H+"傳";cur.au=$("au").value.trim();
+  add(false);
+}
+function uniq(){
+  if(cur.used.length>=D.ch.length-2)cur.used=[];
+  let a;do{a=pk(D.ch)}while(cur.used.includes(a));cur.used.push(a);return a;
+}
+function add(scroll){
+  const i=cur.ch.length;
+  const c=Object.assign({},cur,{P:i?pk(D.place)[1]:cur.pl,role:pk(D.role),ev:pk(D.ev)});const k=i<12?i:12;const ps=T[k](c);ps.push(U[k](c));
+  ps.push(pk(D.end[cur.tone]));
+  cur.ch.push({t:[uniq(),uniq()],ps});
+  draw(scroll);
+}
+function cn(i){return "第"+(i<10?N[i]:i+1)+"回"}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function draw(scroll){
+  const o=$("out");o.textContent="";
+  const hd=el("div","book");hd.appendChild(el("h2","bt","《"+cur.bk+"》"));if(cur.au)hd.appendChild(el("div","au","作者："+cur.au));o.appendChild(hd);
+  const dl=el("dl","prof");
+  [["時代",cur.era],["男主角",cur.H],["女主角",cur.F],["男配角",cur.H2],["女配角",cur.F2],["門派",cur.S],["秘笈",cur.K],["絕學",cur.A],["仇家",cur.X],["反派",cur.V]].forEach(r=>{dl.append(el("dt",0,r[0]),el("dd",0,r[1]))});
+  o.appendChild(dl);
+  let last;
+  cur.ch.forEach((c,i)=>{
+    const s=el("section","chap");
+    s.appendChild(el("h2",0,cn(i)));
+    const cp=el("div","couplet");c.t.forEach(x=>cp.appendChild(el("span",0,x)));
+    s.appendChild(cp);c.ps.forEach(t=>s.appendChild(el("p",0,t)));
+    o.appendChild(s);last=s;
+  });
+  o.appendChild(el("span","stamp","小路"));
+  if(scroll&&last)last.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function text(){
+  return "《"+cur.bk+"》"+(cur.au?"　作者："+cur.au:"")+"\n"+"【"+cur.era+"】"+cur.H+"與"+cur.F+"｜"+cur.S+"｜"+cur.K+"\n\n"+
+    cur.ch.map((c,i)=>cn(i)+"　"+c.t.join("　")+"\n\n"+c.ps.join("\n\n")).join("\n\n")+"\n\n——小路創作｜武俠小說產生器";
+}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}
+}
+$("go").onclick=start;
+$("next").onclick=()=>add(true);
+$("share").onclick=async()=>{
+  const b=$("share");
+  const ok=await copy(text());
+  b.textContent=ok?"已複製":"請長按選取文字";
+  setTimeout(()=>{b.textContent="複製全文"},1800);
+};
+let fs=17,dark=matchMedia("(prefers-color-scheme: dark)").matches;
+try{const v=+localStorage.getItem("wx-fs");if(v>=13&&v<=27)fs=v;const t=localStorage.getItem("wx-th");if(t)dark=t==="dark"}catch(e){}
+fs=[14,17,22].reduce((a,b)=>Math.abs(b-fs)<Math.abs(a-fs)?b:a);
+function apply(){
+  document.body.style.setProperty("--fs",fs+"px");
+  [...$("fsz").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===fs?"true":"false"));
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  $("th").textContent=dark?"背景：深":"背景：淺";
+  try{localStorage.setItem("wx-fs",fs);localStorage.setItem("wx-th",dark?"dark":"light")}catch(e){}
+}
+$("fsz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fs=+b.dataset.s;apply()});
+$("th").onclick=()=>{dark=!dark;apply()};
+apply();
+start();
+</script>
+</body>
+</html>
