@@ -171,6 +171,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <option value="rise">上浮淡入</option>
       <option value="glow">呼吸光暈</option>
       <option value="shine">金光掃過</option>
+      <option value="typewriter">打字機（慢速逐字出現）</option>
+      <option value="marquee">慢速跑馬燈（循環約 19 秒，GIF 較大）</option>
     </select>
   </div>
   <div>
@@ -1138,7 +1140,7 @@ function draw(){
  let ink=$("textColor").value==="auto"?(customBgImg&&$("bgScrim").value==="strong"?"#fffdf8":p.ink):$("textColor").value;
  ctx.fillStyle=ink;ctx.textBaseline="middle";
  const s=Math.min(w/960,h/1200);
- ctx.strokeStyle=ink;ctx.globalAlpha=.48;ctx.lineWidth=Math.max(2,3*s);ctx.strokeRect(w*.055,h*.045,w*.89,h*.91);ctx.globalAlpha=1;
+ FRAME={ink,lw:Math.max(2,3*s),x:w*.055,y:h*.045,w:w*.89,h:h*.91,W:w};ctx.strokeStyle=ink;if(!noFrame){ctx.globalAlpha=.48;ctx.lineWidth=Math.max(2,3*s);ctx.strokeRect(w*.055,h*.045,w*.89,h*.91);ctx.globalAlpha=1;}
 
  const d=dateInfo(),dm=$("dateMode").value,em=$("eventMode").value;
  const sigText=($("signature").value.trim()||"小路Joseph 祝福您");
@@ -1375,6 +1377,7 @@ function snapshotBase(){
  try{const t=document.createElement("canvas");t.width=t.height=12;const x=t.getContext("2d");x.drawImage(c,0,0,12,12);
   const d=x.getImageData(0,0,12,12).data;let L=0;for(let i=0;i<d.length;i+=4)L+=.299*d[i]+.587*d[i+1]+.114*d[i+2];baseDark=L/144<128;}catch(e){}
 }
+var noFrame=false,FRAME=null;
 let textOnly=false,haveText=false;
 const bgCv=document.createElement("canvas"),textCv=document.createElement("canvas");
 function grabBg(c){if(c.id!=="art")return;bgCv.width=c.width;bgCv.height=c.height;bgCv.getContext("2d").drawImage(c,0,0)}
@@ -1385,9 +1388,10 @@ const drawStatic=draw;
 draw=function(){
  textOnly=false;drawStatic();snapshotBase();haveText=false;
  if($("textFx").value!=="none"){
-  textOnly=true;drawStatic();textOnly=false;
+  textOnly=true;noFrame=["marquee","typewriter"].includes($("textFx").value);drawStatic();textOnly=false;noFrame=false;
   const c=$("art");textCv.width=c.width;textCv.height=c.height;textCv.getContext("2d").drawImage(c,0,0);
   c.getContext("2d").drawImage(baseCv,0,0);haveText=true;
+  if($("textFx").value==="typewriter")analyzeText();
  }
 };
 
@@ -1525,16 +1529,63 @@ function drawTextAnim(ctx,w,h,t,key){
   g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.5,`rgba(${col},1)`);g.addColorStop(1,`rgba(${col},0)`);
   x.fillStyle=g;x.fillRect(0,0,w,h);ctx.drawImage(tmpCv,0,0);
  }
+ else if(key==="typewriter")drawTypewriter(ctx,w,h,t);
+ else if(key==="marquee"){const o=-t*w;ctx.drawImage(textCv,o,0,w,h);ctx.drawImage(textCv,o+w,0,w,h)}
  else ctx.drawImage(textCv,0,0,w,h);
 }
+let typeSegs=[],typeVert=false;
+function analyzeText(){
+ const W=textCv.width,H=textCv.height,d=textCv.getContext("2d").getImageData(0,0,W,H).data;
+ typeVert=$("textDir").value==="vertical";
+ const A=typeVert?W:H,lo=new Int32Array(A).fill(1e9),hi=new Int32Array(A).fill(-1);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(d[(y*W+x)*4+3]>24){const a=typeVert?x:y,b=typeVert?y:x;if(b<lo[a])lo[a]=b;if(b>hi[a])hi[a]=b}
+ }
+ const segs=[];let cur=null,gap=0;
+ for(let a=0;a<A;a++){
+  if(hi[a]>=0){if(!cur)cur={a0:a,a1:a,b0:lo[a],b1:hi[a]};else{cur.a1=a;cur.b0=Math.min(cur.b0,lo[a]);cur.b1=Math.max(cur.b1,hi[a])}gap=0}
+  else if(cur&&++gap>=4){segs.push(cur);cur=null}
+ }
+ if(cur)segs.push(cur);
+ if(typeVert)segs.reverse();
+ typeSegs=segs;
+}
+function drawTypewriter(ctx,w,h,t){
+ const k=w/textCv.width,segs=typeSegs;
+ if(!segs.length){ctx.drawImage(textCv,0,0,w,h);return}
+ const tot=segs.reduce((x,g)=>x+(g.b1-g.b0+1),0),D=Math.min(1,t/.72)*tot,out=t<.93?1:ez((1-t)/.07);
+ let cum=0,last=null;ctx.globalAlpha=out;
+ for(const g of segs){
+  const len=g.b1-g.b0+1,f=Math.max(0,Math.min(1,(D-cum)/len)),cw=Math.max(6,g.a1-g.a0+1);
+  const rev=f>=1?len:Math.floor(f*len/cw)*cw;
+  cum+=len;if(f<=0)continue;
+  if(rev>0){
+   const sx=typeVert?g.a0-3:g.b0,sy=typeVert?g.b0:g.a0-3,sw=typeVert?g.a1-g.a0+7:rev,sh=typeVert?rev:g.a1-g.a0+7;
+   const x0=Math.max(0,sx),y0=Math.max(0,sy),w0=Math.min(textCv.width-x0,sw-(x0-sx)),h0=Math.min(textCv.height-y0,sh-(y0-sy));
+   if(w0>0&&h0>0)ctx.drawImage(textCv,x0,y0,w0,h0,x0*k,y0*k,w0*k,h0*k);
+  }
+  last={g,rev};
+ }
+ if(last&&Math.floor(t*16)%2===0&&t<.93){
+  const {g,rev}=last;ctx.globalAlpha=.85;ctx.fillStyle=FRAME?FRAME.ink:"#333";
+  const th=Math.max(3,(g.a1-g.a0+1)*.1);
+  if(typeVert)ctx.fillRect((g.a0-2)*k,(g.b0+rev+2)*k,(g.a1-g.a0+5)*k,th*k);
+  else ctx.fillRect((g.b0+rev+3)*k,(g.a0-1)*k,th*k,(g.a1-g.a0+3)*k);
+ }
+}
+function drawFrame(ctx,w,h){
+ const f=FRAME;if(!f)return;const k=w/f.W;
+ ctx.save();ctx.strokeStyle=f.ink;ctx.globalAlpha=.48;ctx.lineWidth=f.lw*k;ctx.strokeRect(f.x*k,f.y*k,f.w*k,f.h*k);ctx.restore();
+}
+const loopInfo=()=>{const k=$("textFx").value;return k==="marquee"?{dur:19.2,frames:120,mult:6}:k==="typewriter"?{dur:6.4,frames:80,mult:2}:{dur:FX_DUR,frames:FX_FRAMES,mult:1}};
 function composeBase(ctx,w,h,t){
  const tk=$("textFx").value;
- if(tk!=="none"&&haveText){ctx.drawImage(bgCv,0,0,w,h);ctx.save();drawTextAnim(ctx,w,h,t,tk);ctx.restore()}
+ if(tk!=="none"&&haveText){ctx.drawImage(bgCv,0,0,w,h);if(tk==="marquee"||tk==="typewriter")drawFrame(ctx,w,h);ctx.save();drawTextAnim(ctx,w,h,t,tk);ctx.restore()}
  else ctx.drawImage(baseCv,0,0,w,h);
 }
 function fxLoop(now){
- const key=$("fx").value,tk=$("textFx").value,c=$("art"),active=(FX[key]||(tk!=="none"&&haveText))&&baseCv.width;
- if(active){const ctx=c.getContext("2d"),t=((now/1000)/FX_DUR)%1;ctx.clearRect(0,0,c.width,c.height);composeBase(ctx,c.width,c.height,t);if(FX[key])FX[key](ctx,c.width,c.height,t,baseDark);fxWas=true;}
+ const key=$("fx").value,tk=$("textFx").value,c=$("art"),li0=0,active=(FX[key]||(tk!=="none"&&haveText))&&baseCv.width;
+ if(active){const ctx=c.getContext("2d"),li=loopInfo(),t=((now/1000)/li.dur)%1;ctx.clearRect(0,0,c.width,c.height);composeBase(ctx,c.width,c.height,t);if(FX[key])FX[key](ctx,c.width,c.height,(t*li.mult)%1,baseDark);fxWas=true;}
  else if(fxWas&&baseCv.width){c.getContext("2d").drawImage(baseCv,0,0);fxWas=false;}
  requestAnimationFrame(fxLoop);
 }
@@ -1581,14 +1632,14 @@ function lzwEncode(idx){
 const sleep0=()=>new Promise(r=>setTimeout(r,0));
 let gifCache=null;
 async function buildGif(progress){
- const key=$("fx").value,fx=FX[key];
+ const key=$("fx").value,fx=FX[key],li=loopInfo();
  const W0=baseCv.width,H0=baseCv.height,gw=+$("gifSize").value,gh=Math.round(gw*H0/W0);
  const cv=document.createElement("canvas");cv.width=gw;cv.height=gh;
  const cx=cv.getContext("2d",{willReadFrequently:true});cx.imageSmoothingQuality="high";
- const frame=k=>{cx.clearRect(0,0,gw,gh);composeBase(cx,gw,gh,k/FX_FRAMES);if(fx)fx(cx,gw,gh,k/FX_FRAMES,baseDark);return cx.getImageData(0,0,gw,gh).data};
+ const frame=k=>{cx.clearRect(0,0,gw,gh);composeBase(cx,gw,gh,k/li.frames);if(fx)fx(cx,gw,gh,(k/li.frames*li.mult)%1,baseDark);return cx.getImageData(0,0,gw,gh).data};
  const hist=new Uint32Array(32768),sr=new Uint32Array(32768),sg=new Uint32Array(32768),sb=new Uint32Array(32768);
  for(let k=0;k<6;k++){
-  const d=frame(Math.floor(k*FX_FRAMES/6));
+  const d=frame(Math.floor(k*li.frames/6));
   for(let p=0;p<d.length;p+=8){const r=d[p],g=d[p+1],b=d[p+2],q=((r>>3)<<10)|((g>>3)<<5)|(b>>3);hist[q]++;sr[q]+=r;sg[q]+=g;sb[q]+=b}
  }
  await sleep0();
@@ -1604,8 +1655,8 @@ async function buildGif(progress){
  parts.push(new Uint8Array([71,73,70,56,57,97,...w16(gw),...w16(gh),0xF7,0,0]));
  parts.push(pal);
  parts.push(new Uint8Array([0x21,0xFF,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0]));
- const delay=Math.round(FX_DUR*100/FX_FRAMES);let prev=null;
- for(let k=0;k<FX_FRAMES;k++){
+ const delay=Math.round(li.dur*100/li.frames);let prev=null;
+ for(let k=0;k<li.frames;k++){
   const d=frame(k),idx=new Uint8Array(gw*gh);
   for(let y=0,p=0,o=0;y<gh;y++)for(let x=0;x<gw;x++,p+=4,o++){
    const off=((B4[((y&3)<<2)|(x&3)]+.5)/16-.5)*7;
@@ -1626,7 +1677,7 @@ async function buildGif(progress){
   const data=lzwEncode(sub);
   for(let i=0;i<data.length;i+=255){const ch=data.slice(i,i+255);parts.push(new Uint8Array([ch.length,...ch]))}
   parts.push(new Uint8Array([0]));
-  if(progress)progress(k+1,FX_FRAMES);
+  if(progress)progress(k+1,li.frames);
   if(k%2===1)await sleep0();
  }
  parts.push(new Uint8Array([0x3B]));
