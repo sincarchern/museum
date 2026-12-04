@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="日期、農曆、節氣自動帶入的祝福卡產生器，可下載或分享 PNG。">
+<title>日日好問候｜祝福卡產生器</title>
+<style>
+:root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#9c7652;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{padding:26px 20px 20px;text-align:center;background:linear-gradient(135deg,#f8f3e9,#e9e2d5)}
+header h1{font-family:serif;letter-spacing:.12em;font-size:clamp(25px,4vw,36px);margin:0 0 7px}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1250px;margin:22px auto;padding:0 16px 36px;display:grid;grid-template-columns:minmax(300px,390px) minmax(320px,1fr);gap:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);align-self:start}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:18px 0 9px;color:#62594e}
+label{display:block;font-size:13px;color:#625d55;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #dcd4c8;border-radius:10px;background:#fff;padding:10px 11px;color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:82px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tpl{border:1px solid var(--line);border-radius:10px;padding:5px;background:#fff;cursor:pointer;text-align:center;font-size:11px;color:#5f584f}
+.tpl .swatch{height:43px;border-radius:6px;margin-bottom:5px}
+.tpl.active{outline:2px solid var(--accent);border-color:var(--accent)}
+.categories{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 10px;font-size:12px;cursor:pointer;color:#62594e}
+.chip.active{background:#806448;color:white;border-color:#806448}
+.phrases{display:grid;gap:6px;max-height:200px;overflow:auto}
+.phrase{padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;cursor:pointer}
+.phrase:hover{border-color:var(--accent)}
+.preview-panel{display:flex;flex-direction:column;gap:12px}
+.canvas-wrap{background:#e6e0d6;border-radius:18px;padding:14px;display:grid;place-items:center;min-height:400px}
+canvas{width:min(100%,620px);height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px #342b201f;background:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.action{border:0;border-radius:10px;padding:11px 15px;background:#806448;color:white;font-weight:600;cursor:pointer}
+button.secondary{background:#eee8de;color:#51483e}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}
+footer{text-align:center;color:#8b8378;font-size:11px;padding:0 10px 24px}
+@media(max-width:850px){main{grid-template-columns:1fr}.canvas-wrap{min-height:0}.panel{padding:15px}}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tpl,.chip,.phrase{font-family:inherit}
+.tpl:hover,.chip:hover{border-color:var(--accent)}
+button.action{min-height:44px;transition:opacity .15s}button.action:active{opacity:.8}
+@media(min-width:851px){.preview-panel{position:sticky;top:14px;align-self:start}}
+</style>
+</head>
+<body>
+<header><h1>日日好問候</h1><p>把今天的心意，做成一張可以分享的祝福卡</p></header>
+<main>
+<section class="panel">
+<h2>✦ 圖片設定</h2>
+<label>署名（顯示在圖片下方）</label><input id="signature" value="小路 Joseph" maxlength="24" placeholder="輸入自己的名字或工作室名稱">
+<div class="grid2">
+<div><label>圖片比例</label><select id="ratio"><option value="4:5">直式 4:5</option><option value="1:1">正方形 1:1</option><option value="16:9">橫式 16:9</option><option value="9:16">手機直式 9:16</option></select></div>
+<div><label>文字顏色</label><select id="textColor"><option value="auto">依版型自動</option><option value="#ffffff">白色</option><option value="#302d29">深色</option><option value="#8a573d">暖棕色</option></select></div>
+</div>
+<h3>一、日期問候模板（6款）</h3><div class="templates" id="dateTemplates"></div>
+<h3>二、純底圖模板（6款）</h3><div class="templates" id="plainTemplates"></div>
+<label>主標題</label><input id="heading" value="早安，願今天美好">
+<label>祝福內容（可自行修改）</label><textarea id="message">願你心中有光，腳下有路；忙碌之中，也別忘了好好照顧自己。</textarea>
+<div class="grid2">
+<div><label>日期顯示</label><select id="dateMode"><option value="all">國曆・農曆・星期</option><option value="solar">只顯示國曆與星期</option><option value="lunar">只顯示農曆與星期</option><option value="none">不顯示日期</option></select></div>
+<div><label>節日／節氣提示</label><select id="eventMode"><option value="auto">自動偵測</option><option value="show">顯示（無資料時留白）</option><option value="hide">隱藏</option></select></div>
+</div>
+<h3>三、祝福語分類（數十則可選）</h3>
+<div class="categories" id="categories"></div>
+<div class="phrases" id="phrases"></div>
+<p class="note">點選祝福語即可帶入內容，也可以直接編輯。日期會依裝置當日自動更新；農曆採用瀏覽器的中文農曆曆法支援。</p>
+</section>
+<section class="preview-panel">
+<div class="panel"><h2>✦ 即時預覽</h2><div class="canvas-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas></div>
+<div class="actions" style="margin-top:13px"><button class="action" id="download" type="button">下載 PNG 圖片</button><button class="action secondary" id="share" type="button">分享圖片</button><button class="action secondary" id="random" type="button">隨機一句</button><button class="action secondary" id="refresh" type="button">更新日期</button></div>
+<p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。純底圖模板會保留署名，但不放入日期與祝福文字，方便自行運用。</p></div>
+</section>
+</main>
+<footer>日日好問候｜讓每一天，都有一句溫柔的話</footer>
+<script>
+const $=id=>document.getElementById(id);
+const palettes=[
+ {name:"晨光米白",a:"#f5ead8",b:"#d7b995",ink:"#514331",kind:"sun"},
+ {name:"青綠山嵐",a:"#dce8df",b:"#789487",ink:"#29463d",kind:"mountain"},
+ {name:"玫瑰暮色",a:"#f1d9d7",b:"#a76d79",ink:"#623d48",kind:"flower"},
+ {name:"靜謐藍夜",a:"#263d55",b:"#7794a7",ink:"#fff8e9",kind:"moon"},
+ {name:"秋日暖橘",a:"#f4dfc5",b:"#bc7953",ink:"#593a2a",kind:"sun"},
+ {name:"紫藤花語",a:"#e8e0ef",b:"#9984ad",ink:"#51405f",kind:"flower"},
+ {name:"海風留白",a:"#dce9e9",b:"#7ea8aa",ink:"#294c52",kind:"wave"},
+ {name:"金箔雅韻",a:"#eee4c8",b:"#b79a5b",ink:"#584722",kind:"gold"},
+ {name:"櫻花粉霧",a:"#f7e5e8",b:"#d69eaa",ink:"#704953",kind:"flower"},
+ {name:"森林微光",a:"#dce3d4",b:"#637b5c",ink:"#33452f",kind:"mountain"},
+ {name:"水墨遠山",a:"#eeece5",b:"#9caaa6",ink:"#3e4b49",kind:"ink"},
+ {name:"星河夜色",a:"#202b4a",b:"#6c6c9a",ink:"#fff8e9",kind:"moon"}
+];
+const blessings={
+"早安問候":["早安，願今天的陽光，也照亮你的心房。","新的一天，帶著微笑出發，平安順心就好。","晨光正好，願你所遇皆美好，所行皆順遂。","早安！把煩惱留給昨天，把希望帶進今天。","願今天有好心情，也有值得期待的小確幸。"],
+"晚安祝福":["夜深了，放下疲憊，好好休息，明天再出發。","願今夜好夢相伴，醒來又是清新的開始。","一天辛苦了，願你卸下忙碌，安心入眠。","星光替你守夜，願平安與好夢同在。","晚安，願心安、夢甜，明天一切順心。"],
+"平安健康":["願你身體健康，心情自在，每一天都平安。","不求大富大貴，只願日子安穩，家人健康。","願三餐有味，四季平安，身邊的人都好好的。","忙碌之餘記得照顧自己，健康就是最大的福氣。","願歲月溫柔以待，身心安康，日日有精神。"],
+"順心如意":["願你所想皆有回應，所行皆有好風景。","願接下來的日子，順心、順意，也順利。","好事慢慢來，幸福剛剛好，願一切都如你所願。","願努力都有收穫，期待都有回音。","把心放寬，把路走穩，日子自然越過越好。"],
+"幸福喜樂":["願生活有甜，心中有暖，笑容常在。","願平凡日子裡，也藏著許多小小的幸福。","願你常有歡喜，偶爾驚喜，日日自在。","讓快樂成為習慣，讓幸福住進日常。","願每個轉角，都遇見值得微笑的人事物。"],
+"感謝珍惜":["謝謝生命裡每一份善意，願我們都被溫柔以待。","有你在生命中，是一份值得珍惜的美好。","感謝一路相伴，願這份情誼長長久久。","心懷感恩，珍惜眼前，平凡也能閃閃發光。","謝謝你的關心與照顧，願美好也常伴著你。"],
+"友情知己":["朋友不必天天聯絡，心裡惦記，就很溫暖。","有空喝杯茶，聊聊近況，願我們都安好。","相識是緣，相知是福，謝謝一路有你。","願友誼不被距離沖淡，惦念一直都在。","人生路上有知己，平淡日子也有光。"],
+"鼓勵打氣":["慢一點沒關係，只要沒有放棄，就還在前進。","走過的路都算數，努力的你值得掌聲。","別怕今天不完美，明天仍有新的可能。","累了就休息，整理好心情，再繼續向前。","願你相信自己，眼前的難關終會走過。"],
+"祝福長輩":["祝福您福壽安康，日日舒心，笑口常開。","願您身體康健、心情愉快，平安喜樂每一天。","歲月添智慧，生活有清福，祝您健康長壽。","願家常有笑聲，身邊常有陪伴，幸福又安康。"],
+"節日佳節":["佳節愉快，願闔家平安，團圓喜樂。","節日到了，送上真心祝福，願美好常在。","願佳節的歡喜，化作日常裡長長久久的幸福。","祝福滿滿，心意暖暖，願你與家人平安順心。"],
+"愛與陪伴":["願有人懂你的沉默，也珍惜你的真心。","不必時時相見，心裡有彼此，就是溫柔的陪伴。","願你被理解、被珍惜，也記得好好愛自己。","有些關心不必說得太多，願你一直都好。"],
+"四季節氣":["春有百花，夏有涼風，秋有明月，冬有暖陽。","順應四時，好好生活；願每個季節都有好心情。","春安夏祺，秋綏冬禧，四季平安。","風有信，花有期，願美好如約而至。"]
+};
+const cats=Object.keys(blessings);let activeCat=cats[0],activeTemplate=0;
+function makeButtons(){
+ const d=$("dateTemplates"),p=$("plainTemplates");
+ palettes.slice(0,6).forEach((x,i)=>{let b=document.createElement("button");b.className="tpl"+(i===0?" active":"");b.innerHTML=`<div class="swatch" style="background:linear-gradient(135deg,${x.a},${x.b})"></div>${i+1}. ${x.name}`;b.onclick=()=>choose(i,b);d.append(b)});
+ palettes.slice(6).forEach((x,i)=>{let b=document.createElement("button");b.className="tpl";b.innerHTML=`<div class="swatch" style="background:linear-gradient(135deg,${x.a},${x.b})"></div>${i+7}. ${x.name}`;b.onclick=()=>choose(i+6,b);p.append(b)});
+}
+function choose(n){activeTemplate=n;markActive();redraw()}
+function makeCategories(){cats.forEach((c,i)=>{let b=document.createElement("button");b.className="chip"+(!i?" active":"");b.textContent=c;b.onclick=()=>{activeCat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));showPhrases()};$("categories").append(b)});showPhrases()}
+function showPhrases(){$("phrases").innerHTML="";blessings[activeCat].forEach(t=>{let b=document.createElement("button");b.className="phrase";b.textContent=t;b.onclick=()=>{$("message").value=t;redraw()};$("phrases").append(b)})}
+const lunarFmt=(()=>{try{return new Intl.DateTimeFormat("zh-TW-u-ca-chinese",{year:"numeric",month:"long",day:"numeric"})}catch(e){return null}})();
+function lunarDay(n){const D="一二三四五六七八九十";return n<=10?"初"+D[n-1]:n<20?"十"+D[n-11]:n===20?"二十":n<30?"廿"+D[n-21]:"三十"}
+function lunarInfo(d){if(!lunarFmt)return null;try{const o={};lunarFmt.formatToParts(d).forEach(x=>o[x.type]=x.value);let m=o.month||"",day=(o.day||"").replace("日","");if(/^\d+$/.test(day))day=lunarDay(+day);if(!m.endsWith("月"))m+="月";m=m.replace(/^十二月$/,"臘月");return{y:o.yearName||"",m,d:day}}catch(e){return null}}
+function lunarText(d){const L=lunarInfo(d);return L?`農曆${L.y?L.y+"年":""}${L.m}${L.d}`:"農曆日期需瀏覽器支援"}
+const solarTerms=["小寒","大寒","立春","雨水","驚蟄","春分","清明","穀雨","立夏","小滿","芒種","夏至","小暑","大暑","立秋","處暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至"];
+const termMinutes=[0,21208,42467,63836,85337,107014,128867,150921,173149,195551,218072,240693,263343,285989,308563,331033,353350,375494,397447,419210,440795,462224,483532,504758];
+function getTerm(y,n){let base=Date.UTC(1900,0,6,2,5);let ms=31556925974.7*(y-1900)+termMinutes[n]*60000;return new Date(base+ms)}
+function getEvents(d){
+ let y=d.getFullYear(),m=d.getMonth(),day=d.getDate(),ev=[];
+ const fixed={"1-1":"元旦","2-14":"情人節","3-8":"婦女節","4-4":"兒童節","5-1":"勞動節","8-8":"父親節","9-28":"教師節","10-10":"國慶日","10-25":"臺灣光復節","12-25":"聖誕節"};
+ if(fixed[`${m+1}-${day}`])ev.push(fixed[`${m+1}-${day}`]);
+ for(let i=0;i<24;i++){let t=getTerm(y,i);if(t.getMonth()===m&&t.getDate()===day)ev.push(solarTerms[i]==="清明"?"清明節":solarTerms[i]);}
+ const L=lunarInfo(d),key=L?L.m+L.d:"";
+ const lm={"正月初一":"農曆新年","正月十五":"元宵節","五月初五":"端午節","七月初七":"七夕","七月十五":"中元節","八月十五":"中秋節","九月初九":"重陽節","臘月初八":"臘八節","臘月廿四":"送神日"};
+ if(lm[key])ev.push(lm[key]);
+ const nx=lunarInfo(new Date(y,m,day+1,12));if(nx&&nx.m+nx.d==="正月初一")ev.push("除夕");
+ if(m===4&&d.getDay()===0&&day>=8&&day<=14)ev.push("母親節");
+ return [...new Set(ev)];
+}
+function dateInfo(){let d=new Date(),wd=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];return {solar:`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`,lunar:lunarText(d),week:wd[d.getDay()],events:getEvents(d)}}
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function draw(){
+ let c=$("art"),ctx=c.getContext("2d"),p=palettes[activeTemplate],ratio=$("ratio").value;
+ let dims=ratio==="1:1"?[1000,1000]:ratio==="16:9"?[1200,675]:ratio==="9:16"?[675,1200]:[960,1200];c.width=dims[0];c.height=dims[1];
+ let w=c.width,h=c.height,grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,p.a);grad.addColorStop(1,p.b);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ // atmospheric decorative geometry
+ ctx.save();ctx.globalAlpha=.18;ctx.fillStyle=p.ink;
+ if(["sun","gold","moon"].includes(p.kind)){ctx.beginPath();ctx.arc(w*.78,h*.19,Math.min(w,h)*.14,0,Math.PI*2);ctx.fill()}
+ if(p.kind==="mountain"||p.kind==="ink"){ctx.beginPath();ctx.moveTo(0,h*.72);ctx.quadraticCurveTo(w*.25,h*.45,w*.48,h*.72);ctx.quadraticCurveTo(w*.7,h*.5,w,h*.7);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill()}
+ if(p.kind==="wave"){for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*(.65+i*.055));ctx.bezierCurveTo(w*.25,h*(.55+i*.055),w*.65,h*(.78+i*.035),w,h*(.62+i*.055));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill()}}
+ if(p.kind==="flower"){for(let i=0;i<9;i++){let x=(i*137+90)%w,y=(i*191+70)%h;ctx.beginPath();ctx.arc(x,y,12+(i%3)*5,0,Math.PI*2);ctx.fill()}}
+ for(let i=0;i<24;i++){let x=(i*83+31)%w,y=(i*137+47)%h;ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}
+ ctx.restore();
+ const SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',SERIF='"Noto Serif TC","Songti TC","PMingLiU",serif';
+let ink=$("textColor").value==="auto"?p.ink:$("textColor").value;
+ctx.fillStyle=ink;ctx.textAlign="center";ctx.textBaseline="middle";
+const plain=activeTemplate>=6,s=Math.min(w/960,h/1200);
+ctx.strokeStyle=ink;ctx.globalAlpha=.48;ctx.lineWidth=Math.max(2,3*s);ctx.strokeRect(w*.055,h*.045,w*.89,h*.91);ctx.globalAlpha=1;
+if(!plain){
+ const d=dateInfo(),dm=$("dateMode").value,em=$("eventMode").value,room=h*.74;
+ const build=k=>{const B=[];let t=0;
+  const add=(font,text,mw,lh,gap,a)=>{if(!text.trim())return;ctx.font=font;const L=wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a});t+=L.length*lh+gap};
+  if(dm!=="none"){const ls=dm==="all"?[`${d.solar}　${d.week}`,d.lunar]:dm==="solar"?[`${d.solar}　${d.week}`]:[`${d.lunar}　${d.week}`];ls.forEach((x,i)=>add(`${25*s}px ${SANS}`,x,w*.8,38*s,i===ls.length-1?26*s:0,.9))}
+  if(em!=="hide"&&d.events.length)add(`${24*s}px ${SANS}`,"✦ "+d.events.join("・")+" ✦",w*.8,40*s,30*s);
+  add(`600 ${58*s*k}px ${SERIF}`,$("heading").value,w*.76,80*s*k,0);
+  B.push({rule:1,lh:50*s,gap:0});t+=50*s;
+  add(`${34*s*k}px ${SANS}`,$("message").value,w*.72,58*s*k,0);
+  return{B,t}};
+ let k=1,r=build(1);while(r.t>room&&k>.5){k-=.05;r=build(k)}
+ let y=h*.11+Math.max(0,(room-r.t)/2);
+ for(const b of r.B){
+  if(b.rule){ctx.save();ctx.globalAlpha=.5;ctx.fillRect(w/2-70*s,y+b.lh/2-s,140*s,Math.max(1.5,2*s));ctx.restore();y+=b.lh;continue}
+  ctx.font=b.font;ctx.globalAlpha=b.a||1;b.L.forEach((l,i)=>ctx.fillText(l,w/2,y+(i+.5)*b.lh));ctx.globalAlpha=1;y+=b.L.length*b.lh+b.gap}
+}
+ctx.font=`${25*s}px ${SERIF}`;ctx.fillText("— "+($("signature").value.trim()||"祝福")+" —",w/2,h*.91);
+}
+function wrapLines(ctx,text,maxW){const L=[],noStart="，。、！？；：）」』…,.!?;:)";for(const para of text.split("\n")){let line="";for(const ch of para){if(line&&ctx.measureText(line+ch).width>maxW&&!noStart.includes(ch)){L.push(line);line=ch}else line+=ch}L.push(line)}return L}
+const KEYS=["signature","ratio","textColor","heading","message","dateMode","eventMode"];
+function save(){try{localStorage.setItem("rrh-v2",JSON.stringify({...Object.fromEntries(KEYS.map(k=>[k,$(k).value])),t:activeTemplate}))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem("rrh-v2")||"{}");KEYS.forEach(k=>{if(typeof o[k]==="string")$(k).value=o[k]});if(palettes[o.t])activeTemplate=o.t}catch(e){}}
+function markActive(){document.querySelectorAll(".tpl").forEach((x,i)=>{x.classList.toggle("active",i===activeTemplate);x.setAttribute("aria-pressed",i===activeTemplate)})}
+let raf;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw();save()})};
+KEYS.forEach(id=>$(id).addEventListener("input",redraw));
+const toBlob=()=>new Promise(r=>$("art").toBlob(r,"image/png"));
+const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `日日好問候_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
+async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+$("download").onclick=download;
+$("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"日日好問候"});else download()}catch(e){}};
+$("random").onclick=()=>{const a=blessings[activeCat];$("message").value=a[Math.floor(Math.random()*a.length)];redraw()};
+$("refresh").onclick=draw;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+load();makeButtons();markActive();makeCategories();draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+</script>
+</body></html>
