@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="日期、農曆（中文字歲次）、節氣自動帶入的祝福圖產生器，內建風景、靜物、水果、設計等12款藝術插畫底圖並支援上傳自訂底圖、自訂祝福語與字體選擇。">
+<meta name="description" content="日期、農曆（中文字歲次）、節氣自動帶入的祝福圖產生器，內建風景、花卉、節慶、靜物、水果、設計、水墨、素描等35款藝術插畫底圖並支援上傳自訂底圖、自訂祝福語與字體選擇。">
 <title>日日好問候｜祝福圖產生器</title>
 <style>
 :root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#9c7652;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
@@ -22,6 +22,7 @@ input,select,textarea{width:100%;border:1px solid #dcd4c8;border-radius:10px;bac
 textarea{min-height:84px;resize:vertical}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .templates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.templates{max-height:380px;overflow:auto;padding:2px}
 .tpl{border:1px solid var(--line);border-radius:10px;padding:5px;background:#fff;cursor:pointer;text-align:center;font-size:11px;color:#5f584f;font-family:inherit;display:flex;flex-direction:column;align-items:center}
 .tpl canvas.thumb{width:100%;height:48px;border-radius:6px;margin-bottom:5px;display:block;object-fit:cover;box-shadow:none;background:transparent}
 .tpl .t-tag{font-size:10px;color:#8c8275;margin-top:1px}
@@ -145,7 +146,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 </div>
 
-<h3>祝福主題底圖模板（共 12 款：風景／靜物／水果／設計）</h3>
+<h3><span id="tplTitle">祝福主題底圖模板</span></h3>
 <div class="templates" id="allTemplates"></div>
 
 <div class="bg-box">
@@ -224,16 +225,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <h2>✦ 即時預覽</h2>
   <div class="canvas-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福圖預覽"></canvas></div>
   <div class="actions" style="margin-top:13px">
-    <button class="action" id="download" type="button">下載 PNG 圖片</button>
-    <button class="action secondary" id="share" type="button">分享圖片</button>
+    <button class="action" id="download" type="button">下載祝福卡</button>
+    <button class="action secondary" id="share" type="button">分享祝福卡</button>
     <button class="action secondary" id="random" type="button">隨機一句</button>
     <button class="action secondary" id="refresh" type="button">更新日期</button>
   </div>
-  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。12 款底圖涵蓋風景、靜物、水果與藝術設計主題，亦可隨時置換為個人相片。</p>
+  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。35 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨與素描主題，亦可隨時置換為個人相片。</p>
 </div>
 </section>
 </main>
-<footer>日日好問候｜讓每一天，都有一句溫柔的話</footer>
+<footer>日日好問候｜讓每一天，都有一句溫柔的話<br>企劃設計：小路_Joseph工作室</footer>
 <script>
 const $=id=>document.getElementById(id);
 
@@ -250,8 +251,77 @@ const palettes=[
  {name:"蜜桃粉霞",tag:"水果",a:"#fae6e4",b:"#e0a39f",ink:"#633638",scene:"fruit_peach"},
  {name:"青梅竹影",tag:"水果",a:"#e5eedc",b:"#9db589",ink:"#2f4726",scene:"fruit_plum"},
  {name:"金箔幾何",tag:"設計",a:"#efe5cc",b:"#c2a467",ink:"#4e3e1d",scene:"design_geo"},
- {name:"水墨流雲",tag:"設計",a:"#eeece6",b:"#a9b3b0",ink:"#34403e",scene:"design_ink"}
+ {name:"水墨流雲",tag:"設計",a:"#eeece6",b:"#a9b3b0",ink:"#34403e",scene:"design_ink"},
+ {name:"櫻花飄落",tag:"花卉",a:"#fdeef1",b:"#f1b9c6",ink:"#5a2f3b",scene:"flower_sakura"},
+ {name:"楓紅秋韻",tag:"風景",a:"#fbe9d0",b:"#e39a5b",ink:"#5a2e17",scene:"landscape_maple"},
+ {name:"竹林清風",tag:"風景",a:"#eaf3e1",b:"#a7c498",ink:"#2c4423",scene:"landscape_bamboo"},
+ {name:"荷塘清夏",tag:"花卉",a:"#e4f1ee",b:"#9ccbc2",ink:"#21463f",scene:"flower_lotus"},
+ {name:"寒梅報春",tag:"花卉",a:"#eef1f4",b:"#c3cfdb",ink:"#3a2f33",scene:"flower_plum"},
+ {name:"紅燈喜慶",tag:"節慶",a:"#a32222",b:"#d4523a",ink:"#fff3d6",scene:"fest_lantern"},
+ {name:"咖啡晨光",tag:"靜物",a:"#f6ebdb",b:"#cfa981",ink:"#4a3322",scene:"still_coffee"},
+ {name:"青海波紋",tag:"設計",a:"#e5f0f6",b:"#a5c3d6",ink:"#27475c",scene:"design_wave"},
+ {name:"柔光暈染",tag:"設計",a:"#fcebdc",b:"#e8b9c6",ink:"#5a3a3a",scene:"design_bokeh"},
+ {name:"金流夜色",tag:"設計",a:"#1c2738",b:"#3a4a63",ink:"#f6e7bd",scene:"design_goldwave"},
+ {name:"牡丹富貴",tag:"花卉",a:"#fbe9ee",b:"#e7a5b8",ink:"#5a2a3a",scene:"flower_peony"},
+ {name:"向日葵",tag:"花卉",a:"#fdf1c9",b:"#f0c24a",ink:"#553808",scene:"flower_sunflower"},
+ {name:"幽蘭清香",tag:"花卉",a:"#eef3e6",b:"#b7cba3",ink:"#2f4528",scene:"flower_orchid"},
+ {name:"秋菊飄香",tag:"花卉",a:"#fbf0d6",b:"#e2b765",ink:"#5a3e12",scene:"flower_mum"},
+ {name:"薰衣草田",tag:"花卉",a:"#efe9f7",b:"#b9a3d6",ink:"#3f2f5c",scene:"flower_lavender"},
+ {name:"雪山晴空",tag:"風景",a:"#e6f1fa",b:"#a9c8e2",ink:"#23405a",scene:"landscape_snow"},
+ {name:"稻浪田園",tag:"風景",a:"#fbf1cf",b:"#e0c36a",ink:"#4d3b12",scene:"landscape_field"},
+ {name:"湖畔垂柳",tag:"風景",a:"#e8f2e0",b:"#a8c9a0",ink:"#2b4a2a",scene:"landscape_willow"},
+ {name:"水墨山水",tag:"水墨",a:"#f2f0e9",b:"#d2cfc5",ink:"#252928",scene:"ink_mountain"},
+ {name:"墨竹清風",tag:"水墨",a:"#f4f2eb",b:"#d8d5ca",ink:"#222625",scene:"ink_bamboo"},
+ {name:"墨梅傲雪",tag:"水墨",a:"#f4f1ea",b:"#dcd7cc",ink:"#2a2424",scene:"ink_plum"},
+ {name:"素描花語",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_flower"},
+ {name:"素描山林",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_land"}
 ];
+
+function pencil(ctx,pts,s,close){
+ ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+ for(let pass=0;pass<2;pass++){
+  ctx.strokeStyle=pass?"rgba(70,64,56,0.28)":"rgba(60,54,48,0.5)";
+  ctx.lineWidth=(pass?1.2:1.8)*s;
+  ctx.beginPath();
+  pts.forEach(([x,y],i)=>{const jx=pass?(rnd(i*3+7,9)-.5)*3*s:0,jy=pass?(rnd(i*5+3,9)-.5)*3*s:0;i?ctx.lineTo(x+jx,y+jy):ctx.moveTo(x+jx,y+jy)});
+  if(close)ctx.closePath();
+  ctx.stroke();
+ }
+ ctx.restore();
+}
+function hatchClip(ctx,pathFn,x0,y0,x1,y1,gap,ang,s,alpha){
+ ctx.save();ctx.beginPath();pathFn();ctx.clip();
+ ctx.strokeStyle=`rgba(60,54,48,${alpha||.22})`;ctx.lineWidth=1.1*s;
+ const L=Math.hypot(x1-x0,y1-y0);
+ ctx.translate((x0+x1)/2,(y0+y1)/2);ctx.rotate(ang);
+ for(let t=-L;t<L;t+=gap){ctx.beginPath();ctx.moveTo(t,-L);ctx.lineTo(t,L);ctx.stroke();}
+ ctx.restore();
+}
+function mum(ctx,x,y,R,col,s){
+ ctx.save();ctx.lineCap="round";ctx.strokeStyle=col;
+ for(let k=0;k<4;k++){
+  const n=14+k*6,r0=R*(.1+k*.2),r1=R*(.3+k*.24);
+  ctx.lineWidth=(6-k)*s;
+  for(let i=0;i<n;i++){const a=i*Math.PI*2/n+k*.2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0);ctx.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);ctx.stroke();}
+ }
+ ctx.restore();
+}
+function leafAt(ctx,x,y,len,wd,rot,fill){
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle=fill;
+ ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(len*.5,-wd,len,0);ctx.quadraticCurveTo(len*.5,wd,0,0);ctx.fill();ctx.restore();
+}
+
+function flower5(ctx,x,y,r,fill,center){
+ ctx.fillStyle=fill;
+ for(let k=0;k<5;k++){const a=k*Math.PI*2/5-Math.PI/2;ctx.beginPath();ctx.arc(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.5,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle=center||"rgba(255,226,150,0.7)";ctx.beginPath();ctx.arc(x,y,r*.22,0,Math.PI*2);ctx.fill();
+}
+function starShape(ctx,x,y,R,r,n,rot){
+ ctx.beginPath();
+ for(let i=0;i<n*2;i++){const rad=i%2?r:R,a=rot+i*Math.PI/n;const px=x+Math.cos(a)*rad,py=y+Math.sin(a)*rad;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+ ctx.closePath();
+}
+function rnd(i,m){return ((i*7919+13)%m)/m;}
 
 const FONT_MAP={
  serif:'"Noto Serif TC","Songti TC","PMingLiU",serif',
@@ -275,7 +345,41 @@ const baseBlessings={
 "四季節氣":["春有百花，夏有涼風，秋有明月，冬有暖陽。","順應四時，好好生活；願每個季節都有好心情。","春安夏祺，秋綏冬禧，四季平安。","風有信，花有期，願美好如約而至。"]
 };
 
+const extraBlessings={
+"早安問候":["早安，願你今天吃得香、笑得甜、走得穩。","一杯熱飲，一份好心情，美好的一天開始了。","早晨的第一句話，送給最重要的你：今天也要加油。"],
+"晚安祝福":["把今天的辛苦放下，夜色溫柔，願你一夜好眠。","晚安，願明天醒來，煩惱都變小了。"],
+"平安健康":["出入平安，身體健康，是最樸實也最珍貴的祝福。","願你吃得下、睡得好、笑得開，平安就是福。"],
+"順心如意":["願你心想事成，萬事順遂，天天好運。","一路順風，好事成雙，願你的日子都閃閃發亮。"],
+"幸福喜樂":["願你被愛包圍，被幸福追著跑。","日子簡單，心裡有愛，就是最好的幸福。"],
+"感謝珍惜":["感恩有你，讓平凡的日子多了溫度。","一句謝謝說不盡，願你一切安好。"],
+"友情知己":["不論多久沒見，想起你，心裡就暖暖的。","願我們都在各自的日子裡好好的，也都記得彼此。"],
+"鼓勵打氣":["你比自己想像的更勇敢，繼續往前吧。","不必急著證明什麼，慢慢來，也是一種前進。"],
+"午安問候":["午安，忙碌之中也要好好吃飯、好好休息。","午後的陽光正暖，願你的心情也一樣暖。","午安！喝口水、伸個腰，下午繼續加油。","中午好，願你胃口好、心情好、一切都好。"],
+"生日快樂":["生日快樂！願新的一歲平安健康，心想事成。","又長大一歲，願你更自在、更閃亮、更被愛。","生日快樂，願所有的美好都為你而來。","蛋糕要甜，願望要大，祝你歲歲平安、年年有喜。","感謝你來到這個世界，祝你生日快樂、幸福滿滿。"],
+"新年春節":["新年快樂，萬事如意，闔家平安。","恭喜發財，身體健康，龍馬精神，好運連連。","新春納福，歲歲平安，願新的一年步步高升。","辭舊迎新，願所有的辛苦都有收穫，所有的期待都實現。","春節吉祥，團圓美滿，福氣滿滿，笑口常開。"],
+"開業喜慶":["開業大吉，生意興隆，財源廣進。","祝福新店開張，客似雲來，日日有好生意。","萬事起頭難，願你一路順利，穩穩當當做出好口碑。","開市大吉，誠信經營，願好運與好人緣都跟著來。"],
+"家人親情":["家是最溫暖的地方，願我們一家平安團圓。","謝謝家人一路的陪伴，有你們真好。","願家人身體健康，笑聲常在，日子平順。","最好的風景，是一家人在一起的平凡日常。"],
+"父母感恩":["謝謝您的養育與包容，願您健康平安，笑口常開。","父愛如山，母愛如海，願您們歲月安好、身體康健。","您們辛苦了，換我陪您，願您們天天開心。","感恩有您，是我一輩子最大的福氣。"],
+"旅途平安":["出門在外，一路平安，記得早點回家。","願你旅途順利，沿途盡是好風景。","平安出門，開心玩耍，滿載而歸。","路上小心，願好天氣與好心情全程相伴。"],
+"保重康復":["身體是本錢，好好休息，早日恢復健康。","願你早日康復，精神飽滿，回到熟悉的日常。","生病辛苦了，慢慢養，我們都在為你加油。","多喝水、多休息，願你一天比一天好。"],
+"畢業升學":["畢業快樂，願你帶著夢想，勇敢走向新的旅程。","金榜題名，前程似錦，願努力都有最好的回報。","學海無涯，願你保持熱情，一路發光。","新的階段，新的開始，祝你一切順利。"],
+"新婚喜慶":["新婚快樂，百年好合，永結同心。","願你們攜手同行，相知相惜，白頭偕老。","祝福有情人終成眷屬，日日甜蜜，歲歲相守。","兩人一心，其利斷金，願幸福長長久久。"],
+"端午中秋":["端午安康，願你平安順心，粽香滿屋。","中秋快樂，願月圓人團圓，闔家幸福美滿。","明月千里寄相思，願你我天涯共此時。","佳節團圓，願平安喜樂與你同在。"]
+};
+Object.keys(extraBlessings).forEach(k=>{baseBlessings[k]=(baseBlessings[k]||[]).concat(extraBlessings[k])});
+
 const CAT_HEADINGS={
+"午安問候":"午安，願下午也順心",
+"生日快樂":"生日快樂，幸福滿滿",
+"新年春節":"新年快樂，萬事如意",
+"開業喜慶":"開業大吉，財源廣進",
+"家人親情":"家人平安，團圓喜樂",
+"父母感恩":"感恩有您，福壽安康",
+"旅途平安":"一路平安，順心順利",
+"保重康復":"保重身體，早日康復",
+"畢業升學":"畢業快樂，前程似錦",
+"新婚喜慶":"新婚快樂，百年好合",
+"端午中秋":"佳節安康，月圓人團圓",
 "早安問候":"早安，願今天美好",
 "晚安祝福":"晚安，願今夜好夢",
 "平安健康":"平安喜樂，順心安康",
@@ -481,12 +585,304 @@ function renderSceneBackground(ctx,w,h,p){
    });
    break;
   }
+
+  case "flower_sakura":{
+   ctx.strokeStyle="rgba(110,72,60,0.38)";ctx.lineCap="round";
+   ctx.lineWidth=11*s;ctx.beginPath();ctx.moveTo(w*1.02,h*.06);ctx.quadraticCurveTo(w*.78,h*.12,w*.56,h*.2);ctx.stroke();
+   ctx.lineWidth=6*s;ctx.beginPath();ctx.moveTo(w*.84,h*.1);ctx.quadraticCurveTo(w*.78,h*.2,w*.7,h*.27);ctx.stroke();
+   [[.9,.08,30],[.8,.12,34],[.7,.16,28],[.61,.19,32],[.74,.23,24],[.69,.28,28],[.95,.17,22]].forEach(([fx,fy,fr])=>flower5(ctx,w*fx,h*fy,fr*s,"rgba(246,160,182,0.55)","rgba(255,214,120,0.7)"));
+   for(let i=0;i<22;i++){
+    const px=rnd(i*3+1,1000)*w,py=(.3+rnd(i*5+2,1000)*.68)*h,pr=(8+rnd(i,7)*10)*s;
+    ctx.save();ctx.translate(px,py);ctx.rotate(rnd(i,360)*6);ctx.fillStyle="rgba(244,150,175,0.42)";
+    ctx.beginPath();ctx.ellipse(0,0,pr,pr*.55,0,0,Math.PI*2);ctx.fill();ctx.restore();
+   }
+   ctx.fillStyle="rgba(214,118,142,0.18)";ctx.beginPath();ctx.moveTo(0,h*.9);ctx.quadraticCurveTo(w*.4,h*.82,w,h*.9);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   break;}
+  case "landscape_maple":{
+   ctx.fillStyle="rgba(190,96,48,0.2)";
+   ctx.beginPath();ctx.moveTo(0,h*.78);ctx.quadraticCurveTo(w*.3,h*.6,w*.58,h*.76);ctx.quadraticCurveTo(w*.8,h*.66,w,h*.75);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   ctx.fillStyle="rgba(140,62,30,0.24)";
+   ctx.beginPath();ctx.moveTo(0,h*.88);ctx.quadraticCurveTo(w*.4,h*.76,w,h*.87);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   const cols=["rgba(196,52,36,0.42)","rgba(226,108,36,0.42)","rgba(232,166,54,0.42)"];
+   [[.14,.14,46],[.3,.08,34],[.86,.2,52],[.72,.1,32],[.9,.42,30],[.1,.4,28],[.22,.86,36],[.8,.9,40],[.6,.93,26]].forEach(([fx,fy,fr],i)=>{
+    ctx.fillStyle=cols[i%3];starShape(ctx,w*fx,h*fy,fr*s,fr*s*.45,5,-Math.PI/2+i*.5);ctx.fill();
+   });
+   break;}
+  case "landscape_bamboo":{
+   [[.07,18],[.15,12],[.93,20],[.86,13]].forEach(([bx,bw],i)=>{
+    ctx.fillStyle="rgba(76,118,62,0.32)";ctx.fillRect(w*bx-bw*s/2,0,bw*s,h);
+    ctx.fillStyle="rgba(40,78,36,0.35)";
+    for(let y=h*(.1+i*.04);y<h;y+=h*.17)ctx.fillRect(w*bx-bw*s/2-2*s,y,bw*s+4*s,4*s);
+   });
+   ctx.fillStyle="rgba(64,112,58,0.34)";
+   [[.07,.22,1],[.07,.5,1],[.15,.34,1],[.93,.3,-1],[.93,.62,-1],[.86,.46,-1]].forEach(([bx,by,dir],i)=>{
+    for(let k=0;k<4;k++){
+     ctx.save();ctx.translate(w*bx,h*by);ctx.rotate(dir*(.25+k*.3)-(dir<0?Math.PI:0)+(dir<0?0:0));
+     ctx.beginPath();ctx.ellipse(70*s*dir,0,70*s,9*s,0,0,Math.PI*2);ctx.restore();ctx.fill();
+    }
+   });
+   ctx.fillStyle="rgba(255,255,255,0.3)";ctx.beginPath();ctx.ellipse(w*.5,h*.82,w*.55,38*s,0,0,Math.PI*2);ctx.fill();
+   break;}
+  case "flower_lotus":{
+   ctx.fillStyle="rgba(60,128,112,0.26)";ctx.fillRect(0,h*.78,w,h*.22);
+   [[.2,.86,90],[.45,.92,76],[.88,.9,84],[.12,.97,60]].forEach(([px,py,pr])=>{
+    ctx.fillStyle="rgba(52,120,96,0.36)";ctx.beginPath();ctx.ellipse(w*px,h*py,pr*s,pr*s*.34,0,0,Math.PI*2);ctx.fill();
+   });
+   const lx=w*.72,ly=h*.8;
+   ctx.strokeStyle="rgba(60,128,100,0.4)";ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(lx,h);ctx.quadraticCurveTo(lx-14*s,ly+60*s,lx,ly);ctx.stroke();
+   for(let k=-3;k<=3;k++){
+    ctx.save();ctx.translate(lx,ly);ctx.rotate(k*.3);
+    ctx.fillStyle=k%2?"rgba(240,150,176,0.5)":"rgba(248,176,196,0.55)";
+    ctx.beginPath();ctx.ellipse(0,-52*s,24*s,56*s,0,0,Math.PI*2);ctx.fill();ctx.restore();
+   }
+   ctx.fillStyle="rgba(255,214,110,0.6)";ctx.beginPath();ctx.arc(lx,ly-6*s,12*s,0,Math.PI*2);ctx.fill();
+   const bx=w*.18,by=h*.74;
+   for(let k=-1;k<=1;k++){ctx.save();ctx.translate(bx,by);ctx.rotate(k*.35);ctx.fillStyle="rgba(244,164,186,0.5)";ctx.beginPath();ctx.ellipse(0,-30*s,14*s,34*s,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+   break;}
+  case "flower_plum":{
+   ctx.strokeStyle="rgba(58,44,44,0.5)";ctx.lineCap="round";
+   ctx.lineWidth=12*s;ctx.beginPath();ctx.moveTo(-10,h*.9);ctx.bezierCurveTo(w*.2,h*.8,w*.16,h*.62,w*.4,h*.55);ctx.stroke();
+   ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(w*.4,h*.55);ctx.quadraticCurveTo(w*.6,h*.5,w*.82,h*.58);ctx.stroke();
+   ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(w*.22,h*.7);ctx.quadraticCurveTo(w*.14,h*.58,w*.2,h*.48);ctx.stroke();
+   [[.4,.54,24],[.52,.51,20],[.64,.52,26],[.78,.57,22],[.2,.48,22],[.18,.62,18],[.3,.64,20]].forEach(([fx,fy,fr],i)=>{
+    flower5(ctx,w*fx,h*fy,fr*s,i%2?"rgba(214,72,96,0.62)":"rgba(236,110,130,0.58)","rgba(255,226,150,0.85)");
+   });
+   ctx.fillStyle="rgba(255,255,255,0.7)";
+   for(let i=0;i<34;i++){ctx.beginPath();ctx.arc(rnd(i*3+1,1000)*w,rnd(i*7+3,1000)*h*.9,(2+rnd(i,3)*3)*s,0,Math.PI*2);ctx.fill();}
+   break;}
+  case "fest_lantern":{
+   const lant=(x,len,r)=>{
+    ctx.strokeStyle="rgba(255,226,150,0.6)";ctx.lineWidth=3*s;
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,len);ctx.stroke();
+    ctx.fillStyle="rgba(255,210,110,0.7)";ctx.fillRect(x-r*.35,len,r*.7,10*s);
+    ctx.fillStyle="rgba(240,80,50,0.82)";ctx.beginPath();ctx.ellipse(x,len+10*s+r*.8,r,r*.82,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="rgba(255,226,150,0.5)";ctx.lineWidth=2*s;
+    [.55,0,-.55].forEach(k=>{ctx.beginPath();ctx.ellipse(x,len+10*s+r*.8,r*Math.abs(k||.01)+1,r*.82,0,0,Math.PI*2);ctx.stroke();});
+    ctx.fillStyle="rgba(255,210,110,0.7)";ctx.fillRect(x-r*.35,len+10*s+r*1.62,r*.7,10*s);
+    ctx.strokeStyle="rgba(255,210,110,0.7)";ctx.lineWidth=3*s;
+    for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(x+k*5*s,len+20*s+r*1.62);ctx.lineTo(x+k*6*s,len+60*s+r*1.62);ctx.stroke();}
+   };
+   lant(w*.14,h*.0,46*s);lant(w*.86,h*.03,40*s);lant(w*.3,0,26*s);lant(w*.72,0,28*s);
+   ctx.fillStyle="rgba(255,214,120,0.5)";
+   for(let i=0;i<26;i++){starShape(ctx,rnd(i*3+1,1000)*w,(.55+rnd(i*5+2,1000)*.42)*h,(5+rnd(i,4)*6)*s,2*s,4,0);ctx.fill();}
+   ctx.strokeStyle="rgba(255,226,150,0.35)";ctx.lineWidth=2.5*s;ctx.beginPath();ctx.arc(w*.5,h*.62,Math.min(w,h)*.3,0,Math.PI*2);ctx.stroke();
+   break;}
+  case "still_coffee":{
+   ctx.fillStyle="rgba(120,84,52,0.22)";ctx.fillRect(0,h*.82,w,h*.18);
+   const cx=w*.7,cy=h*.8;
+   ctx.fillStyle="rgba(255,255,255,0.5)";ctx.beginPath();ctx.ellipse(cx,cy+34*s,100*s,16*s,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="rgba(120,80,50,0.4)";
+   ctx.beginPath();ctx.moveTo(cx-64*s,cy-40*s);ctx.lineTo(cx+64*s,cy-40*s);ctx.quadraticCurveTo(cx+60*s,cy+34*s,cx,cy+34*s);ctx.quadraticCurveTo(cx-60*s,cy+34*s,cx-64*s,cy-40*s);ctx.fill();
+   ctx.lineWidth=10*s;ctx.strokeStyle="rgba(120,80,50,0.4)";ctx.beginPath();ctx.arc(cx+68*s,cy-8*s,24*s,-Math.PI*.5,Math.PI*.5);ctx.stroke();
+   ctx.lineWidth=6*s;ctx.strokeStyle="rgba(120,80,50,0.26)";ctx.lineCap="round";
+   [-24,0,24].forEach((dx,i)=>{ctx.beginPath();ctx.moveTo(cx+dx*s,cy-60*s);ctx.bezierCurveTo(cx+(dx-18)*s,cy-96*s,cx+(dx+18)*s,cy-126*s,cx+dx*s,cy-166*s-i*8*s);ctx.stroke();});
+   const bx=w*.26,by=h*.83;
+   ctx.fillStyle="rgba(206,146,76,0.46)";ctx.beginPath();ctx.ellipse(bx,by,80*s,44*s,0,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle="rgba(150,94,40,0.4)";ctx.lineWidth=4*s;
+   [-36,-12,12,36].forEach(dx=>{ctx.beginPath();ctx.moveTo(bx+dx*s,by-38*s);ctx.quadraticCurveTo(bx+(dx+8)*s,by,bx+dx*s,by+38*s);ctx.stroke();});
+   break;}
+  case "design_wave":{
+   const R=64*s;
+   ctx.strokeStyle="rgba(52,100,132,0.3)";ctx.lineWidth=2.5*s;
+   for(let row=0;row<9;row++){
+    const y=h*.5+row*R*.5;
+    for(let x=-R+(row%2?R:0);x<w+R;x+=R*2){
+     for(let k=1;k<=4;k++){ctx.beginPath();ctx.arc(x,y,R*k/4,Math.PI,0);ctx.stroke();}
+    }
+   }
+   const fade=ctx.createLinearGradient(0,h*.4,0,h*.62);fade.addColorStop(0,p.a);fade.addColorStop(1,"rgba(255,255,255,0)");
+   ctx.fillStyle=fade;ctx.fillRect(0,h*.4,w,h*.22);
+   break;}
+  case "design_bokeh":{
+   [[.2,.2,150,"255,214,196"],[.8,.3,120,"255,196,214"],[.3,.75,170,"255,222,170"],[.82,.82,130,"240,176,204"],[.55,.5,90,"255,236,214"],[.1,.55,70,"255,200,180"]].forEach(([bx,by,br,c])=>{
+    const g=ctx.createRadialGradient(w*bx,h*by,2,w*bx,h*by,br*s);
+    g.addColorStop(0,`rgba(${c},0.75)`);g.addColorStop(.7,`rgba(${c},0.32)`);g.addColorStop(1,`rgba(${c},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(w*bx,h*by,br*s,0,Math.PI*2);ctx.fill();
+   });
+   break;}
+  case "design_goldwave":{
+   ctx.lineCap="round";
+   for(let i=0;i<9;i++){
+    ctx.strokeStyle=`rgba(230,196,120,${0.12+i*0.04})`;ctx.lineWidth=(1.5+i*.25)*s;
+    ctx.beginPath();
+    for(let x=0;x<=w;x+=8){const y=h*(.62+i*.032)+Math.sin(x/w*Math.PI*2+i*.4)*34*s;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.stroke();
+   }
+   ctx.fillStyle="rgba(246,231,189,0.55)";
+   for(let i=0;i<30;i++){ctx.beginPath();ctx.arc(rnd(i*3+1,1000)*w,rnd(i*5+2,1000)*h*.55,(1.2+rnd(i,3)*1.6)*s,0,Math.PI*2);ctx.fill();}
+   ctx.beginPath();ctx.arc(w*.8,h*.18,40*s,0,Math.PI*2);ctx.fillStyle="rgba(246,231,189,0.28)";ctx.fill();
+   break;}
+
+  case "flower_peony":{
+   const px=w*.72,py=h*.76;
+   leafAt(ctx,px-20*s,py+40*s,150*s,34*s,Math.PI*.95,"rgba(86,132,84,0.34)");
+   leafAt(ctx,px+20*s,py+50*s,150*s,34*s,Math.PI*.15,"rgba(86,132,84,0.34)");
+   leafAt(ctx,px,py+60*s,130*s,30*s,Math.PI*.55,"rgba(70,118,72,0.32)");
+   [[10,64,52,.26],[8,44,44,.32],[6,26,34,.38]].forEach(([n,dist,sz,al],ring)=>{
+    for(let i=0;i<n;i++){const a=i*Math.PI*2/n+ring*.3;
+     ctx.save();ctx.translate(px+Math.cos(a)*dist*s*.9,py+Math.sin(a)*dist*s*.8);ctx.rotate(a);
+     ctx.fillStyle=`rgba(${222-ring*10},${108+ring*8},${138+ring*6},${al+.1})`;
+     ctx.beginPath();ctx.ellipse(0,0,sz*s*.85,sz*s*.6,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+   });
+   ctx.fillStyle="rgba(255,214,120,0.6)";ctx.beginPath();ctx.arc(px,py,14*s,0,Math.PI*2);ctx.fill();
+   flower5(ctx,w*.2,h*.2,22*s,"rgba(232,130,156,0.4)");
+   break;}
+  case "flower_sunflower":{
+   const draw=(px,py,R,al)=>{
+    ctx.fillStyle=`rgba(244,190,40,${al})`;
+    for(let i=0;i<20;i++){const a=i*Math.PI*2/20;ctx.save();ctx.translate(px+Math.cos(a)*R*1.15,py+Math.sin(a)*R*1.15);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,0,R*.62,R*.2,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+    ctx.fillStyle=`rgba(236,160,30,${al*.8})`;
+    for(let i=0;i<20;i++){const a=i*Math.PI*2/20+.157;ctx.save();ctx.translate(px+Math.cos(a)*R*.95,py+Math.sin(a)*R*.95);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,0,R*.5,R*.17,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+    ctx.fillStyle=`rgba(104,66,28,${al+.1})`;ctx.beginPath();ctx.arc(px,py,R*.62,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="rgba(70,42,16,0.3)";for(let i=0;i<30;i++){const a=i*2.4,rr=Math.sqrt(i/30)*R*.55;ctx.beginPath();ctx.arc(px+Math.cos(a)*rr,py+Math.sin(a)*rr,2.2*s,0,Math.PI*2);ctx.fill();}
+   };
+   ctx.strokeStyle="rgba(84,126,56,0.4)";ctx.lineWidth=9*s;ctx.beginPath();ctx.moveTo(w*.75,h);ctx.quadraticCurveTo(w*.72,h*.9,w*.75,h*.78);ctx.stroke();
+   leafAt(ctx,w*.74,h*.92,100*s,28*s,-Math.PI*.8,"rgba(84,126,56,0.36)");
+   draw(w*.75,h*.76,58*s,.42);draw(w*.2,h*.82,36*s,.38);draw(w*.86,h*.14,30*s,.34);
+   break;}
+  case "flower_orchid":{
+   ctx.lineCap="round";
+   ctx.strokeStyle="rgba(70,118,70,0.38)";
+   [[.05,.0,.3,-.18,.62,.5],[.12,.0,.34,-.28,.84,.55],[.2,.0,.3,-.05,.72,.38]].forEach(([x0,y0,cx,cy,x1,y1])=>{
+    ctx.lineWidth=12*s;ctx.beginPath();ctx.moveTo(w*x0,h*(1-y0));ctx.quadraticCurveTo(w*cx,h*(1+cy*.5-.35),w*x1,h*(1-y1*.62));ctx.stroke();
+    ctx.lineWidth=5*s;
+   });
+   ctx.strokeStyle="rgba(96,84,60,0.42)";ctx.lineWidth=5*s;
+   ctx.beginPath();ctx.moveTo(w*.22,h*.97);ctx.quadraticCurveTo(w*.46,h*.55,w*.84,h*.62);ctx.stroke();
+   [[.4,.64],[.56,.6],[.7,.6],[.82,.64]].forEach(([fx,fy],i)=>{
+    const r=(30-i*3)*s;
+    ctx.fillStyle="rgba(206,120,176,0.38)";
+    [-.8,0,.8,Math.PI-.5,Math.PI+.5].forEach(a=>{ctx.save();ctx.translate(w*fx,h*fy);ctx.rotate(a);ctx.beginPath();ctx.ellipse(0,-r*.7,r*.32,r*.85,0,0,Math.PI*2);ctx.fill();ctx.restore();});
+    ctx.fillStyle="rgba(250,230,160,0.75)";ctx.beginPath();ctx.arc(w*fx,h*fy,r*.2,0,Math.PI*2);ctx.fill();
+   });
+   break;}
+  case "flower_mum":{
+   mum(ctx,w*.74,h*.78,96*s,"rgba(226,164,40,0.38)",s);
+   mum(ctx,w*.3,h*.86,64*s,"rgba(214,120,40,0.34)",s);
+   mum(ctx,w*.2,h*.16,44*s,"rgba(236,180,60,0.3)",s);
+   leafAt(ctx,w*.6,h*.9,120*s,26*s,-Math.PI*.9,"rgba(90,122,60,0.32)");
+   leafAt(ctx,w*.88,h*.92,110*s,26*s,-Math.PI*.65,"rgba(90,122,60,0.32)");
+   break;}
+  case "flower_lavender":{
+   for(let i=0;i<11;i++){
+    const bx=w*(.04+i*.09),top=h*(.52+rnd(i*3+1,50)*.2),sway=(rnd(i*7,20)-.5)*40*s;
+    ctx.strokeStyle="rgba(86,122,76,0.36)";ctx.lineWidth=3*s;
+    ctx.beginPath();ctx.moveTo(bx,h);ctx.quadraticCurveTo(bx+sway*.5,(h+top)/2,bx+sway,top);ctx.stroke();
+    for(let k=0;k<9;k++){const t=k/9,y=top+t*h*.12,x=bx+sway*(1-t*.5);
+     ctx.fillStyle=`rgba(${142+k*3},${108+k*2},${196},0.45)`;
+     ctx.beginPath();ctx.ellipse(x-5*s,y,5*s,9*s,-.3,0,Math.PI*2);ctx.fill();
+     ctx.beginPath();ctx.ellipse(x+5*s,y+4*s,5*s,9*s,.3,0,Math.PI*2);ctx.fill();}
+   }
+   ctx.fillStyle="rgba(255,244,214,0.55)";ctx.beginPath();ctx.arc(w*.78,h*.2,50*s,0,Math.PI*2);ctx.fill();
+   break;}
+  case "landscape_snow":{
+   const peak=(cx,top,bw,base,al)=>{
+    ctx.fillStyle=`rgba(86,120,160,${al})`;ctx.beginPath();ctx.moveTo(cx-bw,base);ctx.lineTo(cx,top);ctx.lineTo(cx+bw,base);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,0.78)";const sh=(base-top)*.3,sw=bw*.3;
+    ctx.beginPath();ctx.moveTo(cx-sw,top+sh);ctx.lineTo(cx-sw*.4,top+sh*.8);ctx.lineTo(cx,top+sh*1.1);ctx.lineTo(cx+sw*.4,top+sh*.8);ctx.lineTo(cx+sw,top+sh);ctx.lineTo(cx,top);ctx.closePath();ctx.fill();
+   };
+   peak(w*.72,h*.36,w*.42,h*.8,.3);peak(w*.3,h*.46,w*.4,h*.8,.38);
+   ctx.fillStyle="rgba(255,255,255,0.5)";ctx.fillRect(0,h*.78,w,h*.22);
+   ctx.fillStyle="rgba(44,80,76,0.34)";
+   for(let i=0;i<12;i++){const tx=w*(.04+i*.085),ty=h*(.84+rnd(i*3,40)*.1),tz=(22+rnd(i,9)*14)*s;ctx.beginPath();ctx.moveTo(tx,ty-tz*2.2);ctx.lineTo(tx-tz*.8,ty);ctx.lineTo(tx+tz*.8,ty);ctx.fill();}
+   break;}
+  case "landscape_field":{
+   ctx.fillStyle="rgba(255,244,190,0.7)";ctx.beginPath();ctx.arc(w*.3,h*.22,70*s,0,Math.PI*2);ctx.fill();
+   [[.62,.3],[.72,.4],[.82,.5]].forEach(([y,al],i)=>{
+    ctx.fillStyle=`rgba(${200-i*20},${150-i*10},50,${al*.6})`;
+    ctx.beginPath();ctx.moveTo(0,h*y);ctx.quadraticCurveTo(w*.35,h*(y-.07+i*.02),w*.7,h*(y+.02));ctx.quadraticCurveTo(w*.88,h*(y-.03),w,h*(y+.01));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   });
+   ctx.strokeStyle="rgba(150,106,30,0.4)";ctx.lineWidth=3*s;ctx.lineCap="round";
+   for(let i=0;i<26;i++){const x=w*(.02+i*.039),y0=h,y1=h*(.82+rnd(i*7,30)*.06),lean=(rnd(i,9)-.5)*26*s;
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.quadraticCurveTo(x+lean*.3,(y0+y1)/2,x+lean,y1);ctx.stroke();
+    ctx.fillStyle="rgba(206,150,40,0.5)";for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(x+lean-3*s*(k%2?-1:1),y1+k*10*s,4*s,8*s,k%2?.5:-.5,0,Math.PI*2);ctx.fill();}}
+   break;}
+  case "landscape_willow":{
+   ctx.fillStyle="rgba(96,150,170,0.26)";ctx.fillRect(0,h*.76,w,h*.24);
+   ctx.fillStyle="rgba(255,255,255,0.3)";ctx.beginPath();ctx.ellipse(w*.5,h*.8,w*.4,12*s,0,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle="rgba(76,120,62,0.4)";ctx.lineCap="round";
+   for(let i=0;i<22;i++){
+    const x=w*(.02+i*.045),len=h*(.2+rnd(i*5,40)*.24);ctx.lineWidth=(2.4+rnd(i,3))*s;
+    ctx.beginPath();ctx.moveTo(x,-5);ctx.bezierCurveTo(x+14*s,len*.35,x-16*s,len*.7,x+(rnd(i*3,20)-.5)*30*s,len);ctx.stroke();
+    ctx.fillStyle="rgba(110,164,84,0.38)";for(let k=1;k<7;k++){ctx.beginPath();ctx.ellipse(x+(k%2?5:-5)*s,len*k/7,3.5*s,8*s,.4,0,Math.PI*2);ctx.fill();}
+   }
+   ctx.strokeStyle="rgba(80,62,48,0.4)";ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(w*.9,h*.82);ctx.quadraticCurveTo(w*.86,h*.6,w*.9,h*.36);ctx.stroke();
+   break;}
+  case "ink_mountain":{
+   const layer=(base,amp,al,seed)=>{
+    const g=ctx.createLinearGradient(0,base-amp*1.6,0,base+h*.18);g.addColorStop(0,`rgba(34,40,38,${al})`);g.addColorStop(1,"rgba(34,40,38,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,base+h*.2);ctx.lineTo(0,base);
+    for(let x=0;x<=w;x+=w/9){ctx.quadraticCurveTo(x+w/18,base-amp*(.4+rnd(Math.round(x/10)+seed,100)*1.2),x+w/9,base-amp*rnd(Math.round(x/7)+seed*3,100)*.5);}
+    ctx.lineTo(w,base+h*.2);ctx.fill();
+   };
+   layer(h*.5,h*.2,.3,1);layer(h*.64,h*.16,.4,2);layer(h*.78,h*.12,.52,3);
+   ctx.fillStyle="rgba(255,255,255,0.45)";ctx.beginPath();ctx.ellipse(w*.4,h*.6,w*.5,30*s,0,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.ellipse(w*.7,h*.74,w*.4,24*s,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="rgba(36,40,38,0.55)";ctx.beginPath();ctx.ellipse(w*.7,h*.9,26*s,5*s,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="rgba(190,50,44,0.6)";ctx.beginPath();ctx.arc(w*.82,h*.2,26*s,0,Math.PI*2);ctx.fill();
+   break;}
+  case "ink_bamboo":{
+   ctx.lineCap="round";
+   [[.12,22],[.2,15],[.9,20]].forEach(([bx,bw],i)=>{
+    const lean=(i===2?-1:1)*18*s;
+    ctx.strokeStyle="rgba(30,36,34,0.55)";ctx.lineWidth=bw*s;
+    ctx.beginPath();ctx.moveTo(w*bx,h);ctx.lineTo(w*bx+lean,0);ctx.stroke();
+    ctx.strokeStyle="rgba(240,238,230,0.9)";ctx.lineWidth=2.5*s;
+    for(let y=h*(.12+i*.05);y<h;y+=h*.18){const t=1-y/h,x=w*bx+lean*t;ctx.beginPath();ctx.moveTo(x-bw*s*.6,y);ctx.lineTo(x+bw*s*.6,y);ctx.stroke();}
+    ctx.fillStyle="rgba(30,36,34,0.55)";
+    [[.3,1],[.5,-1],[.68,1],[.82,-1]].forEach(([ty,d],k)=>{const x=w*bx+lean*(1-ty)*1,y=h*ty;for(let j=0;j<3;j++)leafAt(ctx,x,y,(110-j*14)*s,10*s,d*(.35+j*.3)-(d<0?Math.PI:0)+(d<0?.0:0),"rgba(30,36,34,0.5)");});
+   });
+   ctx.fillStyle="rgba(255,255,255,0.4)";ctx.beginPath();ctx.arc(w*.72,h*.2,60*s,0,Math.PI*2);ctx.fill();
+   break;}
+  case "ink_plum":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(28,24,24,0.62)";
+   ctx.lineWidth=18*s;ctx.beginPath();ctx.moveTo(w*1.02,h*.95);ctx.bezierCurveTo(w*.76,h*.84,w*.7,h*.62,w*.42,h*.5);ctx.stroke();
+   ctx.lineWidth=9*s;ctx.beginPath();ctx.moveTo(w*.42,h*.5);ctx.quadraticCurveTo(w*.3,h*.44,w*.18,h*.28);ctx.stroke();
+   ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(w*.7,h*.66);ctx.quadraticCurveTo(w*.62,h*.52,w*.66,h*.38);ctx.stroke();
+   ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(w*.3,h*.46);ctx.quadraticCurveTo(w*.22,h*.5,w*.12,h*.46);ctx.stroke();
+   [[.18,.27,19],[.28,.4,17],[.42,.49,22],[.12,.46,15],[.66,.37,20],[.6,.54,18],[.8,.76,16],[.22,.33,14]].forEach(([fx,fy,fr],i)=>flower5(ctx,w*fx,h*fy,fr*s,i%2?"rgba(196,40,52,0.7)":"rgba(214,70,80,0.62)","rgba(60,30,30,0.5)"));
+   ctx.fillStyle="rgba(190,50,44,0.55)";ctx.fillRect(w*.1,h*.86,34*s,34*s);
+   break;}
+  case "sketch_flower":{
+   const cx=w*.7,cy=h*.74;
+   const stem=[];for(let t=0;t<=1;t+=.1)stem.push([cx+Math.sin(t*3)*14*s,cy+30*s+t*(h-cy)]);
+   pencil(ctx,stem,s);pencil(ctx,stem.map(([x,y])=>[x+8*s,y]),s);
+   [[-1,.82],[1,.9]].forEach(([d,ty])=>{
+    const ly=h*ty,lx=cx+d*6*s,pts=[];
+    for(let a=0;a<=Math.PI*2;a+=.5){pts.push([lx+d*(80*s+Math.cos(a)*70*s),ly-30*s+Math.sin(a)*24*s]);}
+    pencil(ctx,pts,s,true);
+    hatchClip(ctx,()=>{pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},lx,ly-60*s,lx+d*160*s,ly,7*s,.9,s,.28);
+   });
+   for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,pts=[];
+    for(let t=0;t<=1.01;t+=.25){const r=t<.5?t*2:(1-t)*2;pts.push([cx+Math.cos(a)*(26+t*74)*s-Math.sin(a)*Math.sin(t*Math.PI)*17*s,cy+Math.sin(a)*(26+t*74)*s+Math.cos(a)*Math.sin(t*Math.PI)*17*s]);}
+    for(let t=1;t>=0;t-=.25)pts.push([cx+Math.cos(a)*(26+t*74)*s+Math.sin(a)*Math.sin(t*Math.PI)*17*s,cy+Math.sin(a)*(26+t*74)*s-Math.cos(a)*Math.sin(t*Math.PI)*17*s]);
+    pencil(ctx,pts,s,true);
+    if(i%2===0)hatchClip(ctx,()=>{pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},cx-120*s,cy-120*s,cx+120*s,cy+120*s,5*s,a+.6,s,.3);
+   }
+   const c=[];for(let a=0;a<=Math.PI*2+.1;a+=.4)c.push([cx+Math.cos(a)*24*s,cy+Math.sin(a)*24*s]);
+   pencil(ctx,c,s,true);hatchClip(ctx,()=>{c.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},cx-30*s,cy-30*s,cx+30*s,cy+30*s,3.5*s,.7,s,.55);
+   break;}
+  case "sketch_land":{
+   const ridge=(base,amp,seed,hatchAlpha)=>{
+    const pts=[[-10,h]];for(let x=0;x<=w+10;x+=w/12)pts.push([x,base-amp*rnd(Math.round(x/9)+seed,100)-amp*.3*Math.sin(x/w*5+seed)]);pts.push([w+10,h]);
+    hatchClip(ctx,()=>{pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},0,base-amp,w,h,6*s,.6,s,hatchAlpha);
+    pencil(ctx,pts.slice(1,-1),s);
+   };
+   ridge(h*.5,h*.14,2,.12);ridge(h*.64,h*.12,5,.2);ridge(h*.78,h*.09,8,.3);
+   for(let i=0;i<9;i++){const tx=w*(.06+i*.1+rnd(i*3,20)*.01),ty=h*(.86+rnd(i*7,30)*.08),tz=(26+rnd(i,9)*18)*s;
+    const tri=[[tx,ty-tz*2.4],[tx-tz*.8,ty],[tx+tz*.8,ty]];pencil(ctx,tri,s,true);
+    hatchClip(ctx,()=>{tri.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},tx-tz,ty-tz*2.4,tx+tz,ty,4*s,1.0,s,.4);
+    pencil(ctx,[[tx,ty],[tx,ty+tz*.5]],s);}
+   const sun=[];for(let a=0;a<=Math.PI*2+.1;a+=.4)sun.push([w*.78+Math.cos(a)*44*s,h*.2+Math.sin(a)*44*s]);pencil(ctx,sun,s,true);
+   break;}
  }
  ctx.restore();
 }
 
 function makeButtons(){
  const box=$("allTemplates");box.innerHTML="";
+ $("tplTitle").textContent=`祝福主題底圖模板（共 ${palettes.length} 款：風景／花卉／節慶／靜物／水果／設計／水墨／素描）`;
  palettes.forEach((x,i)=>{
   let b=document.createElement("button");
   b.type="button";
@@ -850,6 +1246,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
   ctx.globalAlpha=1;
   curX-=cw;
  }
+ ctx.globalAlpha=1;
 }
 
 function wrapLines(ctx,text,maxW){
@@ -929,10 +1326,10 @@ $("saveCustomPhrase").onclick=()=>{
 $("clearMessage").onclick=()=>{$("message").value="";$("message").focus();redraw()};
 
 const toBlob=()=>new Promise(r=>$("art").toBlob(r,"image/png"));
-const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `日日好問候_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
+const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝福卡_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
 async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $("download").onclick=download;
-$("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"日日好問候"});else download()}catch(e){}};
+$("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else download()}catch(e){}};
 $("random").onclick=()=>{const map=allBlessings(),a=map[activeCat]||baseBlessings["早安問候"];applyPhrase(a[Math.floor(Math.random()*a.length)])};
 $("refresh").onclick=draw;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
