@@ -146,6 +146,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 </div>
 
+<h3>動態效果（可製作 GIF 動態祝福卡）</h3>
+<div class="grid2">
+  <div>
+    <label>動態效果</label>
+    <select id="fx">
+      <option value="none">無（靜態圖片）</option>
+      <option value="meteor">流星雨</option>
+      <option value="sparkle">星光閃爍</option>
+      <option value="petal">花瓣飄落</option>
+      <option value="snow">飄雪</option>
+      <option value="firefly">螢火光點</option>
+      <option value="heart">愛心飄升</option>
+    </select>
+  </div>
+  <div>
+    <label>GIF 寬度（越大越清晰，檔案也越大）</label>
+    <select id="gifSize">
+      <option value="360">小 360px（最適合 LINE 群組）</option>
+      <option value="480" selected>標準 480px</option>
+      <option value="640">高畫質 640px</option>
+    </select>
+  </div>
+</div>
+
 <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
 <div class="templates" id="allTemplates"></div>
 
@@ -227,10 +251,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="actions" style="margin-top:13px">
     <button class="action" id="download" type="button">下載祝福卡</button>
     <button class="action secondary" id="share" type="button">分享祝福卡</button>
+    <button class="action" id="dlGif" type="button">下載動態祝福卡</button>
+    <button class="action secondary" id="shGif" type="button">分享動態祝福卡</button>
     <button class="action secondary" id="random" type="button">隨機一句</button>
     <button class="action secondary" id="refresh" type="button">更新日期</button>
   </div>
-  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。35 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨與素描主題，亦可隨時置換為個人相片。</p>
+  <p class="note" id="gifStatus"></p>
+  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。35 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨與素描主題，亦可隨時置換為個人相片。選擇「動態效果」後，預覽會即時播放，並可下載 GIF 動態祝福卡；「下載祝福卡」仍為靜態 PNG。</p>
 </div>
 </section>
 </main>
@@ -1262,7 +1289,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","gifSize"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -1325,7 +1352,217 @@ $("saveCustomPhrase").onclick=()=>{
 };
 $("clearMessage").onclick=()=>{$("message").value="";$("message").focus();redraw()};
 
-const toBlob=()=>new Promise(r=>$("art").toBlob(r,"image/png"));
+/* ===== 動態效果與 GIF ===== */
+const FX_DUR=3.2,FX_FRAMES=40;
+const baseCv=document.createElement("canvas");
+let baseDark=false,baseVer=0;
+function snapshotBase(){
+ const c=$("art");baseCv.width=c.width;baseCv.height=c.height;
+ baseCv.getContext("2d").drawImage(c,0,0);baseVer++;
+ try{const t=document.createElement("canvas");t.width=t.height=12;const x=t.getContext("2d");x.drawImage(c,0,0,12,12);
+  const d=x.getImageData(0,0,12,12).data;let L=0;for(let i=0;i<d.length;i+=4)L+=.299*d[i]+.587*d[i+1]+.114*d[i+2];baseDark=L/144<128;}catch(e){}
+}
+const drawStatic=draw;
+draw=function(){drawStatic();snapshotBase()};
+
+function r01(i,j){const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)}
+function heartFill(ctx,x,y,z){ctx.beginPath();ctx.moveTo(x,y+z*.35);ctx.bezierCurveTo(x-z*.9,y-z*.2,x-z*.5,y-z*.9,x,y-z*.4);ctx.bezierCurveTo(x+z*.5,y-z*.9,x+z*.9,y-z*.2,x,y+z*.35);ctx.fill()}
+const TAU=Math.PI*2;
+const FX={
+ meteor(ctx,w,h,t,dark){
+  const s=Math.min(w/960,h/1200);ctx.save();
+  for(let i=0;i<30;i++){
+   const a=.5+.5*Math.sin(TAU*(t*(1+i%2)+r01(i,13)));
+   ctx.globalAlpha=a*.85;ctx.fillStyle=dark?"#fff6dc":"#e0aa44";
+   ctx.beginPath();ctx.arc(r01(i,11)*w,r01(i,12)*h,(1+r01(i,14)*1.8)*s,0,TAU);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.lineCap="round";
+  const col=dark?"255,248,225":"226,160,46";
+  for(let i=0;i<12;i++){
+   const ph=(t+r01(i,1))%1,life=.28;if(ph>=life)continue;
+   const u=ph/life,f=Math.sin(Math.PI*u),ang=(32+(r01(i,2)-.5)*12)*Math.PI/180,dx=-Math.cos(ang),dy=Math.sin(ang);
+   const sx=(.3+r01(i,3)*.85)*w,sy=(-.08+r01(i,4)*.5)*h,dist=(.5+r01(i,5)*.35)*w,len=(130+r01(i,6)*130)*s;
+   const hx=sx+dx*dist*u,hy=sy+dy*dist*u,tx=hx-dx*len,ty=hy-dy*len;
+   const g=ctx.createLinearGradient(tx,ty,hx,hy);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},${.95*f})`);
+   ctx.strokeStyle=g;ctx.lineWidth=(2.6+r01(i,7)*2)*s;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(hx,hy);ctx.stroke();
+   const gl=ctx.createRadialGradient(hx,hy,0,hx,hy,14*s);gl.addColorStop(0,`rgba(255,255,255,${f})`);gl.addColorStop(1,`rgba(${col},0)`);
+   ctx.fillStyle=gl;ctx.beginPath();ctx.arc(hx,hy,14*s,0,TAU);ctx.fill();
+  }
+  ctx.restore();
+ },
+ sparkle(ctx,w,h,t,dark){
+  const s=Math.min(w/960,h/1200);ctx.save();
+  for(let i=0;i<34;i++){
+   const v=Math.max(0,Math.sin(TAU*(t*(1+i%2)+r01(i,21))));const a=v*v;if(a<.02)continue;
+   const R=(7+r01(i,22)*16)*s*(.6+.4*a);
+   ctx.globalAlpha=a;ctx.fillStyle=i%3?(dark?"#fff6dc":"#f0b94a"):(dark?"#ffd98a":"#e89a3c");
+   starShape(ctx,r01(i,23)*w,r01(i,24)*h,R,R*.22,4,0);ctx.fill();
+  }
+  ctx.restore();
+ },
+ petal(ctx,w,h,t){
+  const s=Math.min(w/960,h/1200);ctx.save();
+  for(let i=0;i<24;i++){
+   const k=i%3?1:2,u=(t*k+r01(i,31))%1,x=r01(i,32)*w+Math.sin(TAU*(t*k+r01(i,33)))*36*s-u*60*s,y=u*(h+120*s)-60*s;
+   const z=(8+r01(i,34)*9)*s;ctx.save();ctx.translate(x,y);ctx.rotate(TAU*t*k+r01(i,35)*6);
+   ctx.fillStyle=i%2?"rgba(246,150,176,0.82)":"rgba(252,186,204,0.88)";
+   ctx.beginPath();ctx.ellipse(0,0,z,z*.55,0,0,TAU);ctx.fill();
+   ctx.fillStyle="rgba(214,100,130,0.35)";ctx.beginPath();ctx.ellipse(-z*.2,0,z*.5,z*.25,0,0,TAU);ctx.fill();ctx.restore();
+  }
+  ctx.restore();
+ },
+ snow(ctx,w,h,t,dark){
+  const s=Math.min(w/960,h/1200);ctx.save();
+  for(let i=0;i<64;i++){
+   const k=i%2?1:2,u=(t*k+r01(i,41))%1,x=r01(i,42)*w+Math.sin(TAU*(t*k+r01(i,43)))*18*s,y=u*(h+40*s)-20*s,r=(2+r01(i,44)*4.5)*s;
+   ctx.globalAlpha=.55+.4*r01(i,45);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+   if(!dark){ctx.strokeStyle="rgba(120,160,205,0.55)";ctx.lineWidth=1.2*s;ctx.stroke();}
+  }
+  ctx.restore();
+ },
+ firefly(ctx,w,h,t,dark){
+  const s=Math.min(w/960,h/1200);ctx.save();const col=dark?"255,228,130":"255,176,50";
+  for(let i=0;i<28;i++){
+   const u=(t+r01(i,51))%1,x=r01(i,52)*w+Math.sin(TAU*(t*2+r01(i,53)))*26*s,y=h*(1.05-u*1.15),r=(9+r01(i,54)*16)*s;
+   const a=Math.sin(Math.PI*u)*(.65+.35*Math.sin(TAU*(t*3+r01(i,55))));
+   const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,235,${a})`);g.addColorStop(.35,`rgba(${col},${a*.7})`);g.addColorStop(1,`rgba(${col},0)`);
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+  }
+  ctx.restore();
+ },
+ heart(ctx,w,h,t){
+  const s=Math.min(w/960,h/1200);ctx.save();
+  for(let i=0;i<18;i++){
+   const u=(t+r01(i,61))%1,x=r01(i,62)*w+Math.sin(TAU*(t*2+r01(i,63)))*28*s,y=h*(1.06-u*1.16),z=(10+r01(i,64)*16)*s;
+   ctx.globalAlpha=Math.sin(Math.PI*u)*.9;ctx.fillStyle=i%2?"#f0607e":"#ff9db2";heartFill(ctx,x,y,z);
+  }
+  ctx.restore();
+ }
+};
+let fxWas=false;
+function fxLoop(now){
+ const key=$("fx").value,c=$("art");
+ if(FX[key]&&baseCv.width){const ctx=c.getContext("2d");ctx.drawImage(baseCv,0,0);FX[key](ctx,c.width,c.height,((now/1000)/FX_DUR)%1,baseDark);fxWas=true;}
+ else if(fxWas&&baseCv.width){c.getContext("2d").drawImage(baseCv,0,0);fxWas=false;}
+ requestAnimationFrame(fxLoop);
+}
+requestAnimationFrame(fxLoop);
+
+/* --- GIF 編碼 --- */
+function medianCut(hist,sr,sg,sb,n){
+ const items=[];let pop=0;for(let k=0;k<32768;k++)if(hist[k]){items.push(k);pop+=hist[k]}
+ const boxes=[{items,pop}];
+ while(boxes.length<n){
+  let bi=-1,best=0;boxes.forEach((b,i)=>{if(b.items.length>1&&b.pop>best){best=b.pop;bi=i}});
+  if(bi<0)break;
+  const b=boxes[bi];let mn=[31,31,31],mx=[0,0,0];
+  for(const k of b.items){const c=[k>>10,(k>>5)&31,k&31];for(let j=0;j<3;j++){if(c[j]<mn[j])mn[j]=c[j];if(c[j]>mx[j])mx[j]=c[j]}}
+  const rg=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],ax=rg[0]>=rg[1]&&rg[0]>=rg[2]?0:rg[1]>=rg[2]?1:2,sh=[10,5,0][ax];
+  b.items.sort((p,q)=>((p>>sh)&31)-((q>>sh)&31));
+  let acc=0,cut=1;for(let i=0;i<b.items.length-1;i++){acc+=hist[b.items[i]];cut=i+1;if(acc>=b.pop/2)break}
+  const A=b.items.slice(0,cut),B=b.items.slice(cut);
+  const sum=a=>a.reduce((x,k)=>x+hist[k],0);
+  boxes.splice(bi,1,{items:A,pop:sum(A)},{items:B,pop:sum(B)});
+ }
+ const pal=new Uint8Array(768);
+ boxes.forEach((b,i)=>{let n0=0,r=0,g=0,bl=0;for(const k of b.items){n0+=hist[k];r+=sr[k];g+=sg[k];bl+=sb[k]}
+  pal[i*3]=Math.round(r/n0);pal[i*3+1]=Math.round(g/n0);pal[i*3+2]=Math.round(bl/n0)});
+ return {pal,count:boxes.length};
+}
+function lzwEncode(idx){
+ const minCode=8,clear=256,eoi=257,out=[];let codeSize=9,next=258,cur=0,bits=0;
+ const emit=c=>{cur|=c<<bits;bits+=codeSize;while(bits>=8){out.push(cur&255);cur>>=8;bits-=8}};
+ let dict=new Map();emit(clear);let prefix=idx[0];
+ for(let i=1;i<idx.length;i++){
+  const k=idx[i],key=(prefix<<8)|k,v=dict.get(key);
+  if(v!==undefined){prefix=v}
+  else{
+   emit(prefix);
+   if(next===4096){emit(clear);next=258;codeSize=9;dict=new Map()}
+   else{if(next>=(1<<codeSize))codeSize++;dict.set(key,next++)}
+   prefix=k;
+  }
+ }
+ emit(prefix);emit(eoi);if(bits>0)out.push(cur&255);
+ return out;
+}
+const sleep0=()=>new Promise(r=>setTimeout(r,0));
+let gifCache=null;
+async function buildGif(progress){
+ const key=$("fx").value,fx=FX[key];
+ const W0=baseCv.width,H0=baseCv.height,gw=+$("gifSize").value,gh=Math.round(gw*H0/W0);
+ const cv=document.createElement("canvas");cv.width=gw;cv.height=gh;
+ const cx=cv.getContext("2d",{willReadFrequently:true});cx.imageSmoothingQuality="high";
+ const frame=k=>{cx.clearRect(0,0,gw,gh);cx.drawImage(baseCv,0,0,gw,gh);fx(cx,gw,gh,k/FX_FRAMES,baseDark);return cx.getImageData(0,0,gw,gh).data};
+ const hist=new Uint32Array(32768),sr=new Uint32Array(32768),sg=new Uint32Array(32768),sb=new Uint32Array(32768);
+ for(let k=0;k<6;k++){
+  const d=frame(Math.floor(k*FX_FRAMES/6));
+  for(let p=0;p<d.length;p+=8){const r=d[p],g=d[p+1],b=d[p+2],q=((r>>3)<<10)|((g>>3)<<5)|(b>>3);hist[q]++;sr[q]+=r;sg[q]+=g;sb[q]+=b}
+ }
+ await sleep0();
+ const {pal,count}=medianCut(hist,sr,sg,sb,255);
+ const lut=new Int16Array(32768).fill(-1);
+ const nearest=q=>{
+  let r,g,b;if(hist[q]){r=sr[q]/hist[q];g=sg[q]/hist[q];b=sb[q]/hist[q]}else{r=((q>>10)<<3)|4;g=(((q>>5)&31)<<3)|4;b=((q&31)<<3)|4}
+  let best=0,bd=1e9;for(let i=0;i<count;i++){const dr=r-pal[i*3],dg=g-pal[i*3+1],db=b-pal[i*3+2],dd=dr*dr+dg*dg+db*db;if(dd<bd){bd=dd;best=i}}
+  return best;
+ };
+ const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],cl=v=>v<0?0:v>255?255:v;
+ const parts=[];const w16=n=>[n&255,(n>>8)&255];
+ parts.push(new Uint8Array([71,73,70,56,57,97,...w16(gw),...w16(gh),0xF7,0,0]));
+ parts.push(pal);
+ parts.push(new Uint8Array([0x21,0xFF,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0]));
+ const delay=Math.round(FX_DUR*100/FX_FRAMES);let prev=null;
+ for(let k=0;k<FX_FRAMES;k++){
+  const d=frame(k),idx=new Uint8Array(gw*gh);
+  for(let y=0,p=0,o=0;y<gh;y++)for(let x=0;x<gw;x++,p+=4,o++){
+   const off=((B4[((y&3)<<2)|(x&3)]+.5)/16-.5)*7;
+   const q=(cl(Math.round(d[p]+off))>>3<<10)|(cl(Math.round(d[p+1]+off))>>3<<5)|(cl(Math.round(d[p+2]+off))>>3);
+   let v=lut[q];if(v<0){v=nearest(q);lut[q]=v}idx[o]=v;
+  }
+  let fxp=0,fyp=0,fw=gw,fh=gh,sub=idx;
+  if(prev){
+   let x0=gw,x1=-1,y0=gh,y1=-1;
+   for(let y=0,o=0;y<gh;y++)for(let x=0;x<gw;x++,o++)if(idx[o]!==prev[o]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+   if(x1<0){fxp=0;fyp=0;fw=1;fh=1;sub=new Uint8Array([255])}
+   else{fxp=x0;fyp=y0;fw=x1-x0+1;fh=y1-y0+1;sub=new Uint8Array(fw*fh);
+    for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){const o=(y+y0)*gw+x+x0;sub[y*fw+x]=idx[o]===prev[o]?255:idx[o]}}
+  }
+  prev=idx;
+  parts.push(new Uint8Array([0x21,0xF9,4,k?5:4,delay&255,delay>>8,255,0]));
+  parts.push(new Uint8Array([0x2C,...w16(fxp),...w16(fyp),...w16(fw),...w16(fh),0,8]));
+  const data=lzwEncode(sub);
+  for(let i=0;i<data.length;i+=255){const ch=data.slice(i,i+255);parts.push(new Uint8Array([ch.length,...ch]))}
+  parts.push(new Uint8Array([0]));
+  if(progress)progress(k+1,FX_FRAMES);
+  if(k%2===1)await sleep0();
+ }
+ parts.push(new Uint8Array([0x3B]));
+ return new Blob(parts,{type:"image/gif"});
+}
+const gifName=()=>fname().replace(/\.png$/,".gif");
+function setGifBusy(b,txt){["dlGif","shGif"].forEach(id=>$(id).disabled=b);$("gifStatus").textContent=txt||""}
+async function getGif(){
+ if($("fx").value==="none"){setGifBusy(false,"請先在「動態效果」選擇一種效果，再製作 GIF。");return null}
+ const sig=[baseVer,$("fx").value,$("gifSize").value].join("|");
+ if(gifCache&&gifCache.sig===sig)return gifCache.blob;
+ setGifBusy(true,"製作中…");
+ try{
+  const blob=await buildGif((k,n)=>{$("gifStatus").textContent=`製作中… ${k}/${n}`});
+  gifCache={sig:baseVer+"|"+$("fx").value+"|"+$("gifSize").value,blob};
+  setGifBusy(false,`完成（${(blob.size/1048576).toFixed(1)} MB）`);return blob;
+ }catch(e){setGifBusy(false,"製作失敗，請改用較小的尺寸再試一次。");return null}
+}
+function saveBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+$("dlGif").onclick=async()=>{const b=await getGif();if(b)saveBlob(b,gifName())};
+$("shGif").onclick=async()=>{
+ const b=await getGif();if(!b)return;
+ const f=new File([b],gifName(),{type:"image/gif"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else saveBlob(b,gifName())}
+ catch(e){if(e&&e.name!=="AbortError"){saveBlob(b,gifName());$("gifStatus").textContent="無法直接分享，已改為下載 GIF，請從相簿或檔案選取後再傳送。"}}
+};
+
+const toBlob=()=>new Promise(r=>baseCv.toBlob(r,"image/png"));
 const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝福卡_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
 async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $("download").onclick=download;
