@@ -4,94 +4,263 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="日期、農曆、節氣自動帶入的祝福卡產生器，可下載或分享 PNG。">
-<title>日日好問候｜祝福卡產生器</title>
+<meta name="description" content="日期、農曆（中文字歲次）、節氣自動帶入的祝福圖產生器，內建風景、靜物、水果、設計等12款藝術插畫底圖並支援上傳自訂底圖、自訂祝福語與字體選擇。">
+<title>日日好問候｜祝福圖產生器</title>
 <style>
 :root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#9c7652;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
 header{padding:26px 20px 20px;text-align:center;background:linear-gradient(135deg,#f8f3e9,#e9e2d5)}
-header h1{font-family:serif;letter-spacing:.12em;font-size:clamp(25px,4vw,36px);margin:0 0 7px}header p{margin:0;color:var(--muted);font-size:14px}
-main{max-width:1250px;margin:22px auto;padding:0 16px 36px;display:grid;grid-template-columns:minmax(300px,390px) minmax(320px,1fr);gap:20px}
+header h1{font-family:serif;letter-spacing:.12em;font-size:clamp(25px,4vw,36px);margin:0 0 7px}
+header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1260px;margin:22px auto;padding:0 16px 36px;display:grid;grid-template-columns:minmax(310px,420px) minmax(320px,1fr);gap:20px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);align-self:start}
-h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:18px 0 9px;color:#62594e}
+h2{font-size:17px;margin:0 0 14px}
+h3{font-size:14px;margin:18px 0 9px;color:#62594e;display:flex;align-items:center;justify-content:space-between;gap:8px}
 label{display:block;font-size:13px;color:#625d55;margin:10px 0 5px}
 input,select,textarea{width:100%;border:1px solid #dcd4c8;border-radius:10px;background:#fff;padding:10px 11px;color:var(--ink);font:inherit;font-size:14px}
-textarea{min-height:82px;resize:vertical}
+textarea{min-height:84px;resize:vertical}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .templates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tpl{border:1px solid var(--line);border-radius:10px;padding:5px;background:#fff;cursor:pointer;text-align:center;font-size:11px;color:#5f584f}
-.tpl .swatch{height:43px;border-radius:6px;margin-bottom:5px}
-.tpl.active{outline:2px solid var(--accent);border-color:var(--accent)}
+.tpl{border:1px solid var(--line);border-radius:10px;padding:5px;background:#fff;cursor:pointer;text-align:center;font-size:11px;color:#5f584f;font-family:inherit;display:flex;flex-direction:column;align-items:center}
+.tpl canvas.thumb{width:100%;height:48px;border-radius:6px;margin-bottom:5px;display:block;object-fit:cover;box-shadow:none;background:transparent}
+.tpl .t-tag{font-size:10px;color:#8c8275;margin-top:1px}
+.tpl.active{outline:2px solid var(--accent);border-color:var(--accent);background:#fcf8f2}
+.tpl:hover{border-color:var(--accent)}
+.bg-box{border:1px dashed #d2c7b8;background:#faf7f1;border-radius:12px;padding:11px;margin-top:10px}
+.bg-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn-mini{border:1px solid #d5cbbd;background:#fff;color:#574e44;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn-mini:hover{border-color:var(--accent);color:var(--ink)}
+.btn-mini.primary{background:#806448;color:#fff;border-color:#806448}
+.range-wrap{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
+.range-wrap input[type="range"]{padding:0;border:0;background:transparent;accent-color:#806448}
+.range-val{font-size:12px;color:#625d55;min-width:38px;text-align:right}
 .categories{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 10px;font-size:12px;cursor:pointer;color:#62594e}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 10px;font-size:12px;cursor:pointer;color:#62594e;font-family:inherit}
 .chip.active{background:#806448;color:white;border-color:#806448}
-.phrases{display:grid;gap:6px;max-height:200px;overflow:auto}
-.phrase{padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;cursor:pointer}
-.phrase:hover{border-color:var(--accent)}
+.chip:hover{border-color:var(--accent)}
+.phrases{display:grid;gap:6px;max-height:190px;overflow:auto;margin-top:8px}
+.phrase{padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.phrase:hover{border-color:var(--accent);background:#fcfaf6}
+.phrase.selected{border-color:var(--accent);background:#f7efe3;font-weight:600}
+.custom-bar{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap}
 .preview-panel{display:flex;flex-direction:column;gap:12px}
 .canvas-wrap{background:#e6e0d6;border-radius:18px;padding:14px;display:grid;place-items:center;min-height:400px}
-canvas{width:min(100%,620px);height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px #342b201f;background:white}
+canvas#art{width:min(100%,620px);height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px #342b201f;background:white}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-button.action{border:0;border-radius:10px;padding:11px 15px;background:#806448;color:white;font-weight:600;cursor:pointer}
+button.action{border:0;border-radius:10px;padding:11px 15px;background:#806448;color:white;font-weight:600;cursor:pointer;font-family:inherit;min-height:44px;transition:opacity .15s}
+button.action:active{opacity:.8}
 button.secondary{background:#eee8de;color:#51483e}
 .note{font-size:12px;line-height:1.6;color:var(--muted)}
 footer{text-align:center;color:#8b8378;font-size:11px;padding:0 10px 24px}
 @media(max-width:850px){main{grid-template-columns:1fr}.canvas-wrap{min-height:0}.panel{padding:15px}}
-button{font-family:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tpl,.chip,.phrase{font-family:inherit}
-.tpl:hover,.chip:hover{border-color:var(--accent)}
-button.action{min-height:44px;transition:opacity .15s}button.action:active{opacity:.8}
 @media(min-width:851px){.preview-panel{position:sticky;top:14px;align-self:start}}
 </style>
 </head>
 <body>
-<header><h1>日日好問候</h1><p>把今天的心意，做成一張可以分享的祝福卡</p></header>
+<header><h1>日日好問候</h1><p>把今天的心意，做成一張可以分享的祝福圖</p></header>
 <main>
 <section class="panel">
 <h2>✦ 圖片設定</h2>
-<label>署名（顯示在圖片下方）</label><input id="signature" value="小路 Joseph" maxlength="24" placeholder="輸入自己的名字或工作室名稱">
+<label>署名（顯示在圖片下方）</label>
+<input id="signature" value="小路Joseph 祝福您" maxlength="24" placeholder="輸入自己的名字或工作室名稱">
+
 <div class="grid2">
-<div><label>圖片比例</label><select id="ratio"><option value="4:5">直式 4:5</option><option value="1:1">正方形 1:1</option><option value="16:9">橫式 16:9</option><option value="9:16">手機直式 9:16</option></select></div>
-<div><label>文字顏色</label><select id="textColor"><option value="auto">依版型自動</option><option value="#ffffff">白色</option><option value="#302d29">深色</option><option value="#8a573d">暖棕色</option></select></div>
+  <div>
+    <label>圖片比例</label>
+    <select id="ratio">
+      <option value="4:5">直式 4:5</option>
+      <option value="1:1">正方形 1:1</option>
+      <option value="16:9">橫式 16:9</option>
+      <option value="9:16">手機直式 9:16</option>
+    </select>
+  </div>
+  <div>
+    <label>文字顏色</label>
+    <select id="textColor">
+      <option value="auto">依版型自動</option>
+      <option value="#ffffff">白色</option>
+      <option value="#302d29">深色</option>
+      <option value="#8a573d">暖棕色</option>
+    </select>
+  </div>
 </div>
-<h3>一、日期問候模板（6款）</h3><div class="templates" id="dateTemplates"></div>
-<h3>二、純底圖模板（6款）</h3><div class="templates" id="plainTemplates"></div>
-<label>主標題</label><input id="heading" value="早安，願今天美好">
-<label>祝福內容（可自行修改）</label><textarea id="message">願你心中有光，腳下有路；忙碌之中，也別忘了好好照顧自己。</textarea>
+
 <div class="grid2">
-<div><label>日期顯示</label><select id="dateMode"><option value="all">國曆・農曆・星期</option><option value="solar">只顯示國曆與星期</option><option value="lunar">只顯示農曆與星期</option><option value="none">不顯示日期</option></select></div>
-<div><label>節日／節氣提示</label><select id="eventMode"><option value="auto">自動偵測</option><option value="show">顯示（無資料時留白）</option><option value="hide">隱藏</option></select></div>
+  <div>
+    <label>主標題字體</label>
+    <select id="headingFont">
+      <option value="serif">典雅宋體（Serif）</option>
+      <option value="sans">現代黑體（Sans）</option>
+      <option value="round">圓潤柔和體</option>
+      <option value="kai">書卷楷體風</option>
+    </select>
+  </div>
+  <div>
+    <label>祝福內容字體</label>
+    <select id="bodyFont">
+      <option value="sans">現代黑體（Sans）</option>
+      <option value="serif">典雅宋體（Serif）</option>
+      <option value="round">圓潤柔和體</option>
+      <option value="kai">書卷楷體風</option>
+    </select>
+  </div>
 </div>
-<h3>三、祝福語分類（數十則可選）</h3>
+
+<div class="grid2">
+  <div>
+    <label>文字方向</label>
+    <select id="textDir">
+      <option value="horizontal">橫式排列（由左至右）</option>
+      <option value="vertical">直式書寫（由右至左）</option>
+    </select>
+  </div>
+  <div>
+    <label>水平對齊</label>
+    <select id="textAlign">
+      <option value="center">置中對齊</option>
+      <option value="left">靠左對齊</option>
+      <option value="right">靠右對齊</option>
+    </select>
+  </div>
+</div>
+
+<div class="grid2">
+  <div>
+    <label>版面垂直位置</label>
+    <select id="valign">
+      <option value="middle">上下置中</option>
+      <option value="top">偏上留白（適合下方有景物）</option>
+      <option value="bottom">偏下留白（適合上方有天空）</option>
+    </select>
+  </div>
+  <div>
+    <label>字距與行距</label>
+    <select id="lineSpacing">
+      <option value="normal">標準舒適</option>
+      <option value="relaxed">寬鬆詩意</option>
+      <option value="compact">緊湊精煉</option>
+    </select>
+  </div>
+</div>
+
+<h3>祝福主題底圖模板（共 12 款：風景／靜物／水果／設計）</h3>
+<div class="templates" id="allTemplates"></div>
+
+<div class="bg-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <span style="font-size:13px;font-weight:600;color:#574e44">置換底圖（上傳個人照片／背景圖）</span>
+    <span id="bgStatus" style="font-size:11px;color:#777168">目前：模板主題底圖</span>
+  </div>
+  <div class="bg-row" style="margin-top:8px">
+    <input type="file" id="bgFile" accept="image/*" style="display:none">
+    <button type="button" class="btn-mini primary" id="chooseBg">選擇本機圖片</button>
+    <button type="button" class="btn-mini" id="clearBg">還原主題底圖</button>
+  </div>
+  <div id="bgControls" style="display:none">
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <label style="margin-top:0">底圖填滿方式</label>
+        <select id="bgFit">
+          <option value="cover">滿版裁切（Cover）</option>
+          <option value="contain">完整顯示（Contain）</option>
+        </select>
+      </div>
+      <div>
+        <label style="margin-top:0">柔焦／遮罩濃度</label>
+        <select id="bgScrim">
+          <option value="soft">輕柔半透遮罩</option>
+          <option value="strong">加強文字可讀性</option>
+          <option value="none">無遮罩（原圖亮度）</option>
+        </select>
+      </div>
+    </div>
+    <div class="range-wrap">
+      <input type="range" id="bgOpacity" min="20" max="100" value="100">
+      <span class="range-val" id="bgOpacityVal">100%</span>
+    </div>
+  </div>
+</div>
+
+<label>主標題</label>
+<input id="heading" value="早安，願今天美好" placeholder="輸入主標題">
+
+<label>祝福內容（可直接自行輸入或修改）</label>
+<textarea id="message" placeholder="在這裡自行輸入想送出的祝福語，或從下方分類挑選後再修改…">願你心中有光，腳下有路；忙碌之中，也別忘了好好照顧自己。</textarea>
+<div class="custom-bar">
+  <button type="button" class="btn-mini" id="saveCustomPhrase">存入「我的自訂」</button>
+  <button type="button" class="btn-mini" id="clearMessage">清空內容</button>
+</div>
+
+<div class="grid2">
+  <div>
+    <label>日期顯示</label>
+    <select id="dateMode">
+      <option value="all">國曆・農曆・星期</option>
+      <option value="solar">只顯示國曆與星期</option>
+      <option value="lunar">只顯示農曆與星期</option>
+      <option value="none">不顯示日期</option>
+    </select>
+  </div>
+  <div>
+    <label>節日／節氣提示</label>
+    <select id="eventMode">
+      <option value="auto">自動偵測</option>
+      <option value="show">顯示（無資料時留白）</option>
+      <option value="hide">隱藏</option>
+    </select>
+  </div>
+</div>
+
+<h3>祝福語分類（點選帶入）</h3>
 <div class="categories" id="categories"></div>
 <div class="phrases" id="phrases"></div>
-<p class="note">點選祝福語即可帶入內容，也可以直接編輯。日期會依裝置當日自動更新；農曆採用瀏覽器的中文農曆曆法支援。</p>
+<p class="note">農曆年份自動轉換為純中文天干地支（如「丙午年」），不夾雜阿拉伯數字；點選祝福語即可帶入，也可直接於上方自行撰寫。</p>
 </section>
+
 <section class="preview-panel">
-<div class="panel"><h2>✦ 即時預覽</h2><div class="canvas-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas></div>
-<div class="actions" style="margin-top:13px"><button class="action" id="download" type="button">下載 PNG 圖片</button><button class="action secondary" id="share" type="button">分享圖片</button><button class="action secondary" id="random" type="button">隨機一句</button><button class="action secondary" id="refresh" type="button">更新日期</button></div>
-<p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。純底圖模板會保留署名，但不放入日期與祝福文字，方便自行運用。</p></div>
+<div class="panel">
+  <h2>✦ 即時預覽</h2>
+  <div class="canvas-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福圖預覽"></canvas></div>
+  <div class="actions" style="margin-top:13px">
+    <button class="action" id="download" type="button">下載 PNG 圖片</button>
+    <button class="action secondary" id="share" type="button">分享圖片</button>
+    <button class="action secondary" id="random" type="button">隨機一句</button>
+    <button class="action secondary" id="refresh" type="button">更新日期</button>
+  </div>
+  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。12 款底圖涵蓋風景、靜物、水果與藝術設計主題，亦可隨時置換為個人相片。</p>
+</div>
 </section>
 </main>
 <footer>日日好問候｜讓每一天，都有一句溫柔的話</footer>
 <script>
 const $=id=>document.getElementById(id);
+
+/* 12 款主題底圖（風景 / 靜物 / 水果 / 設計） */
 const palettes=[
- {name:"晨光米白",a:"#f5ead8",b:"#d7b995",ink:"#514331",kind:"sun"},
- {name:"青綠山嵐",a:"#dce8df",b:"#789487",ink:"#29463d",kind:"mountain"},
- {name:"玫瑰暮色",a:"#f1d9d7",b:"#a76d79",ink:"#623d48",kind:"flower"},
- {name:"靜謐藍夜",a:"#263d55",b:"#7794a7",ink:"#fff8e9",kind:"moon"},
- {name:"秋日暖橘",a:"#f4dfc5",b:"#bc7953",ink:"#593a2a",kind:"sun"},
- {name:"紫藤花語",a:"#e8e0ef",b:"#9984ad",ink:"#51405f",kind:"flower"},
- {name:"海風留白",a:"#dce9e9",b:"#7ea8aa",ink:"#294c52",kind:"wave"},
- {name:"金箔雅韻",a:"#eee4c8",b:"#b79a5b",ink:"#584722",kind:"gold"},
- {name:"櫻花粉霧",a:"#f7e5e8",b:"#d69eaa",ink:"#704953",kind:"flower"},
- {name:"森林微光",a:"#dce3d4",b:"#637b5c",ink:"#33452f",kind:"mountain"},
- {name:"水墨遠山",a:"#eeece5",b:"#9caaa6",ink:"#3e4b49",kind:"ink"},
- {name:"星河夜色",a:"#202b4a",b:"#6c6c9a",ink:"#fff8e9",kind:"moon"}
+ {name:"晨曦山嵐",tag:"風景",a:"#f6ebd8",b:"#d7be9c",ink:"#483a2a",scene:"landscape_sunrise"},
+ {name:"青綠遠岫",tag:"風景",a:"#dfece4",b:"#8aa899",ink:"#254239",scene:"landscape_mist"},
+ {name:"海天微光",tag:"風景",a:"#dcebf0",b:"#88b3c2",ink:"#234552",scene:"landscape_sea"},
+ {name:"靜夜星湖",tag:"風景",a:"#22334d",b:"#557394",ink:"#fff8e9",scene:"landscape_night"},
+ {name:"清供茶韻",tag:"靜物",a:"#f2eadc",b:"#cbb89d",ink:"#493b2c",scene:"still_tea"},
+ {name:"瓶花雅集",tag:"靜物",a:"#f4e3e1",b:"#cfa4a8",ink:"#5c3740",scene:"still_vase"},
+ {name:"書案燈影",tag:"靜物",a:"#ece5d8",b:"#b2a48e",ink:"#3f382e",scene:"still_lamp"},
+ {name:"金桔滿堂",tag:"水果",a:"#fbf0d9",b:"#e4b978",ink:"#593b1c",scene:"fruit_citrus"},
+ {name:"蜜桃粉霞",tag:"水果",a:"#fae6e4",b:"#e0a39f",ink:"#633638",scene:"fruit_peach"},
+ {name:"青梅竹影",tag:"水果",a:"#e5eedc",b:"#9db589",ink:"#2f4726",scene:"fruit_plum"},
+ {name:"金箔幾何",tag:"設計",a:"#efe5cc",b:"#c2a467",ink:"#4e3e1d",scene:"design_geo"},
+ {name:"水墨流雲",tag:"設計",a:"#eeece6",b:"#a9b3b0",ink:"#34403e",scene:"design_ink"}
 ];
-const blessings={
+
+const FONT_MAP={
+ serif:'"Noto Serif TC","Songti TC","PMingLiU",serif',
+ sans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
+ round:'"jf open huninn","Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
+ kai:'"BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif'
+};
+
+const baseBlessings={
 "早安問候":["早安，願今天的陽光，也照亮你的心房。","新的一天，帶著微笑出發，平安順心就好。","晨光正好，願你所遇皆美好，所行皆順遂。","早安！把煩惱留給昨天，把希望帶進今天。","願今天有好心情，也有值得期待的小確幸。"],
 "晚安祝福":["夜深了，放下疲憊，好好休息，明天再出發。","願今夜好夢相伴，醒來又是清新的開始。","一天辛苦了，願你卸下忙碌，安心入眠。","星光替你守夜，願平安與好夢同在。","晚安，願心安、夢甜，明天一切順心。"],
 "平安健康":["願你身體健康，心情自在，每一天都平安。","不求大富大貴，只願日子安穩，家人健康。","願三餐有味，四季平安，身邊的人都好好的。","忙碌之餘記得照顧自己，健康就是最大的福氣。","願歲月溫柔以待，身心安康，日日有精神。"],
@@ -105,19 +274,360 @@ const blessings={
 "愛與陪伴":["願有人懂你的沉默，也珍惜你的真心。","不必時時相見，心裡有彼此，就是溫柔的陪伴。","願你被理解、被珍惜，也記得好好愛自己。","有些關心不必說得太多，願你一直都好。"],
 "四季節氣":["春有百花，夏有涼風，秋有明月，冬有暖陽。","順應四時，好好生活；願每個季節都有好心情。","春安夏祺，秋綏冬禧，四季平安。","風有信，花有期，願美好如約而至。"]
 };
-const cats=Object.keys(blessings);let activeCat=cats[0],activeTemplate=0;
-function makeButtons(){
- const d=$("dateTemplates"),p=$("plainTemplates");
- palettes.slice(0,6).forEach((x,i)=>{let b=document.createElement("button");b.className="tpl"+(i===0?" active":"");b.innerHTML=`<div class="swatch" style="background:linear-gradient(135deg,${x.a},${x.b})"></div>${i+1}. ${x.name}`;b.onclick=()=>choose(i,b);d.append(b)});
- palettes.slice(6).forEach((x,i)=>{let b=document.createElement("button");b.className="tpl";b.innerHTML=`<div class="swatch" style="background:linear-gradient(135deg,${x.a},${x.b})"></div>${i+7}. ${x.name}`;b.onclick=()=>choose(i+6,b);p.append(b)});
+
+const CAT_HEADINGS={
+"早安問候":"早安，願今天美好",
+"晚安祝福":"晚安，願今夜好夢",
+"平安健康":"平安喜樂，順心安康",
+"順心如意":"事事順心，萬事如意",
+"幸福喜樂":"幸福相伴，喜樂常在",
+"感謝珍惜":"心懷感恩，珍惜有你",
+"友情知己":"知己相伴，情誼長存",
+"鼓勵打氣":"加油打氣，勇敢前行",
+"祝福長輩":"福壽安康，笑口常開",
+"節日佳節":"佳節愉快，闔家安康",
+"愛與陪伴":"溫柔相伴，歲月靜好",
+"四季節氣":"四時安好，歲月清歡"
+};
+let customHeadingEdited=false;
+let customPhrases=[];
+function allBlessings(){
+ return customPhrases.length?{"我的自訂":customPhrases,...baseBlessings}:baseBlessings;
 }
-function choose(n){activeTemplate=n;markActive();redraw()}
-function makeCategories(){cats.forEach((c,i)=>{let b=document.createElement("button");b.className="chip"+(!i?" active":"");b.textContent=c;b.onclick=()=>{activeCat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));showPhrases()};$("categories").append(b)});showPhrases()}
-function showPhrases(){$("phrases").innerHTML="";blessings[activeCat].forEach(t=>{let b=document.createElement("button");b.className="phrase";b.textContent=t;b.onclick=()=>{$("message").value=t;redraw()};$("phrases").append(b)})}
+let activeCat="早安問候",activeTemplate=0,customBgImg=null;
+
+/* 繪製 12 款主題底圖（風景 / 靜物 / 水果 / 設計） */
+function renderSceneBackground(ctx,w,h,p){
+ const grad=ctx.createLinearGradient(0,0,w,h);
+ grad.addColorStop(0,p.a);
+ grad.addColorStop(1,p.b);
+ ctx.fillStyle=grad;
+ ctx.fillRect(0,0,w,h);
+
+ const s=Math.min(w,h)/960;
+ ctx.save();
+
+ switch(p.scene){
+  case "landscape_sunrise":{
+   // 晨曦太陽與層疊遠山
+   const sunG=ctx.createRadialGradient(w*.74,h*.22,10*s,w*.74,h*.22,220*s);
+   sunG.addColorStop(0,"rgba(255,244,210,0.85)");
+   sunG.addColorStop(0.45,"rgba(236,166,94,0.35)");
+   sunG.addColorStop(1,"rgba(236,166,94,0)");
+   ctx.fillStyle=sunG;ctx.beginPath();ctx.arc(w*.74,h*.22,220*s,0,Math.PI*2);ctx.fill();
+
+   ctx.fillStyle="rgba(166,125,84,0.22)";
+   ctx.beginPath();ctx.moveTo(0,h*.76);ctx.quadraticCurveTo(w*.28,h*.56,w*.56,h*.74);ctx.quadraticCurveTo(w*.78,h*.62,w,h*.73);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+
+   ctx.fillStyle="rgba(122,88,58,0.28)";
+   ctx.beginPath();ctx.moveTo(0,h*.84);ctx.quadraticCurveTo(w*.35,h*.68,w*.68,h*.83);ctx.quadraticCurveTo(w*.85,h*.75,w,h*.82);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   break;
+  }
+  case "landscape_mist":{
+   // 青綠山嵐與飛鳥雲霧
+   ctx.fillStyle="rgba(76,115,99,0.22)";
+   ctx.beginPath();ctx.moveTo(0,h*.72);ctx.bezierCurveTo(w*.22,h*.48,w*.42,h*.75,w*.66,h*.55);ctx.bezierCurveTo(w*.82,h*.44,w*.92,h*.62,w,h*.58);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+
+   ctx.fillStyle="rgba(255,255,255,0.34)";
+   ctx.beginPath();ctx.ellipse(w*.36,h*.72,w*.45,42*s,0,0,Math.PI*2);ctx.fill();
+
+   ctx.fillStyle="rgba(45,78,66,0.28)";
+   ctx.beginPath();ctx.moveTo(0,h*.83);ctx.quadraticCurveTo(w*.3,h*.66,w*.62,h*.82);ctx.quadraticCurveTo(w*.84,h*.71,w,h*.8);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   break;
+  }
+  case "landscape_sea":{
+   // 海天微光與海浪
+   ctx.fillStyle="rgba(255,252,240,0.5)";
+   ctx.beginPath();ctx.arc(w*.26,h*.22,74*s,0,Math.PI*2);ctx.fill();
+
+   for(let i=0;i<5;i++){
+    ctx.fillStyle=`rgba(56,108,126,${0.12+i*0.04})`;
+    ctx.beginPath();
+    ctx.moveTo(0,h*(.68+i*.055));
+    ctx.bezierCurveTo(w*.28,h*(.62+i*.05),w*.68,h*(.76+i*.045),w,h*(.66+i*.055));
+    ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   }
+   break;
+  }
+  case "landscape_night":{
+   // 靜夜星湖、彎月與星點
+   ctx.fillStyle="rgba(255,246,214,0.82)";
+   ctx.beginPath();ctx.arc(w*.76,h*.2,62*s,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=p.a;
+   ctx.beginPath();ctx.arc(w*.76-20*s,h*.2-12*s,54*s,0,Math.PI*2);ctx.fill();
+
+   ctx.fillStyle="rgba(255,250,232,0.55)";
+   for(let i=0;i<36;i++){
+    const sx=((i*173+41)%1000)/1000*w;
+    const sy=((i*97+29)%620)/1000*h;
+    ctx.beginPath();ctx.arc(sx,sy,(1.5+(i%3)*1.1)*s,0,Math.PI*2);ctx.fill();
+   }
+   ctx.fillStyle="rgba(16,26,44,0.45)";
+   ctx.beginPath();ctx.moveTo(0,h*.78);ctx.quadraticCurveTo(w*.32,h*.64,w*.65,h*.79);ctx.quadraticCurveTo(w*.85,h*.7,w,h*.77);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+   break;
+  }
+  case "still_tea":{
+   // 靜物：茶壺、茶杯與竹葉剪影
+   ctx.fillStyle="rgba(112,86,58,0.22)";
+   ctx.fillRect(0,h*.82,w,h*.18);
+   // 茶壺
+   const tx=w*.74,ty=h*.79;
+   ctx.fillStyle="rgba(118,84,54,0.34)";
+   ctx.beginPath();ctx.ellipse(tx,ty,68*s,46*s,0,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.ellipse(tx,ty-44*s,28*s,10*s,0,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(tx,ty-54*s,9*s,0,Math.PI*2);ctx.fill();
+   ctx.lineWidth=10*s;ctx.strokeStyle="rgba(118,84,54,0.34)";
+   ctx.beginPath();ctx.arc(tx+64*s,ty-6*s,28*s,-Math.PI*.45,Math.PI*.45);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(tx-62*s,ty-4*s);ctx.quadraticCurveTo(tx-96*s,ty-18*s,tx-104*s,ty-38*s);ctx.stroke();
+   // 茶杯
+   ctx.fillStyle="rgba(138,104,72,0.32)";
+   ctx.beginPath();ctx.moveTo(tx-155*s,ty+8*s);ctx.lineTo(tx-112*s,ty+8*s);ctx.quadraticCurveTo(tx-116*s,ty+36*s,tx-133*s,ty+36*s);ctx.quadraticCurveTo(tx-151*s,ty+36*s,tx-155*s,ty+8*s);ctx.fill();
+   break;
+  }
+  case "still_vase":{
+   // 靜物：陶瓶與花枝
+   const vx=w*.22,vy=h*.82;
+   ctx.fillStyle="rgba(135,82,92,0.28)";
+   ctx.beginPath();ctx.ellipse(vx,vy-36*s,46*s,64*s,0,0,Math.PI*2);ctx.fill();
+   ctx.fillRect(vx-18*s,vy-116*s,36*s,34*s);
+   ctx.strokeStyle="rgba(116,74,82,0.32)";ctx.lineWidth=5*s;
+   ctx.beginPath();ctx.moveTo(vx,vy-112*s);ctx.quadraticCurveTo(vx-28*s,vy-185*s,vx-46*s,vy-235*s);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(vx,vy-112*s);ctx.quadraticCurveTo(vx+34*s,vy-178*s,vx+56*s,vy-220*s);ctx.stroke();
+   // 花朵
+   [[vx-46*s,vy-235*s,24*s],[vx+56*s,vy-220*s,20*s],[vx+6*s,vy-190*s,18*s]].forEach(([fx,fy,fr])=>{
+    ctx.fillStyle="rgba(196,112,126,0.34)";
+    for(let k=0;k<5;k++){
+     const ang=k*Math.PI*2/5;
+     ctx.beginPath();ctx.arc(fx+Math.cos(ang)*fr*.6,fy+Math.sin(ang)*fr*.6,fr*.55,0,Math.PI*2);ctx.fill();
+    }
+   });
+   break;
+  }
+  case "still_lamp":{
+   // 靜物：暖光桌燈與書疊
+   const lx=w*.77,ly=h*.82;
+   const glow=ctx.createRadialGradient(lx,ly-135*s,10*s,lx,ly-135*s,190*s);
+   glow.addColorStop(0,"rgba(255,244,198,0.65)");
+   glow.addColorStop(1,"rgba(255,244,198,0)");
+   ctx.fillStyle=glow;ctx.beginPath();ctx.arc(lx,ly-135*s,190*s,0,Math.PI*2);ctx.fill();
+
+   ctx.fillStyle="rgba(96,82,66,0.3)";
+   ctx.beginPath();ctx.moveTo(lx-52*s,ly-110*s);ctx.lineTo(lx+52*s,ly-110*s);ctx.lineTo(lx+34*s,ly-166*s);ctx.lineTo(lx-34*s,ly-166*s);ctx.closePath();ctx.fill();
+   ctx.fillRect(lx-5*s,ly-110*s,10*s,95*s);
+   ctx.beginPath();ctx.ellipse(lx,ly-12*s,36*s,10*s,0,0,Math.PI*2);ctx.fill();
+   // 書本
+   ctx.fillRect(lx-148*s,ly-20*s,92*s,16*s);
+   ctx.fillRect(lx-140*s,ly-36*s,84*s,14*s);
+   break;
+  }
+  case "fruit_citrus":{
+   // 水果：金桔／甜橙與綠葉
+   const fruits=[[w*.2,h*.8,44*s],[w*.31,h*.83,36*s],[w*.8,h*.18,38*s]];
+   fruits.forEach(([fx,fy,fr])=>{
+    ctx.fillStyle="rgba(228,136,42,0.34)";
+    ctx.beginPath();ctx.arc(fx,fy,fr,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="rgba(96,138,72,0.34)";
+    ctx.beginPath();ctx.ellipse(fx+fr*.45,fy-fr*.95,fr*.55,fr*.24,-0.45,0,Math.PI*2);ctx.fill();
+   });
+   break;
+  }
+  case "fruit_peach":{
+   // 水果：壽桃／水蜜桃與枝葉
+   const peaches=[[w*.76,h*.79,48*s],[w*.64,h*.83,38*s]];
+   peaches.forEach(([px,py,pr])=>{
+    ctx.fillStyle="rgba(218,108,116,0.32)";
+    ctx.beginPath();
+    ctx.moveTo(px,py-pr*1.12);
+    ctx.bezierCurveTo(px+pr*1.15,py-pr*.6,px+pr*.95,py+pr*.95,px,py+pr);
+    ctx.bezierCurveTo(px-pr*.95,py+pr*.95,px-pr*1.15,py-pr*.6,px,py-pr*1.12);
+    ctx.fill();
+    ctx.fillStyle="rgba(94,132,82,0.3)";
+    ctx.beginPath();ctx.ellipse(px-pr*.45,py+pr*.82,pr*.55,pr*.22,0.3,0,Math.PI*2);ctx.fill();
+   });
+   break;
+  }
+  case "fruit_plum":{
+   // 水果：青梅枝條與竹葉
+   ctx.strokeStyle="rgba(76,98,62,0.32)";ctx.lineWidth=6*s;
+   ctx.beginPath();ctx.moveTo(0,h*.22);ctx.quadraticCurveTo(w*.18,h*.26,w*.34,h*.15);ctx.stroke();
+   [[w*.14,h*.24,22*s],[w*.23,h*.22,25*s],[w*.82,h*.81,28*s],[w*.74,h*.84,22*s]].forEach(([mx,my,mr])=>{
+    ctx.fillStyle="rgba(112,152,78,0.36)";
+    ctx.beginPath();ctx.arc(mx,my,mr,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="rgba(68,104,54,0.32)";
+    ctx.beginPath();ctx.ellipse(mx+mr*.7,my-mr*.6,mr*.75,mr*.26,-0.5,0,Math.PI*2);ctx.fill();
+   });
+   break;
+  }
+  case "design_geo":{
+   // 設計：金箔同心圓與細線幾何
+   ctx.strokeStyle="rgba(148,114,48,0.28)";
+   ctx.lineWidth=2.5*s;
+   ctx.beginPath();ctx.arc(w*.5,h*.5,Math.min(w,h)*.37,0,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.arc(w*.5,h*.5,Math.min(w,h)*.395,0,Math.PI*2);ctx.stroke();
+   ctx.fillStyle="rgba(182,146,72,0.18)";
+   ctx.beginPath();ctx.arc(w*.82,h*.17,56*s,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(w*.18,h*.83,46*s,0,Math.PI*2);ctx.fill();
+   break;
+  }
+  case "design_ink":{
+   // 設計：水墨暈染流雲
+   const clouds=[[w*.24,h*.2,140*s],[w*.78,h*.78,165*s],[w*.72,h*.25,95*s]];
+   clouds.forEach(([cx,cy,cr])=>{
+    const g=ctx.createRadialGradient(cx,cy,8*s,cx,cy,cr);
+    g.addColorStop(0,"rgba(68,82,80,0.22)");
+    g.addColorStop(0.6,"rgba(68,82,80,0.09)");
+    g.addColorStop(1,"rgba(68,82,80,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.fill();
+   });
+   break;
+  }
+ }
+ ctx.restore();
+}
+
+function makeButtons(){
+ const box=$("allTemplates");box.innerHTML="";
+ palettes.forEach((x,i)=>{
+  let b=document.createElement("button");
+  b.type="button";
+  b.className="tpl"+(i===activeTemplate?" active":"");
+  const cv=document.createElement("canvas");
+  cv.className="thumb";cv.width=180;cv.height=100;
+  renderSceneBackground(cv.getContext("2d"),180,100,x);
+  const title=document.createElement("div");
+  title.textContent=`${i+1}. ${x.name}`;
+  const tag=document.createElement("div");
+  tag.className="t-tag";
+  tag.textContent=x.tag;
+  b.append(cv,title,tag);
+  b.onclick=()=>{activeTemplate=i;markActive();redraw()};
+  box.append(b);
+ });
+}
+function markActive(){
+ document.querySelectorAll(".tpl").forEach((x,i)=>{
+  x.classList.toggle("active",i===activeTemplate);
+  x.setAttribute("aria-pressed",i===activeTemplate);
+ });
+}
+function syncCategoryActive(){
+ document.querySelectorAll("#categories .chip").forEach(x=>{
+  const isAct=x.dataset.cat===activeCat;
+  x.classList.toggle("active",isAct);
+  x.setAttribute("aria-pressed",isAct);
+ });
+}
+function makeCategories(){
+ const map=allBlessings(),cats=Object.keys(map);
+ if(!map[activeCat])activeCat=cats[0];
+ const box=$("categories");
+ box.innerHTML="";
+ cats.forEach(c=>{
+  let b=document.createElement("button");
+  b.type="button";
+  b.dataset.cat=c;
+  b.className="chip"+(c===activeCat?" active":"");
+  b.textContent=c;
+  b.addEventListener("click",()=>{
+   activeCat=c;
+   syncCategoryActive();
+   showPhrases();
+   if(!customHeadingEdited && CAT_HEADINGS[c]){
+    $("heading").value=CAT_HEADINGS[c];
+    redraw();
+   }
+  });
+  box.append(b);
+ });
+ showPhrases();
+}
+function applyPhrase(text){
+ const ta=$("message");
+ if(!ta)return;
+ ta.value=text;
+ if(!customHeadingEdited && CAT_HEADINGS[activeCat]){
+  $("heading").value=CAT_HEADINGS[activeCat];
+ }
+ document.querySelectorAll("#phrases .phrase").forEach(btn=>{
+  btn.classList.toggle("selected",btn.dataset.text===text);
+ });
+ draw();
+ save();
+}
+function showPhrases(){
+ const map=allBlessings(),list=map[activeCat]||[];
+ const box=$("phrases");
+ const cur=$("message")?$("message").value:"";
+ box.innerHTML="";
+ list.forEach(t=>{
+  let b=document.createElement("button");
+  b.type="button";
+  b.className="phrase"+(t===cur?" selected":"");
+  b.dataset.text=t;
+  b.textContent=t;
+  box.append(b);
+ });
+}
+$("phrases").addEventListener("click",e=>{
+ const btn=e.target.closest(".phrase");
+ if(!btn)return;
+ applyPhrase(btn.dataset.text||btn.textContent||"");
+});
+
+/* 農曆純中文字干支紀年（如「丙午」），確保不出現阿拉伯數字 */
+const STEMS=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const BRANCHES=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+function ganzhiYear(gregorianYear){
+ const idx=((gregorianYear-4)%60+60)%60;
+ return STEMS[idx%10]+BRANCHES[idx%12];
+}
+function sanitizeChineseYearName(raw,d){
+ if(raw){
+  // 若瀏覽器回傳包含「2026丙午」或「丙午年」，只擷取純中文天干地支
+  const m=raw.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/);
+  if(m)return m[0];
+ }
+ // 依農曆正月初一推算干支年（1~2月若尚未過農曆新年則屬前一年干支）
+ let gy=d.getFullYear();
+ if(d.getMonth()<2){
+  const janFeb=lunarInfoRaw(d);
+  if(janFeb && (janFeb.m==="十一月"||janFeb.m==="十二月"||janFeb.m==="臘月"))gy-=1;
+ }
+ return ganzhiYear(gy);
+}
 const lunarFmt=(()=>{try{return new Intl.DateTimeFormat("zh-TW-u-ca-chinese",{year:"numeric",month:"long",day:"numeric"})}catch(e){return null}})();
 function lunarDay(n){const D="一二三四五六七八九十";return n<=10?"初"+D[n-1]:n<20?"十"+D[n-11]:n===20?"二十":n<30?"廿"+D[n-21]:"三十"}
-function lunarInfo(d){if(!lunarFmt)return null;try{const o={};lunarFmt.formatToParts(d).forEach(x=>o[x.type]=x.value);let m=o.month||"",day=(o.day||"").replace("日","");if(/^\d+$/.test(day))day=lunarDay(+day);if(!m.endsWith("月"))m+="月";m=m.replace(/^十二月$/,"臘月");return{y:o.yearName||"",m,d:day}}catch(e){return null}}
-function lunarText(d){const L=lunarInfo(d);return L?`農曆${L.y?L.y+"年":""}${L.m}${L.d}`:"農曆日期需瀏覽器支援"}
+function lunarInfoRaw(d){
+ if(!lunarFmt)return null;
+ try{
+  const o={};
+  lunarFmt.formatToParts(d).forEach(x=>o[x.type]=x.value);
+  const MONTH_CN=["","正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","臘月"];
+  let m=(o.month||"").trim(),day=(o.day||"").replace("日","").trim();
+  const isLeap=/閏|leap/i.test(m);
+  m=m.replace(/^閏/i,"").replace(/^M/i,"").replace(/月$/,"").trim();
+  if(/^\d+$/.test(m)){
+   const num=parseInt(m,10);
+   m=MONTH_CN[num]||(num+"月");
+  }else{
+   m=m+"月";
+  }
+  m=m.replace(/^一月$/,"正月").replace(/^十二月$/,"臘月");
+  if(isLeap && !m.startsWith("閏"))m="閏"+m;
+  if(/^\d+$/.test(day))day=lunarDay(+day);
+  return{rawYear:o.yearName||o.year||"",m,d:day};
+ }catch(e){return null}
+}
+function lunarInfo(d){
+ const raw=lunarInfoRaw(d);
+ if(!raw)return null;
+ return{y:sanitizeChineseYearName(raw.rawYear,d),m:raw.m,d:raw.d};
+}
+function lunarText(d){
+ const L=lunarInfo(d);
+ return L?`農曆${L.y}年${L.m}${L.d}`:`農曆${ganzhiYear(d.getFullYear())}年`;
+}
+
 const solarTerms=["小寒","大寒","立春","雨水","驚蟄","春分","清明","穀雨","立夏","小滿","芒種","夏至","小暑","大暑","立秋","處暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至"];
 const termMinutes=[0,21208,42467,63836,85337,107014,128867,150921,173149,195551,218072,240693,263343,285989,308563,331033,353350,375494,397447,419210,440795,462224,483532,504758];
 function getTerm(y,n){let base=Date.UTC(1900,0,6,2,5);let ms=31556925974.7*(y-1900)+termMinutes[n]*60000;return new Date(base+ms)}
@@ -134,57 +644,299 @@ function getEvents(d){
  return [...new Set(ev)];
 }
 function dateInfo(){let d=new Date(),wd=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];return {solar:`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`,lunar:lunarText(d),week:wd[d.getDay()],events:getEvents(d)}}
-function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+
+function drawCustomBg(ctx,w,h,p){
+ if(!customBgImg)return;
+ ctx.save();
+ const op=Math.max(.2,Math.min(1,(+$("bgOpacity").value||100)/100));
+ ctx.globalAlpha=op;
+ const fit=$("bgFit").value;
+ const iw=customBgImg.naturalWidth||customBgImg.width,ih=customBgImg.naturalHeight||customBgImg.height;
+ if(fit==="contain"){
+  ctx.fillStyle=p.a;
+  ctx.fillRect(0,0,w,h);
+  const scale=Math.min(w/iw,h/ih);
+  const dw=iw*scale,dh=ih*scale;
+  ctx.drawImage(customBgImg,(w-dw)/2,(h-dh)/2,dw,dh);
+ }else{
+  const scale=Math.max(w/iw,h/ih);
+  const dw=iw*scale,dh=ih*scale;
+  ctx.drawImage(customBgImg,(w-dw)/2,(h-dh)/2,dw,dh);
+ }
+ const scrim=$("bgScrim").value;
+ if(scrim==="soft"){
+  ctx.globalAlpha=1;
+  const g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"rgba(255,253,248,0.22)");
+  g.addColorStop(.5,"rgba(255,253,248,0.34)");
+  g.addColorStop(1,"rgba(255,253,248,0.28)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ }else if(scrim==="strong"){
+  ctx.globalAlpha=1;
+  ctx.fillStyle="rgba(24,22,20,0.42)";
+  ctx.fillRect(0,0,w,h);
+ }
+ ctx.restore();
+}
+
 function draw(){
  let c=$("art"),ctx=c.getContext("2d"),p=palettes[activeTemplate],ratio=$("ratio").value;
- let dims=ratio==="1:1"?[1000,1000]:ratio==="16:9"?[1200,675]:ratio==="9:16"?[675,1200]:[960,1200];c.width=dims[0];c.height=dims[1];
- let w=c.width,h=c.height,grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,p.a);grad.addColorStop(1,p.b);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
- // atmospheric decorative geometry
- ctx.save();ctx.globalAlpha=.18;ctx.fillStyle=p.ink;
- if(["sun","gold","moon"].includes(p.kind)){ctx.beginPath();ctx.arc(w*.78,h*.19,Math.min(w,h)*.14,0,Math.PI*2);ctx.fill()}
- if(p.kind==="mountain"||p.kind==="ink"){ctx.beginPath();ctx.moveTo(0,h*.72);ctx.quadraticCurveTo(w*.25,h*.45,w*.48,h*.72);ctx.quadraticCurveTo(w*.7,h*.5,w,h*.7);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill()}
- if(p.kind==="wave"){for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*(.65+i*.055));ctx.bezierCurveTo(w*.25,h*(.55+i*.055),w*.65,h*(.78+i*.035),w,h*(.62+i*.055));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill()}}
- if(p.kind==="flower"){for(let i=0;i<9;i++){let x=(i*137+90)%w,y=(i*191+70)%h;ctx.beginPath();ctx.arc(x,y,12+(i%3)*5,0,Math.PI*2);ctx.fill()}}
- for(let i=0;i<24;i++){let x=(i*83+31)%w,y=(i*137+47)%h;ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}
- ctx.restore();
- const SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',SERIF='"Noto Serif TC","Songti TC","PMingLiU",serif';
-let ink=$("textColor").value==="auto"?p.ink:$("textColor").value;
-ctx.fillStyle=ink;ctx.textAlign="center";ctx.textBaseline="middle";
-const plain=activeTemplate>=6,s=Math.min(w/960,h/1200);
-ctx.strokeStyle=ink;ctx.globalAlpha=.48;ctx.lineWidth=Math.max(2,3*s);ctx.strokeRect(w*.055,h*.045,w*.89,h*.91);ctx.globalAlpha=1;
-if(!plain){
- const d=dateInfo(),dm=$("dateMode").value,em=$("eventMode").value,room=h*.74;
- const build=k=>{const B=[];let t=0;
-  const add=(font,text,mw,lh,gap,a)=>{if(!text.trim())return;ctx.font=font;const L=wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a});t+=L.length*lh+gap};
-  if(dm!=="none"){const ls=dm==="all"?[`${d.solar}　${d.week}`,d.lunar]:dm==="solar"?[`${d.solar}　${d.week}`]:[`${d.lunar}　${d.week}`];ls.forEach((x,i)=>add(`${25*s}px ${SANS}`,x,w*.8,38*s,i===ls.length-1?26*s:0,.9))}
-  if(em!=="hide"&&d.events.length)add(`${24*s}px ${SANS}`,"✦ "+d.events.join("・")+" ✦",w*.8,40*s,30*s);
-  add(`600 ${58*s*k}px ${SERIF}`,$("heading").value,w*.76,80*s*k,0);
-  B.push({rule:1,lh:50*s,gap:0});t+=50*s;
-  add(`${34*s*k}px ${SANS}`,$("message").value,w*.72,58*s*k,0);
-  return{B,t}};
- let k=1,r=build(1);while(r.t>room&&k>.5){k-=.05;r=build(k)}
- let y=h*.11+Math.max(0,(room-r.t)/2);
- for(const b of r.B){
-  if(b.rule){ctx.save();ctx.globalAlpha=.5;ctx.fillRect(w/2-70*s,y+b.lh/2-s,140*s,Math.max(1.5,2*s));ctx.restore();y+=b.lh;continue}
-  ctx.font=b.font;ctx.globalAlpha=b.a||1;b.L.forEach((l,i)=>ctx.fillText(l,w/2,y+(i+.5)*b.lh));ctx.globalAlpha=1;y+=b.L.length*b.lh+b.gap}
+ let dims=ratio==="1:1"?[1000,1000]:ratio==="16:9"?[1200,675]:ratio==="9:16"?[675,1200]:[960,1200];
+ c.width=dims[0];c.height=dims[1];
+ let w=c.width,h=c.height;
+
+ if(customBgImg){
+  drawCustomBg(ctx,w,h,p);
+ }else{
+  renderSceneBackground(ctx,w,h,p);
+ }
+
+ const hFont=FONT_MAP[$("headingFont").value]||FONT_MAP.serif;
+ const bFont=FONT_MAP[$("bodyFont").value]||FONT_MAP.sans;
+ const dir=$("textDir").value;
+ const align=$("textAlign").value;
+ const valign=$("valign").value;
+ const spacingMode=$("lineSpacing").value;
+ const spMul=spacingMode==="relaxed"?1.22:spacingMode==="compact"?0.86:1.0;
+
+ let ink=$("textColor").value==="auto"?(customBgImg&&$("bgScrim").value==="strong"?"#fffdf8":p.ink):$("textColor").value;
+ ctx.fillStyle=ink;ctx.textBaseline="middle";
+ const s=Math.min(w/960,h/1200);
+ ctx.strokeStyle=ink;ctx.globalAlpha=.48;ctx.lineWidth=Math.max(2,3*s);ctx.strokeRect(w*.055,h*.045,w*.89,h*.91);ctx.globalAlpha=1;
+
+ const d=dateInfo(),dm=$("dateMode").value,em=$("eventMode").value;
+ const sigText=($("signature").value.trim()||"小路Joseph 祝福您");
+
+ if(dir==="vertical"){
+  drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spMul);
+ }else{
+  const room=h*.74;
+  const padX=w*.11;
+  const anchorX=align==="left"?padX:align==="right"?w-padX:w/2;
+  ctx.textAlign=align;
+
+  const build=k=>{
+   const B=[];let t=0;
+   const add=(font,text,mw,lh,gap,a)=>{if(!text.trim())return;ctx.font=font;const L=wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a});t+=L.length*lh+gap};
+   if(dm!=="none"){
+    const ls=dm==="all"?[`${d.solar}　${d.week}`,d.lunar]:dm==="solar"?[`${d.solar}　${d.week}`]:[`${d.lunar}　${d.week}`];
+    ls.forEach((x,i)=>add(`${25*s}px ${bFont}`,x,w*.78,38*s*spMul,i===ls.length-1?26*s*spMul:0,.92));
+   }
+   if(em!=="hide"&&d.events.length)add(`${24*s}px ${bFont}`,"✦ "+d.events.join("・")+" ✦",w*.78,40*s*spMul,30*s*spMul);
+   add(`600 ${58*s*k}px ${hFont}`,$("heading").value,w*.78,80*s*k*spMul,0);
+   B.push({rule:1,lh:48*s*spMul,gap:0});t+=48*s*spMul;
+   add(`${34*s*k}px ${bFont}`,$("message").value,w*.76,58*s*k*spMul,0);
+   return{B,t};
+  };
+  let k=1,r=build(1);while(r.t>room&&k>.5){k-=.05;r=build(k)}
+  const freeSpace=Math.max(0,room-r.t);
+  let y=h*.10+(valign==="top"?freeSpace*.12:valign==="bottom"?freeSpace*.88:freeSpace*.5);
+
+  for(const b of r.B){
+   if(b.rule){
+    ctx.save();ctx.globalAlpha=.5;
+    const rw=140*s;
+    const rx=align==="left"?anchorX:align==="right"?anchorX-rw:w/2-rw/2;
+    ctx.fillRect(rx,y+b.lh/2-s,rw,Math.max(1.5,2*s));
+    ctx.restore();y+=b.lh;continue;
+   }
+   ctx.font=b.font;ctx.globalAlpha=b.a||1;
+   b.L.forEach((l,i)=>ctx.fillText(l,anchorX,y+(i+.5)*b.lh));
+   ctx.globalAlpha=1;y+=b.L.length*b.lh+b.gap;
+  }
+  ctx.font=`${25*s}px ${hFont}`;
+  const sigStr=align==="left"?"— "+sigText:align==="right"?sigText+" —":"— "+sigText+" —";
+  ctx.fillText(sigStr,anchorX,h*.91);
+ }
 }
-ctx.font=`${25*s}px ${SERIF}`;ctx.fillText("— "+($("signature").value.trim()||"祝福")+" —",w/2,h*.91);
+
+
+function toVerticalChar(ch){
+ const map={"（":"︵","）":"︶","「":"﹁","」":"﹂","『":"﹃","』":"﹄","—":"｜","－":"｜","…":"⋮","：":"︰","；":"︔","、":"︑","，":"︐","。":"︒"};
+ return map[ch]||ch;
 }
-function wrapLines(ctx,text,maxW){const L=[],noStart="，。、！？；：）」』…,.!?;:)";for(const para of text.split("\n")){let line="";for(const ch of para){if(line&&ctx.measureText(line+ch).width>maxW&&!noStart.includes(ch)){L.push(line);line=ch}else line+=ch}L.push(line)}return L}
-const KEYS=["signature","ratio","textColor","heading","message","dateMode","eventMode"];
-function save(){try{localStorage.setItem("rrh-v2",JSON.stringify({...Object.fromEntries(KEYS.map(k=>[k,$(k).value])),t:activeTemplate}))}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem("rrh-v2")||"{}");KEYS.forEach(k=>{if(typeof o[k]==="string")$(k).value=o[k]});if(palettes[o.t])activeTemplate=o.t}catch(e){}}
-function markActive(){document.querySelectorAll(".tpl").forEach((x,i)=>{x.classList.toggle("active",i===activeTemplate);x.setAttribute("aria-pressed",i===activeTemplate)})}
-let raf;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw();save()})};
-KEYS.forEach(id=>$(id).addEventListener("input",redraw));
+function wrapVerticalCols(text,maxChars){
+ const cols=[],noStart="，。、！？；：）」』…,.!?;:)︐︒︑︔︰︶﹂﹄⋮";
+ for(const para of text.split("\n")){
+  if(!para.trim()){cols.push([]);continue}
+  let col=[];
+  for(const ch of para){
+   if(col.length>=maxChars && !noStart.includes(ch)){
+    cols.push(col);
+    col=[ch];
+   }else{
+    col.push(ch);
+   }
+  }
+  if(col.length)cols.push(col);
+ }
+ return cols;
+}
+function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spMul){
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ const topLimit=h*.11,bottomLimit=h*.87;
+ const colH=bottomLimit-topLimit;
+
+ // 收集直書欄（由右至左排列）
+ const columns=[];
+ // 1. 日期與節氣欄（最右側）
+ if(dm!=="none"){
+  const dateStr=dm==="all"?`${d.solar} ${d.lunar}`:dm==="solar"?`${d.solar} ${d.week}`:`${d.lunar} ${d.week}`;
+  columns.push({type:"date",chars:[...dateStr],size:22*s,step:28*s*spMul,colW:38*s*spMul,font:bFont,alpha:.88});
+ }
+ if(em!=="hide"&&d.events.length){
+  columns.push({type:"event",chars:[...("✦"+d.events.join("・")+"✦")],size:22*s,step:28*s*spMul,colW:38*s*spMul,font:bFont,alpha:.95});
+ }
+ // 2. 主標題欄
+ const headTxt=$("heading").value.trim();
+ if(headTxt){
+  const hSize=46*s,hStep=54*s*spMul;
+  const maxH=Math.max(4,Math.floor(colH/hStep));
+  wrapVerticalCols(headTxt,maxH).forEach((chars,idx)=>{
+   columns.push({type:"heading",chars,size:hSize,step:hStep,colW:66*s*spMul,font:hFont,bold:true,alpha:1,dividerAfter:idx===0});
+  });
+ }
+ // 3. 祝福內容欄
+ const msgTxt=$("message").value.trim();
+ if(msgTxt){
+  const bSize=31*s,bStep=40*s*spMul;
+  const maxB=Math.max(5,Math.floor(colH/bStep));
+  wrapVerticalCols(msgTxt,maxB).forEach(chars=>{
+   columns.push({type:"body",chars,size:bSize,step:bStep,colW:48*s*spMul,font:bFont,alpha:1});
+  });
+ }
+ // 4. 署名落款欄（最左側，偏下方）
+ columns.push({type:"sig",chars:[...("—"+sigText)],size:23*s,step:28*s*spMul,colW:42*s*spMul,font:hFont,alpha:.9,isSig:true});
+
+ const totalW=columns.reduce((acc,c)=>acc+c.colW,0);
+ const maxAvailW=w*.82;
+ const scaleX=totalW>maxAvailW?maxAvailW/totalW:1;
+
+ let curX=w/2+(totalW*scaleX)/2;
+ for(const col of columns){
+  const cw=col.colW*scaleX;
+  const cx=curX-cw/2;
+  const fSize=col.size*scaleX;
+  const step=col.step*scaleX;
+  ctx.font=`${col.bold?"600 ":""}${fSize}px ${col.font}`;
+  ctx.globalAlpha=col.alpha||1;
+
+  const blockH=col.chars.length*step;
+  const freeY=Math.max(0,colH-blockH);
+  let startY=topLimit+(valign==="top"?freeY*.08:valign==="bottom"?freeY*.88:freeY*.35);
+  if(col.isSig)startY=Math.max(topLimit,bottomLimit-blockH);
+
+  col.chars.forEach((ch,idx)=>{
+   const vch=toVerticalChar(ch);
+   const cy=startY+(idx+.5)*step;
+   if(/[0-9A-Za-z]/.test(vch)){
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(Math.PI/2);
+    ctx.fillText(vch,0,0);
+    ctx.restore();
+   }else{
+    ctx.fillText(vch,cx,cy);
+   }
+  });
+
+  if(col.dividerAfter){
+   ctx.save();
+   ctx.globalAlpha=.35;
+   ctx.fillRect(curX-cw-4*s,topLimit+colH*.15,Math.max(1.5,2*s),colH*.7);
+   ctx.restore();
+  }
+  ctx.globalAlpha=1;
+  curX-=cw;
+ }
+}
+
+function wrapLines(ctx,text,maxW){
+ const L=[],noStart="，。、！？；：）」』…,.!?;:)";
+ for(const para of text.split("\n")){
+  let line="";
+  for(const ch of para){
+   if(line&&ctx.measureText(line+ch).width>maxW&&!noStart.includes(ch)){L.push(line);line=ch}
+   else line+=ch;
+  }
+  L.push(line);
+ }
+ return L;
+}
+
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity"];
+function save(){
+ try{
+  localStorage.setItem("rrh-v7",JSON.stringify({
+   ...Object.fromEntries(KEYS.map(k=>[k,$(k).value])),
+   t:activeTemplate,
+   customPhrases
+  }));
+ }catch(e){}
+}
+function load(){
+ try{
+  const o=JSON.parse(localStorage.getItem("rrh-v7")||"{}");
+  KEYS.forEach(k=>{if(typeof o[k]==="string"&&$(k))$(k).value=o[k]});
+  if(typeof o.t==="number"&&palettes[o.t])activeTemplate=o.t;
+  if(Array.isArray(o.customPhrases))customPhrases=o.customPhrases;
+  $("bgOpacityVal").textContent=($("bgOpacity").value||100)+"%";
+ }catch(e){}
+}
+
+let raf;
+const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw();save()})};
+KEYS.forEach(id=>$(id).addEventListener("input",()=>{
+ if(id==="bgOpacity")$("bgOpacityVal").textContent=$(id).value+"%";
+ if(id==="heading")customHeadingEdited=Boolean($("heading").value.trim());
+ redraw();
+}));
+
+$("chooseBg").onclick=()=>$("bgFile").click();
+$("bgFile").onchange=e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  const img=new Image();
+  img.onload=()=>{
+   customBgImg=img;
+   $("bgStatus").textContent="自訂底圖："+file.name;
+   $("bgControls").style.display="block";
+   redraw();
+  };
+  img.src=ev.target.result;
+ };
+ reader.readAsDataURL(file);
+};
+$("clearBg").onclick=()=>{
+ customBgImg=null;
+ $("bgFile").value="";
+ $("bgStatus").textContent="目前：模板主題底圖";
+ $("bgControls").style.display="none";
+ redraw();
+};
+
+$("saveCustomPhrase").onclick=()=>{
+ const txt=$("message").value.trim();
+ if(!txt)return;
+ if(!customPhrases.includes(txt))customPhrases.unshift(txt);
+ activeCat="我的自訂";
+ makeCategories();
+ redraw();
+};
+$("clearMessage").onclick=()=>{$("message").value="";$("message").focus();redraw()};
+
 const toBlob=()=>new Promise(r=>$("art").toBlob(r,"image/png"));
 const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `日日好問候_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
 async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $("download").onclick=download;
 $("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"日日好問候"});else download()}catch(e){}};
-$("random").onclick=()=>{const a=blessings[activeCat];$("message").value=a[Math.floor(Math.random()*a.length)];redraw()};
+$("random").onclick=()=>{const map=allBlessings(),a=map[activeCat]||baseBlessings["早安問候"];applyPhrase(a[Math.floor(Math.random()*a.length)])};
 $("refresh").onclick=draw;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+
 load();makeButtons();markActive();makeCategories();draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script>
