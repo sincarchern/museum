@@ -483,7 +483,31 @@ const extraBlessings={
 };
 Object.keys(extraBlessings).forEach(k=>{baseBlessings[k]=(baseBlessings[k]||[]).concat(extraBlessings[k])});
 
+baseBlessings["禪詩"]=[
+"菩提本無樹，明鏡亦非臺。本來無一物，何處惹塵埃。——慧能",
+"春有百花秋有月，夏有涼風冬有雪。若無閒事掛心頭，便是人間好時節。——無門慧開",
+"行到水窮處，坐看雲起時。——王維",
+"空山不見人，但聞人語響。返景入深林，復照青苔上。——王維《鹿柴》",
+"人閒桂花落，夜靜春山空。月出驚山鳥，時鳴春澗中。——王維《鳥鳴澗》",
+"獨坐幽篁裡，彈琴復長嘯。深林人不知，明月來相照。——王維《竹里館》",
+"曲徑通幽處，禪房花木深。山光悅鳥性，潭影空人心。——常建",
+"吾心似秋月，碧潭清皎潔。無物堪比倫，教我如何說。——寒山",
+"橫看成嶺側成峰，遠近高低各不同。不識廬山真面目，只緣身在此山中。——蘇軾",
+"應無所住而生其心。——《金剛經》",
+"一切有為法，如夢幻泡影，如露亦如電，應作如是觀。——《金剛經》",
+"日日是好日。——雲門文偃",
+"平常心是道。——馬祖道一",
+"喫茶去。——趙州從諗",
+"心安即是歸處，願你一路清淨自在。",
+"放下一念，便是一方清涼；願你今日心靜如水。",
+"不急不躁，不爭不惱，願你在平凡日子裡自在安然。",
+"一花一葉皆是禪，願你看見日常裡的美好。",
+"風過竹林，聲過而不留；願你心中的煩惱，也如此輕輕經過。",
+"靜坐片刻，深呼吸；願你今天的心，像一碗清澈的茶。"
+];
+
 const CAT_HEADINGS={
+"禪詩":"禪心自在，靜好安然",
 "午安問候":"午安，願下午也順心",
 "生日快樂":"生日快樂，幸福滿滿",
 "新年春節":"新年快樂，萬事如意",
@@ -1931,6 +1955,7 @@ const PRESETS=[
  {name:"生日派對",tpl:"柔光暈染",cat:"生日快樂",hf:"round",bf:"round",fx:"heart",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
  {name:"咖啡晨光",tpl:"咖啡晨光",cat:"早安問候",hf:"choco",bf:"sans",fx:"firefly",tx:"fade",frame:"double",stamp:"none",dir:"horizontal"},
  {name:"荷塘清夏",tpl:"荷塘清夏",cat:"順心如意",hf:"kai",bf:"kai",fx:"firefly",tx:"wipe",frame:"single",stamp:"seal",stampText:"清夏",stampStyle:"outline",dir:"horizontal"},
+ {name:"禪意靜心",tpl:"墨竹清風",cat:"禪詩",hf:"wenkai",bf:"wenkai",fx:"none",tx:"fade",frame:"poem",stamp:"seal",stampText:"禪",stampStyle:"solid",dir:"vertical"},
  {name:"墨梅傲雪",tpl:"墨梅傲雪",cat:"鼓勵打氣",hf:"wenkai",bf:"serif",fx:"snow",tx:"fade",frame:"poem",stamp:"seal",stampText:"小路",stampStyle:"solid",dir:"vertical"}
 ];
 (function(){
@@ -2007,6 +2032,7 @@ const HEAD_EXTRA={
 "新婚喜慶":["百年好合，永結同心","新婚誌喜，幸福美滿","良緣天定，白頭偕老","喜結良緣，甜蜜永久"],
 "端午中秋":["端午安康，平安順心","中秋快樂，月圓人團圓","佳節安康，闔家歡樂","月圓花好，闔家安康"]
 };
+HEAD_EXTRA["禪詩"]=["日日是好日","平常心是道","行到水窮處，坐看雲起時","本來無一物","心淨自在，萬事安然","靜坐看雲，心自清涼","春有百花秋有月"];
 let activeHCat="早安問候";
 function headingOptions(cat){
  const base=CAT_HEADINGS[cat],ex=HEAD_EXTRA[cat]||[];
