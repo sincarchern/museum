@@ -163,7 +163,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </select>
   </div>
   <div>
-    <label>文字動態</label>
+    <label>文字動態（每輪播完停 3 秒）</label>
     <select id="textFx">
       <option value="none">無（文字靜止）</option>
       <option value="wipe">逐行浮現</option>
@@ -1513,16 +1513,16 @@ const tmpCv=document.createElement("canvas");
 function getTmp(w,h){if(tmpCv.width!==w||tmpCv.height!==h){tmpCv.width=w;tmpCv.height=h}const x=tmpCv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";x.globalAlpha=1;x.clearRect(0,0,w,h);return x}
 const ez=p=>p<0?0:p>1?1:p*p*(3-2*p);
 function drawTextAnim(ctx,w,h,t,key){
- const s=Math.min(w/960,h/1200),out=t<.86?1:ez((1-t)/.14);
- if(key==="fade"){ctx.globalAlpha=ez(t/.3)*out;ctx.drawImage(textCv,0,0,w,h)}
- else if(key==="rise"){const p=ez(t/.35);ctx.globalAlpha=p*out;ctx.drawImage(textCv,0,(1-p)*34*s,w,h)}
+ const s=Math.min(w/960,h/1200);
+ if(key==="fade"){ctx.globalAlpha=ez(t);ctx.drawImage(textCv,0,0,w,h)}
+ else if(key==="rise"){const p=ez(t);ctx.globalAlpha=p;ctx.drawImage(textCv,0,(1-p)*34*s,w,h)}
  else if(key==="wipe"){
   const x=getTmp(w,h);x.drawImage(textCv,0,0,w,h);x.globalCompositeOperation="destination-in";
-  const f=(t/.55)*(h*1.15)-h*.02,soft=h*.14,g=x.createLinearGradient(0,f-soft,0,f);
+  const f=t*h*1.25,soft=h*.14,g=x.createLinearGradient(0,f-soft,0,f);
   g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,w,h);
-  ctx.globalAlpha=out;ctx.drawImage(tmpCv,0,0);
+  ctx.drawImage(tmpCv,0,0);
  }
- else if(key==="glow"){const k=.5+.5*Math.sin(TAU*t);ctx.shadowColor="rgba(255,206,96,0.95)";ctx.shadowBlur=(4+22*k)*s;ctx.drawImage(textCv,0,0,w,h);ctx.drawImage(textCv,0,0,w,h)}
+ else if(key==="glow"){const k=Math.sin(Math.PI*t);ctx.shadowColor="rgba(255,206,96,0.95)";ctx.shadowBlur=26*k*s;ctx.drawImage(textCv,0,0,w,h);ctx.drawImage(textCv,0,0,w,h)}
  else if(key==="shine"){
   ctx.drawImage(textCv,0,0,w,h);const x=getTmp(w,h);x.drawImage(textCv,0,0,w,h);x.globalCompositeOperation="source-atop";
   const c0=-.25*w+1.5*w*t,bw=.22*w,col=baseDark?"255,226,140":"238,164,44",g=x.createLinearGradient(c0-bw,0,c0+bw,0);
@@ -1553,7 +1553,7 @@ function analyzeText(){
 function drawTypewriter(ctx,w,h,t){
  const k=w/textCv.width,segs=typeSegs;
  if(!segs.length){ctx.drawImage(textCv,0,0,w,h);return}
- const tot=segs.reduce((x,g)=>x+(g.b1-g.b0+1),0),D=Math.min(1,t/.72)*tot,out=t<.93?1:ez((1-t)/.07);
+ const tot=segs.reduce((x,g)=>x+(g.b1-g.b0+1),0),D=t*tot,out=1;
  let cum=0,last=null;ctx.globalAlpha=out;
  for(const g of segs){
   const len=g.b1-g.b0+1,f=Math.max(0,Math.min(1,(D-cum)/len)),cw=Math.max(6,g.a1-g.a0+1);
@@ -1566,7 +1566,7 @@ function drawTypewriter(ctx,w,h,t){
   }
   last={g,rev};
  }
- if(last&&Math.floor(t*16)%2===0&&t<.93){
+ if(last&&Math.floor(t*11.5)%2===0&&t<1){
   const {g,rev}=last;ctx.globalAlpha=.85;ctx.fillStyle=FRAME?FRAME.ink:"#333";
   const th=Math.max(3,(g.a1-g.a0+1)*.1);
   if(typeVert)ctx.fillRect((g.a0-2)*k,(g.b0+rev+2)*k,(g.a1-g.a0+5)*k,th*k);
@@ -1577,7 +1577,13 @@ function drawFrame(ctx,w,h){
  const f=FRAME;if(!f)return;const k=w/f.W;
  ctx.save();ctx.strokeStyle=f.ink;ctx.globalAlpha=.48;ctx.lineWidth=f.lw*k;ctx.strokeRect(f.x*k,f.y*k,f.w*k,f.h*k);ctx.restore();
 }
-const loopInfo=()=>{const k=$("textFx").value;return k==="marquee"?{dur:19.2,frames:120,mult:6}:k==="typewriter"?{dur:6.4,frames:80,mult:2}:{dur:FX_DUR,frames:FX_FRAMES,mult:1}};
+const TEXT_ANIM={marquee:19.2,typewriter:4.6,wipe:3.2,fade:3.2,rise:3.2,glow:3.2,shine:3.2},TEXT_HOLD=3;
+function loopInfo(){
+ const k=$("textFx").value,m=TEXT_ANIM[k];
+ if(!m)return{anim:3.2,hold:0,P:3.2,delay:8,frames:40};
+ const delay=k==="marquee"?16:8,total=m+TEXT_HOLD;
+ return{anim:m,hold:TEXT_HOLD,P:total/Math.max(1,Math.round(total/3.2)),delay,frames:Math.round(m*100/delay)};
+}
 function composeBase(ctx,w,h,t){
  const tk=$("textFx").value;
  if(tk!=="none"&&haveText){ctx.drawImage(bgCv,0,0,w,h);if(tk==="marquee"||tk==="typewriter")drawFrame(ctx,w,h);ctx.save();drawTextAnim(ctx,w,h,t,tk);ctx.restore()}
@@ -1585,7 +1591,7 @@ function composeBase(ctx,w,h,t){
 }
 function fxLoop(now){
  const key=$("fx").value,tk=$("textFx").value,c=$("art"),li0=0,active=(FX[key]||(tk!=="none"&&haveText))&&baseCv.width;
- if(active){const ctx=c.getContext("2d"),li=loopInfo(),t=((now/1000)/li.dur)%1;ctx.clearRect(0,0,c.width,c.height);composeBase(ctx,c.width,c.height,t);if(FX[key])FX[key](ctx,c.width,c.height,(t*li.mult)%1,baseDark);fxWas=true;}
+ if(active){const ctx=c.getContext("2d"),li=loopInfo(),el=(now/1000)%(li.anim+li.hold);ctx.clearRect(0,0,c.width,c.height);composeBase(ctx,c.width,c.height,Math.min(1,el/li.anim));if(FX[key])FX[key](ctx,c.width,c.height,(el/li.P)%1,baseDark);fxWas=true;}
  else if(fxWas&&baseCv.width){c.getContext("2d").drawImage(baseCv,0,0);fxWas=false;}
  requestAnimationFrame(fxLoop);
 }
@@ -1636,10 +1642,12 @@ async function buildGif(progress){
  const W0=baseCv.width,H0=baseCv.height,gw=+$("gifSize").value,gh=Math.round(gw*H0/W0);
  const cv=document.createElement("canvas");cv.width=gw;cv.height=gh;
  const cx=cv.getContext("2d",{willReadFrequently:true});cx.imageSmoothingQuality="high";
- const frame=k=>{cx.clearRect(0,0,gw,gh);composeBase(cx,gw,gh,k/li.frames);if(fx)fx(cx,gw,gh,(k/li.frames*li.mult)%1,baseDark);return cx.getImageData(0,0,gw,gh).data};
+ const sched=[];for(let k=0;k<li.frames;k++)sched.push({el:k*li.delay/100,d:li.delay});
+ if(li.hold){if(fx){const hn=Math.round(li.hold*100/li.delay);for(let j=0;j<hn;j++)sched.push({el:li.anim+j*li.delay/100,d:li.delay})}else sched.push({el:li.anim,d:Math.round(li.hold*100)})}
+ const frame=i=>{const e=sched[i].el;cx.clearRect(0,0,gw,gh);composeBase(cx,gw,gh,Math.min(1,e/li.anim));if(fx)fx(cx,gw,gh,(e/li.P)%1,baseDark);return cx.getImageData(0,0,gw,gh).data};
  const hist=new Uint32Array(32768),sr=new Uint32Array(32768),sg=new Uint32Array(32768),sb=new Uint32Array(32768);
  for(let k=0;k<6;k++){
-  const d=frame(Math.floor(k*li.frames/6));
+  const d=frame(Math.floor(k*sched.length/6));
   for(let p=0;p<d.length;p+=8){const r=d[p],g=d[p+1],b=d[p+2],q=((r>>3)<<10)|((g>>3)<<5)|(b>>3);hist[q]++;sr[q]+=r;sg[q]+=g;sb[q]+=b}
  }
  await sleep0();
@@ -1655,8 +1663,8 @@ async function buildGif(progress){
  parts.push(new Uint8Array([71,73,70,56,57,97,...w16(gw),...w16(gh),0xF7,0,0]));
  parts.push(pal);
  parts.push(new Uint8Array([0x21,0xFF,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0]));
- const delay=Math.round(li.dur*100/li.frames);let prev=null;
- for(let k=0;k<li.frames;k++){
+ let prev=null;
+ for(let k=0;k<sched.length;k++){const delay=sched[k].d;
   const d=frame(k),idx=new Uint8Array(gw*gh);
   for(let y=0,p=0,o=0;y<gh;y++)for(let x=0;x<gw;x++,p+=4,o++){
    const off=((B4[((y&3)<<2)|(x&3)]+.5)/16-.5)*7;
@@ -1677,7 +1685,7 @@ async function buildGif(progress){
   const data=lzwEncode(sub);
   for(let i=0;i<data.length;i+=255){const ch=data.slice(i,i+255);parts.push(new Uint8Array([ch.length,...ch]))}
   parts.push(new Uint8Array([0]));
-  if(progress)progress(k+1,li.frames);
+  if(progress)progress(k+1,sched.length);
   if(k%2===1)await sleep0();
  }
  parts.push(new Uint8Array([0x3B]));
