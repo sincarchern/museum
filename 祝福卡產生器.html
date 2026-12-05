@@ -94,6 +94,15 @@ main.below .actions{margin-top:2px}
 #pvOverlay.open{display:flex}
 #pv{max-width:94vw;max-height:80vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 40px #000a}
 .qbtn#openPreview{background:#806448;color:#fff;border-color:#806448}
+
+/* 分類按鈕 vs 內容清單：不同底色，方便區分 */
+.chip{background:#e3eee8;border:1px solid #b7cfc3;color:#32574a;font-weight:600}
+.chip:hover{border-color:#4f7f6c}
+.chip.active{background:#4f7f6c;border-color:#4f7f6c;color:#fff}
+.phrases{background:#f4eee3;border:1px solid #e3d8c6;border-radius:12px;padding:8px;max-height:260px}
+.phrase{background:#fffdf8;border:1px solid #eadfcd;border-left:5px solid #cfae80;border-radius:8px;color:#3d352c;box-shadow:0 1px 3px #4a3a2514}
+.phrase:hover{background:#fff;border-left-color:#9c7652}
+.phrase.selected{background:#fbe9c8;border-color:#e0bd84;border-left-color:#8a5a2b;font-weight:700;color:#2b2218}
 </style>
 </head>
 <body>
@@ -193,7 +202,7 @@ main.below .actions{margin-top:2px}
 </section>
 
 <section data-sheet="title" hidden>
-  <label>主標題</label>
+  <label>主標題（可自行輸入，或從下方選擇）</label>
   <input id="heading" value="早安，願今天美好" placeholder="輸入主標題">
   <label>主標題字體</label><select id="headingFont">
       <option value="serif">典雅宋體（Serif）</option>
@@ -204,6 +213,9 @@ main.below .actions{margin-top:2px}
       <option value="iansui">芫荽（手寫圓楷）</option>
       <option value="choco">朱古力黑體（復古黑體）</option>
     </select>
+  <h3>標題選擇（點選帶入）</h3>
+  <div class="categories" id="hcats"></div>
+  <div class="phrases" id="hlist"></div>
 </section>
 
 <section data-sheet="date" hidden>
@@ -1931,6 +1943,7 @@ function openSheet(k){
  document.querySelectorAll("#sheetBody>section").forEach(x=>{x.hidden=x.dataset.sheet!==k});
  $("sheetTitle").textContent=SHEET_TITLES[k]||"設定";
  $("sheet").classList.remove("peek");$("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
+ if(k==="title"){activeHCat=activeCat;renderHeadingChoices()}
  $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";
 }
 function closeSheet(){$("sheet").classList.remove("open","peek");$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
@@ -1941,6 +1954,55 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 $("peekBtn").onclick=()=>{const sh=$("sheet");sh.classList.toggle("peek");$("peekBtn").textContent=sh.classList.contains("peek")?"👁 回到設定":"👁 看預覽"};
 $("togglePills").onclick=()=>{const st=$("stage");st.classList.toggle("nopills");$("togglePills").textContent=st.classList.contains("nopills")?"顯示按鈕":"隱藏按鈕"};
 ["presets","allTemplates","phrases"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(closeSheet,180)}));
+
+/* ===== 標題選擇 ===== */
+const HEAD_EXTRA={
+"早安問候":["早安，美好的一天開始了","晨光微笑，今天順心","早安，願你笑容滿面","新的一天，好運來"],
+"晚安祝福":["晚安，一夜好眠","夜深了，願你安心入夢","星光守護，好夢相伴","晚安，明天更美好"],
+"平安健康":["平安是福，健康是寶","身體健康，萬事順心","歲歲平安，日日安康","健康平安，喜樂相隨"],
+"順心如意":["心想事成，萬事順遂","順風順水，好運連連","一切順利，如意吉祥","好事成雙，天天開心"],
+"幸福喜樂":["幸福滿滿，喜樂相隨","願你每天都有小確幸","笑口常開，幸福常在","愛與喜悅，常伴左右"],
+"感謝珍惜":["感恩有你，溫暖同行","謝謝你，一路相伴","珍惜當下，感恩所有","感謝遇見，珍惜緣分"],
+"友情知己":["知心好友，情誼長存","有你真好，友誼萬歲","一路有你，不孤單","情深義重，友誼長久"],
+"鼓勵打氣":["相信自己，你可以的","加油，你比想像中勇敢","堅持下去，美好將至","別怕慢，只怕站"],
+"祝福長輩":["福如東海，壽比南山","健康長壽，福氣滿堂","笑口常開，福壽雙全","您辛苦了，願您安康"],
+"節日佳節":["佳節快樂，闔家歡喜","節日愉快，幸福團圓","良辰佳節，平安喜樂","佳節同慶，福氣滿滿"],
+"愛與陪伴":["有你相伴，歲月靜好","愛在身旁，暖在心上","陪伴是最長情的告白","執子之手，相伴一生"],
+"四季節氣":["節氣更迭，順時安好","順應四時，身心安康","四季平安，歲月靜好","時節如好，願君安康"],
+"午安問候":["午安，下午也美好","午後時光，愜意安好","午安，記得休息一下","午後陽光，暖心相伴"],
+"生日快樂":["Happy Birthday 生日快樂","生日快樂，心想事成","祝你生日快樂，天天開心","歲歲有今朝，年年有今日"],
+"新年春節":["恭賀新禧，萬事如意","新春快樂，吉祥如意","歲歲平安，年年有餘","春節吉祥，福氣滿滿"],
+"開業喜慶":["開業大吉，生意興隆","財源廣進，鴻圖大展","開市大吉，客似雲來","宏圖大展，前程似錦"],
+"家人親情":["家和萬事興","團圓美滿，平安喜樂","有家真好，有你真好","親情無價，愛在心中"],
+"父母感恩":["感謝父母，恩重如山","爸媽辛苦了，我愛您","父母安康，兒女心安","養育之恩，沒齒難忘"],
+"旅途平安":["一路順風，平安歸來","旅途愉快，平安順利","出入平安，滿載而歸","平安出門，開心回家"],
+"保重康復":["早日康復，平安健康","好好休息，早日痊癒","保重身體，萬事皆安","多多保重，一切都會好"],
+"畢業升學":["畢業快樂，鵬程萬里","金榜題名，前程似錦","學業有成，未來可期","展翅高飛，夢想成真"],
+"新婚喜慶":["百年好合，永結同心","新婚誌喜，幸福美滿","良緣天定，白頭偕老","喜結良緣，甜蜜永久"],
+"端午中秋":["端午安康，平安順心","中秋快樂，月圓人團圓","佳節安康，闔家歡樂","月圓花好，闔家安康"]
+};
+let activeHCat="早安問候";
+function headingOptions(cat){
+ const base=CAT_HEADINGS[cat],ex=HEAD_EXTRA[cat]||[];
+ return [...new Set([base,...ex].filter(Boolean))];
+}
+function renderHeadingChoices(){
+ const cats=Object.keys(HEAD_EXTRA).length?Object.keys(baseBlessings):[];
+ if(!cats.includes(activeHCat))activeHCat=cats.includes(activeCat)?activeCat:cats[0];
+ const box=$("hcats");box.innerHTML="";
+ cats.forEach(c=>{
+  const b=document.createElement("button");b.type="button";b.className="chip"+(c===activeHCat?" active":"");b.textContent=c;
+  b.onclick=()=>{activeHCat=c;renderHeadingChoices()};box.append(b);
+ });
+ const L=$("hlist");L.innerHTML="";const cur=$("heading").value.trim();
+ headingOptions(activeHCat).forEach(t=>{
+  const b=document.createElement("button");b.type="button";b.className="phrase"+(t===cur?" selected":"");b.textContent=t;
+  b.onclick=()=>{$("heading").value=t;customHeadingEdited=true;draw();save()};
+  L.append(b);
+ });
+}
+$("hlist").addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(closeSheet,180)});
+
 $("random2").onclick=()=>$("random").click();
 let pvOn=false;
 function pvLoop(){
