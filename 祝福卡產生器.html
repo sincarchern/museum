@@ -108,6 +108,11 @@ main.below .actions{margin-top:2px}
 #sheet.listmode section:not([hidden])>*{display:none}
 #sheet.listmode section:not([hidden])>.pick-list{display:grid;max-height:none}
 #backBtn{padding:7px 12px;font-size:13px}
+
+.dl-tip{background:#fff6e0;border:1px solid #f0cf86;border-left:5px solid #e0a52e;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.65;color:#5a4420}
+.dl-tip>b:first-child{display:block;font-size:14px;margin-bottom:2px}
+.dl-tip p{margin:2px 0}
+.dl-tip.strong{background:#ffe9e4;border-color:#f0a99a;border-left-color:#d6452d;color:#6b2316}
 </style>
 </head>
 <body>
@@ -117,6 +122,12 @@ main.below .actions{margin-top:2px}
 </div>
 <main class="below">
   <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button></div>
+  <div class="dl-tip" id="dlTip">
+    <b>📥 下載前請注意</b>
+    <p>如果是在 LINE、Facebook、Instagram 等 App 裡開啟這個頁面，按下載可能沒有反應。</p>
+    <p>請先點手機<b>右上角或右下角的「⋯」（三個點）</b>，選擇<b>「用瀏覽器開啟」</b>（Safari 或 Chrome），開啟後再按下載。</p>
+    <p>✏️ <b>重新設計後，請再按一次下載。</b>只要改過標題、祝福語、底圖或動態，之前存下來的檔案不會自動更新，要重新下載才是最新的樣子。</p>
+  </div>
   <div class="actions">
     <button class="action" id="download" type="button">下載祝福卡</button>
     <button class="action secondary" id="share" type="button">分享祝福卡</button>
@@ -2034,6 +2045,8 @@ $("openPreview").onclick=openPreview;$("pvClose").onclick=closePreview;
 $("pvOverlay").addEventListener("click",e=>{if(e.target===$("pvOverlay")||e.target===$("pv"))closePreview()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview()});
 
+
+if(/Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|WebView|; wv\)/i.test(navigator.userAgent)){const t=$("dlTip");t.classList.add("strong");t.querySelector(":scope>b").textContent="⚠️ 目前在 App 內建瀏覽器，下載可能失敗，請先改用瀏覽器開啟"}
 load();makeButtons();markActive();makeCategories();draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script>
