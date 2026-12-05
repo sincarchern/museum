@@ -103,6 +103,11 @@ main.below .actions{margin-top:2px}
 .phrase{background:#fffdf8;border:1px solid #eadfcd;border-left:5px solid #cfae80;border-radius:8px;color:#3d352c;box-shadow:0 1px 3px #4a3a2514}
 .phrase:hover{background:#fff;border-left-color:#9c7652}
 .phrase.selected{background:#fbe9c8;border-color:#e0bd84;border-left-color:#8a5a2b;font-weight:700;color:#2b2218}
+
+.pick-list{display:none}
+#sheet.listmode section:not([hidden])>*{display:none}
+#sheet.listmode section:not([hidden])>.pick-list{display:grid;max-height:none}
+#backBtn{padding:7px 12px;font-size:13px}
 </style>
 </head>
 <body>
@@ -131,7 +136,7 @@ main.below .actions{margin-top:2px}
 </div>
 <div id="sheet" aria-hidden="true">
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-head"><b id="sheetTitle"></b><button type="button" class="btn-mini" id="peekBtn" title="暫時看卡片">👁 看預覽</button><button type="button" class="btn-mini" id="closeX" aria-label="關閉">✕</button></div>
+    <div class="sheet-head"><button type="button" class="btn-mini primary" id="backBtn" hidden>← 返回</button><b id="sheetTitle"></b><button type="button" class="btn-mini" id="peekBtn" title="暫時看卡片">👁 看預覽</button><button type="button" class="btn-mini" id="closeX" aria-label="關閉">✕</button></div>
     <div id="sheetBody">
 <section data-sheet="style" hidden>
   <p class="note">點選一個風格，會一次套用底圖、字體、動態、邊框，並換一句對應的祝福語。</p>
@@ -198,7 +203,7 @@ main.below .actions{margin-top:2px}
     </select>
   <h3>祝福語分類（點選帶入）</h3>
   <div class="categories" id="categories"></div>
-  <div class="phrases" id="phrases"></div>
+  <div class="phrases pick-list" id="phrases"></div>
 </section>
 
 <section data-sheet="title" hidden>
@@ -215,7 +220,7 @@ main.below .actions{margin-top:2px}
     </select>
   <h3>標題選擇（點選帶入）</h3>
   <div class="categories" id="hcats"></div>
-  <div class="phrases" id="hlist"></div>
+  <div class="phrases pick-list" id="hlist"></div>
 </section>
 
 <section data-sheet="date" hidden>
@@ -1939,16 +1944,26 @@ const PRESETS=[
 
 /* ===== 卡片按鈕與設定視窗 ===== */
 const SHEET_TITLES={style:"🎨 一鍵風格組合",theme:"🖼 主題底圖",msg:"💬 祝福語",title:"標題",date:"📅 日期與節日",type:"Aa 字體與排版",fx:"✨ 動態效果",frame:"▭ 邊框與版型",sign:"✍ 署名",stamp:"印 印章與落款",out:"⚙ 輸出與尺寸"};
+let curSheet="";
+function enterList(label){
+ $("sheet").classList.add("listmode");$("backBtn").hidden=false;
+ $("sheetTitle").textContent=label;$("sheetBody").scrollTop=0;
+}
+function exitList(){
+ $("sheet").classList.remove("listmode");$("backBtn").hidden=true;
+ $("sheetTitle").textContent=SHEET_TITLES[curSheet]||"設定";$("sheetBody").scrollTop=0;
+}
 function openSheet(k){
+ curSheet=k;$("sheet").classList.remove("listmode");$("backBtn").hidden=true;
  document.querySelectorAll("#sheetBody>section").forEach(x=>{x.hidden=x.dataset.sheet!==k});
  $("sheetTitle").textContent=SHEET_TITLES[k]||"設定";
  $("sheet").classList.remove("peek");$("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
  if(k==="title"){activeHCat=activeCat;renderHeadingChoices()}
  $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";
 }
-function closeSheet(){$("sheet").classList.remove("open","peek");$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function closeSheet(){$("sheet").classList.remove("open","peek","listmode");$("backBtn").hidden=true;$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.open)));
-$("closeX").onclick=closeSheet;$("sheetDone").onclick=closeSheet;
+$("closeX").onclick=closeSheet;$("backBtn").onclick=exitList;$("sheetDone").onclick=closeSheet;
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 $("peekBtn").onclick=()=>{const sh=$("sheet");sh.classList.toggle("peek");$("peekBtn").textContent=sh.classList.contains("peek")?"👁 回到設定":"👁 看預覽"};
@@ -1992,7 +2007,7 @@ function renderHeadingChoices(){
  const box=$("hcats");box.innerHTML="";
  cats.forEach(c=>{
   const b=document.createElement("button");b.type="button";b.className="chip"+(c===activeHCat?" active":"");b.textContent=c;
-  b.onclick=()=>{activeHCat=c;renderHeadingChoices()};box.append(b);
+  b.onclick=()=>{activeHCat=c;renderHeadingChoices();enterList(c)};box.append(b);
  });
  const L=$("hlist");L.innerHTML="";const cur=$("heading").value.trim();
  headingOptions(activeHCat).forEach(t=>{
@@ -2003,6 +2018,7 @@ function renderHeadingChoices(){
 }
 $("hlist").addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(closeSheet,180)});
 
+$("categories").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)enterList(b.dataset.cat||b.textContent)});
 $("random2").onclick=()=>$("random").click();
 let pvOn=false;
 function pvLoop(){
