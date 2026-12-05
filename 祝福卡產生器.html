@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="日期、農曆（中文字歲次）、節氣自動帶入的祝福圖產生器，內建風景、花卉、節慶、靜物、水果、設計、水墨、素描等35款藝術插畫底圖並支援上傳自訂底圖、自訂祝福語與字體選擇。">
 <title>日日好問候｜祝福圖產生器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=LXGW+WenKai+TC:wght@400;700&family=Huninn&family=Iansui&family=Chocolate+Classical+Sans&display=swap">
 <style>
 :root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#9c7652;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
 *{box-sizing:border-box}
@@ -57,138 +60,79 @@ footer{text-align:center;color:#8b8378;font-size:11px;padding:0 10px 24px}
 @media(max-width:850px){main{grid-template-columns:1fr}.canvas-wrap{min-height:0}.panel{padding:15px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(min-width:851px){.preview-panel{position:sticky;top:14px;align-self:start}}
+
+body{padding-bottom:30px}
+#stage{position:sticky;top:0;z-index:30;background:#f3f0eaf2;padding:6px 10px 9px;text-align:center;box-shadow:0 6px 18px #3b2f2220;backdrop-filter:blur(4px)}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:5px}
+.stage-top b{font-family:serif;letter-spacing:.1em;font-size:15px;color:var(--ink)}
+.stage-top span{flex:1;text-align:center}
+.card-wrap{position:relative;display:inline-block;line-height:0;max-width:100%}
+canvas#art{display:block;width:auto;height:auto;aspect-ratio:auto;max-width:calc(100vw - 20px);max-height:52vh;object-fit:fill;border-radius:8px;box-shadow:0 8px 22px #342b2030}
+.pill{position:absolute;transform:translate(-50%,-50%);line-height:1.25;font-size:clamp(9px,2.7vw,12px);padding:3px 8px;border-radius:999px;border:1px dashed #9c7652;background:rgba(255,253,248,.88);color:#5a4a3a;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 2px 6px #0003}
+.pill:active{background:#806448;color:#fff}
+#stage.nopills .pill{display:none}
+main.below{display:block;max-width:760px;margin:12px auto 0;padding:0 14px 26px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.qbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font-family:inherit;font-size:13px;color:#51483e;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px}
+.qbtn span{font-size:18px;line-height:1}
+.qbtn:active{background:#f7efe3;border-color:var(--accent)}
+main.below .actions{margin-top:2px}
+#sheet{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(40,32,24,.34);padding:14px}
+#sheet.open{display:flex}
+.sheet-card{background:var(--paper);border-radius:18px;width:min(94vw,540px);max-height:74vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0005;overflow:hidden;transition:opacity .15s}
+.sheet-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.sheet-head b{flex:1;font-size:16px}
+#sheetBody{padding:4px 14px 14px;overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
+#sheetBody section[hidden]{display:none}
+.sheet-foot{padding:10px 14px;border-top:1px solid var(--line);display:flex}
+#sheet.peek{background:transparent;pointer-events:none}
+#sheet.peek .sheet-card{opacity:.1}
+#sheet.peek #peekBtn{pointer-events:auto}
+#sheet.peek .sheet-card{pointer-events:none}
+.templates{max-height:none}
+#pvOverlay{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(20,16,12,.92);padding:14px}
+#pvOverlay.open{display:flex}
+#pv{max-width:94vw;max-height:80vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 40px #000a}
+.qbtn#openPreview{background:#806448;color:#fff;border-color:#806448}
 </style>
 </head>
 <body>
-<header><h1>日日好問候</h1><p>把今天的心意，做成一張可以分享的祝福圖</p></header>
-<main>
-<section class="panel">
-<h2>✦ 圖片設定</h2>
-<label>署名（顯示在圖片下方）</label>
-<input id="signature" value="小路Joseph 祝福您" maxlength="24" placeholder="輸入自己的名字或工作室名稱">
-
-<div class="grid2">
-  <div>
-    <label>圖片比例</label>
-    <select id="ratio">
-      <option value="4:5">直式 4:5</option>
-      <option value="1:1">正方形 1:1</option>
-      <option value="16:9">橫式 16:9</option>
-      <option value="9:16">手機直式 9:16</option>
-    </select>
-  </div>
-  <div>
-    <label>文字顏色</label>
-    <select id="textColor">
-      <option value="auto">依版型自動</option>
-      <option value="#ffffff">白色</option>
-      <option value="#302d29">深色</option>
-      <option value="#8a573d">暖棕色</option>
-    </select>
-  </div>
+<div id="stage">
+  <div class="stage-top"><b>日日好問候</b><span>點卡片上的按鈕進行設定</span><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button></div>
+  <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
 </div>
-
-<div class="grid2">
-  <div>
-    <label>主標題字體</label>
-    <select id="headingFont">
-      <option value="serif">典雅宋體（Serif）</option>
-      <option value="sans">現代黑體（Sans）</option>
-      <option value="round">圓潤柔和體</option>
-      <option value="kai">書卷楷體風</option>
-    </select>
+<main class="below">
+  <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button></div>
+  <div class="actions">
+    <button class="action" id="download" type="button">下載祝福卡</button>
+    <button class="action secondary" id="share" type="button">分享祝福卡</button>
+    <button class="action" id="dlGif" type="button">下載動態祝福卡</button>
+    <button class="action secondary" id="shGif" type="button">分享動態祝福卡</button>
+    <button class="action" id="dlVid" type="button">下載動態影片（MP4）</button>
+    <button class="action secondary" id="shVid" type="button">分享動態影片</button>
+    <button class="action secondary" id="random" type="button">隨機一句</button>
+    <button class="action secondary" id="refresh" type="button">更新日期</button>
   </div>
-  <div>
-    <label>祝福內容字體</label>
-    <select id="bodyFont">
-      <option value="sans">現代黑體（Sans）</option>
-      <option value="serif">典雅宋體（Serif）</option>
-      <option value="round">圓潤柔和體</option>
-      <option value="kai">書卷楷體風</option>
-    </select>
-  </div>
+  <p class="note" id="gifStatus"></p>
+  <p class="note">35 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨與素描主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
+</main>
+<div id="pvOverlay" aria-hidden="true">
+  <button type="button" class="action" id="pvClose">✕ 關閉預覽</button>
+  <canvas id="pv"></canvas>
 </div>
+<div id="sheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><b id="sheetTitle"></b><button type="button" class="btn-mini" id="peekBtn" title="暫時看卡片">👁 看預覽</button><button type="button" class="btn-mini" id="closeX" aria-label="關閉">✕</button></div>
+    <div id="sheetBody">
+<section data-sheet="style" hidden>
+  <p class="note">點選一個風格，會一次套用底圖、字體、動態、邊框，並換一句對應的祝福語。</p>
+  <div class="categories" id="presets"></div>
+</section>
 
-<div class="grid2">
-  <div>
-    <label>文字方向</label>
-    <select id="textDir">
-      <option value="horizontal">橫式排列（由左至右）</option>
-      <option value="vertical">直式書寫（由右至左）</option>
-    </select>
-  </div>
-  <div>
-    <label>水平對齊</label>
-    <select id="textAlign">
-      <option value="center">置中對齊</option>
-      <option value="left">靠左對齊</option>
-      <option value="right">靠右對齊</option>
-    </select>
-  </div>
-</div>
-
-<div class="grid2">
-  <div>
-    <label>版面垂直位置</label>
-    <select id="valign">
-      <option value="middle">上下置中</option>
-      <option value="top">偏上留白（適合下方有景物）</option>
-      <option value="bottom">偏下留白（適合上方有天空）</option>
-    </select>
-  </div>
-  <div>
-    <label>字距與行距</label>
-    <select id="lineSpacing">
-      <option value="normal">標準舒適</option>
-      <option value="relaxed">寬鬆詩意</option>
-      <option value="compact">緊湊精煉</option>
-    </select>
-  </div>
-</div>
-
-<h3>動態效果（可製作 GIF 動態祝福卡）</h3>
-<div class="grid2">
-  <div>
-    <label>動態效果</label>
-    <select id="fx">
-      <option value="none">無（靜態圖片）</option>
-      <option value="meteor">流星雨</option>
-      <option value="sparkle">星光閃爍</option>
-      <option value="petal">花瓣飄落</option>
-      <option value="snow">飄雪</option>
-      <option value="firefly">螢火光點</option>
-      <option value="firework">煙火</option>
-      <option value="maple">飄落楓葉</option>
-      <option value="heart">愛心飄升</option>
-    </select>
-  </div>
-  <div>
-    <label>文字動態（每輪播完停 3 秒）</label>
-    <select id="textFx">
-      <option value="none">無（文字靜止）</option>
-      <option value="wipe">逐行浮現</option>
-      <option value="fade">整體淡入淡出</option>
-      <option value="rise">上浮淡入</option>
-      <option value="glow">呼吸光暈</option>
-      <option value="shine">金光掃過</option>
-      <option value="typewriter">打字機（慢速逐字出現）</option>
-      <option value="marquee">慢速跑馬燈（循環約 19 秒，GIF 較大）</option>
-    </select>
-  </div>
-  <div>
-    <label>GIF 寬度（越大越清晰，檔案也越大）</label>
-    <select id="gifSize">
-      <option value="360">小 360px（最適合 LINE 群組）</option>
-      <option value="480" selected>標準 480px</option>
-      <option value="640">高畫質 640px</option>
-    </select>
-  </div>
-</div>
-
-<h3><span id="tplTitle">祝福主題底圖模板</span></h3>
-<div class="templates" id="allTemplates"></div>
-
-<div class="bg-box">
+<section data-sheet="theme" hidden>
+  <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
+  <div class="templates" id="allTemplates"></div>
+  <div class="bg-box">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
     <span style="font-size:13px;font-weight:600;color:#574e44">置換底圖（上傳個人照片／背景圖）</span>
     <span id="bgStatus" style="font-size:11px;color:#777168">目前：模板主題底圖</span>
@@ -223,59 +167,157 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 </div>
 
-<label>主標題</label>
-<input id="heading" value="早安，願今天美好" placeholder="輸入主標題">
 
-<label>祝福內容（可直接自行輸入或修改）</label>
-<textarea id="message" placeholder="在這裡自行輸入想送出的祝福語，或從下方分類挑選後再修改…">願你心中有光，腳下有路；忙碌之中，也別忘了好好照顧自己。</textarea>
-<div class="custom-bar">
-  <button type="button" class="btn-mini" id="saveCustomPhrase">存入「我的自訂」</button>
-  <button type="button" class="btn-mini" id="clearMessage">清空內容</button>
-</div>
+</section>
 
-<div class="grid2">
-  <div>
-    <label>日期顯示</label>
-    <select id="dateMode">
+<section data-sheet="msg" hidden>
+  <label>祝福內容（可直接自行輸入或修改）</label>
+  <textarea id="message" placeholder="在這裡自行輸入想送出的祝福語，或從下方分類挑選後再修改…">願你心中有光，腳下有路；忙碌之中，也別忘了好好照顧自己。</textarea>
+  <div class="custom-bar">
+    <button type="button" class="btn-mini" id="saveCustomPhrase">存入「我的自訂」</button>
+    <button type="button" class="btn-mini" id="clearMessage">清空內容</button>
+    <button type="button" class="btn-mini primary" id="random2">隨機一句</button>
+  </div>
+  <label>祝福內容字體</label><select id="bodyFont">
+      <option value="sans">現代黑體（Sans）</option>
+      <option value="serif">典雅宋體（Serif）</option>
+      <option value="round">圓潤柔和體</option>
+      <option value="kai">書卷楷體風（系統楷體）</option>
+      <option value="wenkai">霞鶩文楷（手寫楷體）</option>
+      <option value="iansui">芫荽（手寫圓楷）</option>
+      <option value="choco">朱古力黑體（復古黑體）</option>
+    </select>
+  <h3>祝福語分類（點選帶入）</h3>
+  <div class="categories" id="categories"></div>
+  <div class="phrases" id="phrases"></div>
+</section>
+
+<section data-sheet="title" hidden>
+  <label>主標題</label>
+  <input id="heading" value="早安，願今天美好" placeholder="輸入主標題">
+  <label>主標題字體</label><select id="headingFont">
+      <option value="serif">典雅宋體（Serif）</option>
+      <option value="sans">現代黑體（Sans）</option>
+      <option value="round">圓潤柔和體</option>
+      <option value="kai">書卷楷體風（系統楷體）</option>
+      <option value="wenkai">霞鶩文楷（手寫楷體）</option>
+      <option value="iansui">芫荽（手寫圓楷）</option>
+      <option value="choco">朱古力黑體（復古黑體）</option>
+    </select>
+</section>
+
+<section data-sheet="date" hidden>
+  <div class="grid2"><div><label>日期顯示</label><select id="dateMode">
       <option value="all">國曆・農曆・星期</option>
       <option value="solar">只顯示國曆與星期</option>
       <option value="lunar">只顯示農曆與星期</option>
       <option value="none">不顯示日期</option>
-    </select>
-  </div>
-  <div>
-    <label>節日／節氣提示</label>
-    <select id="eventMode">
+    </select></div><div><label>節日／節氣提示</label><select id="eventMode">
       <option value="auto">自動偵測</option>
       <option value="show">顯示（無資料時留白）</option>
       <option value="hide">隱藏</option>
-    </select>
-  </div>
-</div>
-
-<h3>祝福語分類（點選帶入）</h3>
-<div class="categories" id="categories"></div>
-<div class="phrases" id="phrases"></div>
-<p class="note">農曆年份自動轉換為純中文天干地支（如「丙午年」），不夾雜阿拉伯數字；點選祝福語即可帶入，也可直接於上方自行撰寫。</p>
+    </select></div></div>
+  <p class="note">農曆年份自動轉換為純中文天干地支（如「丙午年」），不夾雜阿拉伯數字。</p>
 </section>
 
-<section class="preview-panel">
-<div class="panel">
-  <h2>✦ 即時預覽</h2>
-  <div class="canvas-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福圖預覽"></canvas></div>
-  <div class="actions" style="margin-top:13px">
-    <button class="action" id="download" type="button">下載祝福卡</button>
-    <button class="action secondary" id="share" type="button">分享祝福卡</button>
-    <button class="action" id="dlGif" type="button">下載動態祝福卡</button>
-    <button class="action secondary" id="shGif" type="button">分享動態祝福卡</button>
-    <button class="action secondary" id="random" type="button">隨機一句</button>
-    <button class="action secondary" id="refresh" type="button">更新日期</button>
-  </div>
-  <p class="note" id="gifStatus"></p>
-  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息。35 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨與素描主題，亦可隨時置換為個人相片。選擇「動態效果」後，預覽會即時播放，並可下載 GIF 動態祝福卡；「下載祝福卡」仍為靜態 PNG。</p>
-</div>
+<section data-sheet="type" hidden>
+  <div class="grid2"><div><label>文字顏色</label><select id="textColor">
+      <option value="auto">依版型自動</option>
+      <option value="#ffffff">白色</option>
+      <option value="#302d29">深色</option>
+      <option value="#8a573d">暖棕色</option>
+    </select></div><div><label>文字方向</label><select id="textDir">
+      <option value="horizontal">橫式排列（由左至右）</option>
+      <option value="vertical">直式書寫（由右至左）</option>
+    </select></div></div>
+  <div class="grid2"><div><label>水平對齊</label><select id="textAlign">
+      <option value="center">置中對齊</option>
+      <option value="left">靠左對齊</option>
+      <option value="right">靠右對齊</option>
+    </select></div><div><label>版面垂直位置</label><select id="valign">
+      <option value="middle">上下置中</option>
+      <option value="top">偏上留白（適合下方有景物）</option>
+      <option value="bottom">偏下留白（適合上方有天空）</option>
+    </select></div></div>
+  <div class="grid2"><div><label>字距與行距</label><select id="lineSpacing">
+      <option value="normal">標準舒適</option>
+      <option value="relaxed">寬鬆詩意</option>
+      <option value="compact">緊湊精煉</option>
+    </select></div></div>
 </section>
-</main>
+
+<section data-sheet="fx" hidden>
+  <div class="grid2"><div><label>背景動態效果</label><select id="fx">
+      <option value="none">無（靜態圖片）</option>
+      <option value="meteor">流星雨</option>
+      <option value="sparkle">星光閃爍</option>
+      <option value="petal">花瓣飄落</option>
+      <option value="snow">飄雪</option>
+      <option value="firefly">螢火光點</option>
+      <option value="firework">煙火</option>
+      <option value="maple">飄落楓葉</option>
+      <option value="heart">愛心飄升</option>
+    </select></div><div><label>文字動態（每輪播完停 3 秒）</label><select id="textFx">
+      <option value="none">無（文字靜止）</option>
+      <option value="wipe">逐行浮現</option>
+      <option value="fade">整體淡入淡出</option>
+      <option value="rise">上浮淡入</option>
+      <option value="glow">呼吸光暈</option>
+      <option value="shine">金光掃過</option>
+      <option value="typewriter">打字機（慢速逐字出現）</option>
+      <option value="marquee">慢速跑馬燈（循環約 19 秒，GIF 較大）</option>
+    </select></div></div>
+  <p class="note">選擇動態後，卡片會即時播放；請用下方「下載動態祝福卡」輸出 GIF 或影片。</p>
+</section>
+
+<section data-sheet="frame" hidden>
+  <div class="grid2"><div><label>邊框／版型</label><select id="frameStyle">
+      <option value="single">單線框（預設）</option>
+      <option value="double">雙線框</option>
+      <option value="gold">金色雙線框</option>
+      <option value="corner">四角花框</option>
+      <option value="round">圓角框</option>
+      <option value="poem">詩集風（上下細線）</option>
+      <option value="none">無邊框</option>
+    </select></div></div>
+</section>
+
+<section data-sheet="sign" hidden>
+  <label>署名（顯示在卡片下方）</label>
+  <input id="signature" value="小路Joseph 祝福您" maxlength="24" placeholder="輸入自己的名字或工作室名稱">
+</section>
+
+<section data-sheet="stamp" hidden>
+  <div class="grid2"><div><label>落款文字（邊框外下方）</label><select id="brandText"><option value="none">不顯示</option><option value="bottom">顯示</option></select></div></div>
+  <input id="brandStr" value="企劃設計：小路_Joseph工作室" maxlength="40" placeholder="落款文字，例如：企劃設計：○○工作室" style="margin-top:8px">
+  <div class="grid2" style="margin-top:9px">
+    <div><label>印章</label><select id="stampMode"><option value="none">無</option><option value="seal">朱印（文字印章）</option><option value="logo">自訂 Logo</option></select></div>
+    <div><label>印章位置</label><select id="stampPos"><option value="right">右下角</option><option value="left">左下角</option></select></div>
+    <div><label>印章文字（1–4 字）</label><input id="stampText" value="小路" maxlength="4"></div>
+    <div><label>印章樣式</label><select id="stampStyle"><option value="solid">方印（紅底白字）</option><option value="outline">方印（紅框紅字）</option><option value="round">圓印（紅底白字）</option></select></div>
+    <div><label>印章／Logo 大小</label><select id="stampSize"><option value="s">小</option><option value="m" selected>中</option><option value="l">大</option></select></div>
+    <div><label>Logo 圖片</label><input type="file" id="logoFile" accept="image/*" style="display:none"><button type="button" class="btn-mini primary" id="chooseLogo">選擇 Logo</button></div>
+  </div>
+</section>
+
+<section data-sheet="out" hidden>
+  <div class="grid2"><div><label>圖片比例</label><select id="ratio">
+      <option value="4:5">直式 4:5</option>
+      <option value="1:1">正方形 1:1</option>
+      <option value="16:9">橫式 16:9</option>
+      <option value="9:16">手機直式 9:16</option>
+    </select></div><div><label>PNG 解析度</label><select id="pngScale"><option value="1">標準</option><option value="2">高解析 2 倍（適合列印）</option></select></div></div>
+  <div class="grid2"><div><label>GIF 寬度（越大越清晰，檔案也越大）</label><select id="gifSize">
+      <option value="360">小 360px（最適合 LINE 群組）</option>
+      <option value="480" selected>標準 480px</option>
+      <option value="640">高畫質 640px</option>
+    </select></div></div>
+  <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息；動態卡片可用 GIF 或影片。</p>
+</section>
+</div>
+    <div class="sheet-foot"><button type="button" class="action" id="sheetDone" style="flex:1">完成</button></div>
+  </div>
+</div>
 <footer>日日好問候｜讓每一天，都有一句溫柔的話<br>企劃設計：小路_Joseph工作室</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -368,8 +410,11 @@ function rnd(i,m){return ((i*7919+13)%m)/m;}
 const FONT_MAP={
  serif:'"Noto Serif TC","Songti TC","PMingLiU",serif',
  sans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
- round:'"jf open huninn","Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
- kai:'"BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif'
+ round:'"Huninn","jf open huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
+ kai:'"BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif',
+ wenkai:'"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif',
+ iansui:'"Iansui","LXGW WenKai TC","BiauKai","Kaiti TC","Noto Serif TC",serif',
+ choco:'"Chocolate Classical Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'
 };
 
 const baseBlessings={
@@ -1120,7 +1165,7 @@ function drawCustomBg(ctx,w,h,p){
 function draw(){
  let c=$("art"),ctx=c.getContext("2d"),p=palettes[activeTemplate],ratio=$("ratio").value;
  let dims=ratio==="1:1"?[1000,1000]:ratio==="16:9"?[1200,675]:ratio==="9:16"?[675,1200]:[960,1200];
- c.width=dims[0];c.height=dims[1];
+ c.width=dims[0]*HIRES;c.height=dims[1]*HIRES;
  let w=c.width,h=c.height;
 
  if(customBgImg){
@@ -1140,7 +1185,7 @@ function draw(){
  let ink=$("textColor").value==="auto"?(customBgImg&&$("bgScrim").value==="strong"?"#fffdf8":p.ink):$("textColor").value;
  ctx.fillStyle=ink;ctx.textBaseline="middle";
  const s=Math.min(w/960,h/1200);
- FRAME={ink,lw:Math.max(2,3*s),x:w*.055,y:h*.045,w:w*.89,h:h*.91,W:w};ctx.strokeStyle=ink;if(!noFrame){ctx.globalAlpha=.48;ctx.lineWidth=Math.max(2,3*s);ctx.strokeRect(w*.055,h*.045,w*.89,h*.91);ctx.globalAlpha=1;}
+ FRAME={ink};ctx.strokeStyle=ink;if(!noFrame)paintFrame(ctx,w,h,ink,$("frameStyle").value);
 
  const d=dateInfo(),dm=$("dateMode").value,em=$("eventMode").value;
  const sigText=($("signature").value.trim()||"小路Joseph 祝福您");
@@ -1304,7 +1349,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -1377,7 +1422,7 @@ function snapshotBase(){
  try{const t=document.createElement("canvas");t.width=t.height=12;const x=t.getContext("2d");x.drawImage(c,0,0,12,12);
   const d=x.getImageData(0,0,12,12).data;let L=0;for(let i=0;i<d.length;i+=4)L+=.299*d[i]+.587*d[i+1]+.114*d[i+2];baseDark=L/144<128;}catch(e){}
 }
-var noFrame=false,FRAME=null;
+var noFrame=false,FRAME=null,HIRES=1,recT0=null,logoImg=null;
 let textOnly=false,haveText=false;
 const bgCv=document.createElement("canvas"),textCv=document.createElement("canvas");
 function grabBg(c){if(c.id!=="art")return;bgCv.width=c.width;bgCv.height=c.height;bgCv.getContext("2d").drawImage(c,0,0)}
@@ -1386,13 +1431,14 @@ renderSceneBackground=function(ctx,w,h,p){if(textOnly&&ctx.canvas.id==="art")ret
 drawCustomBg=function(ctx,w,h,p){if(textOnly&&ctx.canvas.id==="art")return;_dcb(ctx,w,h,p);grabBg(ctx.canvas)};
 const drawStatic=draw;
 draw=function(){
- textOnly=false;drawStatic();snapshotBase();haveText=false;
+ textOnly=false;drawStatic();{const cc=$("art");drawBrand(cc.getContext("2d"),cc.width,cc.height)}snapshotBase();haveText=false;
  if($("textFx").value!=="none"){
   textOnly=true;noFrame=["marquee","typewriter"].includes($("textFx").value);drawStatic();textOnly=false;noFrame=false;
   const c=$("art");textCv.width=c.width;textCv.height=c.height;textCv.getContext("2d").drawImage(c,0,0);
   c.getContext("2d").drawImage(baseCv,0,0);haveText=true;
   if($("textFx").value==="typewriter")analyzeText();
  }
+ ensureWebFonts();
 };
 
 function r01(i,j){const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)}
@@ -1573,10 +1619,115 @@ function drawTypewriter(ctx,w,h,t){
   else ctx.fillRect((g.b0+rev+3)*k,(g.a0-1)*k,th*k,(g.a1-g.a0+3)*k);
  }
 }
-function drawFrame(ctx,w,h){
- const f=FRAME;if(!f)return;const k=w/f.W;
- ctx.save();ctx.strokeStyle=f.ink;ctx.globalAlpha=.48;ctx.lineWidth=f.lw*k;ctx.strokeRect(f.x*k,f.y*k,f.w*k,f.h*k);ctx.restore();
+function drawFrame(ctx,w,h){paintFrame(ctx,w,h,FRAME?FRAME.ink:"#333",$("frameStyle").value)}
+function paintFrame(ctx,w,h,ink,style){
+ if(style==="none")return;
+ const s=Math.min(w/960,h/1200),x=w*.055,y=h*.045,fw=w*.89,fh=h*.91;
+ ctx.save();ctx.strokeStyle=ink;ctx.lineCap="round";ctx.lineJoin="round";
+ const rect=(inset,lw,al,r)=>{ctx.globalAlpha=al;ctx.lineWidth=lw;ctx.beginPath();
+  if(r&&ctx.roundRect)ctx.roundRect(x+inset,y+inset,fw-2*inset,fh-2*inset,r);else ctx.rect(x+inset,y+inset,fw-2*inset,fh-2*inset);ctx.stroke()};
+ const diamond=(cx,cy,r)=>{ctx.beginPath();ctx.moveTo(cx,cy-r);ctx.lineTo(cx+r,cy);ctx.lineTo(cx,cy+r);ctx.lineTo(cx-r,cy);ctx.closePath();ctx.fill()};
+ ctx.fillStyle=ink;
+ if(style==="single")rect(0,Math.max(2,3*s),.48);
+ else if(style==="double"){rect(0,Math.max(2,3*s),.5);rect(13*s,Math.max(1,1.6*s),.4)}
+ else if(style==="round")rect(0,Math.max(2,3*s),.48,40*s);
+ else if(style==="gold"){
+  const g=ctx.createLinearGradient(x,y,x+fw,y+fh);g.addColorStop(0,"#f6dc8e");g.addColorStop(.5,"#b5862f");g.addColorStop(1,"#f2d57c");
+  ctx.strokeStyle=g;rect(0,Math.max(3,5*s),.95);rect(15*s,Math.max(1,1.8*s),.85);
+  ctx.fillStyle=g;ctx.globalAlpha=.95;[[x,y],[x+fw,y],[x,y+fh],[x+fw,y+fh]].forEach(([cx,cy])=>diamond(cx,cy,8*s));
+ }
+ else if(style==="corner"){
+  rect(0,Math.max(1,1.4*s),.22);
+  const L=78*s,o=12*s;ctx.globalAlpha=.7;
+  [[x,y,1,1],[x+fw,y,-1,1],[x,y+fh,1,-1],[x+fw,y+fh,-1,-1]].forEach(([cx,cy,sx,sy])=>{
+   ctx.lineWidth=Math.max(2,4*s);ctx.beginPath();ctx.moveTo(cx,cy+sy*L);ctx.lineTo(cx,cy);ctx.lineTo(cx+sx*L,cy);ctx.stroke();
+   ctx.lineWidth=Math.max(1,1.6*s);ctx.beginPath();ctx.moveTo(cx+sx*o,cy+sy*(L*.55));ctx.lineTo(cx+sx*o,cy+sy*o);ctx.lineTo(cx+sx*(L*.55),cy+sy*o);ctx.stroke();
+   diamond(cx+sx*o*2.4,cy+sy*o*2.4,4*s);
+  });
+ }
+ else if(style==="poem"){
+  [h*.075,h*.935].forEach(yy=>{
+   ctx.globalAlpha=.5;ctx.lineWidth=Math.max(1.4,2*s);ctx.beginPath();ctx.moveTo(w*.17,yy);ctx.lineTo(w*.47,yy);ctx.moveTo(w*.53,yy);ctx.lineTo(w*.83,yy);ctx.stroke();
+   ctx.globalAlpha=.75;diamond(w/2,yy,6*s);
+  });
+ }
+ ctx.restore();
 }
+function sealDraw(ctx,cx,cy,sz,text,style){
+ const red="#c23b2c",chars=[...text.trim()].slice(0,4);if(!chars.length)return;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(-.05);
+ const fam='"Noto Serif TC","Songti TC","PMingLiU",serif',n=chars.length,half=sz/2;
+ ctx.globalAlpha=.92;ctx.beginPath();
+ if(style==="round")ctx.arc(0,0,half,0,Math.PI*2);
+ else if(ctx.roundRect)ctx.roundRect(-half,-half,sz,sz,sz*.08);else ctx.rect(-half,-half,sz,sz);
+ const solid=style!=="outline";
+ if(solid){ctx.fillStyle=red;ctx.fill()}
+ else{ctx.strokeStyle=red;ctx.lineWidth=Math.max(2,sz*.06);ctx.stroke();
+  ctx.beginPath();if(style==="round")ctx.arc(0,0,half*.86,0,Math.PI*2);else ctx.rect(-half*.84,-half*.84,sz*.84,sz*.84);ctx.lineWidth=Math.max(1,sz*.02);ctx.stroke()}
+ ctx.fillStyle=solid?"#fff0dc":red;ctx.textAlign="center";ctx.textBaseline="middle";
+ const put=(ch,x,y,f)=>{ctx.font=`700 ${f}px ${fam}`;ctx.fillText(ch,x,y+f*.04)};
+ if(n===1)put(chars[0],0,0,sz*.62);
+ else if(n===2){put(chars[0],0,-sz*.22,sz*.4);put(chars[1],0,sz*.22,sz*.4)}
+ else if(n===3){put(chars[0],sz*.2,-sz*.21,sz*.36);put(chars[1],sz*.2,sz*.21,sz*.36);put(chars[2],-sz*.2,-sz*.21,sz*.36)}
+ else{put(chars[0],sz*.2,-sz*.21,sz*.36);put(chars[1],sz*.2,sz*.21,sz*.36);put(chars[2],-sz*.2,-sz*.21,sz*.36);put(chars[3],-sz*.2,sz*.21,sz*.36)}
+ ctx.restore();
+}
+function drawBrand(ctx,w,h){
+ const s=Math.min(w/960,h/1200),ink=FRAME?FRAME.ink:"#333";
+ ctx.save();
+ const str=$("brandStr").value.trim();
+ if($("brandText").value==="bottom"&&str){
+  ctx.globalAlpha=.82;ctx.fillStyle=ink;ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font=`${18*s}px ${FONT_MAP[$("bodyFont").value]||FONT_MAP.sans}`;
+  ctx.fillText(str,w/2,h*.9775);
+ }
+ const mode=$("stampMode").value;
+ if(mode!=="none"){
+  const sz=({s:56,m:76,l:100})[$("stampSize").value]*s,left=$("stampPos").value==="left";
+  const cx=left?w*.055+sz/2+24*s:w*.945-sz/2-24*s,cy=h*.955-sz/2-24*s;
+  if(mode==="seal")sealDraw(ctx,cx,cy,sz,$("stampText").value,$("stampStyle").value);
+  else if(mode==="logo"&&logoImg){
+   const k=Math.min(sz*1.15/logoImg.width,sz*1.15/logoImg.height);
+   ctx.globalAlpha=.96;ctx.drawImage(logoImg,cx-logoImg.width*k/2,cy-logoImg.height*k/2,logoImg.width*k,logoImg.height*k);
+  }
+ }
+ ctx.restore();
+}
+let fontKey="";
+async function ensureWebFonts(){
+ if(!document.fonts||!document.fonts.load)return;
+ const txt=$("heading").value+$("message").value+$("signature").value+$("brandStr").value+$("stampText").value+"0123456789年月日星期農曆國曆丙午節氣一二三四五六七八九十初廿✦・—";
+ const fams=new Set();
+ [$("headingFont").value,$("bodyFont").value,"serif"].forEach(k=>{const m=(FONT_MAP[k]||"").match(/"([^"]+)"/);if(m)fams.add(m[1])});
+ const key=[...fams].join("|")+"#"+txt;if(key===fontKey)return;fontKey=key;
+ const specs=[];fams.forEach(f=>{specs.push(`400 40px "${f}"`);specs.push(`600 40px "${f}"`);specs.push(`700 40px "${f}"`)});
+ const need=specs.filter(sp=>{try{return !document.fonts.check(sp,txt)}catch(e){return false}});
+ if(!need.length)return;
+ try{await Promise.all(need.map(sp=>document.fonts.load(sp,txt)))}catch(e){}
+ draw();
+}
+async function recordVideo(){
+ const key=$("fx").value,tk=$("textFx").value;
+ if(key==="none"&&tk==="none"){setGifBusy(false,"請先選擇「動態效果」或「文字動態」，再錄製影片。");return null}
+ const mime=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ if(!mime){setGifBusy(false,"這個瀏覽器不支援影片錄製，請改用 GIF，或用 Chrome／Safari 開啟。");return null}
+ const sig=["V",baseVer,key,tk].join("|");
+ if(videoCache&&videoCache.sig===sig)return videoCache;
+ const li=loopInfo(),total=li.anim+li.hold,c=$("art"),stream=c.captureStream(30),chunks=[];
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000});
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);
+ setGifBusy(true,"錄製中，請保持此頁面在前景…");
+ recT0=performance.now();rec.start(250);
+ const t0=performance.now();
+ await new Promise(res=>{const iv=setInterval(()=>{const e=(performance.now()-t0)/1000;$("gifStatus").textContent=`錄製中… ${Math.min(total,e).toFixed(0)}/${total.toFixed(0)} 秒（請保持此頁面在前景）`;if(e>=total){clearInterval(iv);res()}},200)});
+ rec.stop();await done;recT0=null;
+ const blob=new Blob(chunks,{type:mime.split(";")[0]}),ext=mime.startsWith("video/mp4")?"mp4":"webm";
+ videoCache={sig,blob,ext};
+ setGifBusy(false,`完成（${ext.toUpperCase()}，${(blob.size/1048576).toFixed(1)} MB）${ext==="webm"?"。此瀏覽器輸出 WebM，若要傳 LINE／IG 建議改用 GIF 或以 Safari／新版 Chrome 錄製 MP4。":""}`);
+ return videoCache;
+}
+let videoCache=null;
 const TEXT_ANIM={marquee:19.2,typewriter:4.6,wipe:3.2,fade:3.2,rise:3.2,glow:3.2,shine:3.2},TEXT_HOLD=3;
 function loopInfo(){
  const k=$("textFx").value,m=TEXT_ANIM[k];
@@ -1586,12 +1737,12 @@ function loopInfo(){
 }
 function composeBase(ctx,w,h,t){
  const tk=$("textFx").value;
- if(tk!=="none"&&haveText){ctx.drawImage(bgCv,0,0,w,h);if(tk==="marquee"||tk==="typewriter")drawFrame(ctx,w,h);ctx.save();drawTextAnim(ctx,w,h,t,tk);ctx.restore()}
+ if(tk!=="none"&&haveText){ctx.drawImage(bgCv,0,0,w,h);if(tk==="marquee"||tk==="typewriter")drawFrame(ctx,w,h);ctx.save();drawTextAnim(ctx,w,h,t,tk);ctx.restore();drawBrand(ctx,w,h)}
  else ctx.drawImage(baseCv,0,0,w,h);
 }
 function fxLoop(now){
  const key=$("fx").value,tk=$("textFx").value,c=$("art"),li0=0,active=(FX[key]||(tk!=="none"&&haveText))&&baseCv.width;
- if(active){const ctx=c.getContext("2d"),li=loopInfo(),el=(now/1000)%(li.anim+li.hold);ctx.clearRect(0,0,c.width,c.height);composeBase(ctx,c.width,c.height,Math.min(1,el/li.anim));if(FX[key])FX[key](ctx,c.width,c.height,(el/li.P)%1,baseDark);fxWas=true;}
+ if(active){const ctx=c.getContext("2d"),li=loopInfo(),el=((recT0!==null?now-recT0:now)/1000)%(li.anim+li.hold);ctx.clearRect(0,0,c.width,c.height);composeBase(ctx,c.width,c.height,Math.min(1,el/li.anim));if(FX[key])FX[key](ctx,c.width,c.height,(el/li.P)%1,baseDark);fxWas=true;}
  else if(fxWas&&baseCv.width){c.getContext("2d").drawImage(baseCv,0,0);fxWas=false;}
  requestAnimationFrame(fxLoop);
 }
@@ -1692,7 +1843,7 @@ async function buildGif(progress){
  return new Blob(parts,{type:"image/gif"});
 }
 const gifName=()=>fname().replace(/\.png$/,".gif");
-function setGifBusy(b,txt){["dlGif","shGif"].forEach(id=>$(id).disabled=b);$("gifStatus").textContent=txt||""}
+function setGifBusy(b,txt){["dlGif","shGif","dlVid","shVid"].forEach(id=>$(id).disabled=b);$("gifStatus").textContent=txt||""}
 async function getGif(){
  if($("fx").value==="none"&&$("textFx").value==="none"){setGifBusy(false,"請先選擇「動態效果」或「文字動態」，再製作 GIF。");return null}
  const sig=[baseVer,$("fx").value,$("textFx").value,$("gifSize").value].join("|");
@@ -1713,7 +1864,13 @@ $("shGif").onclick=async()=>{
  catch(e){if(e&&e.name!=="AbortError"){saveBlob(b,gifName());$("gifStatus").textContent="無法直接分享，已改為下載 GIF，請從相簿或檔案選取後再傳送。"}}
 };
 
-const toBlob=()=>new Promise(r=>baseCv.toBlob(r,"image/png"));
+const toBlob=async()=>{
+ const sc=+$("pngScale").value;
+ if(sc===1)return new Promise(r=>baseCv.toBlob(r,"image/png"));
+ HIRES=sc;
+ try{textOnly=false;drawStatic();const c=$("art");drawBrand(c.getContext("2d"),c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/png"))}
+ finally{HIRES=1;draw()}
+};
 const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝福卡_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
 async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $("download").onclick=download;
@@ -1721,6 +1878,83 @@ $("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type
 $("random").onclick=()=>{const map=allBlessings(),a=map[activeCat]||baseBlessings["早安問候"];applyPhrase(a[Math.floor(Math.random()*a.length)])};
 $("refresh").onclick=draw;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+
+$("chooseLogo").onclick=()=>$("logoFile").click();
+$("logoFile").onchange=e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{logoImg=im;$("stampMode").value="logo";redraw()};im.src=u;
+};
+const vidName=ext=>fname().replace(/\.png$/,"."+ext);
+$("dlVid").onclick=async()=>{const v=await recordVideo();if(v)saveBlob(v.blob,vidName(v.ext))};
+$("shVid").onclick=async()=>{
+ const v=await recordVideo();if(!v)return;
+ const f=new File([v.blob],vidName(v.ext),{type:v.blob.type});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else saveBlob(v.blob,vidName(v.ext))}
+ catch(e){if(e&&e.name!=="AbortError"){saveBlob(v.blob,vidName(v.ext));$("gifStatus").textContent="無法直接分享，已改為下載影片。"}}
+};
+const PRESETS=[
+ {name:"新春紅燈",tpl:"紅燈喜慶",cat:"新年春節",hf:"wenkai",bf:"serif",fx:"firework",tx:"shine",frame:"gold",stamp:"seal",stampText:"新春",stampStyle:"solid",dir:"horizontal"},
+ {name:"靜夜流星",tpl:"靜夜星湖",cat:"晚安祝福",hf:"serif",bf:"sans",fx:"meteor",tx:"typewriter",frame:"poem",stamp:"none",dir:"horizontal"},
+ {name:"櫻花春日",tpl:"櫻花飄落",cat:"早安問候",hf:"iansui",bf:"iansui",fx:"petal",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
+ {name:"楓紅秋語",tpl:"楓紅秋韻",cat:"感謝珍惜",hf:"wenkai",bf:"wenkai",fx:"maple",tx:"fade",frame:"corner",stamp:"none",dir:"horizontal"},
+ {name:"水墨雅韻",tpl:"水墨山水",cat:"平安健康",hf:"serif",bf:"serif",fx:"none",tx:"wipe",frame:"poem",stamp:"seal",stampText:"小路",stampStyle:"solid",dir:"vertical"},
+ {name:"金夜祝福",tpl:"金流夜色",cat:"幸福喜樂",hf:"serif",bf:"sans",fx:"sparkle",tx:"glow",frame:"gold",stamp:"none",dir:"horizontal"},
+ {name:"生日派對",tpl:"柔光暈染",cat:"生日快樂",hf:"round",bf:"round",fx:"heart",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
+ {name:"咖啡晨光",tpl:"咖啡晨光",cat:"早安問候",hf:"choco",bf:"sans",fx:"firefly",tx:"fade",frame:"double",stamp:"none",dir:"horizontal"},
+ {name:"荷塘清夏",tpl:"荷塘清夏",cat:"順心如意",hf:"kai",bf:"kai",fx:"firefly",tx:"wipe",frame:"single",stamp:"seal",stampText:"清夏",stampStyle:"outline",dir:"horizontal"},
+ {name:"墨梅傲雪",tpl:"墨梅傲雪",cat:"鼓勵打氣",hf:"wenkai",bf:"serif",fx:"snow",tx:"fade",frame:"poem",stamp:"seal",stampText:"小路",stampStyle:"solid",dir:"vertical"}
+];
+(function(){
+ const box=$("presets");
+ PRESETS.forEach(p=>{
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p.name;
+  b.onclick=()=>{
+   const ti=palettes.findIndex(x=>x.name===p.tpl);if(ti>=0){activeTemplate=ti;markActive()}
+   const set=(id,v)=>{if(v!==undefined&&$(id))$(id).value=v};
+   set("headingFont",p.hf);set("bodyFont",p.bf);set("fx",p.fx);set("textFx",p.tx);set("frameStyle",p.frame);set("textDir",p.dir);
+   set("stampMode",p.stamp);set("stampText",p.stampText);set("stampStyle",p.stampStyle);
+   set("textColor","auto");
+   const map=allBlessings();
+   if(map[p.cat]){activeCat=p.cat;syncCategoryActive();showPhrases();customHeadingEdited=false;
+    if(CAT_HEADINGS[p.cat])$("heading").value=CAT_HEADINGS[p.cat];
+    const L=map[p.cat];applyPhrase(L[Math.floor(Math.random()*L.length)]);
+   }else{draw();save()}
+  };
+  box.append(b);
+ });
+})();
+
+/* ===== 卡片按鈕與設定視窗 ===== */
+const SHEET_TITLES={style:"🎨 一鍵風格組合",theme:"🖼 主題底圖",msg:"💬 祝福語",title:"標題",date:"📅 日期與節日",type:"Aa 字體與排版",fx:"✨ 動態效果",frame:"▭ 邊框與版型",sign:"✍ 署名",stamp:"印 印章與落款",out:"⚙ 輸出與尺寸"};
+function openSheet(k){
+ document.querySelectorAll("#sheetBody>section").forEach(x=>{x.hidden=x.dataset.sheet!==k});
+ $("sheetTitle").textContent=SHEET_TITLES[k]||"設定";
+ $("sheet").classList.remove("peek");$("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
+ $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";
+}
+function closeSheet(){$("sheet").classList.remove("open","peek");$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.open)));
+$("closeX").onclick=closeSheet;$("sheetDone").onclick=closeSheet;
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+$("peekBtn").onclick=()=>{const sh=$("sheet");sh.classList.toggle("peek");$("peekBtn").textContent=sh.classList.contains("peek")?"👁 回到設定":"👁 看預覽"};
+$("togglePills").onclick=()=>{const st=$("stage");st.classList.toggle("nopills");$("togglePills").textContent=st.classList.contains("nopills")?"顯示按鈕":"隱藏按鈕"};
+["presets","allTemplates","phrases"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(closeSheet,180)}));
+$("random2").onclick=()=>$("random").click();
+let pvOn=false;
+function pvLoop(){
+ if(!pvOn)return;
+ const a=$("art"),p=$("pv");
+ if(p.width!==a.width||p.height!==a.height){p.width=a.width;p.height=a.height}
+ p.getContext("2d").drawImage(a,0,0);
+ requestAnimationFrame(pvLoop);
+}
+function openPreview(){pvOn=true;$("pvOverlay").classList.add("open");$("pvOverlay").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";pvLoop()}
+function closePreview(){pvOn=false;$("pvOverlay").classList.remove("open");$("pvOverlay").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+$("openPreview").onclick=openPreview;$("pvClose").onclick=closePreview;
+$("pvOverlay").addEventListener("click",e=>{if(e.target===$("pvOverlay")||e.target===$("pv"))closePreview()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview()});
 
 load();makeButtons();markActive();makeCategories();draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
