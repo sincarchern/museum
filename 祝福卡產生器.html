@@ -128,6 +128,8 @@ main.below .actions{margin-top:2px}
 .photo{position:relative}
 .photo .ph-load{display:none;position:absolute;inset:0 0 auto 0;aspect-ratio:3/4;background:rgba(255,255,255,.72);align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#5a4a3a}
 .photo.busy .ph-load{display:flex}
+
+.phrase.blank{border-style:dashed;border-left-style:dashed;color:#8a7f70;background:#faf6ec}
 </style>
 </head>
 <body>
@@ -154,7 +156,7 @@ main.below .actions{margin-top:2px}
     <button class="action secondary" id="refresh" type="button">更新日期</button>
   </div>
   <p class="note" id="gifStatus"></p>
-  <p class="note">35 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨與素描主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
+  <p class="note">41 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描與佛學主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
 </main>
 <div id="pvOverlay" aria-hidden="true">
   <button type="button" class="action" id="pvClose">✕ 關閉預覽</button>
@@ -424,8 +426,33 @@ const palettes=[
  {name:"墨竹清風",tag:"水墨",a:"#f4f2eb",b:"#d8d5ca",ink:"#222625",scene:"ink_bamboo"},
  {name:"墨梅傲雪",tag:"水墨",a:"#f4f1ea",b:"#dcd7cc",ink:"#2a2424",scene:"ink_plum"},
  {name:"素描花語",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_flower"},
- {name:"素描山林",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_land"}
+ {name:"素描山林",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_land"},
+ {name:"佛光普照",tag:"佛學",a:"#fcf3d9",b:"#e8c47c",ink:"#4a3512",scene:"buddha_halo"},
+ {name:"蓮座清淨",tag:"佛學",a:"#eaf4ee",b:"#a9d0c0",ink:"#1f4034",scene:"buddha_lotus"},
+ {name:"古剎晨鐘",tag:"佛學",a:"#f2ede3",b:"#c8bda8",ink:"#3a3128",scene:"temple_pagoda"},
+ {name:"菩提落葉",tag:"佛學",a:"#fbf3dc",b:"#dcb95e",ink:"#4a3a12",scene:"bodhi_leaves"},
+ {name:"法輪金輝",tag:"佛學",a:"#2d2013",b:"#6b4a1f",ink:"#f6e2b0",scene:"dharma_wheel"},
+ {name:"禪石靜水",tag:"佛學",a:"#eef1ef",b:"#c3cdc8",ink:"#2a3330",scene:"zen_stones"}
 ];
+
+function buddhaSil(ctx,cx,yb,u,fill){
+ ctx.save();ctx.fillStyle=fill;
+ ctx.beginPath();ctx.arc(cx,yb-8.2*u,1.0*u,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(cx,yb-9.35*u,.38*u,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.moveTo(cx-.42*u,yb-7.2*u);
+ ctx.quadraticCurveTo(cx-2.3*u,yb-7*u,cx-2.15*u,yb-4.8*u);
+ ctx.lineTo(cx-2.4*u,yb-2.5*u);
+ ctx.quadraticCurveTo(cx-4.5*u,yb-1.9*u,cx-4.5*u,yb-.45*u);
+ ctx.quadraticCurveTo(cx-4.4*u,yb,cx-3.6*u,yb);
+ ctx.lineTo(cx+3.6*u,yb);
+ ctx.quadraticCurveTo(cx+4.4*u,yb,cx+4.5*u,yb-.45*u);
+ ctx.quadraticCurveTo(cx+4.5*u,yb-1.9*u,cx+2.4*u,yb-2.5*u);
+ ctx.lineTo(cx+2.15*u,yb-4.8*u);
+ ctx.quadraticCurveTo(cx+2.3*u,yb-7*u,cx+.42*u,yb-7.2*u);
+ ctx.closePath();ctx.fill();
+ ctx.restore();
+}
 
 function pencil(ctx,pts,s,close){
  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
@@ -521,7 +548,7 @@ const extraBlessings={
 };
 Object.keys(extraBlessings).forEach(k=>{baseBlessings[k]=(baseBlessings[k]||[]).concat(extraBlessings[k])});
 
-baseBlessings["禪詩"]=[
+baseBlessings["禪心禪詩"]=[
 "菩提本無樹，明鏡亦非臺。本來無一物，何處惹塵埃。——慧能",
 "春有百花秋有月，夏有涼風冬有雪。若無閒事掛心頭，便是人間好時節。——無門慧開",
 "行到水窮處，坐看雲起時。——王維",
@@ -544,8 +571,98 @@ baseBlessings["禪詩"]=[
 "靜坐片刻，深呼吸；願你今天的心，像一碗清澈的茶。"
 ];
 
+
+baseBlessings["心靈雞湯"]=[
+"今天辛苦了，記得對自己溫柔一點。你已經做得很好了。",
+"慢慢來，沒有關係。每一步都算數，好事正在路上。",
+"你不必完美，只要真實。被愛的從來不是完美，而是你。",
+"烏雲之後，必有陽光。再撐一下，風景就在轉角。",
+"累了就歇一歇，不必急著證明什麼。休息，也是前進的一部分。",
+"把心放寬，路就變寬。願你今天少一點計較，多一點從容。",
+"日子不必過得很用力，認真生活、好好愛人，就很美好。",
+"保持善良，好運自然靠近；保持溫柔，世界也會溫柔對你。",
+"你的存在，本身就是一份禮物。別忘了，有人因為你而過得更好。",
+"允許自己偶爾低落，也相信自己終會再次發光。",
+"與其害怕失去，不如珍惜擁有。今天，好好愛身邊的人。",
+"願你被世界溫柔以待，也能溫柔地對待自己。"
+];
+baseBlessings["名人語錄"]=[
+"千里之行，始於足下。——老子《道德經》",
+"上善若水，水善利萬物而不爭。——老子《道德經》",
+"知人者智，自知者明；勝人者有力，自勝者強。——老子《道德經》",
+"己所不欲，勿施於人。——孔子《論語》",
+"三人行，必有我師焉。擇其善者而從之，其不善者而改之。——孔子《論語》",
+"學而不思則罔，思而不學則殆。——孔子《論語》",
+"天行健，君子以自強不息。——《易經》",
+"不積跬步，無以至千里；不積小流，無以成江海。——荀子《勸學》",
+"長風破浪會有時，直掛雲帆濟滄海。——李白《行路難》",
+"海內存知己，天涯若比鄰。——王勃《送杜少府之任蜀州》",
+"人生如逆旅，我亦是行人。——蘇軾《臨江仙》",
+"莫聽穿林打葉聲，何妨吟嘯且徐行。——蘇軾《定風波》",
+"愛自己，是終身浪漫的開始。——王爾德",
+"想像力比知識更重要。——愛因斯坦",
+"求知若饑，虛心若愚。——賈伯斯",
+"我們唯一需要恐懼的，就是恐懼本身。——羅斯福"
+];
+baseBlessings["心理名言"]=[
+"向外看的人在做夢，向內看的人才會覺醒。——榮格",
+"奇妙的矛盾是：當我接納自己原本的樣子，我才能改變。——羅傑斯",
+"當我們無法改變處境，就要改變自己。——弗蘭克爾《活出意義來》",
+"一個人能成為什麼，就必須成為什麼。——馬斯洛",
+"接納，是改變的開始。願你今天先與自己和解。",
+"情緒不是敵人，而是內心送來的訊號。試著傾聽它，而不是趕走它。",
+"覺察，是療癒的第一步。看見自己的感受，就已經在照顧自己。",
+"允許自己有不完美的時刻，那也是你真實而柔軟的一面。",
+"你不是你的情緒，你是感受情緒的那個人。情緒會來，也會走。",
+"照顧好自己的心，也是一種責任。願你今天好好休息、好好呼吸。",
+"先安頓好自己的心，才有力量面對外面的世界。",
+"與人比較是壓力的來源；專注在自己的步伐，就是最好的節奏。"
+];
+
+
+const BLANK="〔空白內容〕";
+baseBlessings["佛學名句"]=[
+"一切有為法，如夢幻泡影，如露亦如電，應作如是觀。——《金剛經》",
+"應無所住而生其心。——《金剛經》",
+"色不異空，空不異色；色即是空，空即是色。——《心經》",
+"諸惡莫作，眾善奉行，自淨其意，是諸佛教。——《法句經》",
+"若人欲了知，三世一切佛，應觀法界性，一切唯心造。——《華嚴經》",
+"菩提本無樹，明鏡亦非臺。本來無一物，何處惹塵埃。——慧能《六祖壇經》",
+"隨其心淨，則佛土淨。——《維摩詰經》",
+"知足之人，雖臥地上，猶為安樂。——《佛遺教經》",
+"諸行無常，諸法無我，涅槃寂靜。——佛教三法印",
+"願你心中有慈悲，眼中有光明，一生平安自在。",
+"合十祝福：願你福慧增長，萬事吉祥。",
+"放下執著，心自清涼；願你此刻安住當下。",
+"不論順逆，皆是修行；願你在每一天裡，慢慢長出智慧與柔軟。"
+];
+baseBlessings["名人語錄"]=[
+"凡事從眼前的一小步開始。願你今天，也往前走一步。",
+"願你像水一樣柔軟，卻有穿石的力量。",
+"願你既能看懂別人，也能看懂自己。",
+"願你與人相處多一份體諒，少一份苛求。",
+"願你不斷學習，也懂得停下來思考。",
+"願你自強不息，也懂得善待自己。",
+"願你把每一點小小的累積，變成日後的遠方。",
+"願你相信前方有路，勇敢揚帆。",
+"願你身邊有知己相伴，天涯也不覺遙遠。",
+...baseBlessings["名人語錄"]
+];
+baseBlessings["心理名言"]=[
+"願你多留一點向內的時間，聽見自己真正的聲音。",
+"願你先接納現在的自己，改變就會自然發生。",
+"願你在無法改變的事情面前，學會轉念，繼續前行。",
+"願你成為你所能成為的，最好的自己。",
+...baseBlessings["心理名言"]
+];
+["心靈雞湯","名人語錄","心理名言","佛學名句","禪心禪詩"].forEach(k=>{baseBlessings[k]=[BLANK,...baseBlessings[k].filter(x=>x!==BLANK)]});
+
 const CAT_HEADINGS={
-"禪詩":"禪心禪意",
+"佛學名句":"佛學名句，安住當下",
+"心靈雞湯":"心靈小語，暖心相伴",
+"名人語錄":"智慧語錄，與你分享",
+"心理名言":"心理小語，靜心自省",
+"禪心禪詩":"禪心禪意",
 "午安問候":"午安，願下午也順心",
 "生日快樂":"生日快樂，幸福滿滿",
 "新年春節":"新年快樂，萬事如意",
@@ -897,6 +1014,74 @@ function renderSceneBackground(ctx,w,h,p){
    ctx.beginPath();ctx.arc(w*.8,h*.18,40*s,0,Math.PI*2);ctx.fillStyle="rgba(246,231,189,0.28)";ctx.fill();
    break;}
 
+  case "buddha_halo":{
+   const u=Math.min(w,h)*.078,cx=w/2,yb=h*.93,hy=yb-8.2*u,T2=Math.PI*2;
+   const g=ctx.createRadialGradient(cx,hy,0,cx,hy,5.8*u);g.addColorStop(0,"rgba(255,246,208,0.95)");g.addColorStop(.45,"rgba(255,214,120,0.5)");g.addColorStop(1,"rgba(255,200,90,0)");
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,hy,5.8*u,0,T2);ctx.fill();
+   ctx.strokeStyle="rgba(190,140,40,0.24)";ctx.lineWidth=2*s;
+   for(let i=0;i<36;i++){const a=i*T2/36,r1=2.6*u,r2=(i%2?4.7:5.6)*u;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,hy+Math.sin(a)*r1);ctx.lineTo(cx+Math.cos(a)*r2,hy+Math.sin(a)*r2);ctx.stroke()}
+   ctx.beginPath();ctx.arc(cx,hy,2.5*u,0,T2);ctx.stroke();
+   buddhaSil(ctx,cx,yb,u,"rgba(120,80,20,0.2)");
+   break;}
+  case "buddha_lotus":{
+   const u=Math.min(w,h)*.062,cx=w/2,yb=h*.83,hy=yb-8.2*u,T2=Math.PI*2;
+   ctx.fillStyle="rgba(255,255,255,0.4)";ctx.beginPath();ctx.arc(cx,hy,3.8*u,0,T2);ctx.fill();
+   ctx.strokeStyle="rgba(255,255,255,0.55)";ctx.lineWidth=3*s;ctx.beginPath();ctx.arc(cx,hy,4.3*u,0,T2);ctx.stroke();
+   buddhaSil(ctx,cx,yb,u,"rgba(34,82,64,0.26)");
+   for(let row=0;row<2;row++){for(let i=-5;i<=5;i++){
+    ctx.save();ctx.translate(cx+i*(row?1.18:1.05)*u,yb+(row?.8:.35)*u+Math.abs(i)*.13*u);ctx.rotate(i*.17);
+    ctx.fillStyle=row?"rgba(255,255,255,0.55)":"rgba(240,150,176,0.5)";ctx.beginPath();ctx.ellipse(0,(row?.9:.7)*u,.62*u,1.5*u,0,0,T2);ctx.fill();ctx.restore();}}
+   ctx.strokeStyle="rgba(255,255,255,0.5)";ctx.lineWidth=2*s;
+   for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(cx,yb+3.6*u+k*.5*u,(5+k*1.5)*u,.28*u,0,0,T2);ctx.stroke()}
+   break;}
+  case "temple_pagoda":{
+   ctx.fillStyle="rgba(255,252,240,0.7)";ctx.beginPath();ctx.arc(w*.24,h*.17,72*s,0,Math.PI*2);ctx.fill();
+   const layer=(base,amp,al,seed)=>{ctx.fillStyle=`rgba(70,62,50,${al})`;ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,base);
+    for(let x=0;x<=w;x+=w/8){ctx.quadraticCurveTo(x+w/16,base-amp*(.4+rnd(Math.round(x/10)+seed,100)*1.1),x+w/8,base-amp*rnd(Math.round(x/7)+seed*3,100)*.4)}
+    ctx.lineTo(w,h);ctx.fill()};
+   layer(h*.56,h*.15,.1,1);layer(h*.7,h*.12,.16,2);
+   const px=w*.8,by=h*.86,th=62*s;ctx.fillStyle="rgba(58,48,38,0.42)";
+   for(let i=0;i<5;i++){const wr=(88-i*13)*s,y0=by-(i+1)*th,bw=wr*.62;
+    ctx.fillRect(px-bw,y0+th*.28,bw*2,th*.72);
+    ctx.beginPath();ctx.moveTo(px-wr*1.18,y0+th*.34);ctx.quadraticCurveTo(px-wr*.7,y0+th*.28,px-wr*.55,y0);ctx.lineTo(px+wr*.55,y0);ctx.quadraticCurveTo(px+wr*.7,y0+th*.28,px+wr*1.18,y0+th*.34);ctx.closePath();ctx.fill()}
+   ctx.fillRect(px-2*s,by-5*th-64*s,4*s,64*s);ctx.fillRect(px-100*s,by,200*s,14*s);
+   ctx.fillStyle="rgba(255,255,255,0.45)";ctx.beginPath();ctx.ellipse(w*.5,h*.8,w*.6,34*s,0,0,Math.PI*2);ctx.fill();
+   break;}
+  case "bodhi_leaves":{
+   const leaf=(x,y,sz,rot,fill)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sz,sz);ctx.fillStyle=fill;ctx.beginPath();
+    ctx.moveTo(0,0);ctx.bezierCurveTo(-.95,-.05,-1.15,-1.0,-.25,-1.75);ctx.quadraticCurveTo(-.08,-2.35,.12,-2.95);ctx.quadraticCurveTo(.16,-2.35,.27,-1.75);ctx.bezierCurveTo(1.15,-1.0,.95,-.05,0,0);ctx.fill();
+    ctx.strokeStyle="rgba(120,80,20,0.28)";ctx.lineWidth=.03;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(.05,-2.4);ctx.stroke();ctx.restore()};
+   const cols=["rgba(214,170,60,0.5)","rgba(150,160,70,0.42)","rgba(230,190,90,0.46)"];
+   ctx.strokeStyle="rgba(110,76,30,0.4)";ctx.lineWidth=6*s;ctx.lineCap="round";
+   ctx.beginPath();ctx.moveTo(-10,h*.04);ctx.quadraticCurveTo(w*.18,h*.07,w*.34,h*.17);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(w*1.02,h*.97);ctx.quadraticCurveTo(w*.84,h*.9,w*.66,h*.8);ctx.stroke();
+   [[.08,.07,2.6,2.2],[.16,.09,2.9,2.7],[.24,.12,2.5,3.1],[.31,.16,2.2,3.5],[.13,.14,2.3,1.5],[.2,.2,2.0,2.0],
+    [.92,.95,2.6,5.3],[.84,.92,2.9,5.7],[.76,.87,2.5,6.1],[.69,.82,2.2,0.2],[.88,.86,2.3,4.6],[.8,.8,2.0,5.0]].forEach(([fx,fy,sz,rot],i)=>leaf(w*fx,h*fy,sz*18*s,rot,cols[i%3]));
+   break;}
+  case "dharma_wheel":{
+   const cx=w*.5,cy=h*.45,R=Math.min(w,h)*.38,T2=Math.PI*2;
+   const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.3);g.addColorStop(0,"rgba(255,214,120,0.22)");g.addColorStop(1,"rgba(255,200,90,0)");
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.3,0,T2);ctx.fill();
+   ctx.strokeStyle="rgba(240,200,110,0.26)";ctx.lineCap="round";
+   ctx.lineWidth=6*s;ctx.beginPath();ctx.arc(cx,cy,R,0,T2);ctx.stroke();
+   ctx.lineWidth=2.5*s;ctx.beginPath();ctx.arc(cx,cy,R*.86,0,T2);ctx.stroke();
+   ctx.lineWidth=5*s;ctx.beginPath();ctx.arc(cx,cy,R*.2,0,T2);ctx.stroke();
+   for(let i=0;i<8;i++){const a=i*T2/8;ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*R*.2,cy+Math.sin(a)*R*.2);ctx.lineTo(cx+Math.cos(a)*R*.86,cy+Math.sin(a)*R*.86);ctx.stroke();
+    ctx.fillStyle="rgba(240,200,110,0.3)";ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*.93,cy+Math.sin(a)*R*.93,10*s,0,T2);ctx.fill()}
+   ctx.fillStyle="rgba(240,200,110,0.22)";for(let i=0;i<48;i++){const a=i*T2/48;ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*1.08,cy+Math.sin(a)*R*1.08,3.2*s,0,T2);ctx.fill()}
+   ctx.fillStyle="rgba(240,200,110,0.16)";for(let i=-6;i<=6;i++){ctx.save();ctx.translate(w/2+i*58*s,h*.97+Math.abs(i)*5*s);ctx.rotate(i*.12);ctx.beginPath();ctx.ellipse(0,-30*s,22*s,52*s,0,0,T2);ctx.fill();ctx.restore()}
+   break;}
+  case "zen_stones":{
+   const T2=Math.PI*2;
+   ctx.fillStyle="rgba(255,255,255,0.55)";ctx.beginPath();ctx.arc(w*.22,h*.16,64*s,0,T2);ctx.fill();
+   ctx.fillStyle="rgba(120,150,160,0.2)";ctx.fillRect(0,h*.8,w,h*.2);
+   const sx=w*.74,sy=h*.9;
+   ctx.strokeStyle="rgba(70,100,110,0.3)";ctx.lineWidth=2*s;
+   for(let k=1;k<=5;k++){ctx.globalAlpha=1-k*.15;ctx.beginPath();ctx.ellipse(sx,sy+8*s,(70+k*52)*s,(14+k*7)*s,0,0,T2);ctx.stroke()}
+   ctx.globalAlpha=1;
+   [[130,36,0,"rgba(72,78,76,0.55)"],[96,30,-34,"rgba(98,104,100,0.55)"],[66,24,-62,"rgba(120,126,120,0.55)"],[40,18,-84,"rgba(88,94,90,0.55)"]].forEach(([rw,rh,dy,c])=>{
+    ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(sx,sy+dy*s,rw*s/2*1.1,rh*s,0,0,T2);ctx.fill()});
+   break;}
   case "flower_peony":{
    const px=w*.72,py=h*.76;
    leafAt(ctx,px-20*s,py+40*s,150*s,34*s,Math.PI*.95,"rgba(86,132,84,0.34)");
@@ -1070,7 +1255,7 @@ function renderSceneBackground(ctx,w,h,p){
 
 function makeButtons(){
  const box=$("allTemplates");box.innerHTML="";
- $("tplTitle").textContent=`祝福主題底圖模板（共 ${palettes.length} 款：風景／花卉／節慶／靜物／水果／設計／水墨／素描）`;
+ $("tplTitle").textContent=`祝福主題底圖模板（共 ${palettes.length} 款：風景／花卉／節慶／靜物／水果／設計／水墨／素描／佛學）`;
  palettes.forEach((x,i)=>{
   let b=document.createElement("button");
   b.type="button";
@@ -1125,12 +1310,17 @@ function makeCategories(){
  });
  showPhrases();
 }
+const normQ=t=>(t||"").split("——")[0].replace(/[\s，。、；：！？「」『』（）《》—·,.;:!?]/g,"");
+function isDup(x,y){x=normQ(x);y=normQ(y);return x.length>=5&&y.length>=5&&(x.includes(y)||y.includes(x))}
 function applyPhrase(text){
  const ta=$("message");
  if(!ta)return;
- ta.value=text;
+ const blank=text===BLANK;
+ ta.value=blank?"":text;
  if(!customHeadingEdited && CAT_HEADINGS[activeCat]){
   $("heading").value=CAT_HEADINGS[activeCat];
+ }else if(!blank&&CAT_HEADINGS[activeCat]&&isDup($("heading").value,text)){
+  $("heading").value=CAT_HEADINGS[activeCat];customHeadingEdited=false;
  }
  document.querySelectorAll("#phrases .phrase").forEach(btn=>{
   btn.classList.toggle("selected",btn.dataset.text===text);
@@ -1148,7 +1338,8 @@ function showPhrases(){
   b.type="button";
   b.className="phrase"+(t===cur?" selected":"");
   b.dataset.text=t;
-  b.textContent=t;
+  if(t===BLANK){b.classList.add("blank");b.textContent="⬜ 空白內容（不放祝福語，只留標題）";if(!cur.trim())b.classList.add("selected")}
+  else b.textContent=t;
   box.append(b);
  });
 }
@@ -2029,7 +2220,7 @@ const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝�
 async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $("download").onclick=download;
 $("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else download()}catch(e){}};
-$("random").onclick=()=>{const map=allBlessings(),a=map[activeCat]||baseBlessings["早安問候"];applyPhrase(a[Math.floor(Math.random()*a.length)])};
+$("random").onclick=()=>{const map=allBlessings(),a=(map[activeCat]||baseBlessings["早安問候"]).filter(x=>x!==BLANK);applyPhrase(a[Math.floor(Math.random()*a.length)])};
 $("refresh").onclick=draw;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
 
@@ -2058,7 +2249,8 @@ const PRESETS=[
  {name:"生日派對",tpl:"柔光暈染",cat:"生日快樂",hf:"round",bf:"round",fx:"heart",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
  {name:"咖啡晨光",tpl:"咖啡晨光",cat:"早安問候",hf:"choco",bf:"sans",fx:"firefly",tx:"fade",frame:"double",stamp:"none",dir:"horizontal"},
  {name:"荷塘清夏",tpl:"荷塘清夏",cat:"順心如意",hf:"kai",bf:"kai",fx:"firefly",tx:"wipe",frame:"single",stamp:"seal",stampText:"清夏",stampStyle:"outline",dir:"horizontal"},
- {name:"禪意靜心",tpl:"墨竹清風",cat:"禪詩",hf:"wenkai",bf:"wenkai",fx:"none",tx:"fade",frame:"poem",stamp:"seal",stampText:"禪",stampStyle:"solid",dir:"vertical"},
+ {name:"禪意靜心",tpl:"墨竹清風",cat:"禪心禪詩",hf:"wenkai",bf:"wenkai",fx:"none",tx:"fade",frame:"poem",stamp:"seal",stampText:"禪",stampStyle:"solid",dir:"vertical"},
+ {name:"佛光禪心",tpl:"佛光普照",cat:"佛學名句",hf:"wenkai",bf:"wenkai",fx:"sparkle",tx:"fade",frame:"gold",stamp:"seal",stampText:"禪",stampStyle:"solid",dir:"horizontal"},
  {name:"墨梅傲雪",tpl:"墨梅傲雪",cat:"鼓勵打氣",hf:"wenkai",bf:"serif",fx:"snow",tx:"fade",frame:"poem",stamp:"seal",stampText:"小路",stampStyle:"solid",dir:"vertical"}
 ];
 (function(){
@@ -2074,7 +2266,7 @@ const PRESETS=[
    const map=allBlessings(),pc=Array.isArray(p.cat)?p.cat[Math.floor(Math.random()*p.cat.length)]:p.cat;
    if(map[pc]){activeCat=pc;syncCategoryActive();showPhrases();customHeadingEdited=false;
     if(CAT_HEADINGS[pc])$("heading").value=CAT_HEADINGS[pc];
-    const L=map[pc];applyPhrase(L[Math.floor(Math.random()*L.length)]);
+    const L=map[pc].filter(x=>x!==BLANK);applyPhrase(L[Math.floor(Math.random()*L.length)]);
    }else{draw();save()}
   };
   box.append(b);
@@ -2136,14 +2328,19 @@ const HEAD_EXTRA={
 "端午中秋":["端午安康，平安順心","中秋快樂，月圓人團圓","佳節安康，闔家歡樂","月圓花好，闔家安康"]
 };
 HEAD_EXTRA["禪心禪意"]=["禪心禪意","禪意禪詩","禪心禪詩","日日是好日","平常心是道","行到水窮處，坐看雲起時","春有百花秋有月","一花一世界，一葉一菩提","空山無人，水流花開","禪茶一味，靜心自在","本來無一物","心淨自在，萬事安然","吾心似秋月","靜坐看雲，心自清涼","心安即是歸處","放下即自在","明心見性，清淨自在"];
-const HCAT_MAP={"禪詩":"禪心禪意"};
+
+HEAD_EXTRA["心靈雞湯"]=["今天也辛苦了，給自己一個擁抱","慢慢來，好事正在路上","每一步都算數，再小也是前進","你不必完美，只要真實","烏雲之後，必有陽光","累了就歇一歇，不必急著證明","把心放寬，路就變寬","日子不必很用力，認真生活就好","保持善良，好運自然靠近","你的存在，本身就是禮物","你已經很棒了，別忘了對自己溫柔","願你被世界溫柔以待"];
+HEAD_EXTRA["名人語錄"]=["千里之行，始於足下——老子","上善若水——老子","知人者智，自知者明——老子","己所不欲，勿施於人——孔子","三人行，必有我師焉——孔子","學而不思則罔，思而不學則殆——孔子","天行健，君子以自強不息——《易經》","不積跬步，無以至千里——荀子","長風破浪會有時，直掛雲帆濟滄海——李白","海內存知己，天涯若比鄰——王勃","人生如逆旅，我亦是行人——蘇軾","莫聽穿林打葉聲，何妨吟嘯且徐行——蘇軾","愛自己，是終身浪漫的開始——王爾德","想像力比知識更重要——愛因斯坦","求知若饑，虛心若愚——賈伯斯","我們唯一需要恐懼的，就是恐懼本身——羅斯福"];
+HEAD_EXTRA["心理名言"]=["向外看的人在做夢，向內看的人才會覺醒——榮格","當我接納自己原本的樣子，我才能改變——羅傑斯","當我們無法改變處境，就要改變自己——弗蘭克爾","一個人能成為什麼，就必須成為什麼——馬斯洛","接納，是改變的開始","情緒不是敵人，是內心的訊號","覺察，是療癒的第一步","允許自己有不完美的時刻","你不是情緒，你是感受情緒的人","照顧好自己的心，也是一種責任","先安頓好心，再面對世界"];
+HEAD_EXTRA["佛學名句"]=["佛學名句，安住當下","應無所住而生其心——《金剛經》","一切有為法，如夢幻泡影——《金剛經》","色即是空，空即是色——《心經》","諸惡莫作，眾善奉行——《法句經》","一切唯心造——《華嚴經》","隨其心淨，則佛土淨——《維摩詰經》","知足之人，雖臥地上，猶為安樂——《佛遺教經》","諸行無常，諸法無我，涅槃寂靜","慈悲喜捨，四無量心","佛光普照，平安喜樂","福慧雙修，吉祥如意","放下與自在"];
+const HCAT_MAP={"禪心禪詩":"禪心禪意"};
 let activeHCat="早安問候";
 function headingOptions(cat){
  const base=CAT_HEADINGS[cat],ex=HEAD_EXTRA[cat]||[];
  return [...new Set([base,...ex].filter(Boolean))];
 }
 function renderHeadingChoices(){
- const cats=Object.keys(baseBlessings).flatMap(c=>c==="禪詩"?["禪心禪意"]:[c]);
+ const cats=Object.keys(baseBlessings).flatMap(c=>c==="禪心禪詩"?["禪心禪意"]:[c]);
  if(!cats.includes(activeHCat))activeHCat=cats.includes(HCAT_MAP[activeCat]||activeCat)?(HCAT_MAP[activeCat]||activeCat):cats[0];
  const box=$("hcats");box.innerHTML="";
  cats.forEach(c=>{
@@ -2153,7 +2350,7 @@ function renderHeadingChoices(){
  const L=$("hlist");L.innerHTML="";const cur=$("heading").value.trim();
  headingOptions(activeHCat).forEach(t=>{
   const b=document.createElement("button");b.type="button";b.className="phrase"+(t===cur?" selected":"");b.textContent=t;
-  b.onclick=()=>{$("heading").value=t;customHeadingEdited=true;draw();save()};
+  b.onclick=()=>{$("heading").value=t;customHeadingEdited=true;if(isDup(t,$("message").value)){$("message").value="";showPhrases()}draw();save()};
   L.append(b);
  });
 }
