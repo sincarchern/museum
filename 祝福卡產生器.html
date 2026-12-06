@@ -113,6 +113,21 @@ main.below .actions{margin-top:2px}
 .dl-tip>b:first-child{display:block;font-size:14px;margin-bottom:2px}
 .dl-tip p{margin:2px 0}
 .dl-tip.strong{background:#ffe9e4;border-color:#f0a99a;border-left-color:#d6452d;color:#6b2316}
+
+.seg{display:flex;gap:6px;margin:4px 0 6px}
+.seg button{flex:1;padding:8px 0;border:1px solid var(--line);background:#fff;border-radius:10px;font-family:inherit;cursor:pointer;color:#51483e;line-height:1.2}
+.seg button.on{background:#806448;color:#fff;border-color:#806448}
+
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0;cursor:pointer;overflow:hidden;font-family:inherit;text-align:center}
+.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e8e2d6}
+.photo b{display:block;font-size:12px;padding:5px 2px 0;color:#4a4036}
+.photo small{display:block;font-size:10px;color:#8a7f70;padding:0 2px 5px}
+.photo.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+.photo{position:relative}
+.photo .ph-load{display:none;position:absolute;inset:0 0 auto 0;aspect-ratio:3/4;background:rgba(255,255,255,.72);align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#5a4a3a}
+.photo.busy .ph-load{display:flex}
 </style>
 </head>
 <body>
@@ -157,6 +172,10 @@ main.below .actions{margin-top:2px}
 <section data-sheet="theme" hidden>
   <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
   <div class="templates" id="allTemplates"></div>
+  <h3>實景照片（需連網載入）</h3>
+  <div class="photos" id="photoGrid"></div>
+  <p class="note" id="photoStatus" style="color:#a1432b"></p>
+  <p class="note">照片來自 Unsplash（免費授權）。點選後會當作底圖，文字清晰度可在下方調整；要回到插畫底圖，按「還原主題底圖」。</p>
   <div class="bg-box">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
     <span style="font-size:13px;font-weight:600;color:#574e44">置換底圖（上傳個人照片／背景圖）</span>
@@ -203,15 +222,7 @@ main.below .actions{margin-top:2px}
     <button type="button" class="btn-mini" id="clearMessage">清空內容</button>
     <button type="button" class="btn-mini primary" id="random2">隨機一句</button>
   </div>
-  <label>祝福內容字體</label><select id="bodyFont">
-      <option value="sans">現代黑體（Sans）</option>
-      <option value="serif">典雅宋體（Serif）</option>
-      <option value="round">圓潤柔和體</option>
-      <option value="kai">書卷楷體風（系統楷體）</option>
-      <option value="wenkai">霞鶩文楷（手寫楷體）</option>
-      <option value="iansui">芫荽（手寫圓楷）</option>
-      <option value="choco">朱古力黑體（復古黑體）</option>
-    </select>
+  
   <h3>祝福語分類（點選帶入）</h3>
   <div class="categories" id="categories"></div>
   <div class="phrases pick-list" id="phrases"></div>
@@ -220,15 +231,7 @@ main.below .actions{margin-top:2px}
 <section data-sheet="title" hidden>
   <label>主標題（可自行輸入，或從下方選擇）</label>
   <input id="heading" value="早安，願今天美好" placeholder="輸入主標題">
-  <label>主標題字體</label><select id="headingFont">
-      <option value="serif">典雅宋體（Serif）</option>
-      <option value="sans">現代黑體（Sans）</option>
-      <option value="round">圓潤柔和體</option>
-      <option value="kai">書卷楷體風（系統楷體）</option>
-      <option value="wenkai">霞鶩文楷（手寫楷體）</option>
-      <option value="iansui">芫荽（手寫圓楷）</option>
-      <option value="choco">朱古力黑體（復古黑體）</option>
-    </select>
+  
   <h3>標題選擇（點選帶入）</h3>
   <div class="categories" id="hcats"></div>
   <div class="phrases pick-list" id="hlist"></div>
@@ -249,6 +252,41 @@ main.below .actions{margin-top:2px}
 </section>
 
 <section data-sheet="type" hidden>
+  <h3>字體、排列與大小</h3>
+  <label>主標題字體</label><select id="headingFont">
+      <option value="serif">典雅宋體（Serif）</option>
+      <option value="sans">現代黑體（Sans）</option>
+      <option value="round">圓潤柔和體</option>
+      <option value="kai">書卷楷體風（系統楷體）</option>
+      <option value="wenkai">霞鶩文楷（手寫楷體）</option>
+      <option value="iansui">芫荽（手寫圓楷）</option>
+      <option value="choco">朱古力黑體（復古黑體）</option>
+    </select>
+  <label>標題排列方式（橫式／直式之外的變化）</label>
+  <select id="headingLayout">
+    <option value="normal">標準（依「文字方向」橫式或直式）</option>
+    <option value="split">雙行拆分（小字＋大字）</option>
+    <option value="spaced">寬字距＋兩側細線（詩集風）</option>
+    <option value="arc">弧形拱字</option>
+    <option value="stair">左右階梯（左上＋右下）</option>
+    <option value="side">左側直式標題＋右側橫式內容</option>
+  </select>
+  <label>標題大小</label>
+  <div class="seg" data-for="headSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
+  <select id="headSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
+  <label>祝福內容字體</label><select id="bodyFont">
+      <option value="sans">現代黑體（Sans）</option>
+      <option value="serif">典雅宋體（Serif）</option>
+      <option value="round">圓潤柔和體</option>
+      <option value="kai">書卷楷體風（系統楷體）</option>
+      <option value="wenkai">霞鶩文楷（手寫楷體）</option>
+      <option value="iansui">芫荽（手寫圓楷）</option>
+      <option value="choco">朱古力黑體（復古黑體）</option>
+    </select>
+  <label>祝福語大小</label>
+  <div class="seg" data-for="msgSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
+  <select id="msgSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
+  <h3>版面設定</h3>
   <div class="grid2"><div><label>文字顏色</label><select id="textColor">
       <option value="auto">依版型自動</option>
       <option value="#ffffff">白色</option>
@@ -507,7 +545,7 @@ baseBlessings["禪詩"]=[
 ];
 
 const CAT_HEADINGS={
-"禪詩":"禪心自在，靜好安然",
+"禪詩":"禪心禪意",
 "午安問候":"午安，願下午也順心",
 "生日快樂":"生日快樂，幸福滿滿",
 "新年春節":"新年快樂，萬事如意",
@@ -779,15 +817,22 @@ function renderSceneBackground(ctx,w,h,p){
    for(let k=-1;k<=1;k++){ctx.save();ctx.translate(bx,by);ctx.rotate(k*.35);ctx.fillStyle="rgba(244,164,186,0.5)";ctx.beginPath();ctx.ellipse(0,-30*s,14*s,34*s,0,0,Math.PI*2);ctx.fill();ctx.restore();}
    break;}
   case "flower_plum":{
-   ctx.strokeStyle="rgba(58,44,44,0.5)";ctx.lineCap="round";
-   ctx.lineWidth=12*s;ctx.beginPath();ctx.moveTo(-10,h*.9);ctx.bezierCurveTo(w*.2,h*.8,w*.16,h*.62,w*.4,h*.55);ctx.stroke();
-   ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(w*.4,h*.55);ctx.quadraticCurveTo(w*.6,h*.5,w*.82,h*.58);ctx.stroke();
-   ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(w*.22,h*.7);ctx.quadraticCurveTo(w*.14,h*.58,w*.2,h*.48);ctx.stroke();
-   [[.4,.54,24],[.52,.51,20],[.64,.52,26],[.78,.57,22],[.2,.48,22],[.18,.62,18],[.3,.64,20]].forEach(([fx,fy,fr],i)=>{
-    flower5(ctx,w*fx,h*fy,fr*s,i%2?"rgba(214,72,96,0.62)":"rgba(236,110,130,0.58)","rgba(255,226,150,0.85)");
+   ctx.lineCap="round";ctx.strokeStyle="rgba(58,44,44,0.5)";
+   // 右上角
+   ctx.lineWidth=12*s;ctx.beginPath();ctx.moveTo(w*1.03,h*.015);ctx.bezierCurveTo(w*.9,h*.03,w*.78,h*.07,w*.64,h*.13);ctx.stroke();
+   ctx.lineWidth=6*s;ctx.beginPath();ctx.moveTo(w*.86,h*.05);ctx.quadraticCurveTo(w*.9,h*.12,w*.93,h*.2);ctx.stroke();
+   ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(w*.74,h*.09);ctx.quadraticCurveTo(w*.76,h*.14,w*.72,h*.19);ctx.stroke();
+   // 左下角
+   ctx.lineWidth=12*s;ctx.beginPath();ctx.moveTo(-w*.03,h*.99);ctx.bezierCurveTo(w*.08,h*.95,w*.2,h*.9,w*.32,h*.84);ctx.stroke();
+   ctx.lineWidth=6*s;ctx.beginPath();ctx.moveTo(w*.11,h*.94);ctx.quadraticCurveTo(w*.07,h*.86,w*.1,h*.78);ctx.stroke();
+   [[.64,.13,22],[.74,.09,18],[.86,.05,24],[.93,.2,20],[.72,.19,17],[.8,.07,15],
+    [.32,.84,22],[.22,.89,18],[.1,.78,20],[.12,.94,17],[.04,.84,15]].forEach(([fx,fy,fr],i)=>{
+    flower5(ctx,w*fx,h*fy,fr*s,i%2?"rgba(214,72,96,0.66)":"rgba(236,110,130,0.62)","rgba(255,226,150,0.85)");
    });
    ctx.fillStyle="rgba(255,255,255,0.7)";
-   for(let i=0;i<34;i++){ctx.beginPath();ctx.arc(rnd(i*3+1,1000)*w,rnd(i*7+3,1000)*h*.9,(2+rnd(i,3)*3)*s,0,Math.PI*2);ctx.fill();}
+   for(let i=0;i<34;i++){const x=rnd(i*3+1,1000)*w,y=rnd(i*7+3,1000)*h*.95;
+    if(x>w*.12&&x<w*.88&&y>h*.17&&y<h*.8)continue;
+    ctx.beginPath();ctx.arc(x,y,(2+rnd(i,3)*3)*s,0,Math.PI*2);ctx.fill();}
    break;}
   case "fest_lantern":{
    const lant=(x,len,r)=>{
@@ -975,12 +1020,16 @@ function renderSceneBackground(ctx,w,h,p){
    break;}
   case "ink_plum":{
    ctx.lineCap="round";ctx.strokeStyle="rgba(28,24,24,0.62)";
-   ctx.lineWidth=18*s;ctx.beginPath();ctx.moveTo(w*1.02,h*.95);ctx.bezierCurveTo(w*.76,h*.84,w*.7,h*.62,w*.42,h*.5);ctx.stroke();
-   ctx.lineWidth=9*s;ctx.beginPath();ctx.moveTo(w*.42,h*.5);ctx.quadraticCurveTo(w*.3,h*.44,w*.18,h*.28);ctx.stroke();
-   ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(w*.7,h*.66);ctx.quadraticCurveTo(w*.62,h*.52,w*.66,h*.38);ctx.stroke();
-   ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(w*.3,h*.46);ctx.quadraticCurveTo(w*.22,h*.5,w*.12,h*.46);ctx.stroke();
-   [[.18,.27,19],[.28,.4,17],[.42,.49,22],[.12,.46,15],[.66,.37,20],[.6,.54,18],[.8,.76,16],[.22,.33,14]].forEach(([fx,fy,fr],i)=>flower5(ctx,w*fx,h*fy,fr*s,i%2?"rgba(196,40,52,0.7)":"rgba(214,70,80,0.62)","rgba(60,30,30,0.5)"));
-   ctx.fillStyle="rgba(190,50,44,0.55)";ctx.fillRect(w*.1,h*.86,34*s,34*s);
+   // 左上角
+   ctx.lineWidth=15*s;ctx.beginPath();ctx.moveTo(-w*.03,h*.02);ctx.bezierCurveTo(w*.08,h*.03,w*.2,h*.06,w*.33,h*.12);ctx.stroke();
+   ctx.lineWidth=7*s;ctx.beginPath();ctx.moveTo(w*.1,h*.04);ctx.quadraticCurveTo(w*.07,h*.11,w*.1,h*.19);ctx.stroke();
+   ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(w*.24,h*.09);ctx.quadraticCurveTo(w*.27,h*.14,w*.23,h*.18);ctx.stroke();
+   // 右下角
+   ctx.lineWidth=16*s;ctx.beginPath();ctx.moveTo(w*1.03,h*.99);ctx.bezierCurveTo(w*.93,h*.95,w*.86,h*.88,w*.74,h*.82);ctx.stroke();
+   ctx.lineWidth=8*s;ctx.beginPath();ctx.moveTo(w*.93,h*.93);ctx.quadraticCurveTo(w*.95,h*.82,w*.92,h*.74);ctx.stroke();
+   ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(w*.82,h*.87);ctx.quadraticCurveTo(w*.78,h*.93,w*.8,h*.97);ctx.stroke();
+   [[.33,.12,20],[.1,.19,17],[.23,.18,16],[.2,.08,15],[.04,.03,14],
+    [.74,.82,21],[.92,.74,18],[.8,.97,14],[.87,.85,16],[.97,.9,14]].forEach(([fx,fy,fr],i)=>flower5(ctx,w*fx,h*fy,fr*s,i%2?"rgba(196,40,52,0.7)":"rgba(214,70,80,0.62)","rgba(60,30,30,0.5)"));
    break;}
   case "sketch_flower":{
    const cx=w*.7,cy=h*.74;
@@ -1228,7 +1277,7 @@ function draw(){
 
  const hFont=FONT_MAP[$("headingFont").value]||FONT_MAP.serif;
  const bFont=FONT_MAP[$("bodyFont").value]||FONT_MAP.sans;
- const dir=$("textDir").value;
+ const dir=$("textDir").value,hl=$("headingLayout").value;
  const align=$("textAlign").value;
  const valign=$("valign").value;
  const spacingMode=$("lineSpacing").value;
@@ -1242,25 +1291,49 @@ function draw(){
  const d=dateInfo(),dm=$("dateMode").value,em=$("eventMode").value;
  const sigText=($("signature").value.trim()||"小路Joseph 祝福您");
 
- if(dir==="vertical"){
+ if(dir==="vertical"&&hl==="normal"){
   drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spMul);
  }else{
-  const room=h*.74;
-  const padX=w*.11;
-  const anchorX=align==="left"?padX:align==="right"?w-padX:w/2;
-  ctx.textAlign=align;
+  const room=h*.74,hm=+$("headSize").value||1,mm=+$("msgSize").value||1;
+  const padX=w*.11,side=hl==="side";
+  const anchorX=side?w*.64:(align==="left"?padX:align==="right"?w-padX:w/2);
+  const wf=side?.6:1;
+  ctx.textAlign=side?"center":align;
+  const splitH=t=>{t=t.trim();const m=t.match(/[，,、\s]/);
+   if(m&&m.index>0&&m.index<t.length-1)return[t.slice(0,m.index),t.slice(m.index+1).trim()];
+   const a=[...t];if(a.length>=6){const h2=Math.ceil(a.length/2);return[a.slice(0,h2).join(""),a.slice(h2).join("")]}
+   return[t]};
 
   const build=k=>{
    const B=[];let t=0;
-   const add=(font,text,mw,lh,gap,a)=>{if(!text.trim())return;ctx.font=font;const L=wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a});t+=L.length*lh+gap};
+   const add=(font,text,mw,lh,gap,a,ex)=>{if(!text.trim())return;ctx.font=font;const L=ex&&ex.noWrap?[text.trim()]:wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a,ex});t+=L.length*lh+gap};
    if(dm!=="none"){
     const ls=dm==="all"?[`${d.solar}　${d.week}`,d.lunar]:dm==="solar"?[`${d.solar}　${d.week}`]:[`${d.lunar}　${d.week}`];
-    ls.forEach((x,i)=>add(`${25*s}px ${bFont}`,x,w*.78,38*s*spMul,i===ls.length-1?26*s*spMul:0,.92));
+    ls.forEach((x,i)=>add(`${25*s}px ${bFont}`,x,w*.78*wf,38*s*spMul,i===ls.length-1?26*s*spMul:0,.92));
    }
-   if(em!=="hide"&&d.events.length)add(`${24*s}px ${bFont}`,"✦ "+d.events.join("・")+" ✦",w*.78,40*s*spMul,30*s*spMul);
-   add(`600 ${58*s*k}px ${hFont}`,$("heading").value,w*.78,80*s*k*spMul,0);
-   B.push({rule:1,lh:48*s*spMul,gap:0});t+=48*s*spMul;
-   add(`${34*s*k}px ${bFont}`,$("message").value,w*.76,58*s*k*spMul,0);
+   if(em!=="hide"&&d.events.length)add(`${24*s}px ${bFont}`,"✦ "+d.events.join("・")+" ✦",w*.78*wf,40*s*spMul,30*s*spMul);
+   const hz=58*s*k*hm,ht=$("heading").value;
+   if(!side&&ht.trim()){
+    const parts=splitH(ht);
+    if((hl==="split"||hl==="stair")&&parts.length===2){
+     if(hl==="split"){
+      add(`600 ${hz*.6}px ${hFont}`,parts[0],w*.78,hz*.6*1.5,4*s,1,{noWrap:1});
+      add(`600 ${hz*1.1}px ${hFont}`,parts[1],w*.8,hz*1.1*1.45,0,1);
+     }else{
+      add(`600 ${hz*.95}px ${hFont}`,parts[0],w*.7,hz*.95*1.5,0,1,{noWrap:1,ax:w*.15,al:"left"});
+      add(`600 ${hz*.95}px ${hFont}`,parts[1],w*.7,hz*.95*1.5,0,1,{noWrap:1,ax:w*.85,al:"right"});
+     }
+    }else if(hl==="spaced"||hl==="arc"){
+     let fz=hz*.95,sp=fz*(hl==="arc"?.12:.32);ctx.font=`600 ${fz}px ${hFont}`;
+     const chars=[...ht.trim()],wid=()=>chars.reduce((q,c)=>q+ctx.measureText(c).width,0)+sp*(chars.length-1);
+     let W0=wid();const lim=hl==="arc"?w*.7:w*.78;
+     if(W0>lim){const f=lim/W0;fz*=f;sp*=f;ctx.font=`600 ${fz}px ${hFont}`;W0=wid()}
+     if(hl==="spaced")add(`600 ${fz}px ${hFont}`,ht,1e9,fz*1.7,0,1,{noWrap:1,spaced:sp,wid:W0});
+     else{const R=Math.max(W0/1.5,300*s),ang=W0/R;add(`600 ${fz}px ${hFont}`,ht,1e9,fz*1.5+R*(1-Math.cos(ang/2)),0,1,{noWrap:1,arc:R,sp,wid:W0,fz});}
+    }else add(`600 ${hz}px ${hFont}`,ht,w*.78,80*s*k*hm*spMul,0);
+   }
+   if(!side){B.push({rule:1,lh:48*s*spMul,gap:0});t+=48*s*spMul}
+   add(`${34*s*k*mm}px ${bFont}`,$("message").value,w*.76*wf,58*s*k*mm*spMul,0);
    return{B,t};
   };
   let k=1,r=build(1);while(r.t>room&&k>.5){k-=.05;r=build(k)}
@@ -1276,12 +1349,39 @@ function draw(){
     ctx.restore();y+=b.lh;continue;
    }
    ctx.font=b.font;ctx.globalAlpha=b.a||1;
-   b.L.forEach((l,i)=>ctx.fillText(l,anchorX,y+(i+.5)*b.lh));
+   const ex=b.ex||{};
+   if(ex.arc){
+    const R=ex.arc,chars=[...b.L[0]],cx0=w/2;let acc=0;ctx.textAlign="center";
+    chars.forEach(c=>{const cw=ctx.measureText(c).width,th=((acc+cw/2)-ex.wid/2)/R;acc+=cw+ex.sp;
+     ctx.save();ctx.translate(cx0+R*Math.sin(th),y+ex.fz*.75+R*(1-Math.cos(th)));ctx.rotate(th);ctx.fillText(c,0,0);ctx.restore()});
+    ctx.textAlign=align;
+   }else if(ex.spaced!==undefined){
+    const chars=[...b.L[0]];ctx.textAlign="left";
+    const x0=align==="left"?anchorX:align==="right"?anchorX-ex.wid:anchorX-ex.wid/2,ly=y+b.lh/2;let acc=0;
+    chars.forEach(c=>{ctx.fillText(c,x0+acc,ly);acc+=ctx.measureText(c).width+ex.spaced});
+    if(align==="center"){
+     const Ln=Math.min(90*s,(w-ex.wid)/2-50*s);
+     if(Ln>14*s){ctx.save();ctx.globalAlpha=.45;ctx.fillRect(anchorX-ex.wid/2-26*s-Ln,ly-s,Ln,Math.max(1.5,2*s));ctx.fillRect(anchorX+ex.wid/2+26*s,ly-s,Ln,Math.max(1.5,2*s));ctx.restore()}
+    }
+    ctx.textAlign=align;
+   }else if(ex.ax!==undefined){
+    ctx.textAlign=ex.al;b.L.forEach((l,i)=>ctx.fillText(l,ex.ax,y+(i+.5)*b.lh));ctx.textAlign=align;
+   }else b.L.forEach((l,i)=>ctx.fillText(l,anchorX,y+(i+.5)*b.lh));
    ctx.globalAlpha=1;y+=b.L.length*b.lh+b.gap;
+  }
+  if(side&&$("heading").value.trim()){
+   const ht=$("heading").value.trim(),fz=46*s*hm*Math.min(1,k),step=fz*1.2;
+   const cols=wrapVerticalCols(ht,Math.max(4,Math.floor(h*.62/step))),colW=fz*1.55;
+   const blockH=cols[0].length*step,startY=h*.12+(h*.74-blockH)/2,x0=w*.2+(cols.length-1)*colW/2;
+   ctx.font=`600 ${fz}px ${hFont}`;ctx.textAlign="center";
+   cols.forEach((chars,ci)=>{const cx=x0-ci*colW;chars.forEach((ch,i)=>{const v=toVerticalChar(ch),cy=startY+(i+.5)*step;
+    if(/[0-9A-Za-z]/.test(v)){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/2);ctx.fillText(v,0,0);ctx.restore()}else ctx.fillText(v,cx,cy)})});
+   ctx.save();ctx.globalAlpha=.4;ctx.fillRect(w*.345,h*.2,Math.max(1.5,2*s),h*.52);ctx.restore();
+   ctx.textAlign="center";
   }
   ctx.font=`${25*s}px ${hFont}`;
   const sigStr=align==="left"?"— "+sigText:align==="right"?sigText+" —":"— "+sigText+" —";
-  ctx.fillText(sigStr,anchorX,h*.91);
+  ctx.fillText(sigStr,side?w/2:anchorX,h*.91);
  }
 }
 
@@ -1310,6 +1410,7 @@ function wrapVerticalCols(text,maxChars){
 function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spMul){
  ctx.textAlign="center";
  ctx.textBaseline="middle";
+ const hm=+$("headSize").value||1,mm=+$("msgSize").value||1;
  const topLimit=h*.11,bottomLimit=h*.87;
  const colH=bottomLimit-topLimit;
 
@@ -1326,19 +1427,19 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
  // 2. 主標題欄
  const headTxt=$("heading").value.trim();
  if(headTxt){
-  const hSize=46*s,hStep=54*s*spMul;
+  const hSize=46*s*hm,hStep=54*s*spMul*hm;
   const maxH=Math.max(4,Math.floor(colH/hStep));
   wrapVerticalCols(headTxt,maxH).forEach((chars,idx)=>{
-   columns.push({type:"heading",chars,size:hSize,step:hStep,colW:66*s*spMul,font:hFont,bold:true,alpha:1,dividerAfter:idx===0});
+   columns.push({type:"heading",chars,size:hSize,step:hStep,colW:66*s*spMul*hm,font:hFont,bold:true,alpha:1,dividerAfter:idx===0});
   });
  }
  // 3. 祝福內容欄
  const msgTxt=$("message").value.trim();
  if(msgTxt){
-  const bSize=31*s,bStep=40*s*spMul;
+  const bSize=31*s*mm,bStep=40*s*spMul*mm;
   const maxB=Math.max(5,Math.floor(colH/bStep));
   wrapVerticalCols(msgTxt,maxB).forEach(chars=>{
-   columns.push({type:"body",chars,size:bSize,step:bStep,colW:48*s*spMul,font:bFont,alpha:1});
+   columns.push({type:"body",chars,size:bSize,step:bStep,colW:48*s*spMul*mm,font:bFont,alpha:1});
   });
  }
  // 4. 署名落款欄（最左側，偏下方）
@@ -1401,7 +1502,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -1918,6 +2019,7 @@ $("shGif").onclick=async()=>{
 
 const toBlob=async()=>{
  const sc=+$("pngScale").value;
+ try{baseCv.getContext("2d").getImageData(0,0,1,1)}catch(e){alert("目前的底圖照片無法輸出圖片，請改選插畫底圖，或用「選擇本機照片」上傳照片。");throw e}
  if(sc===1)return new Promise(r=>baseCv.toBlob(r,"image/png"));
  HIRES=sc;
  try{textOnly=false;drawStatic();const c=$("art");drawBrand(c.getContext("2d"),c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/png"))}
@@ -1946,6 +2048,7 @@ $("shVid").onclick=async()=>{
  catch(e){if(e&&e.name!=="AbortError"){saveBlob(v.blob,vidName(v.ext));$("gifStatus").textContent="無法直接分享，已改為下載影片。"}}
 };
 const PRESETS=[
+ {name:"日常祝福",tpl:"蜜桃粉霞",cat:["早安問候","午安問候","晚安祝福","平安健康","順心如意","幸福喜樂","感謝珍惜"],hf:"round",bf:"round",fx:"sparkle",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
  {name:"新春紅燈",tpl:"紅燈喜慶",cat:"新年春節",hf:"wenkai",bf:"serif",fx:"firework",tx:"shine",frame:"gold",stamp:"seal",stampText:"新春",stampStyle:"solid",dir:"horizontal"},
  {name:"靜夜流星",tpl:"靜夜星湖",cat:"晚安祝福",hf:"serif",bf:"sans",fx:"meteor",tx:"typewriter",frame:"poem",stamp:"none",dir:"horizontal"},
  {name:"櫻花春日",tpl:"櫻花飄落",cat:"早安問候",hf:"iansui",bf:"iansui",fx:"petal",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
@@ -1968,10 +2071,10 @@ const PRESETS=[
    set("headingFont",p.hf);set("bodyFont",p.bf);set("fx",p.fx);set("textFx",p.tx);set("frameStyle",p.frame);set("textDir",p.dir);
    set("stampMode",p.stamp);set("stampText",p.stampText);set("stampStyle",p.stampStyle);
    set("textColor","auto");
-   const map=allBlessings();
-   if(map[p.cat]){activeCat=p.cat;syncCategoryActive();showPhrases();customHeadingEdited=false;
-    if(CAT_HEADINGS[p.cat])$("heading").value=CAT_HEADINGS[p.cat];
-    const L=map[p.cat];applyPhrase(L[Math.floor(Math.random()*L.length)]);
+   const map=allBlessings(),pc=Array.isArray(p.cat)?p.cat[Math.floor(Math.random()*p.cat.length)]:p.cat;
+   if(map[pc]){activeCat=pc;syncCategoryActive();showPhrases();customHeadingEdited=false;
+    if(CAT_HEADINGS[pc])$("heading").value=CAT_HEADINGS[pc];
+    const L=map[pc];applyPhrase(L[Math.floor(Math.random()*L.length)]);
    }else{draw();save()}
   };
   box.append(b);
@@ -1994,7 +2097,7 @@ function openSheet(k){
  document.querySelectorAll("#sheetBody>section").forEach(x=>{x.hidden=x.dataset.sheet!==k});
  $("sheetTitle").textContent=SHEET_TITLES[k]||"設定";
  $("sheet").classList.remove("peek");$("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
- if(k==="title"){activeHCat=activeCat;renderHeadingChoices()}
+ if(k==="title"){activeHCat=HCAT_MAP[activeCat]||activeCat;renderHeadingChoices()}
  $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";
 }
 function closeSheet(){$("sheet").classList.remove("open","peek","listmode");$("backBtn").hidden=true;$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
@@ -2032,15 +2135,16 @@ const HEAD_EXTRA={
 "新婚喜慶":["百年好合，永結同心","新婚誌喜，幸福美滿","良緣天定，白頭偕老","喜結良緣，甜蜜永久"],
 "端午中秋":["端午安康，平安順心","中秋快樂，月圓人團圓","佳節安康，闔家歡樂","月圓花好，闔家安康"]
 };
-HEAD_EXTRA["禪詩"]=["日日是好日","平常心是道","行到水窮處，坐看雲起時","本來無一物","心淨自在，萬事安然","靜坐看雲，心自清涼","春有百花秋有月"];
+HEAD_EXTRA["禪心禪意"]=["禪心禪意","禪意禪詩","禪心禪詩","日日是好日","平常心是道","行到水窮處，坐看雲起時","春有百花秋有月","一花一世界，一葉一菩提","空山無人，水流花開","禪茶一味，靜心自在","本來無一物","心淨自在，萬事安然","吾心似秋月","靜坐看雲，心自清涼","心安即是歸處","放下即自在","明心見性，清淨自在"];
+const HCAT_MAP={"禪詩":"禪心禪意"};
 let activeHCat="早安問候";
 function headingOptions(cat){
  const base=CAT_HEADINGS[cat],ex=HEAD_EXTRA[cat]||[];
  return [...new Set([base,...ex].filter(Boolean))];
 }
 function renderHeadingChoices(){
- const cats=Object.keys(HEAD_EXTRA).length?Object.keys(baseBlessings):[];
- if(!cats.includes(activeHCat))activeHCat=cats.includes(activeCat)?activeCat:cats[0];
+ const cats=Object.keys(baseBlessings).flatMap(c=>c==="禪詩"?["禪心禪意"]:[c]);
+ if(!cats.includes(activeHCat))activeHCat=cats.includes(HCAT_MAP[activeCat]||activeCat)?(HCAT_MAP[activeCat]||activeCat):cats[0];
  const box=$("hcats");box.innerHTML="";
  cats.forEach(c=>{
   const b=document.createElement("button");b.type="button";b.className="chip"+(c===activeHCat?" active":"");b.textContent=c;
@@ -2073,7 +2177,52 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview()});
 
 
 if(/Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|WebView|; wv\)/i.test(navigator.userAgent)){const t=$("dlTip");t.classList.add("strong");t.querySelector(":scope>b").textContent="⚠️ 目前在 App 內建瀏覽器，下載可能失敗，請先改用瀏覽器開啟"}
-load();makeButtons();markActive();makeCategories();draw();
+
+function syncSeg(){document.querySelectorAll(".seg").forEach(g=>{const v=$(g.dataset.for).value;g.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))})}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{const g=b.parentElement;$(g.dataset.for).value=b.dataset.v;syncSeg();redraw()}));
+["headingLayout"].forEach(id=>$(id).addEventListener("change",()=>redraw()));
+
+const PHOTOS=[
+ {id:"photo-1744592002704-4e2debcd8d3d",name:"櫻花藍天",by:"Kazuyuki AOKI",scrim:"soft"},
+ {id:"photo-1555573970-48691be3d9d9",name:"京都櫻",by:"David Emrich",scrim:"soft"},
+ {id:"photo-1719639731964-f00e26ebbed6",name:"荷花",by:"Kevin Wang",scrim:"soft"},
+ {id:"photo-1697257886688-f4b3ff974cad",name:"蓮池",by:"Tejj",scrim:"strong"},
+ {id:"photo-1633100903598-f68bf1e7cfca",name:"山嵐秋晨",by:"Mark Olsen",scrim:"strong"},
+ {id:"photo-1768069853451-4f6ad57d6917",name:"雲海日出",by:"Nejc Soklič",scrim:"strong"}
+];
+(function(){
+ const box=$("photoGrid"),st=$("photoStatus");
+ const U=(p,q)=>`https://images.unsplash.com/${p.id}?${q}`;
+ function loadImg(url,cors){return new Promise((res,rej)=>{const im=new Image();if(cors)im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>rej(new Error("load"));im.src=url})}
+ async function loadPhoto(p){
+  const tries=[[U(p,"auto=format&fit=crop&w=1600&q=80"),true],[U(p,"fm=jpg&fit=crop&w=1200&q=75"),true]];
+  for(const [u,c] of tries){try{return {im:await loadImg(u,c),safe:true}}catch(e){}}
+  try{const r=await fetch(U(p,"fm=jpg&fit=crop&w=1200&q=75"),{mode:"cors"});if(r.ok){const bl=await r.blob(),ou=URL.createObjectURL(bl);return {im:await loadImg(ou,false),safe:true}}}catch(e){}
+  try{return {im:await loadImg(U(p,"fm=jpg&fit=crop&w=1200&q=75"),false),safe:false}}catch(e){}
+  throw new Error("fail");
+ }
+ PHOTOS.forEach(p=>{
+  const b=document.createElement("button");b.type="button";b.className="photo";
+  b.innerHTML=`<img alt="${p.name}" src="${U(p,"auto=format&fit=crop&w=260&h=347&q=60")}"><b>${p.name}</b><small>攝影：${p.by}</small><i class="ph-load">載入中…</i>`;
+  const img=b.querySelector("img");
+  img.onerror=()=>{img.style.visibility="hidden";st.textContent="縮圖載入失敗：目前連不到照片服務（Unsplash）。請確認網路，或改用「選擇本機照片」上傳自己的照片。"};
+  b.onclick=async()=>{
+   b.classList.add("busy");st.textContent=`載入「${p.name}」中，請稍候…`;
+   try{
+    const {im,safe}=await loadPhoto(p);
+    customBgImg=im;$("bgStatus").textContent=`實景照片：${p.name}（攝影：${p.by}／Unsplash）`;
+    $("bgControls").style.display="block";$("bgScrim").value=p.scrim;$("bgFit").value="cover";
+    document.querySelectorAll(".photo").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    st.textContent=safe?"":"這張照片可以預覽，但此瀏覽器可能無法下載含照片的圖片，建議改用 Chrome 或 Safari。";
+    redraw();if(safe)setTimeout(closeSheet,200);
+   }catch(e){st.textContent="照片載入失敗：連不到照片服務（Unsplash）。請確認網路後再試，或改用下方「選擇本機照片」。"}
+   b.classList.remove("busy");
+  };
+  box.append(b);
+ });
+ $("clearBg").addEventListener("click",()=>{document.querySelectorAll(".photo").forEach(x=>x.classList.remove("on"));st.textContent=""});
+})();
+load();syncSeg();makeButtons();markActive();makeCategories();draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script>
 </body></html>
