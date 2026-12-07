@@ -130,6 +130,14 @@ main.below .actions{margin-top:2px}
 .photo.busy .ph-load{display:flex}
 
 .phrase.blank{border-style:dashed;border-left-style:dashed;color:#8a7f70;background:#faf6ec}
+
+/* 尚未設定的卡片按鈕：閃亮提醒 */
+@keyframes pillGlow{
+ 0%,100%{box-shadow:0 2px 6px #0003,0 0 0 0 rgba(255,190,40,0);background:rgba(255,253,248,.88);border-color:#9c7652}
+ 50%{box-shadow:0 0 0 3px rgba(255,190,40,.75),0 0 16px 5px rgba(255,190,40,.85);background:#fff1b8;border-color:#e0a52e}
+}
+.pill.todo{animation:pillGlow 1.4s ease-in-out infinite;font-weight:600;color:#6b4a12}
+@media(prefers-reduced-motion:reduce){.pill.todo{animation:none;box-shadow:0 0 0 3px rgba(255,190,40,.85),0 0 12px 4px rgba(255,190,40,.8);background:#fff1b8}}
 </style>
 </head>
 <body>
@@ -277,6 +285,10 @@ main.below .actions{margin-top:2px}
   <div class="seg" data-for="headSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
   <select id="headSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
   <label>標題文字陰影</label><select id="headShadow"><option value="none">無陰影</option><option value="black">黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
+  <label>標題位置微調</label>
+  <div class="range-wrap"><input type="range" id="headX" min="-40" max="40" step="1" value="0" aria-label="標題水平位置"><span class="range-val" id="headXVal">水平 0</span></div>
+  <div class="range-wrap"><input type="range" id="headY" min="-40" max="40" step="1" value="0" aria-label="標題垂直位置"><span class="range-val" id="headYVal">垂直 0</span></div>
+  <button type="button" class="btn-mini" data-resetpos="head">↺ 重設標題位置</button>
   <label>祝福內容字體</label><select id="bodyFont">
       <option value="sans">現代黑體（Sans）</option>
       <option value="serif">典雅宋體（Serif）</option>
@@ -290,6 +302,10 @@ main.below .actions{margin-top:2px}
   <div class="seg" data-for="msgSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
   <select id="msgSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
   <label>祝福語文字陰影</label><select id="msgShadow"><option value="none">無陰影</option><option value="black">黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
+  <label>祝福語位置微調</label>
+  <div class="range-wrap"><input type="range" id="msgX" min="-40" max="40" step="1" value="0" aria-label="祝福語水平位置"><span class="range-val" id="msgXVal">水平 0</span></div>
+  <div class="range-wrap"><input type="range" id="msgY" min="-40" max="40" step="1" value="0" aria-label="祝福語垂直位置"><span class="range-val" id="msgYVal">垂直 0</span></div>
+  <button type="button" class="btn-mini" data-resetpos="msg">↺ 重設祝福語位置</button>
   <h3>版面設定</h3>
   <div class="grid2"><div><label>文字顏色</label><select id="textColor">
       <option value="auto">依版型自動</option>
@@ -1830,6 +1846,11 @@ function drawCustomBg(ctx,w,h,p){
 }
 
 const SHADOW_COLORS={black:"rgba(0,0,0,.78)",white:"rgba(255,255,255,.96)",yellow:"rgba(255,206,0,.96)"};
+function textOff(role,w,h){
+ const p=role==="h"?"head":role==="m"?"msg":null;
+ if(!p)return[0,0];
+ return[(+$(p+"X").value||0)/100*w,(+$(p+"Y").value||0)/100*h];
+}
 function clearShadow(ctx){ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0}
 function applyShadow(ctx,role,s){
  const id=role==="h"?"headShadow":role==="m"?"msgShadow":null;
@@ -1906,7 +1927,7 @@ function draw(){
      else{const R=Math.max(W0/1.5,300*s),ang=W0/R;add(`600 ${fz}px ${hFont}`,ht,1e9,fz*1.5+R*(1-Math.cos(ang/2)),0,1,{noWrap:1,arc:R,sp,wid:W0,fz});}
     }else add(`600 ${hz}px ${hFont}`,ht,w*.78,80*s*k*hm*spMul,0);
    }
-   if(!side){B.push({rule:1,lh:48*s*spMul,gap:0});t+=48*s*spMul}
+   if(!side){B.push({rule:1,lh:48*s*spMul,gap:0,role:"h"});t+=48*s*spMul}
    role="m";add(`${34*s*k*mm}px ${bFont}`,$("message").value,w*.76*wf,58*s*k*mm*spMul,0);role=null;
    return{B,t};
   };
@@ -1916,13 +1937,13 @@ function draw(){
 
   for(const b of r.B){
    if(b.rule){
-    ctx.save();ctx.globalAlpha=.5;
+    ctx.save();{const[ox,oy]=textOff(b.role,w,h);ctx.translate(ox,oy)}ctx.globalAlpha=.5;
     const rw=140*s;
     const rx=align==="left"?anchorX:align==="right"?anchorX-rw:w/2-rw/2;
     ctx.fillRect(rx,y+b.lh/2-s,rw,Math.max(1.5,2*s));
     ctx.restore();y+=b.lh;continue;
    }
-   ctx.font=b.font;ctx.globalAlpha=b.a||1;applyShadow(ctx,b.role,s);
+   ctx.save();{const[ox,oy]=textOff(b.role,w,h);ctx.translate(ox,oy)}ctx.font=b.font;ctx.globalAlpha=b.a||1;applyShadow(ctx,b.role,s);
    const ex=b.ex||{};
    if(ex.arc){
     const R=ex.arc,chars=[...b.L[0]],cx0=w/2;let acc=0;ctx.textAlign="center";
@@ -1941,18 +1962,19 @@ function draw(){
    }else if(ex.ax!==undefined){
     ctx.textAlign=ex.al;b.L.forEach((l,i)=>ctx.fillText(l,ex.ax,y+(i+.5)*b.lh));ctx.textAlign=align;
    }else b.L.forEach((l,i)=>ctx.fillText(l,anchorX,y+(i+.5)*b.lh));
-   ctx.globalAlpha=1;clearShadow(ctx);y+=b.L.length*b.lh+b.gap;
+   ctx.globalAlpha=1;clearShadow(ctx);ctx.restore();y+=b.L.length*b.lh+b.gap;
   }
   if(side&&$("heading").value.trim()){
    const ht=$("heading").value.trim(),fz=46*s*hm*Math.min(1,k),step=fz*1.2;
    const cols=wrapVerticalCols(ht,Math.max(4,Math.floor(h*.62/step))),colW=fz*1.55;
    const blockH=cols[0].length*step,startY=h*.12+(h*.74-blockH)/2,x0=w*.2+(cols.length-1)*colW/2;
    ctx.font=`600 ${fz}px ${hFont}`;ctx.textAlign="center";
-   applyShadow(ctx,"h",s);
+   ctx.save();{const[ox,oy]=textOff("h",w,h);ctx.translate(ox,oy)}applyShadow(ctx,"h",s);
    cols.forEach((chars,ci)=>{const cx=x0-ci*colW;chars.forEach((ch,i)=>{const v=toVerticalChar(ch),cy=startY+(i+.5)*step;
     if(/[0-9A-Za-z]/.test(v)){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/2);ctx.fillText(v,0,0);ctx.restore()}else ctx.fillText(v,cx,cy)})});
    clearShadow(ctx);
    ctx.save();ctx.globalAlpha=.4;ctx.fillRect(w*.345,h*.2,Math.max(1.5,2*s),h*.52);ctx.restore();
+   ctx.restore();
    ctx.textAlign="center";
   }
   ctx.font=`${25*s}px ${hFont}`;
@@ -2034,6 +2056,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
   ctx.font=`${col.bold?"600 ":""}${fSize}px ${col.font}`;
   ctx.globalAlpha=col.alpha||1;
   applyShadow(ctx,col.type==="heading"?"h":col.type==="body"?"m":null,s);
+  ctx.save();{const[ox,oy]=textOff(col.type==="heading"?"h":col.type==="body"?"m":null,w,h);ctx.translate(ox,oy)}
 
   const blockH=col.chars.length*step;
   const freeY=Math.max(0,colH-blockH);
@@ -2054,6 +2077,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
    }
   });
 
+  ctx.restore();
   clearShadow(ctx);
   if(col.dividerAfter){
    ctx.save();
@@ -2080,7 +2104,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -2097,9 +2121,14 @@ function load(){
   if(typeof o.t==="number"&&palettes[o.t])activeTemplate=o.t;
   if(Array.isArray(o.customPhrases))customPhrases=o.customPhrases;
   $("bgOpacityVal").textContent=($("bgOpacity").value||100)+"%";
+  POSKEYS.forEach(posLabel);
  }catch(e){}
 }
 
+const POSKEYS=["headX","headY","msgX","msgY"];
+const posLabel=id=>{const v=+$(id).value||0;$(id+"Val").textContent=(id.endsWith("X")?"水平 ":"垂直 ")+(v>0?"+":"")+v};
+POSKEYS.forEach(id=>{posLabel(id);$(id).addEventListener("input",()=>posLabel(id))});
+document.querySelectorAll("[data-resetpos]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.resetpos;[p+"X",p+"Y"].forEach(id=>{$(id).value=0;posLabel(id)});redraw()}));
 let raf;
 const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{draw();save()})};
 KEYS.forEach(id=>$(id).addEventListener("input",()=>{
@@ -2609,7 +2638,7 @@ const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝�
 async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $("download").onclick=download;
 $("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else download()}catch(e){}};
-$("random").onclick=()=>{const map=allBlessings(),a=(map[activeCat]||baseBlessings["早安問候"]).filter(x=>x!==BLANK);applyPhrase(a[Math.floor(Math.random()*a.length)])};
+$("random").onclick=()=>{markTouched("msg");const map=allBlessings(),a=(map[activeCat]||baseBlessings["早安問候"]).filter(x=>x!==BLANK);applyPhrase(a[Math.floor(Math.random()*a.length)])};
 $("refresh").onclick=draw;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
 
@@ -2649,7 +2678,7 @@ const PRESETS=[
  const box=$("presets");
  PRESETS.forEach(p=>{
   const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p.name;
-  b.onclick=()=>{
+  b.onclick=()=>{markTouched("theme","fx","type","frame","stamp","msg","title");
    const ti=palettes.findIndex(x=>x.name===p.tpl);if(ti>=0){activeTemplate=ti;markActive()}
    const set=(id,v)=>{if(v!==undefined&&$(id))$(id).value=v};
    set("headingFont",p.hf);set("bodyFont",p.bf);set("fx",p.fx);set("textFx",p.tx);set("frameStyle",p.frame);set("textDir",p.dir);
@@ -2684,7 +2713,7 @@ function openSheet(k){
  if(k==="title"){activeHCat=HCAT_MAP[activeCat]||activeCat;renderHeadingChoices()}
  $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";
 }
-function closeSheet(){$("sheet").classList.remove("open","peek","listmode");$("backBtn").hidden=true;$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function closeSheet(){if($("sheet").classList.contains("open")&&curSheet)markTouched(curSheet);$("sheet").classList.remove("open","peek","listmode");$("backBtn").hidden=true;$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.open)));
 $("closeX").onclick=closeSheet;$("backBtn").onclick=exitList;$("sheetDone").onclick=closeSheet;
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
@@ -2811,7 +2840,12 @@ const PHOTOS=[
  });
  $("clearBg").addEventListener("click",()=>{document.querySelectorAll(".photo").forEach(x=>x.classList.remove("on"));st.textContent=""});
 })();
-load();syncSeg();makeButtons();markActive();makeCategories();draw();
+/* 已設定項目記錄：開啟後關閉該設定視窗、或套用風格／隨機祝福，即視為已設定 */
+let touched={};
+try{touched=JSON.parse(localStorage.getItem("rrh-touched")||"{}")}catch(e){}
+function updatePills(){document.querySelectorAll(".pill[data-open]").forEach(p=>p.classList.toggle("todo",!touched[p.dataset.open]))}
+function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[k]=1;ch=true}});if(ch){try{localStorage.setItem("rrh-touched",JSON.stringify(touched))}catch(e){}updatePills()}}
+load();syncSeg();makeButtons();markActive();makeCategories();draw();updatePills();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script>
 </body></html>
