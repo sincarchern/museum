@@ -276,6 +276,7 @@ main.below .actions{margin-top:2px}
   <label>標題大小</label>
   <div class="seg" data-for="headSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
   <select id="headSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
+  <label>標題文字陰影</label><select id="headShadow"><option value="none">無陰影</option><option value="black">黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
   <label>祝福內容字體</label><select id="bodyFont">
       <option value="sans">現代黑體（Sans）</option>
       <option value="serif">典雅宋體（Serif）</option>
@@ -288,6 +289,7 @@ main.below .actions{margin-top:2px}
   <label>祝福語大小</label>
   <div class="seg" data-for="msgSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
   <select id="msgSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
+  <label>祝福語文字陰影</label><select id="msgShadow"><option value="none">無陰影</option><option value="black">黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
   <h3>版面設定</h3>
   <div class="grid2"><div><label>文字顏色</label><select id="textColor">
       <option value="auto">依版型自動</option>
@@ -1827,6 +1829,14 @@ function drawCustomBg(ctx,w,h,p){
  ctx.restore();
 }
 
+const SHADOW_COLORS={black:"rgba(0,0,0,.78)",white:"rgba(255,255,255,.96)",yellow:"rgba(255,206,0,.96)"};
+function clearShadow(ctx){ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0}
+function applyShadow(ctx,role,s){
+ const id=role==="h"?"headShadow":role==="m"?"msgShadow":null;
+ const col=id&&SHADOW_COLORS[$(id).value];
+ if(!col){clearShadow(ctx);return}
+ ctx.shadowColor=col;ctx.shadowBlur=7*s;ctx.shadowOffsetX=3*s;ctx.shadowOffsetY=3*s;
+}
 function draw(){
  let c=$("art"),ctx=c.getContext("2d"),p=palettes[activeTemplate],ratio=$("ratio").value;
  let dims=ratio==="1:1"?[1000,1000]:ratio==="16:9"?[1200,675]:ratio==="9:16"?[675,1200]:[960,1200];
@@ -1869,14 +1879,14 @@ function draw(){
    return[t]};
 
   const build=k=>{
-   const B=[];let t=0;
-   const add=(font,text,mw,lh,gap,a,ex)=>{if(!text.trim())return;ctx.font=font;const L=ex&&ex.noWrap?[text.trim()]:wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a,ex});t+=L.length*lh+gap};
+   const B=[];let t=0,role=null;
+   const add=(font,text,mw,lh,gap,a,ex)=>{if(!text.trim())return;ctx.font=font;const L=ex&&ex.noWrap?[text.trim()]:wrapLines(ctx,text,mw);B.push({font,L,lh,gap,a,ex,role});t+=L.length*lh+gap};
    if(dm!=="none"){
     const ls=dm==="all"?[`${d.solar}　${d.week}`,d.lunar]:dm==="solar"?[`${d.solar}　${d.week}`]:[`${d.lunar}　${d.week}`];
     ls.forEach((x,i)=>add(`${25*s}px ${bFont}`,x,w*.78*wf,38*s*spMul,i===ls.length-1?26*s*spMul:0,.92));
    }
    if(em!=="hide"&&d.events.length)add(`${24*s}px ${bFont}`,"✦ "+d.events.join("・")+" ✦",w*.78*wf,40*s*spMul,30*s*spMul);
-   const hz=58*s*k*hm,ht=$("heading").value;
+   const hz=58*s*k*hm,ht=$("heading").value;role="h";
    if(!side&&ht.trim()){
     const parts=splitH(ht);
     if((hl==="split"||hl==="stair")&&parts.length===2){
@@ -1897,7 +1907,7 @@ function draw(){
     }else add(`600 ${hz}px ${hFont}`,ht,w*.78,80*s*k*hm*spMul,0);
    }
    if(!side){B.push({rule:1,lh:48*s*spMul,gap:0});t+=48*s*spMul}
-   add(`${34*s*k*mm}px ${bFont}`,$("message").value,w*.76*wf,58*s*k*mm*spMul,0);
+   role="m";add(`${34*s*k*mm}px ${bFont}`,$("message").value,w*.76*wf,58*s*k*mm*spMul,0);role=null;
    return{B,t};
   };
   let k=1,r=build(1);while(r.t>room&&k>.5){k-=.05;r=build(k)}
@@ -1912,7 +1922,7 @@ function draw(){
     ctx.fillRect(rx,y+b.lh/2-s,rw,Math.max(1.5,2*s));
     ctx.restore();y+=b.lh;continue;
    }
-   ctx.font=b.font;ctx.globalAlpha=b.a||1;
+   ctx.font=b.font;ctx.globalAlpha=b.a||1;applyShadow(ctx,b.role,s);
    const ex=b.ex||{};
    if(ex.arc){
     const R=ex.arc,chars=[...b.L[0]],cx0=w/2;let acc=0;ctx.textAlign="center";
@@ -1931,15 +1941,17 @@ function draw(){
    }else if(ex.ax!==undefined){
     ctx.textAlign=ex.al;b.L.forEach((l,i)=>ctx.fillText(l,ex.ax,y+(i+.5)*b.lh));ctx.textAlign=align;
    }else b.L.forEach((l,i)=>ctx.fillText(l,anchorX,y+(i+.5)*b.lh));
-   ctx.globalAlpha=1;y+=b.L.length*b.lh+b.gap;
+   ctx.globalAlpha=1;clearShadow(ctx);y+=b.L.length*b.lh+b.gap;
   }
   if(side&&$("heading").value.trim()){
    const ht=$("heading").value.trim(),fz=46*s*hm*Math.min(1,k),step=fz*1.2;
    const cols=wrapVerticalCols(ht,Math.max(4,Math.floor(h*.62/step))),colW=fz*1.55;
    const blockH=cols[0].length*step,startY=h*.12+(h*.74-blockH)/2,x0=w*.2+(cols.length-1)*colW/2;
    ctx.font=`600 ${fz}px ${hFont}`;ctx.textAlign="center";
+   applyShadow(ctx,"h",s);
    cols.forEach((chars,ci)=>{const cx=x0-ci*colW;chars.forEach((ch,i)=>{const v=toVerticalChar(ch),cy=startY+(i+.5)*step;
     if(/[0-9A-Za-z]/.test(v)){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/2);ctx.fillText(v,0,0);ctx.restore()}else ctx.fillText(v,cx,cy)})});
+   clearShadow(ctx);
    ctx.save();ctx.globalAlpha=.4;ctx.fillRect(w*.345,h*.2,Math.max(1.5,2*s),h*.52);ctx.restore();
    ctx.textAlign="center";
   }
@@ -2021,6 +2033,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
   const step=col.step*scaleX;
   ctx.font=`${col.bold?"600 ":""}${fSize}px ${col.font}`;
   ctx.globalAlpha=col.alpha||1;
+  applyShadow(ctx,col.type==="heading"?"h":col.type==="body"?"m":null,s);
 
   const blockH=col.chars.length*step;
   const freeY=Math.max(0,colH-blockH);
@@ -2041,6 +2054,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
    }
   });
 
+  clearShadow(ctx);
   if(col.dividerAfter){
    ctx.save();
    ctx.globalAlpha=.35;
@@ -2066,7 +2080,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
