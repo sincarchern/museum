@@ -172,7 +172,7 @@
           <input
             type="text"
             id="searchInput"
-            placeholder="搜尋：觀音、GIF、音樂..."
+            placeholder="搜尋：濾鏡、觀音、GIF..."
             class="w-full pl-8 pr-7 py-1.5 text-sm bg-bg/80 border border-line rounded-xl focus:outline-none focus:border-accent focus:bg-paper transition placeholder:text-muted/70"
           />
           <svg class="w-4 h-4 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -226,7 +226,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-bg/70 rounded-2xl p-3.5 border border-line/80">
             <div class="text-accent font-serif font-bold text-lg sm:text-xl">57 款底圖</div>
-            <div class="text-xs text-muted mt-0.5">含觀音法像、禪意水墨與自訂照片</div>
+            <div class="text-xs text-muted mt-0.5">含觀音法像、自訂照片與 6 項底圖濾鏡</div>
           </div>
           <div class="bg-bg/70 rounded-2xl p-3.5 border border-line/80">
             <div class="text-accent font-serif font-bold text-lg sm:text-xl">200+ 祝福語</div>
@@ -475,7 +475,7 @@
               <span class="w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0">01</span>
               <div>
                 <h3 class="font-serif text-lg font-bold text-ink">主題底圖（57 款精選插畫實景 ＋ 自訂照片）</h3>
-                <p class="text-xs text-muted">10 大主題分類、重繪觀音法像細節、自訂照片智慧疊字處理</p>
+                <p class="text-xs text-muted">10 大主題分類、重繪觀音法像、自訂照片與 6 項底圖濾鏡調色</p>
               </div>
             </div>
             <svg class="accordion-chevron w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -502,6 +502,44 @@
                   <li><strong class="text-ink">顯示比例切換：</strong>可選「滿版填滿（自動裁切不留黑邊）」或「完整顯示（保留整張照片全貌）」。</li>
                   <li><strong class="text-ink">疊字清晰調整：</strong>提供底圖透明度、黑色暗角、白色柔化遮罩滑桿；選取照片時亦提供「自動套用漸層遮罩」，確保照片上的祝福文字依然清晰易讀。</li>
                 </ul>
+              </div>
+              <div class="bg-accent/5 rounded-xl p-4 border border-accent/25">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h4 class="font-bold text-ink flex items-center gap-1.5"><span>🎞️</span> 底圖濾鏡調色（✨ 新功能・僅作用於底圖）</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-accent text-paper text-xs font-medium">預設套組 ＋ 6 項專業滑桿</span>
+                </div>
+                <p class="text-muted leading-relaxed mb-3">
+                  所有濾鏡與調色效果<strong class="text-ink">僅會套用在背景底圖上，完全不會影響前景文字與印章清晰度</strong>。可一鍵套用預設氛圍濾鏡，或透過 6 項精細滑桿自由微調：
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                  <div class="bg-paper rounded-lg p-2.5 border border-line/80">
+                    <div class="font-bold text-ink">☀️ 亮度（40–160）</div>
+                    <div class="text-muted mt-0.5">調亮陰暗照片，或壓暗過亮背景以襯托淺色文字。</div>
+                  </div>
+                  <div class="bg-paper rounded-lg p-2.5 border border-line/80">
+                    <div class="font-bold text-ink">🌗 對比（40–160）</div>
+                    <div class="text-muted mt-0.5">增強畫面層次立體感，或降低對比營造柔和霧面感。</div>
+                  </div>
+                  <div class="bg-paper rounded-lg p-2.5 border border-line/80">
+                    <div class="font-bold text-ink">🎨 飽和度（0–180）</div>
+                    <div class="text-muted mt-0.5">拉高色彩鮮豔度，或調降至 <code class="px-1 bg-bg rounded">0</code> 變成典雅黑白照。</div>
+                  </div>
+                  <div class="bg-paper rounded-lg p-2.5 border border-line/80">
+                    <div class="font-bold text-ink">🌡️ 色溫（-50 至 +50）</div>
+                    <div class="text-muted mt-0.5">負值呈現清冷藍調，正值呈現溫暖金黃夕陽氛圍。</div>
+                  </div>
+                  <div class="bg-paper rounded-lg p-2.5 border border-line/80">
+                    <div class="font-bold text-ink">🌫️ 柔焦（0–60）</div>
+                    <div class="text-muted mt-0.5">為背景增添夢幻朦朧景深，讓前景祝福語更突出。</div>
+                  </div>
+                  <div class="bg-paper rounded-lg p-2.5 border border-line/80">
+                    <div class="font-bold text-ink">⭕ 暗角（0–80）</div>
+                    <div class="text-muted mt-0.5">加深畫面四周邊緣，將視覺焦點自然集中於卡片中央。</div>
+                  </div>
+                </div>
+                <p class="text-xs text-accent font-medium mt-2.5">
+                  ↺ 隨時點擊面板內的「恢復原圖」按鈕，即可一鍵將所有濾鏡數值歸零還原。
+                </p>
               </div>
             </div>
           </div>
@@ -1025,10 +1063,10 @@
         label: '🖼 主題',
         position: '預覽圖左上角第 2 顆',
         category: '背景視覺',
-        summary: '切換內建 57 款精選底圖（精選實景、風景、靜物、水果、設計、花卉、節慶、水墨、素描、佛學），或從手機／電腦上傳自己的照片。',
+        summary: '切換內建 57 款精選底圖（10 大分類）或上傳個人照片，並可使用全新「底圖濾鏡」進行調色與柔焦。',
         tips: [
           '佛學類包含重繪「白衣觀音」「楊枝觀音」與蓮座、古剎晨鐘、禪石靜水。',
-          '上傳照片時可切換「滿版 / 完整顯示」，並調整透明度、暗角或白色柔化遮罩。'
+          '內建「底圖濾鏡」提供預設濾鏡套組與 6 項專業滑桿（亮度、對比、飽和度、色溫、柔焦、暗角），僅作用於底圖不影響文字，並支援「↺ 恢復原圖」。'
         ]
       },
       {
@@ -1156,7 +1194,7 @@
         title: '📷 自拍／旅遊照片疊字（不遮臉・文字清晰）',
         desc: '用自己的生活照、花草攝影做賀卡，解決背景色彩複雜導致文字看不清的問題。',
         items: [
-          { k: '底圖調整', v: '上傳照片後選「滿版填滿」，開啟「自動漸層遮罩」或「黑色暗角」' },
+          { k: '底圖與濾鏡', v: '選「滿版填滿」，用「底圖濾鏡」適度降低亮度、拉高柔焦或暗角，讓前景文字更突出' },
           { k: '構圖移位', v: '用手指把標題與祝福語拖曳到天空、留白處，避開人臉主體' },
           { k: '文字特效', v: '開啟「半透明文字底板（自動反差字色）」最不易吃字' },
           { k: '落款細節', v: '右下角加上簡潔署名與日期，就像明信片一樣精緻' },
@@ -1524,7 +1562,7 @@
       searchStatusBar.classList.remove('hidden');
       searchStatusText.textContent = totalHighlights > 0
         ? `搜尋「${kw}」：共找到 ${totalHighlights} 處相關說明（已自動展開對應折疊區塊）`
-        : `搜尋「${kw}」：找不到完全相符的文字，請嘗試其他關鍵字（如：觀音、GIF、音樂、日曆）`;
+        : `搜尋「${kw}」：找不到完全相符的文字，請嘗試其他關鍵字（如：濾鏡、柔焦、觀音、GIF、音樂）`;
     }
 
     searchInput.addEventListener('input', handleSearch);
