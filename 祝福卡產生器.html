@@ -141,6 +141,8 @@ main.below .actions{margin-top:2px}
 #dragBox{position:absolute;display:none;border:2px dashed #e0a52e;background:rgba(255,190,40,.13);border-radius:6px;pointer-events:none;z-index:3}
 canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 .stage-top .btn-mini:disabled{opacity:.38;cursor:default}
+@media(max-width:520px){.stage-top span{display:none}.stage-top b{white-space:nowrap}}
+.stage-top .btn-mini{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -167,6 +169,7 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
     <button class="action secondary" id="refresh" type="button">更新日期</button>
   </div>
   <p class="note" id="gifStatus"></p>
+  <p class="note" id="gifAudioNote" hidden>🔇 GIF 格式本身無法帶聲音。想要含背景音樂，請用「下載動態影片」。</p>
   <p class="note">51 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描與佛學主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
 </main>
 <div id="pvOverlay" aria-hidden="true">
@@ -183,6 +186,7 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 </section>
 
 <section data-sheet="theme" hidden>
+  <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（讓文字更好讀）</label><select id="bgEnhance"><option value="none">無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
   <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
   <div class="templates" id="allTemplates"></div>
   <h3>實景照片（需連網載入）</h3>
@@ -294,6 +298,9 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   <label>標題文字陰影</label><select id="headShadow"><option value="none">無陰影</option><option value="black">黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
   <label>標題陰影強度</label><select id="headShadowLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select>
   <label>標題文字底板</label><select id="headPlate"><option value="none">無底板</option><option value="dark">黑色半透明</option><option value="light">白色半透明</option><option value="gold">金邊黑底</option></select>
+  <label>標題文字描邊</label><select id="headStroke"><option value="none">無描邊</option><option value="gold">金邊</option><option value="white">白邊</option><option value="black">黑邊</option></select>
+  <label>標題描邊粗細</label><select id="headStrokeW"><option value="thin">細</option><option value="mid" selected>中</option><option value="thick">粗</option></select>
+  <label>標題文字漸層色</label><select id="headGrad"><option value="none">無（單色）</option><option value="gold">金色漸層</option><option value="sunrise">日出橘粉</option><option value="jade">翡翠青綠</option><option value="lotus">蓮花粉白</option><option value="sky">天空藍紫</option></select>
   <label>標題位置微調</label>
   <div class="range-wrap"><input type="range" id="headX" min="-60" max="60" step="0.5" value="0" aria-label="標題水平位置"><span class="range-val" id="headXVal">水平 0</span></div>
   <div class="range-wrap"><input type="range" id="headY" min="-60" max="60" step="0.5" value="0" aria-label="標題垂直位置"><span class="range-val" id="headYVal">垂直 0</span></div>
@@ -314,6 +321,9 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   <label>祝福語文字陰影</label><select id="msgShadow"><option value="none">無陰影</option><option value="black">黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
   <label>祝福語陰影強度</label><select id="msgShadowLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select>
   <label>祝福語文字底板</label><select id="msgPlate"><option value="none">無底板</option><option value="dark">黑色半透明</option><option value="light">白色半透明</option><option value="gold">金邊黑底</option></select>
+  <label>祝福語文字描邊</label><select id="msgStroke"><option value="none">無描邊</option><option value="gold">金邊</option><option value="white">白邊</option><option value="black">黑邊</option></select>
+  <label>祝福語描邊粗細</label><select id="msgStrokeW"><option value="thin">細</option><option value="mid" selected>中</option><option value="thick">粗</option></select>
+  <label>祝福語文字漸層色</label><select id="msgGrad"><option value="none">無（單色）</option><option value="gold">金色漸層</option><option value="sunrise">日出橘粉</option><option value="jade">翡翠青綠</option><option value="lotus">蓮花粉白</option><option value="sky">天空藍紫</option></select>
   <label>祝福語位置微調</label>
   <div class="range-wrap"><input type="range" id="msgX" min="-60" max="60" step="0.5" value="0" aria-label="祝福語水平位置"><span class="range-val" id="msgXVal">水平 0</span></div>
   <div class="range-wrap"><input type="range" id="msgY" min="-60" max="60" step="0.5" value="0" aria-label="祝福語垂直位置"><span class="range-val" id="msgYVal">垂直 0</span></div>
@@ -1256,7 +1266,12 @@ baseBlessings["心理名言"]=[
 ];
 ["心靈雞湯","名人語錄","心理名言","佛學名句","禪心禪詩"].forEach(k=>{baseBlessings[k]=[BLANK,...baseBlessings[k].filter(x=>x!==BLANK)]});
 
+baseBlessings["禪宗祝福"]=["願你日日是好日，步步是道場。","平常心是道，願你吃飯時吃飯，睡覺時睡覺，安然自在。","願你心如明鏡，不染塵埃，萬事皆清明。","願你放下執著，輕裝前行，處處是風景。","行到水窮處，坐看雲起時；願你遇事從容，心自開闊。","一花一世界，一葉一如來；願你於平凡處見美好。","願你喝茶時只喝茶，走路時只走路，把當下活得圓滿。","願你心中有一片靜土，風來不亂，雨來不驚。","願你如蓮出水，不被塵世所染，清淨自在。","禪心如月，願你煩惱漸消，歲月清涼。","願你以平靜的心，迎接每一個清晨與黃昏。","願你放得下，也拿得起，隨緣自在，不負此生。","願你每一次呼吸，都安住當下，心安即是歸處。","山高水長，願你走得穩，也看得淡，來去皆從容。","願你不爭不躁，如靜水流深，如古松傲雪。","願你在紛擾中守一念清明，在忙碌中得片刻閒適。","茶香裊裊，願你一盞清歡，萬慮皆空。","願你不執於過往、不憂於未來，只活在這一刻的圓滿。","願你心地清涼，如坐松下，微風自來。","本來無事，庸人自擾；願你放寬心，一切都好。","願日常的一粥一飯，皆成修行，皆是福氣。","願你不被境轉，轉境而行，處處自在。"];
+baseBlessings["佛學祝福"]=["願佛光照耀，願你平安喜樂，福慧圓滿。","願你心存慈悲，所到之處皆是善緣。","願三寶加持，闔家安康，吉祥如意。","願你福慧雙修，煩惱日少，智慧日長。","願你以慈心待人，以善念處事，自有貴人相助。","願菩提心常在，身心安樂，萬事順遂。","種善因，結善果；願你一路善緣，圓滿吉祥。","願你歡喜常隨，清淨自在，如蓮花般綻放。","願觀音慈悲護佑，平安健康，遠離憂懼。","願你知足常樂，感恩惜福，日日安穩。","願你慈悲喜捨，四心圓滿，所願皆成。","願以此祝福迴向給你：身無病苦，心無罣礙。","願你得見光明，亦成他人光明；自利利他，福慧增長。","願你布施如春雨，潤物無聲，福田廣種。","願你心靜如水，智慧如光，照破一切無明。","願佛陀的智慧常伴左右，為你指引方向。","願你深信因果，勤修善行，福報綿延。","願你離苦得樂，得大自在。","阿彌陀佛，願你平安吉祥，闔家歡喜。","南無觀世音菩薩，願你災厄消散，福壽安康。","願你一念清淨，一念歡喜，念念是福。","臘八佳節，願你福慧圓滿，粥香滿屋，歲歲平安。","浴佛節吉祥，願佛光普照，眾生平安。"];
+
 const CAT_HEADINGS={
+"禪宗祝福":"禪心祝福，平常是道",
+"佛學祝福":"佛光祝福，吉祥如意",
 "佛學名句":"佛學名句，安住當下",
 "心靈雞湯":"心靈小語，暖心相伴",
 "名人語錄":"智慧語錄，與你分享",
@@ -2192,6 +2207,64 @@ function drawPlates(ctx,s){
   ctx.restore();
  });
 }
+const GRADS={gold:["#fff4c2","#f3c453","#b98424"],sunrise:["#ffe9a8","#ff9d6a","#e5587a"],jade:["#effff6","#86dcb4","#2b9b8c"],lotus:["#ffffff","#ffc6da","#e57aa2"],sky:["#eaf7ff","#8fcaff","#4e7be0"]};
+const STROKE_COL={gold:"#d9b45c",white:"#ffffff",black:"#1b140c"};
+function endRole(ctx){if(Object.prototype.hasOwnProperty.call(ctx,"fillText"))delete ctx.fillText}
+function setRoleFill(ctx,role,ink,y0,y1,s){
+ endRole(ctx);
+ const pre=role==="h"?"head":role==="m"?"msg":null;
+ let fill=roleInk(role,ink);
+ if(pre){
+  const gv=$(pre+"Grad").value;
+  if(gv!=="none"&&GRADS[gv]){const g=ctx.createLinearGradient(0,y0,0,Math.max(y0+1,y1));GRADS[gv].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));fill=g}
+  const sv=$(pre+"Stroke").value;
+  if(sv!=="none"&&STROKE_COL[sv]){
+   const wm={thin:2.4,mid:4.4,thick:7.5}[$(pre+"StrokeW").value]||4.4;
+   ctx.strokeStyle=STROKE_COL[sv];ctx.lineWidth=wm*s;ctx.lineJoin="round";ctx.miterLimit=2;
+   ctx.fillText=function(t,x,y){ctx.strokeText(t,x,y);CanvasRenderingContext2D.prototype.fillText.call(ctx,t,x,y)};
+  }
+ }
+ ctx.fillStyle=fill;
+}
+function currentInk(){const tc=$("textColor").value;if(tc!=="auto")return tc;return customBgImg&&$("bgScrim").value==="strong"?"#fffdf8":palettes[activeTemplate].ink}
+function hexLum(h){let m=String(h||"").replace("#","");if(m.length===3)m=m.split("").map(c=>c+c).join("");const r=parseInt(m.slice(0,2),16),g=parseInt(m.slice(2,4),16),b=parseInt(m.slice(4,6),16);const v=.299*r+.587*g+.114*b;return isNaN(v)?60:v}
+function enhanceBg(ctx,w,h,prevHit,prevW){
+ const mode=$("bgEnhance").value;if(mode==="none")return;
+ const lv={light:.6,mid:1,strong:1.45}[$("bgEnhanceLv").value]||1;
+ const ink=currentInk(),inkL=hexLum(ink),lightInk=inkL>140;
+ let vig=mode==="vignette"||mode==="both",soft=mode==="soften"||mode==="both",k=lv;
+ if(mode==="auto"){
+  try{const t=document.createElement("canvas");t.width=32;t.height=40;const x=t.getContext("2d");x.drawImage(ctx.canvas,0,0,32,40);
+   const d=x.getImageData(0,0,32,40).data,L=[];let m=0;for(let i=0;i<d.length;i+=4){const v=.299*d[i]+.587*d[i+1]+.114*d[i+2];L.push(v);m+=v}m/=L.length;
+   const sd=Math.sqrt(L.reduce((a,v)=>a+(v-m)*(v-m),0)/L.length),busy=Math.min(1,sd/55),low=Math.max(0,1-Math.abs(inkL-m)/110);
+   k=lv*(.55+.6*busy+.5*low);vig=true;soft=busy>.22||low>.3;
+  }catch(e){vig=true;soft=true}
+ }
+ // 文字區域（取上一輪版面的範圍，沒有就用中央）
+ let r=[w*.08,h*.3,w*.92,h*.75];
+ if(prevHit&&prevW&&prevW[0]){const kx=w/prevW[0],ky=h/prevW[1];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  ["h","m","d"].forEach(q=>{const b=prevHit[q];if(b){x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}});
+  if(x1>x0)r=[x0*kx,y0*ky,x1*kx,y1*ky]}
+ const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,rx=Math.max(w*.28,(r[2]-r[0])/2+w*.1),ry=Math.max(h*.16,(r[3]-r[1])/2+h*.07);
+ ctx.save();
+ if(soft){
+  const dn=(src,sw,sh)=>{const c=document.createElement("canvas");c.width=sw;c.height=sh;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,sw,sh);return c};
+  const a=dn(ctx.canvas,Math.max(8,Math.round(w/8)),Math.max(8,Math.round(h/8))),b=dn(a,Math.max(6,Math.round(w/20)),Math.max(6,Math.round(h/20)));
+  const lay=document.createElement("canvas");lay.width=w;lay.height=h;const lx=lay.getContext("2d");lx.imageSmoothingQuality="high";lx.drawImage(b,0,0,w,h);
+  lx.globalCompositeOperation="destination-in";lx.save();lx.translate(cx,cy);lx.scale(1,ry/rx);
+  const g=lx.createRadialGradient(0,0,rx*.5,0,0,rx);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");lx.fillStyle=g;lx.fillRect(-rx*2,-rx*2,rx*4,rx*4);lx.restore();
+  ctx.globalAlpha=Math.min(.95,.78*Math.min(1.3,k));ctx.drawImage(lay,0,0);
+  // 淡淡的對比底色（淺字壓暗、深字提亮）
+  ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);const vg=ctx.createRadialGradient(0,0,rx*.4,0,0,rx);
+  const vc=lightInk?"0,0,0":"255,252,244",va=Math.min(.55,.2*k);vg.addColorStop(0,`rgba(${vc},${va})`);vg.addColorStop(1,`rgba(${vc},0)`);
+  ctx.globalAlpha=1;ctx.fillStyle=vg;ctx.fillRect(-rx*2,-rx*2,rx*4,rx*4);ctx.restore();
+ }
+ if(vig){
+  ctx.globalAlpha=1;const g=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.32,w/2,h/2,Math.hypot(w,h)*.6);
+  const a=Math.min(.7,.5*k*(lightInk?1:.65));g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ }
+ ctx.restore();
+}
 const WEEK_ZH=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
 function drawCalendarCard(ctx,cx,top,q,hFont,bFont){
  const now=new Date(),W=190*q,H=235*q,x=cx-W/2,r=12*q;
@@ -2218,13 +2291,14 @@ function draw(){
  let c=$("art"),ctx=c.getContext("2d"),p=palettes[activeTemplate],ratio=$("ratio").value;
  let dims=ratio==="1:1"?[1000,1000]:ratio==="16:9"?[1200,675]:ratio==="9:16"?[675,1200]:[960,1200];
  c.width=dims[0]*HIRES;c.height=dims[1]*HIRES;
- let w=c.width,h=c.height;HIT={};HITW=[w,h];
+ let w=c.width,h=c.height;const _ph=HIT,_pw=HITW;HIT={};HITW=[w,h];endRole(ctx);
 
  if(customBgImg){
   drawCustomBg(ctx,w,h,p);
  }else{
   renderSceneBackground(ctx,w,h,p);
  }
+ if(!textOnly&&$("bgEnhance").value!=="none"){enhanceBg(ctx,w,h,_ph,_pw);grabBg(c)}
 
  const hFont=FONT_MAP[$("headingFont").value]||FONT_MAP.serif;
  const bFont=FONT_MAP[$("bodyFont").value]||FONT_MAP.sans;
@@ -2306,7 +2380,7 @@ function draw(){
     ctx.fillRect(rx,y+b.lh/2-s,rw,Math.max(1.5,2*s));
     ctx.restore();y+=b.lh;continue;
    }
-   ctx.save();{const[ox,oy]=textOff(b.role,w,h);ctx.translate(ox,oy)}ctx.font=b.font;ctx.globalAlpha=b.a||1;ctx.fillStyle=roleInk(b.role,ink);applyShadow(ctx,b.role,s);
+   ctx.save();{const[ox,oy]=textOff(b.role,w,h);ctx.translate(ox,oy)}ctx.font=b.font;ctx.globalAlpha=b.a||1;setRoleFill(ctx,b.role,ink,y,y+b.L.length*b.lh,s);applyShadow(ctx,b.role,s);
    const ex=b.ex||{};
    if(ex.arc){
     const R=ex.arc,chars=[...b.L[0]],cx0=w/2;let acc=0;ctx.textAlign="center";
@@ -2333,16 +2407,17 @@ function draw(){
     else if(ex.ax!==undefined)x0=ex.al==="left"?ex.ax:ex.ax-mw;
     else{const ta=ctx.textAlign;x0=ta==="left"?anchorX:ta==="right"?anchorX-mw:anchorX-mw/2}
     hitAdd(b.role,x0+hx,y+hy,x0+mw+hx,y+b.L.length*b.lh+hy)}
-   ctx.globalAlpha=1;clearShadow(ctx);ctx.restore();y+=b.L.length*b.lh+b.gap;
+   endRole(ctx);ctx.globalAlpha=1;clearShadow(ctx);ctx.restore();y+=b.L.length*b.lh+b.gap;
   }
   if(side&&$("heading").value.trim()){
    const ht=$("heading").value.trim(),fz=46*s*hm*Math.min(1,k),step=fz*1.2;
    const cols=wrapVerticalCols(ht,Math.max(4,Math.floor(h*.62/step))),colW=fz*1.55;
    const blockH=cols[0].length*step,startY=h*.12+(h*.74-blockH)/2,x0=w*.2+(cols.length-1)*colW/2;
    ctx.font=`600 ${fz}px ${hFont}`;ctx.textAlign="center";
-   ctx.save();{const[ox,oy]=textOff("h",w,h);ctx.translate(ox,oy)}ctx.fillStyle=roleInk("h",ink);applyShadow(ctx,"h",s);
+   ctx.save();{const[ox,oy]=textOff("h",w,h);ctx.translate(ox,oy)}setRoleFill(ctx,"h",ink,startY,startY+blockH,s);applyShadow(ctx,"h",s);
    cols.forEach((chars,ci)=>{const cx=x0-ci*colW;chars.forEach((ch,i)=>{const v=toVerticalChar(ch),cy=startY+(i+.5)*step;
     if(/[0-9A-Za-z]/.test(v)){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/2);ctx.fillText(v,0,0);ctx.restore()}else ctx.fillText(v,cx,cy)})});
+   endRole(ctx);
    {const[hx,hy]=textOff("h",w,h);hitAdd("h",x0-(cols.length-1)*colW-colW/2+hx,startY+hy,x0+colW/2+hx,startY+blockH+hy)}
    clearShadow(ctx);
    ctx.save();ctx.globalAlpha=.4;ctx.fillRect(w*.345,h*.2,Math.max(1.5,2*s),h*.52);ctx.restore();
@@ -2434,13 +2509,14 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
   ctx.font=`${col.bold?"600 ":""}${fSize}px ${col.font}`;
   ctx.globalAlpha=col.alpha||1;
   applyShadow(ctx,(col.type==="heading"?"h":col.type==="body"?"m":col.type==="sig"?"s":col.type==="date"||col.type==="event"?"d":null),s);
-  ctx.save();ctx.fillStyle=roleInk(col.type==="heading"?"h":col.type==="body"?"m":null,ink);{const[ox,oy]=textOff((col.type==="heading"?"h":col.type==="body"?"m":col.type==="sig"?"s":col.type==="date"||col.type==="event"?"d":null),w,h);ctx.translate(ox,oy)}
+  ctx.save();{const[ox,oy]=textOff((col.type==="heading"?"h":col.type==="body"?"m":col.type==="sig"?"s":col.type==="date"||col.type==="event"?"d":null),w,h);ctx.translate(ox,oy)}
 
   const blockH=col.chars.length*step;
   const freeY=Math.max(0,colH-blockH);
   let startY=topLimit+(valign==="top"?freeY*.08:valign==="bottom"?freeY*.88:freeY*.35);
   if(col.isSig)startY=Math.max(topLimit,bottomLimit-blockH);
   {const rl=col.type==="heading"?"h":col.type==="body"?"m":col.type==="sig"?"s":"d",[hx,hy]=textOff(rl,w,h);hitAdd(rl,cx-cw/2+hx,startY+hy,cx+cw/2+hx,startY+blockH+hy)}
+  setRoleFill(ctx,col.type==="heading"?"h":col.type==="body"?"m":null,ink,startY,startY+blockH,s);
 
   col.chars.forEach((ch,idx)=>{
    const vch=toVerticalChar(ch);
@@ -2456,6 +2532,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
    }
   });
 
+  endRole(ctx);
   ctx.restore();
   clearShadow(ctx);
   if(col.dividerAfter){
@@ -2486,7 +2563,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","autoMsg"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","autoMsg","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -3141,6 +3218,8 @@ HEAD_EXTRA["禪心禪意"]=["禪心禪意","禪意禪詩","禪心禪詩","日日
 HEAD_EXTRA["心靈雞湯"]=["今天也辛苦了，給自己一個擁抱","慢慢來，好事正在路上","每一步都算數，再小也是前進","你不必完美，只要真實","烏雲之後，必有陽光","累了就歇一歇，不必急著證明","把心放寬，路就變寬","日子不必很用力，認真生活就好","保持善良，好運自然靠近","你的存在，本身就是禮物","你已經很棒了，別忘了對自己溫柔","願你被世界溫柔以待"];
 HEAD_EXTRA["名人語錄"]=["千里之行，始於足下——老子","上善若水——老子","知人者智，自知者明——老子","己所不欲，勿施於人——孔子","三人行，必有我師焉——孔子","學而不思則罔，思而不學則殆——孔子","天行健，君子以自強不息——《易經》","不積跬步，無以至千里——荀子","長風破浪會有時，直掛雲帆濟滄海——李白","海內存知己，天涯若比鄰——王勃","人生如逆旅，我亦是行人——蘇軾","莫聽穿林打葉聲，何妨吟嘯且徐行——蘇軾","愛自己，是終身浪漫的開始——王爾德","想像力比知識更重要——愛因斯坦","求知若饑，虛心若愚——賈伯斯","我們唯一需要恐懼的，就是恐懼本身——羅斯福"];
 HEAD_EXTRA["心理名言"]=["向外看的人在做夢，向內看的人才會覺醒——榮格","當我接納自己原本的樣子，我才能改變——羅傑斯","當我們無法改變處境，就要改變自己——弗蘭克爾","一個人能成為什麼，就必須成為什麼——馬斯洛","接納，是改變的開始","情緒不是敵人，是內心的訊號","覺察，是療癒的第一步","允許自己有不完美的時刻","你不是情緒，你是感受情緒的人","照顧好自己的心，也是一種責任","先安頓好心，再面對世界"];
+HEAD_EXTRA["禪宗祝福"]=["禪心祝福，平常是道","日日是好日","願你心如明鏡","一花一世界","喝茶吃飯，皆是修行","放下，便是自在","心安，處處是淨土","活在當下，圓滿自在"];
+HEAD_EXTRA["佛學祝福"]=["佛光祝福，吉祥如意","願佛光普照，平安喜樂","福慧雙修，圓滿吉祥","慈悲喜捨，歡喜自在","三寶加持，闔家安康","種善因，結善果","南無觀世音菩薩","阿彌陀佛，平安吉祥"];
 HEAD_EXTRA["佛學名句"]=["佛學名句，安住當下","應無所住而生其心——《金剛經》","一切有為法，如夢幻泡影——《金剛經》","色即是空，空即是色——《心經》","諸惡莫作，眾善奉行——《法句經》","一切唯心造——《華嚴經》","隨其心淨，則佛土淨——《維摩詰經》","知足之人，雖臥地上，猶為安樂——《佛遺教經》","諸行無常，諸法無我，涅槃寂靜","慈悲喜捨，四無量心","佛光普照，平安喜樂","福慧雙修，吉祥如意","放下與自在"];
 const HCAT_MAP={"禪心禪詩":"禪心禪意"};
 let activeHCat="早安問候";
@@ -3340,7 +3419,7 @@ const MUSIC=(()=>{
  const sel=$("musicSel"),vol=$("musicVol"),btn=$("musicBtn"),quick=$("musicQuick");
  try{const o=JSON.parse(localStorage.getItem("rrh-music")||"{}");if(["none","soul","nature","buddha"].includes(o.k))sel.value=o.k;if(typeof o.v==="number")vol.value=o.v}catch(e){}
  const sv=()=>{try{localStorage.setItem("rrh-music",JSON.stringify({k:sel.value,v:+vol.value}))}catch(e){}};
- const ui=()=>{const on=MUSIC.playing;btn.textContent=on?"⏸ 暫停音樂":"▶ 播放音樂";quick.textContent=on?"🔊":"🎵";quick.title=on?"停止背景音樂":"播放背景音樂";$("musicVolVal").textContent=vol.value+"%"};
+ const ui=()=>{const on=MUSIC.playing;btn.textContent=on?"⏸ 暫停音樂":"▶ 播放音樂";quick.textContent=on?"🔊":"🎵";quick.title=on?"停止背景音樂":"播放背景音樂";$("musicVolVal").textContent=vol.value+"%";const mm=sel.value!=="none";$("gifAudioNote").hidden=!mm;$("dlVid").textContent=mm?"下載動態影片（MP4・含音樂）":"下載動態影片（MP4）"};
  const toggle=()=>{
   if(MUSIC.playing)MUSIC.stop();
   else{if(sel.value==="none"){sel.value="soul";sv()}MUSIC.setVol(vol.value/100);MUSIC.play(sel.value)}
@@ -3357,13 +3436,13 @@ const MUSIC=(()=>{
 function pickDaily(mode){
  const d=new Date(),ev=getEvents(d),all=baseBlessings;
  const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
- const evMap=[[/農曆新年|除夕|春節/,["新年春節"]],[/元宵|元旦/,["新年春節","節日佳節"]],[/端午|中秋/,["端午中秋"]],[/母親節|父親節/,["父母感恩","祝福長輩"]],[/教師/,["感謝珍惜"]],[/情人|七夕/,["愛與陪伴","幸福喜樂"]],[/重陽/,["祝福長輩","平安健康"]],[/臘八/,["佛學名句","禪心禪詩"]],[/清明/,["家人親情","四季節氣"]],[/中元|送神/,["平安健康","佛學名句"]],[/聖誕|國慶|勞動|兒童|婦女|光復/,["節日佳節"]]];
+ const evMap=[[/農曆新年|除夕|春節/,["新年春節"]],[/元宵|元旦/,["新年春節","節日佳節"]],[/端午|中秋/,["端午中秋"]],[/母親節|父親節/,["父母感恩","祝福長輩"]],[/教師/,["感謝珍惜"]],[/情人|七夕/,["愛與陪伴","幸福喜樂"]],[/重陽/,["祝福長輩","平安健康"]],[/臘八/,["佛學祝福","禪宗祝福"]],[/清明/,["家人親情","四季節氣"]],[/中元|送神/,["平安健康","佛學名句"]],[/聖誕|國慶|勞動|兒童|婦女|光復/,["節日佳節"]]];
  let cats=null;
  if(mode==="event"&&ev.length){
   for(const [re,c] of evMap)if(ev.some(e=>re.test(e))){cats=c;break}
   if(!cats&&ev.some(e=>solarTerms.includes(e)))cats=["四季節氣"];
  }
- if(!cats){const rot=["早安問候","平安健康","順心如意","幸福喜樂","感謝珍惜","鼓勵打氣","禪心禪詩","心靈雞湯","愛與陪伴","名人語錄"];cats=[rot[doy%rot.length]]}
+ if(!cats){const rot=["早安問候","平安健康","順心如意","幸福喜樂","禪宗祝福","感謝珍惜","鼓勵打氣","佛學祝福","心靈雞湯","愛與陪伴","禪心禪詩","名人語錄"];cats=[rot[doy%rot.length]]}
  let pool=cats.flatMap(c=>all[c]||[]);
  if(mode==="event"&&ev.length){const kws=ev.map(e=>e.replace(/農曆|節$|日$/g,"")).filter(Boolean),hit=pool.filter(p=>kws.some(k=>p.includes(k)));if(hit.length)pool=hit}
  return pool.length?pool[(doy*7+d.getFullYear())%pool.length]:"";
