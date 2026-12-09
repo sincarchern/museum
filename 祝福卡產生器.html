@@ -148,17 +148,35 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 .stage-top .btn-mini:disabled{opacity:.38;cursor:default}
 @media(max-width:520px){.stage-top span{display:none}.stage-top b{white-space:nowrap}}
 .stage-top .btn-mini{white-space:nowrap}
+
+/* ===== 新增功能：安全區、我的樣式、多張連做、節日日曆 ===== */
+.safe-ov{position:absolute;inset:0;pointer-events:none;z-index:4;display:none}
+.safe-ov.on{display:block}
+.safe-ov .band{position:absolute;left:0;right:0;background:rgba(220,60,40,.22);border:1px dashed rgba(220,60,40,.7)}
+.safe-ov .side{position:absolute;top:0;bottom:0;width:6%;background:rgba(40,100,200,.14);border:1px dashed rgba(40,100,200,.45)}
+.safe-ov .label{position:absolute;left:50%;transform:translateX(-50%);font:600 11px/1.2 system-ui,sans-serif;color:#fff;background:rgba(180,40,20,.75);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.my-styles{display:grid;gap:8px;margin-top:8px}
+.my-style{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.my-style b{flex:1;font-size:13px;color:#3d352c}
+.batch-list{display:grid;gap:6px;max-height:220px;overflow:auto;margin:8px 0;background:#f4eee3;border:1px solid #e3d8c6;border-radius:12px;padding:8px}
+.batch-list label{display:flex;align-items:flex-start;gap:8px;font-size:13px;padding:6px 4px;cursor:pointer}
+.batch-list input{margin-top:3px}
+.cal-box{background:#f7f1e6;border:1px solid #e3d8c6;border-radius:12px;padding:12px;margin-top:10px}
+.cal-box h4{margin:0 0 6px;font-size:14px;color:#5a4634}
+.cal-box .ev{font-size:13px;color:#6b5a48;margin:0 0 8px;line-height:1.5}
+.cal-box .sug{font-size:13px;background:#fffdf8;border-left:4px solid #cfae80;padding:8px 10px;border-radius:6px;margin:6px 0}
+
 </style>
 </head>
 <body>
 <a id="srcDl" href="/download" download="祝福卡產生器.html" style="position:fixed;left:8px;bottom:8px;z-index:500;background:#806448;color:#fff;font:600 13px/1.2 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px #0004">下載這個網頁檔</a>
 
 <div id="stage">
-  <div class="stage-top"><b>日日好問候</b><span>拖曳文字．雙指縮放</span><button type="button" class="btn-mini" id="musicQuick" title="播放背景音樂">🎵</button><button type="button" class="btn-mini" id="undoBtn" disabled title="復原 (Ctrl+Z)">↶ 復原</button><button type="button" class="btn-mini" id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↷ 重做</button><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button></div>
-  <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
+  <div class="stage-top"><b>日日好問候</b><span>拖曳文字．雙指縮放</span><button type="button" class="btn-mini" id="musicQuick" title="播放背景音樂">🎵</button><button type="button" class="btn-mini" id="undoBtn" disabled title="復原 (Ctrl+Z)">↶ 復原</button><button type="button" class="btn-mini" id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↷ 重做</button><button type="button" class="btn-mini" id="safeZoneBtn" title="顯示 LINE / IG 安全區">安全區</button><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button></div>
+  <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><div class="safe-ov" id="safeOv" aria-hidden="true"><div class="band" style="top:0;height:14%"><span class="label" style="top:4px">IG 限動上方裁切區</span></div><div class="band" style="bottom:0;height:20%"><span class="label" style="bottom:6px">IG 限動／LINE 下方裁切區</span></div><div class="side" style="left:0"></div><div class="side" style="right:0"></div></div><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
 </div>
 <main class="below">
-  <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button></div>
+  <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button><button type="button" class="qbtn" data-open="tools"><span>🧰</span>進階工具</button></div>
   <div class="dl-tip" id="dlTip">
     <b>📥 下載前請注意</b>
     <p>如果是在 LINE、Facebook、Instagram 等 App 裡開啟這個頁面，按下載可能沒有反應。</p>
@@ -173,6 +191,8 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
     <button class="action" id="dlVid" type="button">下載動態影片（MP4）</button>
     <button class="action secondary" id="shVid" type="button">分享動態影片</button>
     <button class="action secondary" id="random" type="button">隨機一句</button>
+    <button class="action secondary" id="smartLayoutBtn" type="button">一鍵智慧排版</button>
+    <button class="action secondary" id="batchBtn" type="button">多張連做</button>
     <button class="action secondary" id="refresh" type="button">更新日期</button>
   </div>
   <p class="note" id="gifStatus"></p>
@@ -190,9 +210,20 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 <section data-sheet="style" hidden>
   <p class="note">點選一個風格，會一次套用底圖、字體、動態、邊框，並換一句對應的祝福語。</p>
   <div class="categories" id="presets"></div>
+  <h3>我的樣式（收藏與套用）</h3>
+  <p class="note">把目前的底圖、濾鏡、字體、署名、邊框、位置等存成一組，下次一鍵套回。</p>
+  <div class="custom-bar">
+    <input id="myStyleName" placeholder="樣式名稱，例如：觀音白衣版" maxlength="20" style="flex:1;min-width:120px">
+    <button type="button" class="btn-mini primary" id="saveMyStyle">＋ 收藏目前樣式</button>
+  </div>
+  <div class="my-styles" id="myStyles"></div>
 </section>
 
 <section data-sheet="theme" hidden>
+  <div class="custom-bar" style="margin-bottom:10px">
+    <button type="button" class="btn-mini primary" id="smartLayoutBtn2">✨ 一鍵智慧排版</button>
+    <span class="note" style="margin:0">選主題後自動把標題放到留白處、避開臉，並套上適合的字色與底板（觀音等尤其有用）。</span>
+  </div>
   <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（讓文字更好讀）</label><select id="bgEnhance"><option value="none">無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
   <h3>底圖濾鏡</h3>
   <p class="note">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預覽與下載成品一致，可隨時恢復原圖。</p>
@@ -301,6 +332,19 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
       <option value="hide">隱藏</option>
     </select></div></div>
   <p class="note">農曆年份自動轉換為純中文天干地支（如「丙午年」），不夾雜阿拉伯數字。</p>
+  <h3>節日日曆建議</h3>
+  <div class="cal-box" id="calBox">
+    <h4>今天</h4>
+    <p class="ev" id="calTodayEv">載入中…</p>
+    <div class="sug" id="calTodaySug"></div>
+    <div class="custom-bar"><button type="button" class="btn-mini primary" id="applyTodayCal">套用今天的建議</button></div>
+    <h4 style="margin-top:14px">明天（可預排）</h4>
+    <p class="ev" id="calTomorrowEv"></p>
+    <div class="sug" id="calTomorrowSug"></div>
+    <div class="custom-bar"><button type="button" class="btn-mini primary" id="applyTomorrowCal">套用明天的建議</button>
+    <button type="button" class="btn-mini" id="pinTomorrow">記住明天要發</button></div>
+    <p class="note" id="calPinNote" style="margin-top:8px"></p>
+  </div>
 </section>
 
 <section data-sheet="type" hidden>
@@ -471,6 +515,27 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
       <option value="640">高畫質 640px</option>
     </select></div></div>
   <p class="note">建議使用 PNG 分享至 LINE、Facebook 或訊息；動態卡片可用 GIF 或影片。</p>
+</section>
+
+<section data-sheet="tools" hidden>
+  <h3>一鍵智慧排版</h3>
+  <p class="note">分析目前底圖亮度與是否為人像／觀音等主題，自動把標題放到留白處、避開臉部，並套上適合的字色、底板與陰影。</p>
+  <button type="button" class="btn-mini primary" id="smartLayoutBtn3">✨ 立即智慧排版</button>
+
+  <h3>多張連做</h3>
+  <p class="note">同一張底圖與版面，換幾句祝福語，一次下載成多張 PNG，方便發群組。</p>
+  <label>從目前分類挑選祝福語（可多選）</label>
+  <div class="batch-list" id="batchList"></div>
+  <div class="custom-bar">
+    <button type="button" class="btn-mini" id="batchSelectAll">全選目前分類</button>
+    <button type="button" class="btn-mini" id="batchClear">清除選取</button>
+    <button type="button" class="btn-mini primary" id="batchDownload">下載選取的多張</button>
+  </div>
+  <p class="note" id="batchStatus"></p>
+
+  <h3>安全區預覽</h3>
+  <p class="note">顯示 Instagram 限動與常見分享裁切範圍（上方約 14%、下方約 20%）。建議把署名與印章放在安全區內。</p>
+  <button type="button" class="btn-mini primary" id="safeZoneBtn2">切換安全區顯示</button>
 </section>
 </div>
     <div class="sheet-foot"><button type="button" class="action" id="sheetDone" style="flex:1">完成</button></div>
@@ -2170,7 +2235,7 @@ function makeButtons(){
   tag.className="t-tag";
   tag.textContent=x.tag;
   b.append(cv,title,tag);
-  b.onclick=()=>{activeTemplate=i;markActive();redraw()};
+  b.onclick=()=>{activeTemplate=i;markActive();redraw();setTimeout(()=>{if(typeof smartLayout==='function')smartLayout()},80)};
   box.append(b);
  });
 }
@@ -3471,14 +3536,15 @@ const PRESETS=[
    if(map[pc]){activeCat=pc;syncCategoryActive();showPhrases();customHeadingEdited=false;
     if(CAT_HEADINGS[pc])$("heading").value=CAT_HEADINGS[pc];
     const L=map[pc].filter(x=>x!==BLANK);applyPhrase(L[Math.floor(Math.random()*L.length)]);
-   }else{draw();save()}
+    setTimeout(()=>{if(typeof smartLayout==='function')smartLayout()},100);
+   }else{draw();save();setTimeout(()=>{if(typeof smartLayout==='function')smartLayout()},100)}
   };
   box.append(b);
  });
 })();
 
 /* ===== 卡片按鈕與設定視窗 ===== */
-const SHEET_TITLES={style:"🎨 一鍵風格組合",theme:"🖼 主題底圖",msg:"💬 祝福語",title:"標題",date:"📅 日期與節日",type:"Aa 字體與排版",fx:"✨ 動態效果",frame:"▭ 邊框與版型",sign:"✍ 署名",stamp:"印 印章與落款",out:"⚙ 輸出與尺寸"};
+const SHEET_TITLES={style:"🎨 一鍵風格組合",theme:"🖼 主題底圖",msg:"💬 祝福語",title:"標題",date:"📅 日期與節日",type:"Aa 字體與排版",fx:"✨ 動態效果",frame:"▭ 邊框與版型",sign:"✍ 署名",stamp:"印 印章與落款",out:"⚙ 輸出與尺寸",tools:"🧰 進階工具"};
 let curSheet="";
 function enterList(label){
  $("sheet").classList.add("listmode");$("backBtn").hidden=false;
@@ -3863,6 +3929,278 @@ let touched={};
 try{touched=JSON.parse(localStorage.getItem("rrh-touched")||"{}")}catch(e){}
 function updatePills(){document.querySelectorAll(".pill[data-open]").forEach(p=>p.classList.toggle("todo",!touched[p.dataset.open]))}
 function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[k]=1;ch=true}});if(ch){try{localStorage.setItem("rrh-touched",JSON.stringify(touched))}catch(e){}updatePills()}}
+
+/* ===== 新增：一鍵智慧排版 / 我的樣式 / 多張連做 / 節日日曆 / 安全區 ===== */
+(function(){
+  function sampleBgGrid(){
+    const src=(typeof bgCv!=="undefined"&&bgCv.width)?bgCv:((typeof baseCv!=="undefined"&&baseCv.width)?baseCv:$("art"));
+    if(!src||!src.width) return null;
+    const tw=24, th=30;
+    const t=document.createElement("canvas"); t.width=tw; t.height=th;
+    const x=t.getContext("2d");
+    try{ x.drawImage(src,0,0,tw,th); }catch(e){ return null; }
+    const d=x.getImageData(0,0,tw,th).data;
+    const cells=[];
+    for(let y=0;y<th;y++){
+      const row=[];
+      for(let xx=0;xx<tw;xx++){
+        const i=(y*tw+xx)*4;
+        const r=d[i],g=d[i+1],b=d[i+2];
+        const L=.299*r+.587*g+.114*b;
+        const skin=(r>95&&g>40&&b>20&&r>g&&r>b&&Math.abs(r-g)>15&&(r-g)<80);
+        row.push({L,skin});
+      }
+      cells.push(row);
+    }
+    return {tw,th,cells};
+  }
+  function regionAvg(grid,x0,y0,x1,y1,key){
+    let s=0,n=0;
+    for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){
+      if(y<0||x<0||y>=grid.th||x>=grid.tw) continue;
+      s+=key==="skin"?(grid.cells[y][x].skin?1:0):grid.cells[y][x].L; n++;
+    }
+    return n?s/n:0;
+  }
+  function isPortraitTheme(){
+    const p=palettes[activeTemplate]||{};
+    const n=(p.name||"")+(p.scene||"")+(p.imageKey||"")+(p.tag||"");
+    return /觀音|佛|沙彌|彌勒|菩薩|釋迦|文殊|普賢|藥師|阿彌陀|地藏|monk|guanyin|buddha|maitreya|manjushri|samantabhadra|medicine|amitabha|ksitigarbha/i.test(n);
+  }
+  window.smartLayout=function(){
+    draw();
+    const grid=sampleBgGrid();
+    const portrait=isPortraitTheme();
+    let faceScore=0, centerL=128, topL=128, bottomL=128, leftL=128, rightL=128;
+    if(grid){
+      faceScore=regionAvg(grid,8,4,15,14,"skin");
+      centerL=regionAvg(grid,8,8,15,18,"L");
+      topL=regionAvg(grid,4,1,19,6,"L");
+      bottomL=regionAvg(grid,4,22,19,28,"L");
+      leftL=regionAvg(grid,0,6,6,20,"L");
+      rightL=regionAvg(grid,17,6,23,20,"L");
+    }
+    const darkBg=baseDark || centerL<110;
+    const hasFace=portrait || faceScore>0.12;
+
+    ["headX","headY","msgX","msgY","dateX","dateY","sigX","sigY"].forEach(id=>{if($(id)){$(id).value=0;posLabel(id)}});
+    ["headZoom","msgZoom","dateZoom","sigZoom"].forEach(id=>{if($(id)){$(id).value=100;zoomLabel(id)}});
+
+    if(darkBg){
+      $("textColor").value="#ffffff";
+      $("headPlate").value=hasFace?"dark":"none";
+      $("msgPlate").value=hasFace?"dark":"none";
+      $("headShadow").value="black";
+      $("msgShadow").value="black";
+      $("headShadowLv").value="mid";
+      $("msgShadowLv").value="mid";
+    }else{
+      $("textColor").value="auto";
+      $("headPlate").value=hasFace?"light":"none";
+      $("msgPlate").value=hasFace?"light":"none";
+      $("headShadow").value=hasFace?"white":"none";
+      $("msgShadow").value=hasFace?"white":"none";
+      $("headShadowLv").value="mid";
+      $("msgShadowLv").value="mid";
+    }
+
+    if(hasFace){
+      $("valign").value="top";
+      $("headY").value=-18; posLabel("headY");
+      $("msgY").value=22; posLabel("msgY");
+      $("dateY").value=-8; posLabel("dateY");
+      $("sigY").value=8; posLabel("sigY");
+      if(leftL>rightL+12){ $("headX").value=-12; $("msgX").value=-8; }
+      else if(rightL>leftL+12){ $("headX").value=12; $("msgX").value=8; }
+      posLabel("headX"); posLabel("msgX");
+      $("bgEnhance").value="both";
+      $("bgEnhanceLv").value="mid";
+    }else{
+      if(topL>bottomL+15){ $("valign").value="top"; $("headY").value=-6; $("msgY").value=-4; }
+      else if(bottomL>topL+15){ $("valign").value="bottom"; $("headY").value=6; $("msgY").value=8; }
+      else { $("valign").value="middle"; }
+      posLabel("headY"); posLabel("msgY");
+      if(centerL>150 && !darkBg){
+        $("headPlate").value="none"; $("msgPlate").value="none";
+      }else if(!darkBg && centerL<140){
+        $("headPlate").value="light"; $("msgPlate").value="light";
+        $("headShadow").value="white"; $("msgShadow").value="white";
+      }
+      $("bgEnhance").value="auto";
+    }
+
+    if(portrait){
+      if($("headingFont").value==="sans") $("headingFont").value="wenkai";
+      if($("bodyFont").value==="sans") $("bodyFont").value="wenkai";
+      if($("frameStyle").value==="none") $("frameStyle").value="poem";
+    }
+
+    if(typeof markTouched==="function") markTouched("type","theme","frame");
+    redraw();
+    if(typeof histCommit==="function") histCommit();
+  };
+  ["smartLayoutBtn","smartLayoutBtn2","smartLayoutBtn3"].forEach(id=>{
+    const el=$(id); if(el) el.onclick=()=>{smartLayout(); if(id!=="smartLayoutBtn") setTimeout(closeSheet,200);};
+  });
+
+  const STYLE_KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
+  function loadMyStyles(){ try{return JSON.parse(localStorage.getItem("rrh-mystyles")||"[]")}catch(e){return[]} }
+  function saveMyStyles(arr){ try{localStorage.setItem("rrh-mystyles",JSON.stringify(arr))}catch(e){} }
+  function renderMyStyles(){
+    const box=$("myStyles"); if(!box) return;
+    const arr=loadMyStyles(); box.innerHTML="";
+    if(!arr.length){ box.innerHTML='<p class="note">尚未收藏樣式。調好版面後輸入名稱並按「收藏目前樣式」。</p>'; return; }
+    arr.forEach((s,i)=>{
+      const row=document.createElement("div"); row.className="my-style";
+      row.innerHTML=`<b>${s.name||("樣式 "+(i+1))}</b>`;
+      const apply=document.createElement("button"); apply.type="button"; apply.className="btn-mini primary"; apply.textContent="套用";
+      apply.onclick=()=>{
+        STYLE_KEYS.forEach(k=>{ if(s.v[k]!==undefined && $(k)) $(k).value=s.v[k]; });
+        if(typeof s.t==="number" && palettes[s.t]) activeTemplate=s.t;
+        if(s.filter) activeFilter=s.filter;
+        POSKEYS.forEach(posLabel); ["headZoom","msgZoom","dateZoom","sigZoom"].forEach(zoomLabel);
+        if(typeof syncFilterLabels==="function") syncFilterLabels();
+        if(typeof syncSeg==="function") syncSeg();
+        markActive(); makeButtons();
+        if(typeof markTouched==="function") markTouched("style","theme","type","frame","stamp","sign");
+        redraw(); if(typeof histCommit==="function") histCommit(); setTimeout(closeSheet,180);
+      };
+      const del=document.createElement("button"); del.type="button"; del.className="btn-mini"; del.textContent="刪除";
+      del.onclick=()=>{ const a=loadMyStyles(); a.splice(i,1); saveMyStyles(a); renderMyStyles(); };
+      row.append(apply,del); box.append(row);
+    });
+  }
+  const saveBtn=$("saveMyStyle");
+  if(saveBtn) saveBtn.onclick=()=>{
+    const name=($("myStyleName").value||"").trim()||("樣式 "+new Date().toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}));
+    const v=Object.fromEntries(STYLE_KEYS.map(k=>[k,$(k)?$(k).value:""]));
+    const arr=loadMyStyles();
+    arr.unshift({name,v,t:activeTemplate,filter:typeof activeFilter!=="undefined"?activeFilter:"none",ts:Date.now()});
+    if(arr.length>20) arr.length=20;
+    saveMyStyles(arr); $("myStyleName").value=""; renderMyStyles();
+  };
+  const sheetObs=new MutationObserver(()=>{
+    if($("sheet").classList.contains("open") && typeof curSheet!=="undefined"){
+      if(curSheet==="style") renderMyStyles();
+      if(curSheet==="tools") fillBatchList();
+      if(curSheet==="date") refreshCalBox();
+    }
+  });
+  sheetObs.observe($("sheet"),{attributes:true,attributeFilter:["class"]});
+  renderMyStyles();
+
+  function fillBatchList(){
+    const box=$("batchList"); if(!box) return;
+    const map=allBlessings();
+    const list=(map[activeCat]||baseBlessings["早安問候"]||[]).filter(x=>x!==BLANK);
+    box.innerHTML="";
+    list.forEach((t,i)=>{
+      const lab=document.createElement("label");
+      const inp=document.createElement("input"); inp.type="checkbox"; inp.value=String(i); inp.dataset.txt=t;
+      const sp=document.createElement("span"); sp.textContent=t.length>42?t.slice(0,42)+"…":t;
+      lab.append(inp, sp); box.append(lab);
+    });
+  }
+  if($("batchSelectAll")) $("batchSelectAll").onclick=()=>$("batchList").querySelectorAll("input").forEach(i=>i.checked=true);
+  if($("batchClear")) $("batchClear").onclick=()=>$("batchList").querySelectorAll("input").forEach(i=>i.checked=false);
+  if($("batchBtn")) $("batchBtn").onclick=()=>{openSheet("tools"); setTimeout(fillBatchList,50)};
+  if($("batchDownload")) $("batchDownload").onclick=async()=>{
+    const checks=[...$("batchList").querySelectorAll("input:checked")];
+    if(!checks.length){ $("batchStatus").textContent="請先勾選至少一句祝福語。"; return; }
+    if(checks.length>12){ $("batchStatus").textContent="一次最多 12 張，請減少選取。"; return; }
+    const orig=$("message").value;
+    $("batchStatus").textContent=`準備下載 ${checks.length} 張…`;
+    $("batchDownload").disabled=true;
+    try{
+      for(let i=0;i<checks.length;i++){
+        $("message").value=checks[i].dataset.txt;
+        if(typeof markTouched==="function") markTouched("msg");
+        textOnly=false; drawStatic();
+        const c=$("art"); drawBrand(c.getContext("2d"),c.width,c.height);
+        const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+        const d=new Date(), z=n=>String(n).padStart(2,"0");
+        const name=`祝福卡_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${String(i+1).padStart(2,"0")}.png`;
+        saveBlob(blob,name);
+        $("batchStatus").textContent=`已下載 ${i+1}/${checks.length}`;
+        await new Promise(r=>setTimeout(r,450));
+      }
+      $("batchStatus").textContent=`完成，共 ${checks.length} 張。`;
+    }catch(e){ $("batchStatus").textContent="下載過程發生錯誤，請改用較小解析度或較少張數再試。"; }
+    $("message").value=orig; redraw();
+    $("batchDownload").disabled=false;
+  };
+
+  function daySuggest(d){
+    const ev=getEvents(d);
+    const all=baseBlessings;
+    const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+    const evMap=[[/農曆新年|除夕|春節/,["新年春節"]],[/元宵|元旦/,["新年春節","節日佳節"]],[/端午|中秋/,["端午中秋"]],[/母親節|父親節/,["父母感恩","祝福長輩"]],[/教師/,["感謝珍惜"]],[/情人|七夕/,["愛與陪伴","幸福喜樂"]],[/重陽/,["祝福長輩","平安健康"]],[/臘八/,["佛學祝福","禪宗祝福"]],[/清明/,["家人親情","四季節氣"]],[/中元|送神/,["平安健康","佛學名句"]],[/聖誕|國慶|勞動|兒童|婦女|光復/,["節日佳節"]]];
+    let cats=null;
+    if(ev.length){
+      for(const [re,c] of evMap) if(ev.some(e=>re.test(e))){cats=c;break}
+      if(!cats&&ev.some(e=>solarTerms.includes(e)||/節$/.test(e))) cats=["四季節氣","節日佳節"];
+    }
+    if(!cats){ const rot=["早安問候","平安健康","順心如意","幸福喜樂","禪宗祝福","感謝珍惜","鼓勵打氣","佛學祝福","心靈雞湯","愛與陪伴","禪心禪詩","名人語錄"]; cats=[rot[doy%rot.length]]; }
+    let pool=cats.flatMap(c=>all[c]||[]);
+    if(ev.length){ const kws=ev.map(e=>e.replace(/農曆|節$|日$/g,"")).filter(Boolean); const hit=pool.filter(p=>kws.some(k=>p.includes(k))); if(hit.length) pool=hit; }
+    const phrase=pool.length?pool[(doy*7+d.getFullYear())%pool.length]:"";
+    const cat=cats[0];
+    const heading=CAT_HEADINGS[cat]||"日日好問候";
+    return {ev,phrase,heading,cat};
+  }
+  function fmtDay(d){
+    const wd=["日","一","二","三","四","五","六"];
+    return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（週${wd[d.getDay()]}）`;
+  }
+  function refreshCalBox(){
+    if(!$("calBox")) return;
+    const today=new Date(); today.setHours(12,0,0,0);
+    const tom=new Date(today); tom.setDate(tom.getDate()+1);
+    const st=daySuggest(today), sm=daySuggest(tom);
+    $("calTodayEv").textContent=fmtDay(today)+(st.ev.length?" ・ "+st.ev.join("、"):" ・ 一般日");
+    $("calTodaySug").innerHTML=`<div><b>標題：</b>${st.heading}</div><div style="margin-top:4px"><b>祝福：</b>${st.phrase||"（無建議）"}</div>`;
+    $("calTomorrowEv").textContent=fmtDay(tom)+(sm.ev.length?" ・ "+sm.ev.join("、"):" ・ 一般日");
+    $("calTomorrowSug").innerHTML=`<div><b>標題：</b>${sm.heading}</div><div style="margin-top:4px"><b>祝福：</b>${sm.phrase||"（無建議）"}</div>`;
+    try{
+      const pin=JSON.parse(localStorage.getItem("rrh-cal-pin")||"null");
+      if(pin&&pin.date){
+        const pinD=new Date(pin.date);
+        if(pinD.toDateString()===today.toDateString()) $("calPinNote").textContent="📌 你昨天預排了今天的卡片建議，可直接套用今天的建議。";
+        else if(pinD.toDateString()===tom.toDateString()) $("calPinNote").textContent="📌 已記住明天要發："+ (pin.heading||"");
+        else $("calPinNote").textContent="";
+      }else $("calPinNote").textContent="";
+    }catch(e){ $("calPinNote").textContent=""; }
+    $("calBox")._today=st; $("calBox")._tom=sm;
+  }
+  function applySug(s){
+    if(!s) return;
+    if(s.heading){ $("heading").value=s.heading; customHeadingEdited=true; }
+    if(s.phrase){ $("message").value=s.phrase; if(s.cat){ activeCat=s.cat; if(typeof syncCategoryActive==="function")syncCategoryActive(); if(typeof showPhrases==="function")showPhrases(); } }
+    if(typeof markTouched==="function") markTouched("title","msg","date");
+    redraw();
+  }
+  if($("applyTodayCal")) $("applyTodayCal").onclick=()=>{ applySug($("calBox")._today); setTimeout(closeSheet,180); };
+  if($("applyTomorrowCal")) $("applyTomorrowCal").onclick=()=>{ applySug($("calBox")._tom); setTimeout(closeSheet,180); };
+  if($("pinTomorrow")) $("pinTomorrow").onclick=()=>{
+    const sm=$("calBox")._tom; if(!sm) return;
+    const tom=new Date(); tom.setHours(12,0,0,0); tom.setDate(tom.getDate()+1);
+    try{ localStorage.setItem("rrh-cal-pin",JSON.stringify({date:tom.toISOString(),heading:sm.heading,phrase:sm.phrase,cat:sm.cat})); }catch(e){}
+    $("calPinNote").textContent="📌 已記住明天要發。明天開啟頁面時會在這裡提示。";
+  };
+
+  function toggleSafe(){
+    const ov=$("safeOv"); if(!ov) return;
+    ov.classList.toggle("on");
+    const on=ov.classList.contains("on");
+    ov.setAttribute("aria-hidden", on?"false":"true");
+    ["safeZoneBtn","safeZoneBtn2"].forEach(id=>{ const b=$(id); if(b) b.textContent=on?"隱藏安全區":"安全區"; });
+  }
+  if($("safeZoneBtn")) $("safeZoneBtn").onclick=toggleSafe;
+  if($("safeZoneBtn2")) $("safeZoneBtn2").onclick=toggleSafe;
+
+  if($("calBox")) refreshCalBox();
+})();
+
 load();autoDaily(false);syncSeg();makeButtons();markActive();makeCategories();draw();updatePills();window.histInit&&window.histInit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script>
