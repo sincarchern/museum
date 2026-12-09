@@ -57,6 +57,11 @@ button.action:active{opacity:.8}
 button.secondary{background:#eee8de;color:#51483e}
 .note{font-size:12px;line-height:1.6;color:var(--muted)}
 footer{text-align:center;color:#8b8378;font-size:11px;padding:0 10px 24px}
+.guide-wrap{text-align:center;padding:8px 14px 18px}
+.guide-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;padding:12px 18px;border-radius:999px;border:1px solid #c9b8a0;background:linear-gradient(180deg,#fffdf8,#f3ebe0);color:#5a4634;text-decoration:none;font:600 14px/1.35 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:0 6px 16px #3b2f2214}
+.guide-btn:hover{border-color:#9c7652;color:#3f3226;background:#fff}
+.guide-btn:active{opacity:.9}
+
 @media(max-width:850px){main{grid-template-columns:1fr}.canvas-wrap{min-height:0}.panel{padding:15px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(min-width:851px){.preview-panel{position:sticky;top:14px;align-self:start}}
@@ -470,6 +475,9 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 </div>
     <div class="sheet-foot"><button type="button" class="action" id="sheetDone" style="flex:1">完成</button></div>
   </div>
+</div>
+<div class="guide-wrap">
+  <a class="guide-btn" href="https://sincarchern.github.io/museum/%E7%A5%9D%E7%A6%8F%E5%8D%A1%E7%94%A2%E7%94%9F%E5%99%A8%EF%BD%9C%E4%BA%92%E5%8B%95%E5%BC%8F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener noreferrer">📖 《祝福卡產生器｜互動式使用指南》</a>
 </div>
 <footer>日日好問候｜讓每一天，都有一句溫柔的話<br>企劃設計：小路_Joseph工作室</footer>
 <script>
