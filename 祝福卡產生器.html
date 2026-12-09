@@ -1467,12 +1467,31 @@ const BUDDHIST_SCENE_IMAGES={};
 Object.entries(BUDDHIST_SCENE_DATA).forEach(([key,src])=>{const im=new Image();im.onload=()=>{if(typeof makeButtons==='function')makeButtons();if(typeof redraw==='function')redraw();};im.src=src;BUDDHIST_SCENE_IMAGES[key]=im;});
 function drawBuddhistScene(ctx,w,h,key){
  const im=BUDDHIST_SCENE_IMAGES[key];if(!im||!im.complete||!im.naturalWidth)return false;
- // 依祝福卡實際寬高等比例滿版裁切，不拉伸、不使用模糊側邊補景
- const iw=im.naturalWidth,ih=im.naturalHeight,tr=w/h,sr=iw/ih;let sx=0,sy=0,sw=iw,sh=ih;
- if(sr>tr){sw=ih*tr;sx=(iw-sw)/2;}else if(sr<tr){sh=iw/tr;
-  // 六尊佛菩薩主題圖採上方優先裁切，避免不同卡片比例裁掉佛像頭部
-  const keepHead=["maitreya","manjushri","samantabhadra","medicine_buddha","amitabha_buddha","ksitigarbha"].includes(key);
-  sy=(ih-sh)*(keepHead?0.16:0.5);
+ const iw=im.naturalWidth,ih=im.naturalHeight,tr=w/h,sr=iw/ih;
+ // 56–60 文殊／普賢／藥師／阿彌陀／地藏：採「完整入鏡」＋靠上對齊，保證頭部完整顯示在版面內
+ const fullHeadKeys=["manjushri","samantabhadra","medicine_buddha","amitabha_buddha","ksitigarbha"];
+ if(fullHeadKeys.includes(key)){
+  // 先鋪柔和底色，再以 contain 放入整張法像（不裁切）
+  ctx.fillStyle="#f4efe6";
+  ctx.fillRect(0,0,w,h);
+  let dw,dh,dx,dy;
+  if(sr>tr){ // 圖較寬 → 以寬度撐滿，上下留邊；法像靠上
+   dw=w; dh=w/sr; dx=0; dy=Math.max(0,(h-dh)*0.12);
+  }else{ // 圖較高或等比例 → 以高度撐滿或原比例，水平置中、垂直靠上
+   dh=h; dw=h*sr; dx=(w-dw)/2; dy=0;
+   // 等比例時也完整畫入
+   if(Math.abs(sr-tr)<0.001){dx=0;dy=0;dw=w;dh=h}
+  }
+  ctx.drawImage(im,0,0,iw,ih,dx,dy,dw,dh);
+  return true;
+ }
+ // 其餘佛學圖：等比例滿版裁切（cover）
+ let sx=0,sy=0,sw=iw,sh=ih;
+ if(sr>tr){sw=ih*tr;sx=(iw-sw)/2;}
+ else if(sr<tr){sh=iw/tr;
+  // 彌勒等：上方優先，避免裁掉頭部
+  const keepHead=["maitreya"].includes(key);
+  sy=(ih-sh)*(keepHead?0.12:0.5);
  }
  ctx.drawImage(im,sx,sy,sw,sh,0,0,w,h);
  if(key==="guanyin_white"||key==="guanyin_gold"||key==="guanyin_lotus_gold"||key==="guanyin_water_moon"){
