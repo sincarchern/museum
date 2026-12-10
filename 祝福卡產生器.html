@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=LXGW+WenKai+TC:wght@400;700&family=Huninn&family=Iansui&family=Chocolate+Classical+Sans&display=swap">
 <style>
-:root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#9c7652;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
+:root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#687a43;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
 header{padding:26px 20px 20px;text-align:center;background:linear-gradient(135deg,#f8f3e9,#e9e2d5)}
@@ -35,13 +35,13 @@ textarea{min-height:84px;resize:vertical}
 .bg-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn-mini{border:1px solid #d5cbbd;background:#fff;color:#574e44;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit}
 .btn-mini:hover{border-color:var(--accent);color:var(--ink)}
-.btn-mini.primary{background:#806448;color:#fff;border-color:#806448}
+.btn-mini.primary{background:#667a42;color:#fff;border-color:#667a42}
 .range-wrap{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
-.range-wrap input[type="range"]{padding:0;border:0;background:transparent;accent-color:#806448}
+.range-wrap input[type="range"]{padding:0;border:0;background:transparent;accent-color:#667a42}
 .range-val{font-size:12px;color:#625d55;min-width:38px;text-align:right}
 .categories{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 10px;font-size:12px;cursor:pointer;color:#62594e;font-family:inherit}
-.chip.active{background:#806448;color:white;border-color:#806448}
+.chip.active{background:#667a42;color:white;border-color:#667a42}
 .chip:hover{border-color:var(--accent)}
 .phrases{display:grid;gap:6px;max-height:190px;overflow:auto;margin-top:8px}
 .phrase{padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
@@ -52,14 +52,14 @@ textarea{min-height:84px;resize:vertical}
 .canvas-wrap{background:#e6e0d6;border-radius:18px;padding:14px;display:grid;place-items:center;min-height:400px}
 canvas#art{width:min(100%,620px);height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px #342b201f;background:white}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-button.action{border:0;border-radius:10px;padding:11px 15px;background:#806448;color:white;font-weight:600;cursor:pointer;font-family:inherit;min-height:44px;transition:opacity .15s}
+button.action{border:0;border-radius:10px;padding:11px 15px;background:#667a42;color:white;font-weight:600;cursor:pointer;font-family:inherit;min-height:44px;transition:opacity .15s}
 button.action:active{opacity:.8}
 button.secondary{background:#eee8de;color:#51483e}
 .note{font-size:12px;line-height:1.6;color:var(--muted)}
 footer{text-align:center;color:#8b8378;font-size:11px;padding:0 10px 24px}
 .guide-wrap{text-align:center;padding:8px 14px 18px}
 .guide-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;padding:12px 18px;border-radius:999px;border:1px solid #c9b8a0;background:linear-gradient(180deg,#fffdf8,#f3ebe0);color:#5a4634;text-decoration:none;font:600 14px/1.35 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:0 6px 16px #3b2f2214}
-.guide-btn:hover{border-color:#9c7652;color:#3f3226;background:#fff}
+.guide-btn:hover{border-color:#687a43;color:#3f3226;background:#fff}
 .guide-btn:active{opacity:.9}
 
 @media(max-width:850px){main{grid-template-columns:1fr}.canvas-wrap{min-height:0}.panel{padding:15px}}
@@ -73,8 +73,8 @@ body{padding-bottom:30px}
 .stage-top span{flex:1;text-align:center}
 .card-wrap{position:relative;display:inline-block;line-height:0;max-width:100%}
 canvas#art{display:block;width:auto;height:auto;aspect-ratio:auto;max-width:calc(100vw - 20px);max-height:52vh;object-fit:fill;border-radius:8px;box-shadow:0 8px 22px #342b2030}
-.pill{position:absolute;transform:translate(-50%,-50%);line-height:1.25;font-size:clamp(9px,2.7vw,12px);padding:3px 8px;border-radius:999px;border:1px dashed #9c7652;background:rgba(255,253,248,.88);color:#5a4a3a;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 2px 6px #0003}
-.pill:active{background:#806448;color:#fff}
+.pill{position:absolute;transform:translate(-50%,-50%);line-height:1.25;font-size:clamp(9px,2.7vw,12px);padding:3px 8px;border-radius:999px;border:1px dashed #687a43;background:rgba(255,253,248,.88);color:#5a4a3a;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 2px 6px #0003}
+.pill:active{background:#667a42;color:#fff}
 #stage.nopills .pill{display:none}
 main.below{display:block;max-width:760px;margin:12px auto 0;padding:0 14px 26px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
@@ -98,7 +98,7 @@ main.below .actions{margin-top:2px}
 #pvOverlay{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(20,16,12,.92);padding:14px}
 #pvOverlay.open{display:flex}
 #pv{max-width:94vw;max-height:80vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 40px #000a}
-.qbtn#openPreview{background:#806448;color:#fff;border-color:#806448}
+.qbtn#openPreview{background:#667a42;color:#fff;border-color:#667a42}
 
 /* 分類按鈕 vs 內容清單：不同底色，方便區分 */
 .chip{background:#e3eee8;border:1px solid #b7cfc3;color:#32574a;font-weight:600}
@@ -106,7 +106,7 @@ main.below .actions{margin-top:2px}
 .chip.active{background:#4f7f6c;border-color:#4f7f6c;color:#fff}
 .phrases{background:#f4eee3;border:1px solid #e3d8c6;border-radius:12px;padding:8px;max-height:260px}
 .phrase{background:#fffdf8;border:1px solid #eadfcd;border-left:5px solid #cfae80;border-radius:8px;color:#3d352c;box-shadow:0 1px 3px #4a3a2514}
-.phrase:hover{background:#fff;border-left-color:#9c7652}
+.phrase:hover{background:#fff;border-left-color:#687a43}
 .phrase.selected{background:#fbe9c8;border-color:#e0bd84;border-left-color:#8a5a2b;font-weight:700;color:#2b2218}
 
 .pick-list{display:none}
@@ -122,7 +122,7 @@ main.below .actions{margin-top:2px}
 .share-stage-card p{margin:0 0 16px;font-size:13px;color:#6a5a4a;line-height:1.5}
 .share-stage-card .row{display:flex;flex-direction:column;gap:8px}
 .share-stage-card button{border:0;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer}
-.share-stage-card .go{background:linear-gradient(180deg,#c4a574,#9c7652);color:#fff}
+.share-stage-card .go{background:linear-gradient(180deg,#c4a574,#687a43);color:#fff}
 .share-stage-card .dl{background:#f3ebe0;color:#5a4634}
 .share-stage-card .x{background:transparent;color:#8a7a6a;font-size:13px;padding:8px}
 .dl-tip{background:#fff6e0;border:1px solid #f0cf86;border-left:5px solid #e0a52e;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.65;color:#5a4420}
@@ -132,7 +132,7 @@ main.below .actions{margin-top:2px}
 
 .seg{display:flex;gap:6px;margin:4px 0 6px}
 .seg button{flex:1;padding:8px 0;border:1px solid var(--line);background:#fff;border-radius:10px;font-family:inherit;cursor:pointer;color:#51483e;line-height:1.2}
-.seg button.on{background:#806448;color:#fff;border-color:#806448}
+.seg button.on{background:#667a42;color:#fff;border-color:#667a42}
 
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .photo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0;cursor:pointer;overflow:hidden;font-family:inherit;text-align:center}
@@ -149,7 +149,7 @@ main.below .actions{margin-top:2px}
 
 /* 尚未設定的卡片按鈕：閃亮提醒 */
 @keyframes pillGlow{
- 0%,100%{box-shadow:0 2px 6px #0003,0 0 0 0 rgba(255,190,40,0);background:rgba(255,253,248,.88);border-color:#9c7652}
+ 0%,100%{box-shadow:0 2px 6px #0003,0 0 0 0 rgba(255,190,40,0);background:rgba(255,253,248,.88);border-color:#687a43}
  50%{box-shadow:0 0 0 3px rgba(255,190,40,.75),0 0 16px 5px rgba(255,190,40,.85);background:#fff1b8;border-color:#e0a52e}
 }
 .pill.todo{animation:pillGlow 1.4s ease-in-out infinite;font-weight:600;color:#6b4a12}
@@ -178,11 +178,51 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 .cal-box .ev{font-size:13px;color:#6b5a48;margin:0 0 8px;line-height:1.5}
 .cal-box .sug{font-size:13px;background:#fffdf8;border-left:4px solid #cfae80;padding:8px 10px;border-radius:6px;margin:6px 0}
 
+
+/* ===== 橄欖綠視覺更新與版面優化 ===== */
+:root{--bg:#f1f2e9;--paper:#fffef9;--ink:#30352b;--muted:#74796b;--accent:#687a43;--line:#dfe3d2;--shadow:0 12px 34px rgba(55,68,35,.10)}
+body{background:linear-gradient(180deg,#f1f2e9 0%,#f7f7f0 42%,#eef0e5 100%);color:var(--ink)}
+header{background:linear-gradient(135deg,#eef1e3,#dfe6ce);border-bottom:1px solid #d3dbc0}
+header h1{color:#3f512b}.panel{border-color:#dfe4d2;box-shadow:0 10px 30px rgba(59,72,39,.08)}
+h2{color:#465a30}h3{color:#647347}
+input,select,textarea{border-color:#d7ddc9;background:#fffefb}
+input:focus,select:focus,textarea:focus{outline:2px solid #9aaa72;outline-offset:1px}
+.tpl.active{outline-color:#687a43;border-color:#687a43;background:#f2f5e9}
+.tpl:hover,.btn-mini:hover,.phrase:hover{border-color:#7d9054}
+.btn-mini.primary,button.action,.qbtn#openPreview{background:#667a42;border-color:#667a42}
+button.action:hover,.btn-mini.primary:hover{background:#526535}
+button.secondary{background:#e9eddf;color:#455632}
+.chip{background:#edf1e5;border-color:#cbd5b9;color:#52663a}.chip.active{background:#687a43;border-color:#687a43;color:#fff}
+.phrases{background:#f1f3e9;border-color:#dce3cf}.phrase{border-color:#dfe4d4;border-left-color:#a2b17c;color:#3f4932}
+.phrase.selected{background:#e9efd9;border-color:#b7c596;border-left-color:#687a43;color:#344326}
+.canvas-wrap{background:linear-gradient(135deg,#e1e6d5,#d4dcc3)}
+#stage{background:rgba(241,242,233,.96);border-bottom:1px solid #dce2cf}.stage-top b{color:#465a30}
+.pill{border-color:#87985f;color:#4e6036;background:rgba(255,255,248,.93)}.pill:active{background:#667a42}
+.qbtn{border-color:#dfe4d4;background:#fffef9;color:#4e6036}.qbtn:active{background:#edf2e3;border-color:#87985f}
+.bg-box,.cal-box,.batch-list{background:#f1f3e9;border-color:#dce3cf}
+.photo.on{border-color:#687a43;box-shadow:0 0 0 2px #687a43}.seg button.on{background:#667a42;border-color:#667a42}
+.guide-btn{border-color:#b9c69e;background:linear-gradient(180deg,#fffef9,#edf1e4);color:#4e6036}
+.guide-btn:hover{border-color:#687a43;color:#344326}
+#guideTopBtn{background:#667a42;color:#fff;border-color:#667a42}#guideTopBtn:hover{background:#526535;color:#fff}
+footer{color:#7c846c}
+@media(min-width:900px){main.below{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
+main.below .quick,main.below .dl-tip,main.below .actions,main.below .note{grid-column:1/-1}
+main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){#stage{padding:7px 8px 9px}.stage-top{gap:5px;flex-wrap:wrap}
+.stage-top .btn-mini{padding:6px 8px;font-size:11px}.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.qbtn{font-size:12px}}
+#guideModal{position:fixed;inset:0;z-index:1000;background:rgba(28,36,22,.72);display:none;padding:clamp(8px,2vw,24px);align-items:center;justify-content:center}
+#guideModal.open{display:flex}#guideDialog{width:min(1500px,100%);height:min(97vh,1100px);background:#f1f2e9;border:1px solid #cbd5b9;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 80px #17200f66}
+#guideDialogHead{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#667a42;color:#fff;flex-shrink:0}
+#guideDialogHead strong{flex:1;font-size:14px;letter-spacing:.04em}
+#guideDialogHead button{border:1px solid #ffffff66;background:#ffffff1c;color:white;border-radius:9px;padding:7px 12px;cursor:pointer}
+#guideFrame{border:0;width:100%;height:auto;flex:1 1 auto;min-height:0;background:#f1f2e9;display:block}
+@media(max-width:600px){#guideDialog{height:96vh;border-radius:12px}#guideDialogHead{padding:9px 10px}}
+
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="stage-top"><b>日日好問候</b><span>拖曳文字．雙指縮放</span><button type="button" class="btn-mini" id="musicQuick" title="播放背景音樂">🎵</button><button type="button" class="btn-mini" id="undoBtn" disabled title="復原 (Ctrl+Z)">↶ 復原</button><button type="button" class="btn-mini" id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↷ 重做</button><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button><button type="button" class="btn-mini" id="safeZoneBtn" title="顯示 LINE / IG 安全區">安全區</button><a class="btn-mini" id="guideTopBtn" href="https://sincarchern.github.io/museum/%E7%A5%9D%E7%A6%8F%E5%8D%A1%E7%94%A2%E7%94%9F%E5%99%A8%EF%BD%9C%E4%BA%92%E5%8B%95%E5%BC%8F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener noreferrer" title="開啟互動式使用指南">📖 使用指南</a></div>
+  <div class="stage-top"><b>日日好問候</b><span>拖曳文字．雙指縮放</span><button type="button" class="btn-mini" id="musicQuick" title="播放背景音樂">🎵</button><button type="button" class="btn-mini" id="undoBtn" disabled title="復原 (Ctrl+Z)">↶ 復原</button><button type="button" class="btn-mini" id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↷ 重做</button><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button><button type="button" class="btn-mini" id="safeZoneBtn" title="顯示 LINE / IG 安全區">安全區</button><button type="button" class="btn-mini" id="guideTopBtn" title="在產生器內開啟互動式使用指南">📖 使用指南</button></div>
   <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><div class="safe-ov" id="safeOv" aria-hidden="true"><div class="band" style="top:0;height:14%"><span class="label" style="top:4px">IG 限動上方裁切區</span></div><div class="band" style="bottom:0;height:20%"><span class="label" style="bottom:6px">IG 限動／LINE 下方裁切區</span></div><div class="side" style="left:0"></div><div class="side" style="right:0"></div></div><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
 </div>
 <main class="below">
@@ -210,6 +250,1664 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   <p class="note" id="gifAudioNote" hidden>🔇 GIF 格式本身無法帶聲音。想要含背景音樂，請用「下載動態影片」。</p>
   <p class="note">54 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描與佛學主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
 </main>
+<div id="guideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="祝福卡產生器互動使用指南">
+<div id="guideDialog">
+<div id="guideDialogHead">
+<strong>🌿 日日好問候｜互動式使用指南</strong>
+<button type="button" id="closeGuide" aria-label="關閉使用指南">關閉</button>
+</div>
+<iframe id="guideFrame" title="互動式使用指南" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;日日好問候・祝福卡產生器｜User Guide 使用說明書 &amp; Q&amp;A 常見問答&lt;/title&gt;
+  &lt;!-- Google Fonts: Noto Serif TC &amp; Noto Sans TC --&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+  &lt;!-- Tailwind CSS --&gt;
+  &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+  &lt;script&gt;
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: &#x27;#f3f0e9&#x27;,
+            paper: &#x27;#fffdf8&#x27;,
+            ink: &#x27;#302d29&#x27;,
+            muted: &#x27;#6f685f&#x27;,
+            accent: &#x27;#667544&#x27;,
+            accentDark: &#x27;#4f6034&#x27;,
+            sage: &#x27;#687b45&#x27;,
+            sageLight: &#x27;#eef1e4&#x27;,
+            line: &#x27;#e4ddd2&#x27;,
+          },
+          fontFamily: {
+            serif: [&#x27;&quot;Noto Serif TC&quot;&#x27;, &#x27;serif&#x27;],
+            sans: [&#x27;&quot;Noto Sans TC&quot;&#x27;, &#x27;sans-serif&#x27;],
+          },
+          boxShadow: {
+            card: &#x27;0 6px 24px rgba(48, 45, 41, 0.06)&#x27;,
+            soft: &#x27;0 2px 10px rgba(48, 45, 41, 0.04)&#x27;,
+          }
+        }
+      }
+    };
+  &lt;/script&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #f3f0e9;
+      --paper: #fffdf8;
+      --ink: #302d29;
+      --accent: #667544;
+      --sage: #687b45;
+      --line: #e4ddd2;
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: &#x27;Noto Sans TC&#x27;, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      /* 細膩宣紙紋理背景 */
+      background-image: radial-gradient(rgba(156, 118, 82, 0.07) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* 閃亮提醒呼吸光暈動畫 (還原原程式未設定按鈕提示) */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 224, 130, 0.85), 0 2px 8px rgba(0, 0, 0, 0.25);
+        border-color: rgba(255, 236, 179, 0.95);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(255, 224, 130, 0), 0 4px 12px rgba(0, 0, 0, 0.35);
+        border-color: #ffffff;
+        transform: scale(1.04);
+      }
+    }
+
+    .hotspot-pulse {
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+
+    .hotspot-active {
+      background-color: #667544 !important;
+      color: #fffdf8 !important;
+      border-style: solid !important;
+      border-color: #fffdf8 !important;
+      box-shadow: 0 4px 14px rgba(156, 118, 82, 0.55) !important;
+      transform: scale(1.06);
+    }
+
+    /* 手風琴展開動畫 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.28s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* 搜尋關鍵字高亮 */
+    mark.search-hl {
+      background-color: #fde68a;
+      color: #302d29;
+      padding: 0.1em 0.25em;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* 隱藏捲軸但保留滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;antialiased selection:bg-accent/20 selection:text-ink&quot;&gt;
+
+  &lt;!-- 頂部固定導覽列 --&gt;
+  &lt;header class=&quot;sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line shadow-soft&quot;&gt;
+    &lt;div class=&quot;max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3&quot;&gt;
+      &lt;!-- 品牌識別與快速跳轉 --&gt;
+      &lt;div class=&quot;flex items-center justify-between&quot;&gt;
+        &lt;a href=&quot;#top&quot; class=&quot;flex items-center gap-2.5 group&quot;&gt;
+          &lt;span class=&quot;w-9 h-9 rounded-xl bg-accent text-paper flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-accentDark transition&quot;&gt;日&lt;/span&gt;
+          &lt;div&gt;
+            &lt;div class=&quot;flex items-center gap-2 flex-wrap&quot;&gt;
+              &lt;span class=&quot;font-serif font-bold text-base sm:text-lg tracking-wide text-ink leading-tight&quot;&gt;日日好問候・祝福卡產生器&lt;/span&gt;
+              &lt;span class=&quot;px-2 py-0.5 rounded-md bg-accent/15 text-accent text-xs font-semibold tracking-wide&quot;&gt;User Guide · 使用說明書 &amp;amp; Q&amp;amp;A&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;span class=&quot;text-xs text-muted hidden sm:block mt-0.5&quot;&gt;單一 HTML 檔案・開啟即用祝福卡產生器&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/a&gt;
+
+        &lt;!-- 手機版字級切換 --&gt;
+        &lt;div class=&quot;flex md:hidden items-center gap-1 bg-bg p-1 rounded-xl border border-line&quot; aria-label=&quot;字體大小切換&quot;&gt;
+          &lt;button type=&quot;button&quot; data-font=&quot;15px&quot; class=&quot;font-btn px-2.5 py-1 text-xs rounded-lg font-medium transition&quot;&gt;A&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-font=&quot;17px&quot; class=&quot;font-btn px-2.5 py-1 text-xs rounded-lg font-medium transition&quot;&gt;A+&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-font=&quot;19px&quot; class=&quot;font-btn px-2.5 py-1 text-xs rounded-lg font-medium transition&quot;&gt;A++&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 導覽錨點與搜尋/字級控制 --&gt;
+      &lt;div class=&quot;flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3&quot;&gt;
+        &lt;!-- 錨點連結 --&gt;
+        &lt;nav class=&quot;flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 text-sm font-medium&quot;&gt;
+          &lt;a href=&quot;#sec-steps&quot; class=&quot;px-3 py-1.5 rounded-xl hover:bg-bg text-ink/85 hover:text-accent whitespace-nowrap transition&quot;&gt;三步驟上手&lt;/a&gt;
+          &lt;a href=&quot;#sec-buttons&quot; class=&quot;px-3 py-1.5 rounded-xl hover:bg-bg text-ink/85 hover:text-accent whitespace-nowrap transition&quot;&gt;11 個按鈕導覽&lt;/a&gt;
+          &lt;a href=&quot;#sec-features&quot; class=&quot;px-3 py-1.5 rounded-xl hover:bg-bg text-ink/85 hover:text-accent whitespace-nowrap transition&quot;&gt;9 大功能詳解&lt;/a&gt;
+          &lt;a href=&quot;#sec-tips&quot; class=&quot;px-3 py-1.5 rounded-xl hover:bg-bg text-ink/85 hover:text-accent whitespace-nowrap transition&quot;&gt;情境配方&lt;/a&gt;
+          &lt;a href=&quot;#sec-faq&quot; class=&quot;px-3 py-1.5 rounded-xl bg-sageLight/80 hover:bg-sage/15 text-sage font-semibold whitespace-nowrap transition&quot;&gt;Q&amp;amp;A 常見問答&lt;/a&gt;
+        &lt;/nav&gt;
+
+        &lt;!-- 關鍵字搜尋框 --&gt;
+        &lt;div class=&quot;relative flex-1 sm:flex-initial min-w-[170px] sm:w-48&quot;&gt;
+          &lt;input
+            type=&quot;text&quot;
+            id=&quot;searchInput&quot;
+            placeholder=&quot;搜尋：濾鏡、觀音、GIF...&quot;
+            class=&quot;w-full pl-8 pr-7 py-1.5 text-sm bg-bg/80 border border-line rounded-xl focus:outline-none focus:border-accent focus:bg-paper transition placeholder:text-muted/70&quot;
+          /&gt;
+          &lt;svg class=&quot;w-4 h-4 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+            &lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;button type=&quot;button&quot; id=&quot;clearSearchBtn&quot; class=&quot;hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-xs px-1&quot; title=&quot;清除搜尋&quot;&gt;✕&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 桌面版字級切換 --&gt;
+        &lt;div class=&quot;hidden md:flex items-center gap-1 bg-bg p-1 rounded-xl border border-line&quot; title=&quot;切換閱讀字體大小（貼心照顧長輩閱讀）&quot;&gt;
+          &lt;button type=&quot;button&quot; data-font=&quot;15px&quot; class=&quot;font-btn px-2.5 py-1 text-xs rounded-lg font-medium transition&quot;&gt;標準 A&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-font=&quot;17px&quot; class=&quot;font-btn px-2.5 py-1 text-xs rounded-lg font-medium transition&quot;&gt;大字 A+&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-font=&quot;19px&quot; class=&quot;font-btn px-2.5 py-1 text-xs rounded-lg font-medium transition&quot;&gt;特大 A++&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- 搜尋狀態提示條 --&gt;
+    &lt;div id=&quot;searchStatusBar&quot; class=&quot;hidden bg-sageLight border-t border-sage/20 px-4 py-1.5 text-xs text-sage&quot;&gt;
+      &lt;div class=&quot;max-w-6xl mx-auto flex items-center justify-between&quot;&gt;
+        &lt;span id=&quot;searchStatusText&quot;&gt;已篩選符合項目&lt;/span&gt;
+        &lt;button type=&quot;button&quot; id=&quot;resetSearchLink&quot; class=&quot;underline font-medium hover:text-ink&quot;&gt;顯示全部內容&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- 主視覺 Hero 區塊 --&gt;
+  &lt;section id=&quot;top&quot; class=&quot;max-w-6xl mx-auto px-4 pt-8 pb-6 sm:pt-12 sm:pb-10&quot;&gt;
+    &lt;div class=&quot;bg-paper rounded-3xl border border-line shadow-card p-6 sm:p-10 relative overflow-hidden&quot;&gt;
+      &lt;!-- 裝飾性禪意圓環 --&gt;
+      &lt;div class=&quot;pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full border border-accent/15&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;pointer-events-none absolute -right-8 -top-8 w-48 h-48 rounded-full border border-sage/15&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;relative z-10 max-w-3xl&quot;&gt;
+        &lt;div class=&quot;flex flex-wrap items-center gap-2 mb-4&quot;&gt;
+          &lt;span class=&quot;inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 text-accent text-xs sm:text-sm font-semibold tracking-wide&quot;&gt;
+            📖 User Guide · 使用說明書 &amp;amp; Q&amp;amp;A
+          &lt;/span&gt;
+          &lt;span class=&quot;inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sageLight text-sage text-xs sm:text-sm font-medium&quot;&gt;
+            🌿 免安裝・開啟即用・完全單檔運作
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h1 class=&quot;font-serif text-2xl sm:text-4xl font-bold text-ink tracking-tight leading-snug mb-4&quot;&gt;
+          日日好問候・祝福卡產生器&lt;br class=&quot;sm:hidden&quot; /&gt;
+          &lt;span class=&quot;text-accent text-xl sm:text-3xl font-semibold block sm:inline sm:ml-2&quot;&gt;User Guide 使用說明書 &amp;amp; Q&amp;amp;A&lt;/span&gt;
+        &lt;/h1&gt;
+        &lt;p class=&quot;text-muted text-base sm:text-lg leading-relaxed mb-6&quot;&gt;
+          這是一個放在瀏覽器就能打開使用的祝福圖產生工具——不用安裝任何軟體、免註冊帳號，幾分鐘就能做出早安圖、節日祝福、佛學禪意卡，並輸出成 &lt;strong class=&quot;text-ink font-medium&quot;&gt;PNG 靜態圖&lt;/strong&gt;、&lt;strong class=&quot;text-ink font-medium&quot;&gt;GIF 動態圖&lt;/strong&gt; 或 &lt;strong class=&quot;text-ink font-medium&quot;&gt;MP4 含音樂影片&lt;/strong&gt;，直接傳給親友或分享到 LINE。
+        &lt;/p&gt;
+
+        &lt;!-- 特色亮點膠囊 --&gt;
+        &lt;div class=&quot;grid grid-cols-2 sm:grid-cols-4 gap-3&quot;&gt;
+          &lt;div class=&quot;bg-bg/70 rounded-2xl p-3.5 border border-line/80&quot;&gt;
+            &lt;div class=&quot;text-accent font-serif font-bold text-lg sm:text-xl&quot;&gt;57 款底圖&lt;/div&gt;
+            &lt;div class=&quot;text-xs text-muted mt-0.5&quot;&gt;含觀音法像、自訂照片與 6 項底圖濾鏡&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;bg-bg/70 rounded-2xl p-3.5 border border-line/80&quot;&gt;
+            &lt;div class=&quot;text-accent font-serif font-bold text-lg sm:text-xl&quot;&gt;200+ 祝福語&lt;/div&gt;
+            &lt;div class=&quot;text-xs text-muted mt-0.5&quot;&gt;30 大分類、自動偵測農曆與節氣&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;bg-bg/70 rounded-2xl p-3.5 border border-line/80&quot;&gt;
+            &lt;div class=&quot;text-accent font-serif font-bold text-lg sm:text-xl&quot;&gt;直覺觸控&lt;/div&gt;
+            &lt;div class=&quot;text-xs text-muted mt-0.5&quot;&gt;預覽圖上直接拖曳移位、雙指縮放&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;bg-bg/70 rounded-2xl p-3.5 border border-line/80&quot;&gt;
+            &lt;div class=&quot;text-accent font-serif font-bold text-lg sm:text-xl&quot;&gt;三種輸出&lt;/div&gt;
+            &lt;div class=&quot;text-xs text-muted mt-0.5&quot;&gt;高畫質 PNG、GIF 動圖、配樂影片&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;main class=&quot;max-w-6xl mx-auto px-4 space-y-12 pb-16&quot;&gt;
+
+    &lt;!-- 一、三步驟快速上手 --&gt;
+    &lt;section id=&quot;sec-steps&quot; class=&quot;scroll-mt-24 searchable-section&quot;&gt;
+      &lt;div class=&quot;flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2&quot;&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;text-xs font-bold tracking-widest text-accent uppercase&quot;&gt;Quick Start&lt;/span&gt;
+          &lt;h2 class=&quot;font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5&quot;&gt;一、三步驟快速上手&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;text-sm text-muted&quot;&gt;點擊任一步驟卡片，查看操作手勢與貼心提示&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;grid grid-cols-1 md:grid-cols-3 gap-4&quot;&gt;
+        &lt;!-- 步驟 1 --&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;0&quot; class=&quot;step-card text-left bg-paper rounded-2xl p-5 border-2 border-accent shadow-card transition hover:-translate-y-0.5 focus:outline-none&quot;&gt;
+          &lt;div class=&quot;flex items-center justify-between mb-3&quot;&gt;
+            &lt;span class=&quot;w-8 h-8 rounded-full bg-accent text-paper font-serif font-bold flex items-center justify-center text-sm&quot;&gt;1&lt;/span&gt;
+            &lt;span class=&quot;text-xs px-2.5 py-0.5 rounded-full bg-accent/10 text-accent font-medium&quot;&gt;第一步&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;h3 class=&quot;font-serif text-lg font-bold text-ink mb-1.5&quot;&gt;選風格或底圖&lt;/h3&gt;
+          &lt;p class=&quot;text-sm text-muted&quot;&gt;一鍵套用現成配色組合，或挑選喜歡的背景畫作、上傳自己的旅遊與生活照片。&lt;/p&gt;
+        &lt;/button&gt;
+
+        &lt;!-- 步驟 2 --&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; class=&quot;step-card text-left bg-paper rounded-2xl p-5 border border-line shadow-soft transition hover:-translate-y-0.5 hover:border-accent/50 focus:outline-none&quot;&gt;
+          &lt;div class=&quot;flex items-center justify-between mb-3&quot;&gt;
+            &lt;span class=&quot;w-8 h-8 rounded-full bg-bg text-ink font-serif font-bold flex items-center justify-center text-sm border border-line&quot;&gt;2&lt;/span&gt;
+            &lt;span class=&quot;text-xs px-2.5 py-0.5 rounded-full bg-bg text-muted font-medium&quot;&gt;第二步&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;h3 class=&quot;font-serif text-lg font-bold text-ink mb-1.5&quot;&gt;換內容與排版&lt;/h3&gt;
+          &lt;p class=&quot;text-sm text-muted&quot;&gt;修改標題、祝福語、日期與署名；直接在預覽圖上用手指或滑鼠調整位置與大小。&lt;/p&gt;
+        &lt;/button&gt;
+
+        &lt;!-- 步驟 3 --&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;2&quot; class=&quot;step-card text-left bg-paper rounded-2xl p-5 border border-line shadow-soft transition hover:-translate-y-0.5 hover:border-accent/50 focus:outline-none&quot;&gt;
+          &lt;div class=&quot;flex items-center justify-between mb-3&quot;&gt;
+            &lt;span class=&quot;w-8 h-8 rounded-full bg-bg text-ink font-serif font-bold flex items-center justify-center text-sm border border-line&quot;&gt;3&lt;/span&gt;
+            &lt;span class=&quot;text-xs px-2.5 py-0.5 rounded-full bg-bg text-muted font-medium&quot;&gt;第三步&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;h3 class=&quot;font-serif text-lg font-bold text-ink mb-1.5&quot;&gt;輸出與分享&lt;/h3&gt;
+          &lt;p class=&quot;text-sm text-muted&quot;&gt;選擇「圖片 PNG」、「動態 GIF」或「影片 MP4」，下載儲存或直接分享給親友。&lt;/p&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 步驟互動詳情與手勢示範面板 --&gt;
+      &lt;div id=&quot;stepDetailBox&quot; class=&quot;mt-4 bg-paper rounded-2xl border border-line p-5 sm:p-6 shadow-soft&quot;&gt;
+        &lt;!-- 由 JS 動態填入 --&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 二、預覽圖上的 11 個按鈕（模擬卡片互動熱點導覽） --&gt;
+    &lt;section id=&quot;sec-buttons&quot; class=&quot;scroll-mt-24 searchable-section&quot;&gt;
+      &lt;div class=&quot;flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3&quot;&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;text-xs font-bold tracking-widest text-sage uppercase&quot;&gt;Interactive Canvas Map&lt;/span&gt;
+          &lt;h2 class=&quot;font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5&quot;&gt;二、預覽圖上的 11 個按鈕導覽&lt;/h2&gt;
+          &lt;p class=&quot;text-sm text-muted mt-1&quot;&gt;所有操作都集中圍繞著預覽圖。點擊下方模擬畫布上的虛線按鈕，體驗實際操作並查看說明：&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 視圖切換按鈕 --&gt;
+        &lt;div class=&quot;flex items-center gap-2 self-start sm:self-end&quot;&gt;
+          &lt;button type=&quot;button&quot; id=&quot;resetPulseBtn&quot; class=&quot;px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-medium text-muted hover:text-ink hover:border-accent transition&quot; title=&quot;重新啟動未設定按鈕的閃亮光暈&quot;&gt;
+            ✨ 重置閃亮提醒
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; id=&quot;toggleAllButtonsBtn&quot; class=&quot;px-3.5 py-1.5 rounded-xl bg-accent text-paper text-xs font-medium hover:bg-accentDark transition shadow-sm&quot;&gt;
+            📋 展開全部 11 個按鈕總覽
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 互動預覽畫布 + 右側說明面板 --&gt;
+      &lt;div id=&quot;interactiveMapWrapper&quot; class=&quot;grid grid-cols-1 lg:grid-cols-12 gap-6 items-start&quot;&gt;
+        &lt;!-- 左側：模擬祝福卡預覽畫布 (7 cols) --&gt;
+        &lt;div class=&quot;lg:col-span-7 bg-paper rounded-3xl border border-line p-4 sm:p-6 shadow-card&quot;&gt;
+          &lt;div class=&quot;flex items-center justify-between text-xs text-muted mb-3&quot;&gt;
+            &lt;span class=&quot;inline-flex items-center gap-1.5&quot;&gt;
+              &lt;span class=&quot;w-2 h-2 rounded-full bg-sage animate-ping&quot;&gt;&lt;/span&gt;
+              &lt;span&gt;點擊畫布上的虛線膠囊按鈕（會閃亮的代表尚未點開過）&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;font-mono bg-bg px-2 py-0.5 rounded-md border border-line&quot;&gt;4:5 預覽比例&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;!-- 模擬畫布容器 (禪意晨光漸層 + 細線外框) --&gt;
+          &lt;div class=&quot;relative w-full aspect-[4/5] max-w-[440px] mx-auto rounded-2xl overflow-hidden shadow-lg select-none border border-accent/30&quot;
+               style=&quot;background: linear-gradient(160deg, #5d4e41 0%, #8c7258 42%, #c9b08e 78%, #e8dcc8 100%);&quot;&gt;
+            
+            &lt;!-- 背景意象裝飾（蓮花剪影與晨光） --&gt;
+            &lt;div class=&quot;absolute inset-0 pointer-events-none opacity-25&quot;
+                 style=&quot;background: radial-gradient(circle at 50% 28%, #fff8e7 0%, transparent 62%);&quot;&gt;&lt;/div&gt;
+            &lt;svg class=&quot;absolute bottom-0 inset-x-0 w-full h-44 text-ink/15 pointer-events-none&quot; viewBox=&quot;0 0 400 160&quot; fill=&quot;currentColor&quot;&gt;
+              &lt;path d=&quot;M0,160 L0,115 Q90,85 190,115 T400,105 L400,160 Z&quot;/&gt;
+              &lt;path d=&quot;M0,160 L0,130 Q120,105 250,130 T400,120 L400,160 Z&quot; opacity=&quot;0.6&quot;/&gt;
+            &lt;/svg&gt;
+            &lt;!-- 內框裝飾線 --&gt;
+            &lt;div class=&quot;absolute inset-3 rounded-xl border border-white/35 pointer-events-none&quot;&gt;&lt;/div&gt;
+
+            &lt;!-- 頂部功能按鈕列：風格 / 主題 / 動態 / 日期 --&gt;
+            &lt;div class=&quot;absolute top-4 inset-x-4 flex flex-wrap items-center justify-between gap-1.5 z-20&quot;&gt;
+              &lt;div class=&quot;flex flex-wrap items-center gap-1.5&quot;&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;style&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-1 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  🎨 風格
+                &lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;theme&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-1 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  🖼 主題
+                &lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;motion&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-1 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  ✨ 動態
+                &lt;/button&gt;
+              &lt;/div&gt;
+              &lt;button type=&quot;button&quot; data-btn-id=&quot;date&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-1 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                📅 日期
+              &lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 模擬日期顯示區 --&gt;
+            &lt;div class=&quot;absolute top-14 right-6 text-right text-white/90 pointer-events-none&quot;&gt;
+              &lt;div class=&quot;text-xs tracking-widest opacity-85&quot;&gt;丙午年・冬月&lt;/div&gt;
+              &lt;div class=&quot;font-serif text-sm font-semibold&quot;&gt;12月8日 星期二&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 中央核心排版區：標題 + 祝福語 --&gt;
+            &lt;div class=&quot;absolute inset-x-6 top-[28%] flex flex-col items-center text-center z-10&quot;&gt;
+              &lt;!-- 標題熱點 --&gt;
+              &lt;button type=&quot;button&quot; data-btn-id=&quot;title&quot; class=&quot;canvas-hotspot hotspot-pulse mb-2 px-3 py-0.5 rounded-full bg-black/40 hover:bg-black/60 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                標題
+              &lt;/button&gt;
+              &lt;div class=&quot;font-serif text-2xl sm:text-3xl font-bold text-white tracking-[0.2em] drop-shadow mb-5 pointer-events-none&quot;&gt;
+                平安喜樂
+              &lt;/div&gt;
+
+              &lt;!-- 祝福語熱點 --&gt;
+              &lt;button type=&quot;button&quot; data-btn-id=&quot;blessing&quot; class=&quot;canvas-hotspot hotspot-pulse mb-2 px-3 py-0.5 rounded-full bg-black/40 hover:bg-black/60 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                💬 祝福語
+              &lt;/button&gt;
+              &lt;p class=&quot;font-serif text-sm sm:text-base text-white/95 leading-loose tracking-wider drop-shadow max-w-[270px] pointer-events-none&quot;&gt;
+                願你心如止水，清淨自在；&lt;br /&gt;
+                晨光所照之處，皆是順遂安康。
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 底部落款區：署名 + 印章 --&gt;
+            &lt;div class=&quot;absolute bottom-14 inset-x-6 flex items-end justify-between z-20&quot;&gt;
+              &lt;!-- 印章熱點 --&gt;
+              &lt;div class=&quot;flex flex-col items-start gap-1&quot;&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;seal&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-0.5 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  印 印章
+                &lt;/button&gt;
+                &lt;div class=&quot;w-9 h-9 rounded border-2 border-red-300/90 bg-red-800/80 text-amber-100 font-serif text-xs flex items-center justify-center leading-none shadow pointer-events-none&quot;&gt;
+                  吉祥&lt;br/&gt;如意
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;!-- 署名熱點 --&gt;
+              &lt;div class=&quot;flex flex-col items-end gap-1&quot;&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;signature&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-0.5 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  ✍ 署名
+                &lt;/button&gt;
+                &lt;span class=&quot;font-serif text-xs sm:text-sm text-white/90 tracking-widest pointer-events-none&quot;&gt;小路 敬賀&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- 最底部工具列：字體 / 邊框 / 輸出 --&gt;
+            &lt;div class=&quot;absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-2 z-20&quot;&gt;
+              &lt;div class=&quot;flex items-center gap-1.5&quot;&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;font&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-1 rounded-full bg-black/50 hover:bg-black/70 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  Aa 字體
+                &lt;/button&gt;
+                &lt;button type=&quot;button&quot; data-btn-id=&quot;border&quot; class=&quot;canvas-hotspot hotspot-pulse px-2.5 py-1 rounded-full bg-black/50 hover:bg-black/70 text-white text-xs font-medium border border-dashed border-white/80 backdrop-blur-sm transition cursor-pointer&quot;&gt;
+                  ▭ 邊框
+                &lt;/button&gt;
+              &lt;/div&gt;
+              &lt;button type=&quot;button&quot; data-btn-id=&quot;export&quot; class=&quot;canvas-hotspot hotspot-pulse px-3 py-1 rounded-full bg-accent/90 hover:bg-accent text-white text-xs font-semibold border border-dashed border-white backdrop-blur-sm transition cursor-pointer shadow&quot;&gt;
+                ⚙ 輸出
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;p class=&quot;text-xs text-muted text-center mt-3&quot;&gt;
+            💡 實際使用時，這些虛線按鈕只有在操作時顯示，&lt;strong&gt;輸出成圖片或影片時會自動隱藏&lt;/strong&gt;，畫面乾淨無遮擋。
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 右側：選中按鈕的詳細解說卡 (5 cols) --&gt;
+        &lt;div class=&quot;lg:col-span-5 bg-paper rounded-3xl border border-line p-6 shadow-card sticky top-24&quot;&gt;
+          &lt;div id=&quot;buttonDetailPanel&quot;&gt;
+            &lt;!-- 由 JS 動態渲染 --&gt;
+          &lt;/div&gt;
+
+          &lt;!-- 快速按鈕切換膠囊列 --&gt;
+          &lt;div class=&quot;mt-6 pt-5 border-t border-line&quot;&gt;
+            &lt;div class=&quot;text-xs font-medium text-muted mb-2.5&quot;&gt;快速切換檢視其他按鈕：&lt;/div&gt;
+            &lt;div id=&quot;quickButtonPills&quot; class=&quot;flex flex-wrap gap-1.5&quot;&gt;
+              &lt;!-- 由 JS 生成 11 顆快捷切換鈕 --&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 全部 11 個按鈕總覽列表（預設隱藏，可一鍵切換） --&gt;
+      &lt;div id=&quot;allButtonsGrid&quot; class=&quot;hidden mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4&quot;&gt;
+        &lt;!-- 由 JS 生成全部 11 張卡片 --&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 三、9 大功能詳解（可折疊手風琴） --&gt;
+    &lt;section id=&quot;sec-features&quot; class=&quot;scroll-mt-24 searchable-section&quot;&gt;
+      &lt;div class=&quot;flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3&quot;&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;text-xs font-bold tracking-widest text-accent uppercase&quot;&gt;Complete Manual&lt;/span&gt;
+          &lt;h2 class=&quot;font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5&quot;&gt;三、9 大功能完整詳解&lt;/h2&gt;
+          &lt;p class=&quot;text-sm text-muted mt-1&quot;&gt;點擊各功能標題展開詳細規格與操作秘訣&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;flex items-center gap-2&quot;&gt;
+          &lt;button type=&quot;button&quot; id=&quot;expandAllFeaturesBtn&quot; class=&quot;px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-medium text-ink hover:border-accent transition&quot;&gt;
+            全部展開
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; id=&quot;collapseAllFeaturesBtn&quot; class=&quot;px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-medium text-muted hover:text-ink transition&quot;&gt;
+            全部收合
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div id=&quot;featuresAccordion&quot; class=&quot;space-y-3&quot;&gt;
+        &lt;!-- 1. 主題底圖 --&gt;
+        &lt;div class=&quot;accordion-item open bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;01&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;主題底圖（57 款精選插畫實景 ＋ 自訂照片）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;10 大主題分類、重繪觀音法像、自訂照片與 6 項底圖濾鏡調色&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3&quot;&gt;
+              &lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-4 pt-2&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1.5 flex items-center gap-1.5&quot;&gt;&lt;span&gt;🖼&lt;/span&gt; 內建 57 款底圖（10 大分類）&lt;/h4&gt;
+                  &lt;p class=&quot;text-muted leading-relaxed&quot;&gt;
+                    涵蓋&lt;strong class=&quot;text-ink&quot;&gt;精選實景、風景、靜物、水果、設計、花卉、節慶、水墨、素描、佛學&lt;/strong&gt;十大類。一打開程式預設為雅致的「蓮座」底圖，無需等待就能開始製作。
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-sageLight/70 rounded-xl p-4 border border-sage/15&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-sage mb-1.5 flex items-center gap-1.5&quot;&gt;&lt;span&gt;🪷&lt;/span&gt; 佛學系列精細重繪&lt;/h4&gt;
+                  &lt;p class=&quot;text-ink/85 leading-relaxed&quot;&gt;
+                    收錄蓮座、古剎晨鐘、法輪金輝、禪石靜水，以及細膩重繪的&lt;strong&gt;「白衣觀音」&lt;/strong&gt;與&lt;strong&gt;「楊枝觀音」&lt;/strong&gt;法像——重現祥和慈悲的臉部神韻、髮髻寶冠、白衣褶皺、淨瓶楊柳與背光蓮座，兼具莊嚴與溫潤美感。
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                &lt;h4 class=&quot;font-bold text-ink mb-1.5 flex items-center gap-1.5&quot;&gt;&lt;span&gt;📷&lt;/span&gt; 上傳自己的照片與智慧優化&lt;/h4&gt;
+                &lt;ul class=&quot;list-disc list-inside text-muted space-y-1&quot;&gt;
+                  &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;顯示比例切換：&lt;/strong&gt;可選「滿版填滿（自動裁切不留黑邊）」或「完整顯示（保留整張照片全貌）」。&lt;/li&gt;
+                  &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;疊字清晰調整：&lt;/strong&gt;提供底圖透明度、黑色暗角、白色柔化遮罩滑桿；選取照片時亦提供「自動套用漸層遮罩」，確保照片上的祝福文字依然清晰易讀。&lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;bg-accent/5 rounded-xl p-4 border border-accent/25&quot;&gt;
+                &lt;div class=&quot;flex flex-wrap items-center justify-between gap-2 mb-2&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink flex items-center gap-1.5&quot;&gt;&lt;span&gt;🎞️&lt;/span&gt; 底圖濾鏡調色（✨ 新功能・僅作用於底圖）&lt;/h4&gt;
+                  &lt;span class=&quot;px-2 py-0.5 rounded-full bg-accent text-paper text-xs font-medium&quot;&gt;預設套組 ＋ 6 項專業滑桿&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;p class=&quot;text-muted leading-relaxed mb-3&quot;&gt;
+                  所有濾鏡與調色效果&lt;strong class=&quot;text-ink&quot;&gt;僅會套用在背景底圖上，完全不會影響前景文字與印章清晰度&lt;/strong&gt;。可一鍵套用預設氛圍濾鏡，或透過 6 項精細滑桿自由微調：
+                &lt;/p&gt;
+                &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs&quot;&gt;
+                  &lt;div class=&quot;bg-paper rounded-lg p-2.5 border border-line/80&quot;&gt;
+                    &lt;div class=&quot;font-bold text-ink&quot;&gt;☀️ 亮度（40–160）&lt;/div&gt;
+                    &lt;div class=&quot;text-muted mt-0.5&quot;&gt;調亮陰暗照片，或壓暗過亮背景以襯托淺色文字。&lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;bg-paper rounded-lg p-2.5 border border-line/80&quot;&gt;
+                    &lt;div class=&quot;font-bold text-ink&quot;&gt;🌗 對比（40–160）&lt;/div&gt;
+                    &lt;div class=&quot;text-muted mt-0.5&quot;&gt;增強畫面層次立體感，或降低對比營造柔和霧面感。&lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;bg-paper rounded-lg p-2.5 border border-line/80&quot;&gt;
+                    &lt;div class=&quot;font-bold text-ink&quot;&gt;🎨 飽和度（0–180）&lt;/div&gt;
+                    &lt;div class=&quot;text-muted mt-0.5&quot;&gt;拉高色彩鮮豔度，或調降至 &lt;code class=&quot;px-1 bg-bg rounded&quot;&gt;0&lt;/code&gt; 變成典雅黑白照。&lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;bg-paper rounded-lg p-2.5 border border-line/80&quot;&gt;
+                    &lt;div class=&quot;font-bold text-ink&quot;&gt;🌡️ 色溫（-50 至 +50）&lt;/div&gt;
+                    &lt;div class=&quot;text-muted mt-0.5&quot;&gt;負值呈現清冷藍調，正值呈現溫暖金黃夕陽氛圍。&lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;bg-paper rounded-lg p-2.5 border border-line/80&quot;&gt;
+                    &lt;div class=&quot;font-bold text-ink&quot;&gt;🌫️ 柔焦（0–60）&lt;/div&gt;
+                    &lt;div class=&quot;text-muted mt-0.5&quot;&gt;為背景增添夢幻朦朧景深，讓前景祝福語更突出。&lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div class=&quot;bg-paper rounded-lg p-2.5 border border-line/80&quot;&gt;
+                    &lt;div class=&quot;font-bold text-ink&quot;&gt;⭕ 暗角（0–80）&lt;/div&gt;
+                    &lt;div class=&quot;text-muted mt-0.5&quot;&gt;加深畫面四周邊緣，將視覺焦點自然集中於卡片中央。&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;p class=&quot;text-xs text-accent font-medium mt-2.5&quot;&gt;
+                  ↺ 隨時點擊面板內的「恢復原圖」按鈕，即可一鍵將所有濾鏡數值歸零還原。
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 2. 祝福語與標題 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;02&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;祝福語與標題（30 大分類・兩百多句精選）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;日常問候、禪宗佛學祈願、每日自動換句與節氣節日優先&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3&quot;&gt;
+              &lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-4 pt-2&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1.5&quot;&gt;📚 30 個情境分類・超過 200 句祝福&lt;/h4&gt;
+                  &lt;p class=&quot;text-muted leading-relaxed&quot;&gt;
+                    包含早安、午安、晚安、週末、節氣、春節、中秋、生日、感謝、鼓勵、療癒等。特別收錄&lt;strong class=&quot;text-ink&quot;&gt;禪宗／佛學專屬「願你……」溫潤祈願句&lt;/strong&gt;，以及臘八節、浴佛節等應景佛誕賀詞。
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1.5&quot;&gt;🔄 智慧每日換句與自訂句庫&lt;/h4&gt;
+                  &lt;ul class=&quot;list-disc list-inside text-muted space-y-1&quot;&gt;
+                    &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;每日自動換：&lt;/strong&gt;預設每次開啟自動依日期更換今日問候；遇到&lt;strong class=&quot;text-ink&quot;&gt;節日或二十四節氣當天&lt;/strong&gt;，會優先挑選該節慶應景祝福語！&lt;/li&gt;
+                    &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;我的自訂與隨機一句：&lt;/strong&gt;可隨時手動改寫、加入「我的自訂」常用清單，或點擊「隨機一句」靈感挑選。&lt;/li&gt;
+                    &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;配套標題：&lt;/strong&gt;預設隨主題與日期聯動（如「早安吉祥」「立春安康」），也可自由輸入任何短標語。&lt;/li&gt;
+                  &lt;/ul&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 3. 日期與節日 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;03&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;日期與節日（四種組合・撕頁日曆・自動偵測）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;內建農曆與二十四節氣對照表，離線也能準確顯示&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3 pt-3&quot;&gt;
+              &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-3 gap-3&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🗓 四種顯示組合&lt;/div&gt;
+                  &lt;p class=&quot;text-muted text-xs leading-relaxed&quot;&gt;可自由切換「國曆＋農曆＋星期」、「國曆＋農曆」、「僅國曆」或「隱藏日期」。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;撕頁日曆樣式&lt;/div&gt;
+                  &lt;p class=&quot;text-muted text-xs leading-relaxed&quot;&gt;提供經典實體日曆（撕頁日曆）視覺框樣式，呈現濃濃懷舊與儀式感。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;自動節氣與更新&lt;/div&gt;
+                  &lt;p class=&quot;text-muted text-xs leading-relaxed&quot;&gt;自動偵測國曆／農曆重要節日與二十四節氣；隔天開啟只需一鍵「更新日期」立即同步。&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 4. 字體與排版 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;04&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;字體與排版（7 款精選字體・6 種標題造型）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;支援橫式/直式書寫、雙行拆分、詩集風、弧形拱字與左右階梯&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3 pt-3&quot;&gt;
+              &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                &lt;h4 class=&quot;font-bold text-ink mb-2&quot;&gt;✒️ 7 種繁體精選字體&lt;/h4&gt;
+                &lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-serif&quot;&gt;典雅宋體&lt;/span&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-sans&quot;&gt;現代黑體&lt;/span&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs&quot;&gt;圓潤柔和體&lt;/span&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-serif&quot;&gt;傳統楷體&lt;/span&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-serif&quot;&gt;霞鶩文楷&lt;/span&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs&quot;&gt;芫荽手寫體&lt;/span&gt;
+                  &lt;span class=&quot;px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-bold&quot;&gt;朱古力黑體&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-4&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1.5&quot;&gt;📐 書寫方向、對齊與留白&lt;/h4&gt;
+                  &lt;ul class=&quot;list-disc list-inside text-muted space-y-1&quot;&gt;
+                    &lt;li&gt;支援&lt;strong class=&quot;text-ink&quot;&gt;橫式&lt;/strong&gt;或傳統&lt;strong class=&quot;text-ink&quot;&gt;直式&lt;/strong&gt;書寫排列。&lt;/li&gt;
+                    &lt;li&gt;文字對齊方式、上下留白比例、3 種行距（緊湊／適中／寬鬆）自由調整。&lt;/li&gt;
+                    &lt;li&gt;4 種文字主色：純白、暖金、墨黑、茶褐，一鍵切換。&lt;/li&gt;
+                  &lt;/ul&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1.5&quot;&gt;🎨 6 種標題藝術排版&lt;/h4&gt;
+                  &lt;p class=&quot;text-muted leading-relaxed&quot;&gt;
+                    除了標準單行，還提供：&lt;strong class=&quot;text-ink&quot;&gt;雙行拆分&lt;/strong&gt;（如四字成語拆兩行）、&lt;strong class=&quot;text-ink&quot;&gt;詩集風&lt;/strong&gt;（大小字錯落）、&lt;strong class=&quot;text-ink&quot;&gt;弧形拱字&lt;/strong&gt;、&lt;strong class=&quot;text-ink&quot;&gt;左右階梯&lt;/strong&gt;，以及典雅的&lt;strong class=&quot;text-ink&quot;&gt;左直右橫&lt;/strong&gt;組合。
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 5. 文字特效 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;05&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;文字特效（標題與祝福語獨立設定）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;立體陰影、質感描邊、金屬漸層字、半透明底板與自動反差字色&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm pt-3&quot;&gt;
+              &lt;p class=&quot;text-muted mb-3&quot;&gt;「標題」與「祝福語」可分開設定不同特效，讓主標題更醒目、內文更溫潤：&lt;/p&gt;
+              &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🌫 文字陰影&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted&quot;&gt;3 種陰影色系 × 3 種擴散強度，增加浮雕立體感。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🖊 文字描邊&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted&quot;&gt;金色／白色／黑色外框 × 3 種粗細，複雜背景也不怕吃字。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;✨ 5 種漸層字&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted&quot;&gt;內建流金、朝霞、青玉等 5 種質感漸層填充效果。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🏷 文字底板&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted&quot;&gt;3 種半透明襯底樣式，並具備「自動反差字色」智慧適配。&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 6. 直接在預覽圖上操作 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;06&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;直接在預覽圖上操作（手勢縮放・中線吸附・80 步復原）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;所見即所得的直覺排版體驗，不小心移歪隨時復原&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm pt-3&quot;&gt;
+              &lt;ul class=&quot;grid grid-cols-1 md:grid-cols-2 gap-3 text-muted&quot;&gt;
+                &lt;li class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;strong class=&quot;text-ink block mb-1&quot;&gt;🖐 拖曳移位與中線自動吸附&lt;/strong&gt;
+                  標題、祝福語、日期、署名、印章皆可直接按住拖曳；接近畫面垂直或水平中心線時會出現輔助線並自動微幅吸附對齊。
+                &lt;/li&gt;
+                &lt;li class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;strong class=&quot;text-ink block mb-1&quot;&gt;🔍 雙指縮放與電腦滾輪&lt;/strong&gt;
+                  手機或平板上可用兩指開合直接放大縮小文字與印章；電腦版可按住 &lt;kbd class=&quot;px-1.5 py-0.5 bg-paper border border-line rounded text-xs&quot;&gt;Ctrl&lt;/kbd&gt; 或 &lt;kbd class=&quot;px-1.5 py-0.5 bg-paper border border-line rounded text-xs&quot;&gt;⌘&lt;/kbd&gt; ＋滑鼠滾輪縮放。
+                &lt;/li&gt;
+                &lt;li class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;strong class=&quot;text-ink block mb-1&quot;&gt;🎚 微調滑桿與一鍵歸位&lt;/strong&gt;
+                  手勢之外也提供水平位置、垂直位置與大小數值滑桿，並附「重設位置」按鈕隨時恢復預設構圖。
+                &lt;/li&gt;
+                &lt;li class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;strong class=&quot;text-ink block mb-1&quot;&gt;↩️ 最多 80 步復原與重做&lt;/strong&gt;
+                  完整記錄操作歷史！螢幕上方有「復原 / 重做」按鈕，電腦也支援 &lt;kbd class=&quot;px-1.5 py-0.5 bg-paper border border-line rounded text-xs&quot;&gt;Ctrl/⌘ + Z&lt;/kbd&gt; 與 &lt;kbd class=&quot;px-1.5 py-0.5 bg-paper border border-line rounded text-xs&quot;&gt;Ctrl/⌘ + Y&lt;/kbd&gt;。
+                &lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 7. 動態與音樂 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;07&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;動態與音樂（8 種背景特效・7 種文字動畫・即時合成配樂）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;免下載外部音檔，瀏覽器即時生成無版權心靈、自然與佛樂&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3 pt-3&quot;&gt;
+              &lt;div class=&quot;grid grid-cols-1 md:grid-cols-3 gap-3&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1&quot;&gt;✨ 8 種背景動態&lt;/h4&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;提供花瓣飄落、金粉光點、晨光微動、水波漣漪、雪花飛舞等 8 種氛圍粒子特效。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1&quot;&gt;💫 7 種文字動態&lt;/h4&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;包含淡入浮現、逐字展開、柔和呼吸、金色掃光等 7 種文字進場與循環動態。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-sageLight/70 rounded-xl p-4 border border-sage/15&quot;&gt;
+                  &lt;h4 class=&quot;font-bold text-sage mb-1&quot;&gt;🎵 3 種瀏覽器即時合成音樂&lt;/h4&gt;
+                  &lt;p class=&quot;text-xs text-ink/85 leading-relaxed&quot;&gt;內建音訊合成引擎，無版權疑慮！提供&lt;strong&gt;「心靈舒緩」、「自然清音」、「莊嚴佛樂」&lt;/strong&gt;三種曲風，可自由調整音量並由頂端 🎵 按鈕控制播放。&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 8. 邊框、署名與印章 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;08&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;邊框、署名與印章（7 種邊框・朱印落款・自訂 Logo）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;賦予賀卡書畫裝裱質感與專屬個人識別&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm pt-3&quot;&gt;
+              &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-3 gap-3&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;▭ 7 種邊框版型&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;無邊框、細金線框、雙線古典框、中式回紋框、拍立得留白框等 7 種裝裱風格。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;✍ 可拖曳縮放署名&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;輸入您的名字或「○○ 敬賀」，可獨立在畫面上自由移動與調整字級大小。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;印 朱印文字印章 &amp; Logo&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;提供 3 種傳統朱紅篆刻文字印章樣式（如「吉祥」「平安」），也支援上傳個人品牌或社團 Logo 圖片作為落款。&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 9. 輸出與分享 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot; data-feature&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+              &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;09&lt;/span&gt;
+              &lt;div&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;輸出與分享（4 種畫布比例・PNG / GIF / 含音樂影片）&lt;/h3&gt;
+                &lt;p class=&quot;text-xs text-muted&quot;&gt;適配 LINE 聊天室、IG 貼文、限時動態與電腦桌布&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3 pt-3&quot;&gt;
+              &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5 flex flex-wrap items-center gap-2&quot;&gt;
+                &lt;span class=&quot;font-bold text-ink&quot;&gt;📐 4 種常用比例：&lt;/span&gt;
+                &lt;span class=&quot;px-2.5 py-0.5 rounded-lg bg-paper border border-line text-xs&quot;&gt;4:5（直式賀卡最推薦）&lt;/span&gt;
+                &lt;span class=&quot;px-2.5 py-0.5 rounded-lg bg-paper border border-line text-xs&quot;&gt;1:1（正方形頭貼/貼文）&lt;/span&gt;
+                &lt;span class=&quot;px-2.5 py-0.5 rounded-lg bg-paper border border-line text-xs&quot;&gt;16:9（橫式寬螢幕）&lt;/span&gt;
+                &lt;span class=&quot;px-2.5 py-0.5 rounded-lg bg-paper border border-line text-xs&quot;&gt;9:16（手機全螢幕動態）&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;grid grid-cols-1 md:grid-cols-3 gap-3&quot;&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🖼 PNG 靜態高畫質&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;提供「標準解析度」與「2 倍高解析度（印刷與大螢幕依然銳利）」。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🎞 GIF 循環動圖&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;提供 360px / 480px / 640px 三種寬度尺寸，方便在聊天群組自動循環播放（無聲音）。&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;bg-bg/60 rounded-xl p-3.5&quot;&gt;
+                  &lt;div class=&quot;font-bold text-ink mb-1&quot;&gt;🎬 動態影片（含音樂）&lt;/div&gt;
+                  &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;自動錄製畫面動態與背景音樂為 MP4 / WebM 影片，手機端可直接呼叫原生分享面板傳送。&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 四、情境推薦配方 ＆ 使用小撇步 --&gt;
+    &lt;section id=&quot;sec-tips&quot; class=&quot;scroll-mt-24 searchable-section&quot;&gt;
+      &lt;div class=&quot;mb-5&quot;&gt;
+        &lt;span class=&quot;text-xs font-bold tracking-widest text-sage uppercase&quot;&gt;Smart Recipes &amp; Tips&lt;/span&gt;
+        &lt;h2 class=&quot;font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5&quot;&gt;四、情境推薦配方 ＆ 使用小撇步&lt;/h2&gt;
+        &lt;p class=&quot;text-sm text-muted mt-1&quot;&gt;不知道怎麼搭配才好看？點選下方常見情境，一鍵查看最佳參數配方：&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- 互動情境篩選器 --&gt;
+      &lt;div class=&quot;bg-paper rounded-3xl border border-line shadow-card p-5 sm:p-7&quot;&gt;
+        &lt;div class=&quot;flex flex-wrap gap-2 mb-6&quot; id=&quot;recipeTabs&quot;&gt;
+          &lt;button type=&quot;button&quot; data-recipe=&quot;elder&quot; class=&quot;recipe-tab px-4 py-2 rounded-xl text-sm font-medium bg-accent text-paper shadow-sm transition&quot;&gt;
+            🌅 長輩早安問候圖
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-recipe=&quot;zen&quot; class=&quot;recipe-tab px-4 py-2 rounded-xl text-sm font-medium bg-bg text-ink hover:bg-accent/15 transition&quot;&gt;
+            🪷 佛學禪意祈願卡
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-recipe=&quot;photo&quot; class=&quot;recipe-tab px-4 py-2 rounded-xl text-sm font-medium bg-bg text-ink hover:bg-accent/15 transition&quot;&gt;
+            📷 自拍／旅遊照片疊字
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-recipe=&quot;line&quot; class=&quot;recipe-tab px-4 py-2 rounded-xl text-sm font-medium bg-bg text-ink hover:bg-accent/15 transition&quot;&gt;
+            💬 LINE 群組動態分享
+          &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 推薦配方內容展示區 --&gt;
+        &lt;div id=&quot;recipeResultBox&quot; class=&quot;bg-bg/65 rounded-2xl border border-line p-5 sm:p-6&quot;&gt;
+          &lt;!-- 由 JS 動態渲染 --&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 5 大實用小撇步總整理 --&gt;
+        &lt;div class=&quot;mt-6 pt-6 border-t border-line&quot;&gt;
+          &lt;h3 class=&quot;font-serif font-bold text-base text-ink mb-3 flex items-center gap-2&quot;&gt;
+            &lt;span&gt;💡&lt;/span&gt; 製作更順手的 5 個小撇步
+          &lt;/h3&gt;
+          &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm text-muted&quot;&gt;
+            &lt;div class=&quot;flex items-start gap-2.5 bg-bg/40 p-3 rounded-xl&quot;&gt;
+              &lt;span class=&quot;text-accent font-bold&quot;&gt;01&lt;/span&gt;
+              &lt;span&gt;&lt;strong class=&quot;text-ink&quot;&gt;一鍵換裝：&lt;/strong&gt;不想逐項調整時，點左上角「🎨 風格」即可一鍵套用整組配色與字體。&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;flex items-start gap-2.5 bg-bg/40 p-3 rounded-xl&quot;&gt;
+              &lt;span class=&quot;text-accent font-bold&quot;&gt;02&lt;/span&gt;
+              &lt;span&gt;&lt;strong class=&quot;text-ink&quot;&gt;閃亮引導：&lt;/strong&gt;畫面上還在閃亮光暈的按鈕代表「尚未調整過」，點開設定後就會停止閃爍。&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;flex items-start gap-2.5 bg-bg/40 p-3 rounded-xl&quot;&gt;
+              &lt;span class=&quot;text-accent font-bold&quot;&gt;03&lt;/span&gt;
+              &lt;span&gt;&lt;strong class=&quot;text-ink&quot;&gt;看清文字：&lt;/strong&gt;照片背景較花俏時，開啟「描邊」或「半透明底板」能大幅提升長輩閱讀清晰度。&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;flex items-start gap-2.5 bg-bg/40 p-3 rounded-xl&quot;&gt;
+              &lt;span class=&quot;text-accent font-bold&quot;&gt;04&lt;/span&gt;
+              &lt;span&gt;&lt;strong class=&quot;text-ink&quot;&gt;精準對中：&lt;/strong&gt;拖曳文字接近正中央時會有吸附感，輕鬆就能排出版面平衡的賀卡。&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;flex items-start gap-2.5 bg-bg/40 p-3 rounded-xl sm:col-span-2 lg:col-span-2&quot;&gt;
+              &lt;span class=&quot;text-accent font-bold&quot;&gt;05&lt;/span&gt;
+              &lt;span&gt;&lt;strong class=&quot;text-ink&quot;&gt;放心嘗試：&lt;/strong&gt;擁有高達 80 步「復原 / 重做」記憶，大膽嘗試各種字體與特效，不滿意隨時退回上一步。&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 五、注意事項與常見問題（互動 FAQ 折疊面板） --&gt;
+    &lt;section id=&quot;sec-faq&quot; class=&quot;scroll-mt-24 searchable-section&quot;&gt;
+      &lt;div class=&quot;mb-5&quot;&gt;
+        &lt;span class=&quot;text-xs font-bold tracking-widest text-accent uppercase&quot;&gt;Important Notes &amp;amp; Q&amp;amp;A&lt;/span&gt;
+        &lt;h2 class=&quot;font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5&quot;&gt;五、注意事項與 Q&amp;amp;A 常見問答&lt;/h2&gt;
+        &lt;p class=&quot;text-sm text-muted mt-1&quot;&gt;遇到無法下載、沒有聲音或格式疑問？請點開以下說明：&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;space-y-3&quot; id=&quot;faqAccordion&quot;&gt;
+        &lt;!-- FAQ 1 --&gt;
+        &lt;div class=&quot;accordion-item open bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;span class=&quot;font-serif font-bold text-base text-ink flex items-center gap-2.5&quot;&gt;
+              &lt;span class=&quot;px-2 py-0.5 rounded-md bg-red-100 text-red-800 text-xs font-sans font-bold&quot;&gt;重要&lt;/span&gt;
+              1. 在 LINE 或 Facebook 裡直接點開連結，為什麼無法下載圖片？
+            &lt;/span&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-4 pt-1 border-t border-line/60 text-sm text-muted leading-relaxed&quot;&gt;
+              LINE 與 Facebook App 內建的簡易瀏覽器會限制檔案下載與原生分享功能。&lt;strong class=&quot;text-ink&quot;&gt;解決方法：&lt;/strong&gt;請點擊右上角或右下角的「⋮」或分享圖示，選擇&lt;strong class=&quot;text-accent&quot;&gt;「使用預設瀏覽器開啟（Safari / Chrome）」&lt;/strong&gt;後再製作與輸出，即可正常下載儲存或傳送！
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FAQ 2 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;span class=&quot;font-serif font-bold text-base text-ink&quot;&gt;2. GIF 動圖與「動態影片」有什麼差別？哪一種有聲音？&lt;/span&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-4 pt-1 border-t border-line/60 text-sm text-muted leading-relaxed&quot;&gt;
+              &lt;ul class=&quot;list-disc list-inside space-y-1&quot;&gt;
+                &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;GIF 動圖：&lt;/strong&gt;本質上是多張圖片連續播放，因此&lt;strong&gt;不含聲音&lt;/strong&gt;，優點是在 LINE 聊天室會自動無限循環播放、檔案輕巧。&lt;/li&gt;
+                &lt;li&gt;&lt;strong class=&quot;text-ink&quot;&gt;動態影片（MP4 / WebM）：&lt;/strong&gt;會完整錄下畫面動態與您選擇的&lt;strong&gt;背景音樂（心靈／自然／佛樂）&lt;/strong&gt;，適合想傳送有配樂祝福的場合。&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FAQ 3 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;span class=&quot;font-serif font-bold text-base text-ink&quot;&gt;3. 錄製動態影片時需要注意什麼？為什麼有時輸出 WebM 格式？&lt;/span&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-4 pt-1 border-t border-line/60 text-sm text-muted leading-relaxed space-y-1.5&quot;&gt;
+              &lt;p&gt;&lt;strong class=&quot;text-ink&quot;&gt;前景錄製提醒：&lt;/strong&gt;輸出影片需要即時錄製數秒鐘，錄製期間請讓瀏覽器保持在螢幕前景，&lt;strong&gt;切勿切換到其他 App 或鎖定螢幕&lt;/strong&gt;，以免錄製中斷或畫面停格。&lt;/p&gt;
+              &lt;p&gt;&lt;strong class=&quot;text-ink&quot;&gt;格式說明：&lt;/strong&gt;程式會優先嘗試輸出相容性最高的 &lt;strong class=&quot;text-ink&quot;&gt;MP4&lt;/strong&gt; 格式；若部分舊款瀏覽器不支援直接編碼 MP4，則會自動改以 &lt;strong class=&quot;text-ink&quot;&gt;WebM&lt;/strong&gt; 影片格式儲存，確保一定能順利完成輸出。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FAQ 4 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;span class=&quot;font-serif font-bold text-base text-ink&quot;&gt;4. 這個工具需要連網嗎？離線可以使用嗎？&lt;/span&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-4 pt-1 border-t border-line/60 text-sm text-muted leading-relaxed&quot;&gt;
+              核心程式、57 款主題底圖、兩百多句祝福語以及&lt;strong&gt;農曆與二十四節氣資料皆已內建在單一 HTML 檔案中&lt;/strong&gt;，即使沒有網路也能完整製作與輸出！僅有部分&lt;strong class=&quot;text-ink&quot;&gt;雲端精美字型&lt;/strong&gt;需要連網載入；若處於離線狀態，系統會自動切換使用裝置內建的宋體、黑體或楷體，不影響正常操作。
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FAQ 5 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;span class=&quot;font-serif font-bold text-base text-ink&quot;&gt;5. 為什麼一打開網頁時背景音樂不會自動播放？&lt;/span&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-4 pt-1 border-t border-line/60 text-sm text-muted leading-relaxed&quot;&gt;
+              為了避免網頁一開啟就突然發出聲音干擾使用者，現代手機與電腦瀏覽器皆規定&lt;strong class=&quot;text-ink&quot;&gt;必須由使用者主動點擊後才能啟動音訊&lt;/strong&gt;。您只需在選擇音樂風格後，點擊頂端的 &lt;strong class=&quot;text-accent&quot;&gt;🎵 音樂播放鈕&lt;/strong&gt;即可開始聆聽。
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FAQ 6 --&gt;
+        &lt;div class=&quot;accordion-item bg-paper rounded-2xl border border-line shadow-soft overflow-hidden&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg/40 transition&quot;&gt;
+            &lt;span class=&quot;font-serif font-bold text-base text-ink&quot;&gt;6. 我輸入的署名、自訂祝福語和偏好設定會保存嗎？&lt;/span&gt;
+            &lt;svg class=&quot;accordion-chevron w-5 h-5 text-muted shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class=&quot;accordion-content&quot;&gt;
+            &lt;div class=&quot;accordion-inner px-5 pb-4 pt-1 border-t border-line/60 text-sm text-muted leading-relaxed&quot;&gt;
+              會的！程式會將您的署名、印章文字、自訂祝福語與常用設定&lt;strong class=&quot;text-ink&quot;&gt;自動記憶在您當前裝置的瀏覽器本機空間（LocalStorage）中&lt;/strong&gt;，資料不會上傳至任何外部伺服器，兼顧隱私安全與下次開啟的便利性。
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;!-- 頁尾 --&gt;
+  &lt;footer class=&quot;border-t border-line bg-paper/80 py-8 px-4 text-center&quot;&gt;
+    &lt;div class=&quot;max-w-4xl mx-auto space-y-2&quot;&gt;
+      &lt;div class=&quot;font-serif text-base sm:text-lg font-bold text-ink tracking-wider&quot;&gt;
+        日日好問候｜讓每一天，都有一句溫柔的話
+      &lt;/div&gt;
+      &lt;div class=&quot;text-xs sm:text-sm text-muted&quot;&gt;
+        企劃設計：小路_Joseph工作室
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- 返回頂部按鈕 --&gt;
+  &lt;button type=&quot;button&quot; id=&quot;backToTopBtn&quot; class=&quot;fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-accent text-paper shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-accentDark&quot; title=&quot;回到頂端&quot; aria-label=&quot;回到頂端&quot;&gt;
+    &lt;svg class=&quot;w-5 h-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M5 15l7-7 7 7&quot;/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+
+  &lt;script&gt;
+    // ==========================================
+    // 1. 資料定義：三步驟、11 個按鈕、情境配方
+    // ==========================================
+    const STEPS_DATA = [
+      {
+        title: &#x27;第一步：選風格或底圖（定下畫面基調）&#x27;,
+        badge: &#x27;快速打底&#x27;,
+        summary: &#x27;不知從何下手時，優先點選左上角的「🎨 風格」一鍵套用整組配色與字體；想換畫面則點「🖼 主題」挑選 57 款內建插畫，或上傳自己的相簿照片。&#x27;,
+        gestures: [
+          { icon: &#x27;🎨&#x27;, label: &#x27;一鍵套用風格&#x27;, desc: &#x27;自動搭配好協調的底圖、字體、字色與邊框，3 秒完成基礎構圖。&#x27; },
+          { icon: &#x27;📷&#x27;, label: &#x27;上傳自訂照片&#x27;, desc: &#x27;支援「滿版填滿」與「完整顯示」，並可開啟自動漸層遮罩讓疊字更清晰。&#x27; }
+        ]
+      },
+      {
+        title: &#x27;第二步：換內容與排版（直接手勢微調）&#x27;,
+        badge: &#x27;所見即所得&#x27;,
+        summary: &#x27;點擊預覽圖上的「標題」、「💬 祝福語」、「📅 日期」、「✍ 署名」即可修改文字；並能直接在畫面上拖曳移動或雙指縮放！&#x27;,
+        gestures: [
+          { icon: &#x27;👆&#x27;, label: &#x27;單指按住拖曳移位&#x27;, desc: &#x27;按住文字、署名或印章自由移動，靠近畫面中線時會自動吸附對齊。&#x27; },
+          { icon: &#x27;🤏&#x27;, label: &#x27;雙指縮放大小&#x27;, desc: &#x27;手機兩指開合即可放大縮小文字（電腦可用 Ctrl/⌘ + 滑鼠滾輪）。&#x27; },
+          { icon: &#x27;✨&#x27;, label: &#x27;閃亮提醒按鈕機制&#x27;, desc: &#x27;畫面上微微閃亮的虛線按鈕代表「尚未設定過」，點開確認後即停止閃爍。&#x27; }
+        ]
+      },
+      {
+        title: &#x27;第三步：輸出與分享（靜態／動圖／影片）&#x27;,
+        badge: &#x27;傳遞心意&#x27;,
+        summary: &#x27;排版完成後點擊右下角「⚙ 輸出」，依照分享平台挑選最適合的格式與尺寸。&#x27;,
+        gestures: [
+          { icon: &#x27;🖼&#x27;, label: &#x27;PNG 靜態圖&#x27;, desc: &#x27;支援標準與 2 倍高解析度，畫質最細膩，適合所有平台。&#x27; },
+          { icon: &#x27;🎞&#x27;, label: &#x27;GIF 與 MP4 影片&#x27;, desc: &#x27;開啟特效或音樂時，可輸出循環 GIF（無聲）或含背景音樂的動態影片。&#x27; }
+        ]
+      }
+    ];
+
+    const BUTTONS_DATA = [
+      {
+        id: &#x27;style&#x27;,
+        label: &#x27;🎨 風格&#x27;,
+        position: &#x27;預覽圖左上角第 1 顆&#x27;,
+        category: &#x27;快速套版&#x27;,
+        summary: &#x27;一鍵套用預設好的「底圖＋字體＋配色＋邊框」整體風格組合，最適合想快速出圖的初學者。&#x27;,
+        tips: [
+          &#x27;不確定怎麼配色時，先點「🎨 風格」挑選順眼的版型，再微調文字即可。&#x27;,
+          &#x27;套用後仍可單獨更換底圖或修改字體大小，不會被鎖死。&#x27;
+        ]
+      },
+      {
+        id: &#x27;theme&#x27;,
+        label: &#x27;🖼 主題&#x27;,
+        position: &#x27;預覽圖左上角第 2 顆&#x27;,
+        category: &#x27;背景視覺&#x27;,
+        summary: &#x27;切換內建 57 款精選底圖（10 大分類）或上傳個人照片，並可使用全新「底圖濾鏡」進行調色與柔焦。&#x27;,
+        tips: [
+          &#x27;佛學類包含重繪「白衣觀音」「楊枝觀音」與蓮座、古剎晨鐘、禪石靜水。&#x27;,
+          &#x27;內建「底圖濾鏡」提供預設濾鏡套組與 6 項專業滑桿（亮度、對比、飽和度、色溫、柔焦、暗角），僅作用於底圖不影響文字，並支援「↺ 恢復原圖」。&#x27;
+        ]
+      },
+      {
+        id: &#x27;motion&#x27;,
+        label: &#x27;✨ 動態&#x27;,
+        position: &#x27;預覽圖左上角第 3 顆&#x27;,
+        category: &#x27;影音氛圍&#x27;,
+        summary: &#x27;設定 8 種背景粒子動態、7 種文字進場動畫，以及 3 種瀏覽器即時合成的無版權背景音樂（心靈、自然、佛樂）。&#x27;,
+        tips: [
+          &#x27;設定音樂後，請記得點擊畫面上方的「🎵 音樂播放鈕」試聽與調整音量。&#x27;,
+          &#x27;有開啟「✨ 動態」時，建議輸出為 GIF 或動態影片才能保留動畫效果。&#x27;
+        ]
+      },
+      {
+        id: &#x27;date&#x27;,
+        label: &#x27;📅 日期&#x27;,
+        position: &#x27;預覽圖右上角&#x27;,
+        category: &#x27;時間節氣&#x27;,
+        summary: &#x27;設定國曆、農曆、星期四種顯示組合，切換實體「撕頁日曆」樣式，並自動偵測今日節日與二十四節氣。&#x27;,
+        tips: [
+          &#x27;內建完整農曆與節氣對照表，離線也能準確顯示。&#x27;,
+          &#x27;隔天再次打開網頁製作早安圖時，點選「更新日期」即可一鍵同步成今天。&#x27;
+        ]
+      },
+      {
+        id: &#x27;title&#x27;,
+        label: &#x27;標題&#x27;,
+        position: &#x27;預覽圖中上方主標區&#x27;,
+        category: &#x27;核心文案&#x27;,
+        summary: &#x27;編輯卡片的主題短標語（如「早安吉祥」「平安喜樂」），預設會隨選擇的主題與今日節日自動聯動。&#x27;,
+        tips: [
+          &#x27;搭配「Aa 字體」中的 6 種標題排版（雙行拆分、詩集風、弧形拱字等）更有設計感。&#x27;,
+          &#x27;標題可獨立設定專屬陰影、描邊或金色漸層效果。&#x27;
+        ]
+      },
+      {
+        id: &#x27;blessing&#x27;,
+        label: &#x27;💬 祝福語&#x27;,
+        position: &#x27;預覽圖中央內文區&#x27;,
+        category: &#x27;核心文案&#x27;,
+        summary: &#x27;從 30 個分類、兩百多句精選祝福中挑選（含禪宗／佛學「願你……」系列與節慶賀詞），或自由輸入並存入「我的自訂」。&#x27;,
+        tips: [
+          &#x27;開啟「每日自動換」時，遇到節日或二十四節氣會優先顯示應景祝賀句。&#x27;,
+          &#x27;點擊「隨機一句」可快速獲得不同問候靈感。&#x27;
+        ]
+      },
+      {
+        id: &#x27;font&#x27;,
+        label: &#x27;Aa 字體&#x27;,
+        position: &#x27;預覽圖左下角第 1 顆&#x27;,
+        category: &#x27;文字美學&#x27;,
+        summary: &#x27;調整 7 種繁體字體、橫式／直式排列、行距、對齊留白、6 種標題藝術排版，以及標題與祝福語各自的陰影、描邊、漸層與底板特效。&#x27;,
+        tips: [
+          &#x27;長輩閱讀推薦「典雅宋體」「傳統楷體」或「霞鶩文楷」，字體端正清晰。&#x27;,
+          &#x27;背景照片色彩較複雜時，建議開啟「文字描邊」或「半透明底板」。&#x27;
+        ]
+      },
+      {
+        id: &#x27;border&#x27;,
+        label: &#x27;▭ 邊框&#x27;,
+        position: &#x27;預覽圖左下角第 2 顆&#x27;,
+        category: &#x27;裝裱框線&#x27;,
+        summary: &#x27;為祝福卡加上 7 種不同風格的裝飾外框（無邊框、細金線、雙線古典框、中式框、留白相框等），提升成品完整度。&#x27;,
+        tips: [
+          &#x27;水墨與佛學底圖搭配細金線或雙線古典框，能營造書畫裝裱的沉靜質感。&#x27;
+        ]
+      },
+      {
+        id: &#x27;signature&#x27;,
+        label: &#x27;✍ 署名&#x27;,
+        position: &#x27;預覽圖右下角落款區&#x27;,
+        category: &#x27;個人識別&#x27;,
+        summary: &#x27;輸入寄件人名字或「○○ 敬賀」，並可在畫面上直接拖曳位置與雙指縮放大小。&#x27;,
+        tips: [
+          &#x27;系統會自動記住您上次輸入的署名，下次開啟無需重複打字。&#x27;
+        ]
+      },
+      {
+        id: &#x27;seal&#x27;,
+        label: &#x27;印 印章&#x27;,
+        position: &#x27;預覽圖左下角落款區&#x27;,
+        category: &#x27;個人識別&#x27;,
+        summary: &#x27;加上傳統朱紅篆刻文字印章（提供 3 種印文框樣式），或上傳自己的品牌、社團、道場 Logo 圖片作為專屬落款。&#x27;,
+        tips: [
+          &#x27;印章同樣支援直接在預覽圖上自由拖曳與縮放大小。&#x27;
+        ]
+      },
+      {
+        id: &#x27;export&#x27;,
+        label: &#x27;⚙ 輸出&#x27;,
+        position: &#x27;預覽圖右下角主按鈕&#x27;,
+        category: &#x27;完成分享&#x27;,
+        summary: &#x27;選擇畫布比例（4:5 / 1:1 / 16:9 / 9:16），並輸出成 PNG 靜態圖（標準 / 2 倍高解析）、GIF 動圖或含背景音樂的動態影片。&#x27;,
+        tips: [
+          &#x27;在 LINE / FB 內建瀏覽器開啟時，請先切換到 Safari 或 Chrome 再進行下載輸出。&#x27;,
+          &#x27;輸出時所有虛線操作按鈕都會自動隱藏，只保留最純淨的祝福畫面。&#x27;
+        ]
+      }
+    ];
+
+    const RECIPES_DATA = {
+      elder: {
+        title: &#x27;🌅 長輩早安問候圖（字大清晰・溫馨喜氣）&#x27;,
+        desc: &#x27;專為長輩群組設計，強調字體端正、對比度高、一眼就能看清楚日期與祝福。&#x27;,
+        items: [
+          { k: &#x27;主題底圖&#x27;, v: &#x27;花卉、風景或明亮實景（如晨曦、向日葵）&#x27; },
+          { k: &#x27;字體排版&#x27;, v: &#x27;「典雅宋體」或「傳統楷體」，橫式置中，字級調大&#x27; },
+          { k: &#x27;文字特效&#x27;, v: &#x27;純白或暖金字 ＋「黑色細描邊」或「深色陰影」&#x27; },
+          { k: &#x27;日期設定&#x27;, v: &#x27;開啟「國曆＋農曆＋星期」或「撕頁日曆」樣式&#x27; },
+          { k: &#x27;推薦輸出&#x27;, v: &#x27;4:5 比例 ・ PNG 2 倍高解析度&#x27; }
+        ]
+      },
+      zen: {
+        title: &#x27;🪷 佛學禪意祈願卡（沉靜莊嚴・法喜充滿）&#x27;,
+        desc: &#x27;適合初一十五、佛誕日或日常修心分享，展現溫潤書畫裝裱韻味。&#x27;,
+        items: [
+          { k: &#x27;主題底圖&#x27;, v: &#x27;佛學分類「白衣觀音」「楊枝觀音」「蓮座」或水墨山水&#x27; },
+          { k: &#x27;祝福語句&#x27;, v: &#x27;禪宗／佛學分類「願你……」系列 ＋ 直式書寫&#x27; },
+          { k: &#x27;字體與邊框&#x27;, v: &#x27;「霞鶩文楷」＋ 雙線細金邊框 ＋ 朱印文字印章&#x27; },
+          { k: &#x27;動態與配樂&#x27;, v: &#x27;微光金粉動態 ＋「佛樂」或「自然」背景音樂&#x27; },
+          { k: &#x27;推薦輸出&#x27;, v: &#x27;4:5 比例 ・ 動態影片（含佛樂）或 PNG 高解析&#x27; }
+        ]
+      },
+      photo: {
+        title: &#x27;📷 自拍／旅遊照片疊字（不遮臉・文字清晰）&#x27;,
+        desc: &#x27;用自己的生活照、花草攝影做賀卡，解決背景色彩複雜導致文字看不清的問題。&#x27;,
+        items: [
+          { k: &#x27;底圖與濾鏡&#x27;, v: &#x27;選「滿版填滿」，用「底圖濾鏡」適度降低亮度、拉高柔焦或暗角，讓前景文字更突出&#x27; },
+          { k: &#x27;構圖移位&#x27;, v: &#x27;用手指把標題與祝福語拖曳到天空、留白處，避開人臉主體&#x27; },
+          { k: &#x27;文字特效&#x27;, v: &#x27;開啟「半透明文字底板（自動反差字色）」最不易吃字&#x27; },
+          { k: &#x27;落款細節&#x27;, v: &#x27;右下角加上簡潔署名與日期，就像明信片一樣精緻&#x27; },
+          { k: &#x27;推薦輸出&#x27;, v: &#x27;4:5 或 1:1 比例 ・ PNG 2 倍高解析度&#x27; }
+        ]
+      },
+      line: {
+        title: &#x27;💬 LINE 群組動態分享（自動循環播放・吸睛度滿分）&#x27;,
+        desc: &#x27;想在親友群組傳送會動的花瓣或飄雪早安圖，免點開就能自動播放。&#x27;,
+        items: [
+          { k: &#x27;動態設定&#x27;, v: &#x27;點「✨ 動態」，挑選「花瓣飄落」或「金粉光點」＋「淡入浮現」文字&#x27; },
+          { k: &#x27;關鍵提醒&#x27;, v: &#x27;必須從 Safari / Chrome 瀏覽器開啟，勿用 LINE 內建瀏覽器&#x27; },
+          { k: &#x27;格式選擇&#x27;, v: &#x27;選擇「GIF 動圖（480px）」檔案適中、傳送最順暢（若需聲音則選影片）&#x27; },
+          { k: &#x27;錄製注意&#x27;, v: &#x27;按下輸出後保持畫面在前景數秒，等待進度條完成即可儲存&#x27; },
+          { k: &#x27;推薦輸出&#x27;, v: &#x27;4:5 比例 ・ GIF 480px（循環無聲）&#x27; }
+        ]
+      }
+    };
+
+    // ==========================================
+    // 2. 字級切換功能 (標準 / 大字 / 特大字)
+    // ==========================================
+    const fontBtns = document.querySelectorAll(&#x27;.font-btn&#x27;);
+    function setBaseFontSize(size) {
+      document.documentElement.style.setProperty(&#x27;--base-font-size&#x27;, size);
+      fontBtns.forEach(btn =&gt; {
+        if (btn.dataset.font === size) {
+          btn.classList.add(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;, &#x27;shadow-sm&#x27;);
+          btn.classList.remove(&#x27;text-muted&#x27;);
+        } else {
+          btn.classList.remove(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;, &#x27;shadow-sm&#x27;);
+          btn.classList.add(&#x27;text-muted&#x27;);
+        }
+      });
+    }
+    fontBtns.forEach(btn =&gt; {
+      btn.addEventListener(&#x27;click&#x27;, () =&gt; setBaseFontSize(btn.dataset.font));
+    });
+    setBaseFontSize(&#x27;15px&#x27;);
+
+    // ==========================================
+    // 3. 三步驟互動卡片切換
+    // ==========================================
+    const stepCards = document.querySelectorAll(&#x27;.step-card&#x27;);
+    const stepDetailBox = document.getElementById(&#x27;stepDetailBox&#x27;);
+
+    function renderStepDetail(index) {
+      const data = STEPS_DATA[index];
+      stepCards.forEach((card, idx) =&gt; {
+        const numBadge = card.querySelector(&#x27;span:first-child&#x27;);
+        if (idx === index) {
+          card.classList.add(&#x27;border-2&#x27;, &#x27;border-accent&#x27;, &#x27;shadow-card&#x27;);
+          card.classList.remove(&#x27;border&#x27;, &#x27;border-line&#x27;, &#x27;shadow-soft&#x27;);
+          numBadge.classList.add(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;);
+          numBadge.classList.remove(&#x27;bg-bg&#x27;, &#x27;text-ink&#x27;);
+        } else {
+          card.classList.remove(&#x27;border-2&#x27;, &#x27;border-accent&#x27;, &#x27;shadow-card&#x27;);
+          card.classList.add(&#x27;border&#x27;, &#x27;border-line&#x27;, &#x27;shadow-soft&#x27;);
+          numBadge.classList.remove(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;);
+          numBadge.classList.add(&#x27;bg-bg&#x27;, &#x27;text-ink&#x27;);
+        }
+      });
+
+      stepDetailBox.innerHTML = `
+        &lt;div class=&quot;flex flex-wrap items-center justify-between gap-2 mb-2&quot;&gt;
+          &lt;h4 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;${data.title}&lt;/h4&gt;
+          &lt;span class=&quot;px-3 py-0.5 rounded-full bg-sageLight text-sage text-xs font-medium&quot;&gt;${data.badge}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;text-sm text-muted leading-relaxed mb-4&quot;&gt;${data.summary}&lt;/p&gt;
+        &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-${data.gestures.length} gap-3&quot;&gt;
+          ${data.gestures.map(g =&gt; `
+            &lt;div class=&quot;bg-bg/65 rounded-xl p-3.5 border border-line/80 flex items-start gap-3&quot;&gt;
+              &lt;span class=&quot;text-xl shrink-0&quot;&gt;${g.icon}&lt;/span&gt;
+              &lt;div&gt;
+                &lt;div class=&quot;font-bold text-sm text-ink&quot;&gt;${g.label}&lt;/div&gt;
+                &lt;div class=&quot;text-xs text-muted mt-0.5 leading-relaxed&quot;&gt;${g.desc}&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          `).join(&#x27;&#x27;)}
+        &lt;/div&gt;
+      `;
+    }
+
+    stepCards.forEach(card =&gt; {
+      card.addEventListener(&#x27;click&#x27;, () =&gt; {
+        renderStepDetail(Number(card.dataset.step));
+      });
+    });
+    renderStepDetail(0);
+
+    // ==========================================
+    // 4. 11 個按鈕互動熱點導覽
+    // ==========================================
+    const hotspots = document.querySelectorAll(&#x27;.canvas-hotspot&#x27;);
+    const buttonDetailPanel = document.getElementById(&#x27;buttonDetailPanel&#x27;);
+    const quickButtonPills = document.getElementById(&#x27;quickButtonPills&#x27;);
+    const allButtonsGrid = document.getElementById(&#x27;allButtonsGrid&#x27;);
+    const interactiveMapWrapper = document.getElementById(&#x27;interactiveMapWrapper&#x27;);
+    const toggleAllButtonsBtn = document.getElementById(&#x27;toggleAllButtonsBtn&#x27;);
+    const resetPulseBtn = document.getElementById(&#x27;resetPulseBtn&#x27;);
+
+    let currentBtnId = &#x27;style&#x27;;
+    let isGridView = false;
+
+    // 初始化快捷切換膠囊與總覽網格
+    BUTTONS_DATA.forEach(item =&gt; {
+      // 快捷切換鈕
+      const pill = document.createElement(&#x27;button&#x27;);
+      pill.type = &#x27;button&#x27;;
+      pill.dataset.pillId = item.id;
+      pill.className = &#x27;quick-pill px-2.5 py-1 rounded-lg text-xs font-medium border border-line bg-bg/70 text-ink hover:border-accent transition&#x27;;
+      pill.textContent = item.label;
+      pill.addEventListener(&#x27;click&#x27;, () =&gt; selectCanvasButton(item.id));
+      quickButtonPills.appendChild(pill);
+
+      // 總覽卡片
+      const card = document.createElement(&#x27;div&#x27;);
+      card.className = &#x27;bg-paper rounded-2xl border border-line p-4 shadow-soft flex flex-col justify-between&#x27;;
+      card.innerHTML = `
+        &lt;div&gt;
+          &lt;div class=&quot;flex items-center justify-between gap-2 mb-2&quot;&gt;
+            &lt;span class=&quot;px-3 py-1 rounded-full bg-ink text-paper text-xs font-bold&quot;&gt;${item.label}&lt;/span&gt;
+            &lt;span class=&quot;text-xs text-muted&quot;&gt;${item.position}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class=&quot;text-sm text-ink/90 leading-relaxed mb-2.5&quot;&gt;${item.summary}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;bg-bg/60 rounded-xl p-2.5 text-xs text-muted space-y-1&quot;&gt;
+          ${item.tips.map(t =&gt; `&lt;div&gt;• ${t}&lt;/div&gt;`).join(&#x27;&#x27;)}
+        &lt;/div&gt;
+      `;
+      allButtonsGrid.appendChild(card);
+    });
+
+    function selectCanvasButton(id) {
+      currentBtnId = id;
+      const item = BUTTONS_DATA.find(b =&gt; b.id === id) || BUTTONS_DATA[0];
+
+      // 更新畫布熱點狀態（點過的移除閃亮光暈，模擬原程式機制）
+      hotspots.forEach(hs =&gt; {
+        if (hs.dataset.btnId === id) {
+          hs.classList.remove(&#x27;hotspot-pulse&#x27;);
+          hs.classList.add(&#x27;hotspot-active&#x27;);
+        } else {
+          hs.classList.remove(&#x27;hotspot-active&#x27;);
+        }
+      });
+
+      // 更新快捷膠囊高亮
+      document.querySelectorAll(&#x27;.quick-pill&#x27;).forEach(p =&gt; {
+        if (p.dataset.pillId === id) {
+          p.classList.add(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;, &#x27;border-accent&#x27;);
+          p.classList.remove(&#x27;bg-bg/70&#x27;, &#x27;text-ink&#x27;);
+        } else {
+          p.classList.remove(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;, &#x27;border-accent&#x27;);
+          p.classList.add(&#x27;bg-bg/70&#x27;, &#x27;text-ink&#x27;);
+        }
+      });
+
+      // 渲染右側解說卡
+      buttonDetailPanel.innerHTML = `
+        &lt;div class=&quot;flex items-center justify-between gap-2 mb-3&quot;&gt;
+          &lt;span class=&quot;px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold&quot;&gt;${item.category}&lt;/span&gt;
+          &lt;span class=&quot;text-xs text-muted&quot;&gt;位置：${item.position}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h3 class=&quot;font-serif text-2xl font-bold text-ink mb-2 flex items-center gap-2&quot;&gt;
+          &lt;span&gt;${item.label}&lt;/span&gt;
+        &lt;/h3&gt;
+        &lt;p class=&quot;text-sm sm:text-base text-ink/90 leading-relaxed mb-4&quot;&gt;
+          ${item.summary}
+        &lt;/p&gt;
+        &lt;div class=&quot;bg-bg/70 rounded-2xl p-4 border border-line/80 space-y-2&quot;&gt;
+          &lt;div class=&quot;text-xs font-bold text-accent tracking-wide&quot;&gt;✨ 操作重點與秘訣&lt;/div&gt;
+          &lt;ul class=&quot;space-y-1.5 text-xs sm:text-sm text-muted&quot;&gt;
+            ${item.tips.map(tip =&gt; `&lt;li class=&quot;flex items-start gap-2&quot;&gt;&lt;span class=&quot;text-accent mt-0.5&quot;&gt;•&lt;/span&gt;&lt;span&gt;${tip}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      `;
+    }
+
+    hotspots.forEach(hs =&gt; {
+      hs.addEventListener(&#x27;click&#x27;, () =&gt; selectCanvasButton(hs.dataset.btnId));
+    });
+
+    // 重置閃亮提醒
+    resetPulseBtn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      hotspots.forEach(hs =&gt; {
+        hs.classList.remove(&#x27;hotspot-active&#x27;);
+        hs.classList.add(&#x27;hotspot-pulse&#x27;);
+      });
+    });
+
+    // 切換「互動畫布」與「全部 11 個按鈕總覽」
+    toggleAllButtonsBtn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      isGridView = !isGridView;
+      if (isGridView) {
+        interactiveMapWrapper.classList.add(&#x27;hidden&#x27;);
+        allButtonsGrid.classList.remove(&#x27;hidden&#x27;);
+        toggleAllButtonsBtn.textContent = &#x27;🎨 切回模擬卡片互動導覽&#x27;;
+      } else {
+        interactiveMapWrapper.classList.remove(&#x27;hidden&#x27;);
+        allButtonsGrid.classList.add(&#x27;hidden&#x27;);
+        toggleAllButtonsBtn.textContent = &#x27;📋 展開全部 11 個按鈕總覽&#x27;;
+      }
+    });
+
+    // 預設選中第一個「風格」按鈕（保留其他按鈕閃亮）
+    selectCanvasButton(&#x27;style&#x27;);
+    // 讓 style 初始也保留閃亮，直到使用者真正點擊
+    document.querySelector(&#x27;.canvas-hotspot[data-btn-id=&quot;style&quot;]&#x27;).classList.add(&#x27;hotspot-pulse&#x27;);
+    document.querySelector(&#x27;.canvas-hotspot[data-btn-id=&quot;style&quot;]&#x27;).classList.remove(&#x27;hotspot-active&#x27;);
+
+    // ==========================================
+    // 5. 手風琴折疊控制（9 大功能 &amp; FAQ）
+    // ==========================================
+    document.querySelectorAll(&#x27;.accordion-trigger&#x27;).forEach(trigger =&gt; {
+      trigger.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const item = trigger.closest(&#x27;.accordion-item&#x27;);
+        item.classList.toggle(&#x27;open&#x27;);
+      });
+    });
+
+    document.getElementById(&#x27;expandAllFeaturesBtn&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      document.querySelectorAll(&#x27;#featuresAccordion .accordion-item&#x27;).forEach(el =&gt; el.classList.add(&#x27;open&#x27;));
+    });
+
+    document.getElementById(&#x27;collapseAllFeaturesBtn&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      document.querySelectorAll(&#x27;#featuresAccordion .accordion-item&#x27;).forEach(el =&gt; el.classList.remove(&#x27;open&#x27;));
+    });
+
+    // ==========================================
+    // 6. 情境推薦配方互動切換
+    // ==========================================
+    const recipeTabs = document.querySelectorAll(&#x27;.recipe-tab&#x27;);
+    const recipeResultBox = document.getElementById(&#x27;recipeResultBox&#x27;);
+
+    function renderRecipe(key) {
+      const r = RECIPES_DATA[key];
+      recipeTabs.forEach(tab =&gt; {
+        if (tab.dataset.recipe === key) {
+          tab.classList.add(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;, &#x27;shadow-sm&#x27;);
+          tab.classList.remove(&#x27;bg-bg&#x27;, &#x27;text-ink&#x27;);
+        } else {
+          tab.classList.remove(&#x27;bg-accent&#x27;, &#x27;text-paper&#x27;, &#x27;shadow-sm&#x27;);
+          tab.classList.add(&#x27;bg-bg&#x27;, &#x27;text-ink&#x27;);
+        }
+      });
+
+      recipeResultBox.innerHTML = `
+        &lt;h3 class=&quot;font-serif text-lg sm:text-xl font-bold text-ink mb-1&quot;&gt;${r.title}&lt;/h3&gt;
+        &lt;p class=&quot;text-sm text-muted mb-4&quot;&gt;${r.desc}&lt;/p&gt;
+        &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3&quot;&gt;
+          ${r.items.map(it =&gt; `
+            &lt;div class=&quot;bg-paper rounded-xl p-3.5 border border-line/80 shadow-soft&quot;&gt;
+              &lt;div class=&quot;text-xs font-bold text-accent mb-1&quot;&gt;${it.k}&lt;/div&gt;
+              &lt;div class=&quot;text-xs sm:text-sm text-ink leading-snug&quot;&gt;${it.v}&lt;/div&gt;
+            &lt;/div&gt;
+          `).join(&#x27;&#x27;)}
+        &lt;/div&gt;
+      `;
+    }
+
+    recipeTabs.forEach(tab =&gt; {
+      tab.addEventListener(&#x27;click&#x27;, () =&gt; renderRecipe(tab.dataset.recipe));
+    });
+    renderRecipe(&#x27;elder&#x27;);
+
+    // ==========================================
+    // 7. 即時關鍵字搜尋與自動展開高亮
+    // ==========================================
+    const searchInput = document.getElementById(&#x27;searchInput&#x27;);
+    const clearSearchBtn = document.getElementById(&#x27;clearSearchBtn&#x27;);
+    const searchStatusBar = document.getElementById(&#x27;searchStatusBar&#x27;);
+    const searchStatusText = document.getElementById(&#x27;searchStatusText&#x27;);
+    const resetSearchLink = document.getElementById(&#x27;resetSearchLink&#x27;);
+
+    // 動態內容區：搜尋高亮時略過，避免點擊後 innerHTML 重繪顯示空白
+    const DYNAMIC_SKIP_IDS = new Set([&#x27;stepDetailBox&#x27;, &#x27;buttonDetailPanel&#x27;, &#x27;recipeResultBox&#x27;, &#x27;quickButtonPills&#x27;, &#x27;allButtonsGrid&#x27;]);
+
+    function clearHighlights() {
+      document.querySelectorAll(&#x27;mark.search-hl&#x27;).forEach(mark =&gt; {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    function shouldSkipHighlight(node) {
+      let el = node.parentElement;
+      while (el) {
+        if (el.id &amp;&amp; DYNAMIC_SKIP_IDS.has(el.id)) return true;
+        if (el.classList &amp;&amp; (el.classList.contains(&#x27;canvas-hotspot&#x27;) || el.classList.contains(&#x27;step-card&#x27;) || el.classList.contains(&#x27;recipe-tab&#x27;) || el.classList.contains(&#x27;quick-pill&#x27;))) return true;
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    function highlightTextNodes(root, keyword) {
+      if (!keyword || !root) return 0;
+      let count = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentElement &amp;&amp; node.parentElement.tagName;
+          if (tag &amp;&amp; [&#x27;SCRIPT&#x27;, &#x27;STYLE&#x27;, &#x27;INPUT&#x27;, &#x27;TEXTAREA&#x27;, &#x27;MARK&#x27;, &#x27;BUTTON&#x27;, &#x27;A&#x27;, &#x27;SVG&#x27;, &#x27;PATH&#x27;].includes(tag)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (shouldSkipHighlight(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodesToReplace = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        if (current.nodeValue.toLowerCase().includes(keyword.toLowerCase())) {
+          nodesToReplace.push(current);
+        }
+      }
+
+      const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;);
+      const regex = new RegExp(&#x27;(&#x27; + escaped + &#x27;)&#x27;, &#x27;gi&#x27;);
+
+      nodesToReplace.forEach(textNode =&gt; {
+        if (!textNode.parentNode) return;
+        const frag = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(regex);
+        parts.forEach(part =&gt; {
+          if (part &amp;&amp; part.toLowerCase() === keyword.toLowerCase()) {
+            const mark = document.createElement(&#x27;mark&#x27;);
+            mark.className = &#x27;search-hl&#x27;;
+            mark.textContent = part;
+            frag.appendChild(mark);
+            count++;
+          } else if (part) {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return count;
+    }
+
+    function handleSearch() {
+      const kw = searchInput.value.trim();
+      clearHighlights();
+
+      // 還原所有手風琴可見性
+      document.querySelectorAll(&#x27;.accordion-item&#x27;).forEach(item =&gt; item.classList.remove(&#x27;hidden&#x27;));
+
+      if (!kw) {
+        clearSearchBtn.classList.add(&#x27;hidden&#x27;);
+        searchStatusBar.classList.add(&#x27;hidden&#x27;);
+        return;
+      }
+
+      clearSearchBtn.classList.remove(&#x27;hidden&#x27;);
+
+      // 自動展開符合關鍵字的手風琴區塊（9 大功能與 FAQ）
+      let matchedAccordions = 0;
+      document.querySelectorAll(&#x27;.accordion-item&#x27;).forEach(item =&gt; {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(kw.toLowerCase())) {
+          item.classList.remove(&#x27;hidden&#x27;);
+          item.classList.add(&#x27;open&#x27;);
+          matchedAccordions++;
+        } else {
+          item.classList.add(&#x27;hidden&#x27;);
+        }
+      });
+
+      // 若關鍵字出現在 11 個按鈕中，切換至總覽（僅在尚未總覽時切換，避免反覆空白）
+      const matchedBtn = BUTTONS_DATA.find(b =&gt;
+        b.label.toLowerCase().includes(kw.toLowerCase()) ||
+        b.summary.toLowerCase().includes(kw.toLowerCase()) ||
+        b.tips.some(t =&gt; t.toLowerCase().includes(kw.toLowerCase()))
+      );
+      if (matchedBtn &amp;&amp; !isGridView) {
+        isGridView = true;
+        interactiveMapWrapper.classList.add(&#x27;hidden&#x27;);
+        allButtonsGrid.classList.remove(&#x27;hidden&#x27;);
+        toggleAllButtonsBtn.textContent = &#x27;🎨 切回模擬卡片互動導覽&#x27;;
+      }
+
+      const totalHighlights = highlightTextNodes(document.querySelector(&#x27;main&#x27;), kw);
+      searchStatusBar.classList.remove(&#x27;hidden&#x27;);
+      searchStatusText.textContent = totalHighlights &gt; 0
+        ? (&#x27;搜尋「&#x27; + kw + &#x27;」：共找到 &#x27; + totalHighlights + &#x27; 處相關說明（已自動展開對應折疊區塊）&#x27;)
+        : (&#x27;搜尋「&#x27; + kw + &#x27;」：找不到完全相符的文字，請嘗試其他關鍵字（如：濾鏡、柔焦、觀音、GIF、音樂）&#x27;);
+    }
+    searchInput.addEventListener(&#x27;input&#x27;, handleSearch);
+
+    function resetSearch() {
+      searchInput.value = &#x27;&#x27;;
+      handleSearch();
+      searchInput.focus();
+    }
+    clearSearchBtn.addEventListener(&#x27;click&#x27;, resetSearch);
+    resetSearchLink.addEventListener(&#x27;click&#x27;, resetSearch);
+
+
+    // ==========================================
+    // 7b. 上方分段導覽（相容 iframe / srcdoc，避免點了空白）
+    // ==========================================
+    function goToGuideSection(hash) {
+      if (!hash) return;
+      const id = decodeURIComponent(String(hash).replace(/^#/, &#x27;&#x27;));
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      // 搜尋中若目標在被隱藏區塊，先還原可見
+      target.querySelectorAll(&#x27;.accordion-item.hidden&#x27;).forEach(el =&gt; el.classList.remove(&#x27;hidden&#x27;));
+      target.classList.remove(&#x27;hidden&#x27;);
+      const header = document.querySelector(&#x27;body &gt; header&#x27;);
+      const offset = header ? header.getBoundingClientRect().height : 0;
+      const y = window.pageYOffset + target.getBoundingClientRect().top - offset - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: &#x27;smooth&#x27; });
+      try { history.replaceState(null, &#x27;&#x27;, &#x27;#&#x27; + id); } catch (e) {}
+    }
+
+    document.addEventListener(&#x27;click&#x27;, function (event) {
+      const link = event.target.closest &amp;&amp; event.target.closest(&#x27;a[href^=&quot;#&quot;]&#x27;);
+      if (!link) return;
+      const href = link.getAttribute(&#x27;href&#x27;);
+      if (!href || href === &#x27;#&#x27;) return;
+      const id = decodeURIComponent(href.slice(1));
+      if (!document.getElementById(id)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      goToGuideSection(href);
+    }, true);
+
+    if (location.hash) {
+      setTimeout(function () { goToGuideSection(location.hash); }, 80);
+    }
+
+    // ==========================================
+    // 8. 回到頂端懸浮按鈕
+    // ==========================================
+    const backToTopBtn = document.getElementById(&#x27;backToTopBtn&#x27;);
+    window.addEventListener(&#x27;scroll&#x27;, () =&gt; {
+      if (window.scrollY &gt; 360) {
+        backToTopBtn.classList.remove(&#x27;opacity-0&#x27;, &#x27;pointer-events-none&#x27;);
+      } else {
+        backToTopBtn.classList.add(&#x27;opacity-0&#x27;, &#x27;pointer-events-none&#x27;);
+      }
+    });
+    backToTopBtn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div>
+</div>
 <div id="pvOverlay" aria-hidden="true">
   <button type="button" class="action" id="pvClose">✕ 關閉預覽</button>
   <canvas id="pv"></canvas>
@@ -587,6 +2285,7 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   </div>
 </div>
 
+<script>(function(){const m=document.getElementById('guideModal'),o=document.getElementById('guideTopBtn'),c=document.getElementById('closeGuide');if(!m||!o||!c)return;function show(){m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function hide(){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}o.addEventListener('click',show);c.addEventListener('click',hide);m.addEventListener('click',e=>{if(e.target===m)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))hide()})})();</script>
 <script>
 const $=id=>document.getElementById(id);
 
