@@ -170,8 +170,6 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 </style>
 </head>
 <body>
-<a id="srcDl" href="/download" download="祝福卡產生器.html" style="position:fixed;left:8px;bottom:8px;z-index:500;background:#806448;color:#fff;font:600 13px/1.2 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px #0004">下載這個網頁檔</a>
-
 <div id="stage">
   <div class="stage-top"><b>日日好問候</b><span>拖曳文字．雙指縮放</span><button type="button" class="btn-mini" id="musicQuick" title="播放背景音樂">🎵</button><button type="button" class="btn-mini" id="undoBtn" disabled title="復原 (Ctrl+Z)">↶ 復原</button><button type="button" class="btn-mini" id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↷ 重做</button><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button><button type="button" class="btn-mini" id="safeZoneBtn" title="顯示 LINE / IG 安全區">安全區</button><a class="btn-mini" id="guideTopBtn" href="https://sincarchern.github.io/museum/%E7%A5%9D%E7%A6%8F%E5%8D%A1%E7%94%A2%E7%94%9F%E5%99%A8%EF%BD%9C%E4%BA%92%E5%8B%95%E5%BC%8F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener noreferrer" title="開啟互動式使用指南">📖 使用指南</a></div>
   <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><div class="safe-ov" id="safeOv" aria-hidden="true"><div class="band" style="top:0;height:14%"><span class="label" style="top:4px">IG 限動上方裁切區</span></div><div class="band" style="bottom:0;height:20%"><span class="label" style="bottom:6px">IG 限動／LINE 下方裁切區</span></div><div class="side" style="left:0"></div><div class="side" style="right:0"></div></div><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
@@ -179,17 +177,18 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
 <main class="below">
   <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button><button type="button" class="qbtn" data-open="tools"><span>🧰</span>進階工具</button></div>
   <div class="dl-tip" id="dlTip">
-    <b>📥 下載前請注意</b>
-    <p>如果是在 LINE、Facebook、Instagram 等 App 裡開啟這個頁面，按下載可能沒有反應。</p>
-    <p>請先點手機<b>右上角或右下角的「⋯」（三個點）</b>，選擇<b>「用瀏覽器開啟」</b>（Safari 或 Chrome），開啟後再按下載。</p>
-    <p>✏️ <b>重新設計後，請再按一次下載。</b>只要改過標題、祝福語、底圖或動態，之前存下來的檔案不會自動更新，要重新下載才是最新的樣子。</p>
+    <b>📥 下載／分享說明</b>
+    <p><b>建議用 Safari 或 Chrome 開啟本頁。</b>在 LINE、Facebook、Instagram 內建瀏覽器中，下載常被系統擋下。</p>
+    <p>若在 App 內：請點右上角或右下角「⋯」→「用瀏覽器開啟」，再按「下載祝福卡（JPG）」。</p>
+    <p>下載後可到「檔案／下載／相簿」查看。按分享會開啟系統分享選單（可傳到 LINE）。</p>
+    <p>✏️ 改過標題、祝福語、底圖後，請再下載一次，舊檔不會自動更新。</p>
   </div>
   <div class="actions">
-    <button class="action" id="download" type="button">下載祝福卡</button>
-    <button class="action secondary" id="share" type="button">分享祝福卡</button>
-    <button class="action" id="dlGif" type="button">下載動態祝福卡</button>
-    <button class="action secondary" id="shGif" type="button">分享動態祝福卡</button>
-    <button class="action" id="dlVid" type="button">下載動態影片（MP4）</button>
+    <button class="action" id="download" type="button">下載祝福卡（JPG）</button>
+    <button class="action secondary" id="share" type="button">分享祝福卡（JPG）</button>
+    <button class="action" id="dlGif" type="button">下載動態 GIF</button>
+    <button class="action secondary" id="shGif" type="button">分享動態 GIF</button>
+    <button class="action" id="dlVid" type="button">下載動態影片</button>
     <button class="action secondary" id="shVid" type="button">分享動態影片</button>
     <button class="action secondary" id="random" type="button">隨機一句</button>
     <button class="action secondary" id="smartLayoutBtn" type="button">一鍵智慧排版</button>
@@ -3312,28 +3311,137 @@ async function ensureWebFonts(){
  draw();
 }
 async function recordVideo(){
- const key=$("fx").value,tk=$("textFx").value,musicKind=$("musicSel").value,wantMusic=musicKind!=="none";
- if(key==="none"&&tk==="none"){setGifBusy(false,"請先選擇「動態效果」或「文字動態」，再錄製影片。");return null}
- const mimeV=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"],mimeA=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus"];
- const mime=(wantMusic?mimeA.concat(mimeV):mimeV).find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
- if(!mime){setGifBusy(false,"這個瀏覽器不支援影片錄製，請改用 GIF，或用 Chrome／Safari 開啟。");return null}
- const sig=["V",baseVer,key,tk,musicKind].join("|");
+ // 以離屏畫布連續繪製動畫，再 captureStream，避免「只有音訊、沒有畫面」
+ if(!window.MediaRecorder){setGifBusy(false,"此瀏覽器不支援錄影，請改下載 GIF 或 JPG。");return null}
+ let key=$("fx").value,tk=$("textFx").value,musicKind=$("musicSel").value,wantMusic=musicKind!=="none";
+ // 若完全沒動態，自動加星光，確保有畫面變化與影格
+ let autoFx=false;
+ if(key==="none"&&tk==="none"){key="sparkle";autoFx=true;if($("gifStatus"))$("gifStatus").textContent="未選動態，已暫時套用「星光閃爍」以產生影片…"}
+ if(typeof snapshotBase==="function"){try{textOnly=false;if(typeof drawStatic==="function")drawStatic();const c0=$("art");if(typeof drawBrand==="function")drawBrand(c0.getContext("2d"),c0.width,c0.height);snapshotBase()}catch(e){}}
+ if(!baseCv.width){setGifBusy(false,"畫面尚未就緒，請稍候再試。");return null}
+ // 有音樂時優先選「含音訊」的 MIME；並優先 MP4
+ const pick=arr=>arr.find(m=>MediaRecorder.isTypeSupported(m));
+ let mime;
+ if(wantMusic){
+  mime=pick([
+   "video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2",
+   "video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm;codecs=vp9","video/webm",
+   "video/mp4;codecs=avc1.42E01E","video/mp4"
+  ]);
+ }else{
+  mime=pick([
+   "video/mp4;codecs=avc1.42E01E","video/mp4",
+   "video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"
+  ]);
+ }
+ if(!mime){setGifBusy(false,"這個瀏覽器不支援影片錄製，請改用 GIF。");return null}
+ const willBeMp4=mime.indexOf("mp4")>=0;
+ if($("gifStatus"))$("gifStatus").textContent=willBeMp4?"準備錄製 MP4"+(wantMusic?"（含音樂）":"")+"…":"準備錄製 WebM"+(wantMusic?"（含音樂）":"")+"（傳 LINE 建議改用 GIF）…";
+ const sig=["V2",baseVer,key,tk,musicKind,autoFx?1:0].join("|");
  if(videoCache&&videoCache.sig===sig)return videoCache;
- const li=loopInfo(),loop=li.anim+li.hold,total=wantMusic?Math.max(loop,6):loop,c=$("art"),stream=c.captureStream(30),chunks=[];
- let startedMusic=false;
- if(wantMusic){if(!MUSIC.playing||MUSIC.kind!==musicKind){MUSIC.setVol($("musicVol").value/100);MUSIC.play(musicKind);startedMusic=true}const ms=MUSIC.stream(),at=ms&&ms.getAudioTracks()[0];if(at)stream.addTrack(at)}
- const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000});
+
+ const li=loopInfo();
+ // 有文字動態時用 loopInfo；僅背景特效時也至少錄 3.2 秒
+ const loop=Math.max(3.2,(li.anim||3.2)+(li.hold||0));
+ const total=wantMusic?Math.max(loop,6):loop;
+
+ // 錄影專用畫布（固定尺寸，持續重繪）
+ const W=Math.min(baseCv.width,720), H=Math.round(W*baseCv.height/baseCv.width);
+ const recCv=document.createElement("canvas");
+ recCv.width=W;recCv.height=H;
+ const recCtx=recCv.getContext("2d",{alpha:false});
+ const fx=FX[key];
+ const paint=t=>{
+  const e=t%((li.anim||3.2)+(li.hold||0));
+  const u=Math.min(1,e/(li.anim||3.2));
+  recCtx.clearRect(0,0,W,H);
+  // 底圖
+  if(tk!=="none"&&haveText){
+   recCtx.drawImage(bgCv,0,0,W,H);
+  }else{
+   recCtx.drawImage(baseCv,0,0,W,H);
+  }
+  // 文字動態
+  if(tk!=="none"&&haveText){
+   try{
+    if(tk==="marquee"||tk==="typewriter"){if(typeof drawFrame==="function")drawFrame(recCtx,W,H)}
+    recCtx.save();
+    if(typeof drawTextAnim==="function")drawTextAnim(recCtx,W,H,u,tk);
+    recCtx.restore();
+    if(typeof drawBrand==="function")drawBrand(recCtx,W,H);
+   }catch(err){recCtx.drawImage(baseCv,0,0,W,H)}
+  }
+  // 背景粒子特效
+  if(fx){try{fx(recCtx,W,H,(e/Math.max(0.1,li.P||3.2))%1,baseDark)}catch(err){}}
+ };
+
+ // 先畫第一幀再擷取，確保有影像軌
+ paint(0);
+ const stream=recCv.captureStream(30);
+ const vts=stream.getVideoTracks();
+ if(!vts.length){setGifBusy(false,"無法建立影像軌，請改用 GIF。");return null}
+ try{vts[0].enabled=true;if(vts[0].contentHint!==undefined)vts[0].contentHint="motion"}catch(e){}
+
+ // 附加背景音樂音軌（MP4 / WebM 皆嘗試）
+ let startedMusic=false, audioAdded=false;
+ if(wantMusic){
+  try{
+   MUSIC.setVol(($("musicVol").value||60)/100);
+   if(!MUSIC.playing||MUSIC.kind!==musicKind){MUSIC.play(musicKind);startedMusic=true}
+   // 等音訊圖形開始出聲
+   await new Promise(r=>setTimeout(r,120));
+   const ms=MUSIC.stream();
+   const at=ms&&ms.getAudioTracks&&ms.getAudioTracks()[0];
+   if(at){
+    // 避免重複加同一條 track
+    const exists=stream.getAudioTracks().some(t=>t.id===at.id);
+    if(!exists)stream.addTrack(at);
+    audioAdded=true;
+    try{at.enabled=true}catch(e){}
+   }
+  }catch(e){console.warn("audio track",e)}
+  if(wantMusic&&!audioAdded&&$("gifStatus"))$("gifStatus").textContent="錄製中（目前瀏覽器無法把音樂寫入影片，畫面仍會錄）…";
+ }
+
+ const chunks=[];
+ let rec;
+ try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000})}
+ catch(e){try{rec=new MediaRecorder(stream)}catch(e2){setGifBusy(false,"無法啟動錄影，請改用 GIF。");return null}}
  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
- const done=new Promise(r=>rec.onstop=r);
- setGifBusy(true,"錄製中，請保持此頁面在前景…");
- recT0=performance.now();rec.start(250);
+ const done=new Promise(r=>{rec.onstop=r;rec.onerror=r});
+ setGifBusy(true,"錄製影片中，請保持頁面在前景…");
  const t0=performance.now();
- await new Promise(res=>{const iv=setInterval(()=>{const e=(performance.now()-t0)/1000;$("gifStatus").textContent=`錄製中… ${Math.min(total,e).toFixed(0)}/${total.toFixed(0)} 秒（請保持此頁面在前景）`;if(e>=total){clearInterval(iv);res()}},200)});
- rec.stop();await done;recT0=null;
- if(startedMusic){MUSIC.stop();window.musicUI&&window.musicUI()}
- const blob=new Blob(chunks,{type:mime.split(";")[0]}),ext=mime.startsWith("video/mp4")?"mp4":"webm";
+ recT0=t0;
+ rec.start(100);
+ // 以 30fps 主動重繪（不依賴畫面上的 fxLoop）
+ await new Promise(res=>{
+  const tick=()=>{
+   const el=(performance.now()-t0)/1000;
+   paint(el);
+   if($("gifStatus"))$("gifStatus").textContent=`錄製中… ${Math.min(total,el).toFixed(1)}/${total.toFixed(0)} 秒`;
+   if(el>=total){res();return}
+   requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+ });
+ try{if(rec.state!=="inactive")rec.stop()}catch(e){}
+ await done;
+ recT0=null;
+ try{vts.forEach(t=>t.stop())}catch(e){}
+ if(startedMusic){try{MUSIC.stop();window.musicUI&&window.musicUI()}catch(e){}}
+
+ if(!chunks.length){setGifBusy(false,"錄製失敗（沒有資料），請改用 GIF。");return null}
+ const blob=new Blob(chunks,{type:mime.split(";")[0]});
+ if(blob.size<1000){setGifBusy(false,"錄製檔過小，請改用 GIF。");return null}
+ const ext=mime.indexOf("mp4")>=0?"mp4":"webm";
  videoCache={sig,blob,ext};
- setGifBusy(false,`完成（${ext.toUpperCase()}，${(blob.size/1048576).toFixed(1)} MB）${ext==="webm"?"。此瀏覽器輸出 WebM，若要傳 LINE／IG 建議改用 GIF 或以 Safari／新版 Chrome 錄製 MP4。":""}`);
+ let msg=ext==="mp4"
+  ?`MP4 完成（${(blob.size/1048576).toFixed(1)} MB）`
+  :`WebM 完成（${(blob.size/1048576).toFixed(1)} MB）。Chrome 等瀏覽器錄畫布多半只能出 WebM，不是 MP4；要傳 LINE／IG 請改用「下載動態 GIF」。`;
+ if(wantMusic&&!audioAdded)msg+="（此瀏覽器無法寫入音樂，影片為無聲；請確認已選背景音樂，或改用支援的瀏覽器）";
+ if(wantMusic&&audioAdded)msg+="（含背景音樂）";
+ if(autoFx)msg+="（已自動加入星光動態）";
+ setGifBusy(false,msg);
  return videoCache;
 }
 let videoCache=null;
@@ -3431,16 +3539,10 @@ async function buildGif(progress){
    const q=(cl(Math.round(d[p]+off))>>3<<10)|(cl(Math.round(d[p+1]+off))>>3<<5)|(cl(Math.round(d[p+2]+off))>>3);
    let v=lut[q];if(v<0){v=nearest(q);lut[q]=v}idx[o]=v;
   }
+  // 使用完整影格，避免透明差量造成部分播放器顯示成靜態
   let fxp=0,fyp=0,fw=gw,fh=gh,sub=idx;
-  if(prev){
-   let x0=gw,x1=-1,y0=gh,y1=-1;
-   for(let y=0,o=0;y<gh;y++)for(let x=0;x<gw;x++,o++)if(idx[o]!==prev[o]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-   if(x1<0){fxp=0;fyp=0;fw=1;fh=1;sub=new Uint8Array([255])}
-   else{fxp=x0;fyp=y0;fw=x1-x0+1;fh=y1-y0+1;sub=new Uint8Array(fw*fh);
-    for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){const o=(y+y0)*gw+x+x0;sub[y*fw+x]=idx[o]===prev[o]?255:idx[o]}}
-  }
   prev=idx;
-  parts.push(new Uint8Array([0x21,0xF9,4,k?5:4,delay&255,delay>>8,255,0]));
+  parts.push(new Uint8Array([0x21,0xF9,4,0x08,delay&255,delay>>8,0,0]));
   parts.push(new Uint8Array([0x2C,...w16(fxp),...w16(fyp),...w16(fw),...w16(fh),0,8]));
   const data=lzwEncode(sub);
   for(let i=0;i<data.length;i+=255){const ch=data.slice(i,i+255);parts.push(new Uint8Array([ch.length,...ch]))}
@@ -3454,37 +3556,197 @@ async function buildGif(progress){
 const gifName=()=>fname().replace(/\.png$/,".gif");
 function setGifBusy(b,txt){["dlGif","shGif","dlVid","shVid"].forEach(id=>$(id).disabled=b);$("gifStatus").textContent=txt||""}
 async function getGif(){
- if($("fx").value==="none"&&$("textFx").value==="none"){setGifBusy(false,"請先選擇「動態效果」或「文字動態」，再製作 GIF。");return null}
- const sig=[baseVer,$("fx").value,$("textFx").value,$("gifSize").value].join("|");
- if(gifCache&&gifCache.sig===sig)return gifCache.blob;
- setGifBusy(true,"製作中…");
+ let fx0=$("fx").value,tx0=$("textFx").value,autoFx=false;
+ if(fx0==="none"&&tx0==="none"){
+  // 沒選動態時自動套用星光，否則 GIF 會是靜態圖
+  $("fx").value="sparkle";autoFx=true;
+  if($("gifStatus"))$("gifStatus").textContent="未選動態，已暫時套用「星光閃爍」以製作動態 GIF…";
+ }
+ const sig=[baseVer,$("fx").value,$("textFx").value,$("gifSize").value,autoFx?1:0].join("|");
+ if(gifCache&&gifCache.sig===sig){if(autoFx)$("fx").value=fx0;return gifCache.blob}
+ setGifBusy(true,"製作動態 GIF 中…");
  try{
-  const blob=await buildGif((k,n)=>{$("gifStatus").textContent=`製作中… ${k}/${n}`});
+  try{textOnly=false;if(typeof drawStatic==="function")drawStatic();const c0=$("art");if(typeof drawBrand==="function")drawBrand(c0.getContext("2d"),c0.width,c0.height);if(typeof snapshotBase==="function")snapshotBase()}catch(e){}
+  if(!baseCv.width)throw new Error("no base");
+  const blob=await buildGif((k,n)=>{if($("gifStatus"))$("gifStatus").textContent=`製作 GIF… ${k}/${n}`});
+  if(!blob||!blob.size)throw new Error("empty gif");
   gifCache={sig,blob};
-  setGifBusy(false,`完成（${(blob.size/1048576).toFixed(1)} MB）`);return blob;
- }catch(e){setGifBusy(false,"製作失敗，請改用較小的尺寸再試一次。");return null}
+  setGifBusy(false,`GIF 完成（${(blob.size/1048576).toFixed(1)} MB）`+(autoFx?"（已自動加入星光動態）":""));
+  return blob;
+ }catch(e){
+  console.error(e);
+  setGifBusy(false,"GIF 製作失敗，請改較小尺寸，或先選一個動態效果再試。");
+  return null;
+ }finally{
+  if(autoFx)$("fx").value=fx0;
+ }
 }
-function saveBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-$("dlGif").onclick=async()=>{const b=await getGif();if(b)saveBlob(b,gifName())};
-$("shGif").onclick=async()=>{
- const b=await getGif();if(!b)return;
- const f=new File([b],gifName(),{type:"image/gif"});
- try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else saveBlob(b,gifName())}
- catch(e){if(e&&e.name!=="AbortError"){saveBlob(b,gifName());$("gifStatus").textContent="無法直接分享，已改為下載 GIF，請從相簿或檔案選取後再傳送。"}}
+function isInAppBrowser(){
+ return /Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|WebView|; wv\)/i.test(navigator.userAgent||"");
+}
+function blobToObjectURL(blob){return URL.createObjectURL(blob)}
+function triggerDownloadURL(url,name){
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=name||"祝福卡.jpg";
+ a.target="_blank";
+ a.rel="noopener";
+ a.style.display="none";
+ document.body.appendChild(a);
+ // 同步 click（維持在使用者手勢內，手機較不容易被擋）
+ a.click();
+ setTimeout(()=>{try{a.remove()}catch(e){}},2000);
+}
+function dataURLToBlob(dataUrl){
+ const parts=dataUrl.split(",");
+ const mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/jpeg";
+ const bin=atob(parts[1]);
+ const u8=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ return new Blob([u8],{type:mime});
+}
+/** preferShare=false：純下載；true：先嘗試系統分享 */
+async function deliverFile(blob,name,title,preferShare){
+ if(!blob||!blob.size){
+  if($("gifStatus"))$("gifStatus").textContent="無法產生檔案。";
+  return false;
+ }
+ const type=blob.type||( /\.gif$/i.test(name)?"image/gif":/\.(mp4|webm)$/i.test(name)?"video/mp4":"image/jpeg");
+ if(blob.type!==type){try{blob=new Blob([blob],{type})}catch(e){}}
+ // 1) 分享（僅分享按鈕）
+ if(preferShare){
+  try{
+   const file=new File([blob],name,{type});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:title||"祝福卡"});
+    if($("gifStatus"))$("gifStatus").textContent="已開啟分享選單。";
+    return true;
+   }
+  }catch(e){
+   if(e&&e.name==="AbortError"){if($("gifStatus"))$("gifStatus").textContent="已取消分享。";return true}
+  }
+ }
+ // 2) 標準下載
+ try{
+  const url=blobToObjectURL(blob);
+  triggerDownloadURL(url,name);
+  setTimeout(()=>URL.revokeObjectURL(url),8000);
+  if(isInAppBrowser()){
+   if($("gifStatus"))$("gifStatus").textContent="若未開始下載：右上角「⋯」→「用瀏覽器開啟」後再按一次。";
+  }else if($("gifStatus"))$("gifStatus").textContent="已開始下載："+name;
+  return true;
+ }catch(e){console.error(e)}
+ // 3) FileReader dataURL 後備（部分 iOS／WebView）
+ try{
+  const dataUrl=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});
+  triggerDownloadURL(dataUrl,name);
+  if($("gifStatus"))$("gifStatus").textContent="已開始下載："+name;
+  return true;
+ }catch(e){console.error(e)}
+ // 4) 開新分頁顯示（最後手段，可長按儲存）
+ try{
+  const url=blobToObjectURL(blob);
+  const w=window.open(url,"_blank");
+  if(!w){
+   if($("gifStatus"))$("gifStatus").textContent="請允許彈出視窗，或改用 Safari／Chrome 開啟本頁。";
+   return false;
+  }
+  if($("gifStatus"))$("gifStatus").textContent="已在新分頁開啟，請長按圖片／影片→儲存。";
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  return true;
+ }catch(e){
+  if($("gifStatus"))$("gifStatus").textContent="下載失敗，請改用 Safari 或 Chrome 開啟。";
+  return false;
+ }
+}
+function saveBlob(b,name){return deliverFile(b,name,"祝福卡",false)}
+
+async function exportStillBlob(mime,quality){
+ mime=mime||"image/jpeg";
+ quality=quality==null?0.92:quality;
+ try{
+  textOnly=false;
+  if(typeof drawStatic==="function")drawStatic();
+  else if(typeof draw==="function")draw();
+  const c=$("art");
+  if(!c)throw new Error("no canvas");
+  if(typeof drawBrand==="function")drawBrand(c.getContext("2d"),c.width,c.height);
+  if(typeof snapshotBase==="function")snapshotBase();
+  // toBlob
+  let blob=await new Promise(r=>{
+   try{c.toBlob(b=>r(b||null),mime,quality)}catch(e){r(null)}
+  });
+  if(blob&&blob.size)return blob;
+  // toDataURL 後備
+  try{
+   const du=c.toDataURL(mime,quality);
+   blob=dataURLToBlob(du);
+   if(blob&&blob.size)return blob;
+  }catch(e){}
+  try{
+   const du=c.toDataURL("image/png");
+   blob=dataURLToBlob(du);
+   if(blob&&blob.size)return blob;
+  }catch(e){}
+  // baseCv 後備
+  if(baseCv&&baseCv.width){
+   blob=await new Promise(r=>{try{baseCv.toBlob(b=>r(b||null),mime,quality)}catch(e){r(null)}});
+   if(blob&&blob.size)return blob;
+  }
+  throw new Error("export_failed");
+ }catch(e){
+  console.error(e);
+  throw e;
+ }
+}
+const toBlob=async(mime,quality)=>exportStillBlob(mime||"image/jpeg",quality==null?0.92:quality);
+const fname=(ext)=>{ext=ext||"jpg";const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝福卡_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.${ext}`};
+
+async function download(){
+ try{
+  if($("gifStatus"))$("gifStatus").textContent="產生 JPG 中…";
+  let b=null,name=fname("jpg");
+  try{b=await exportStillBlob("image/jpeg",0.92)}catch(e){}
+  if(!b){b=await exportStillBlob("image/png");name=fname("png")}
+  await deliverFile(b,name,"祝福卡",false);
+ }catch(e){
+  console.error(e);
+  if($("gifStatus"))$("gifStatus").textContent="下載失敗：請用 Safari／Chrome 開啟本頁後再試。";
+  alert("無法下載圖片。請確認：\n1. 使用 Safari 或 Chrome（不要用 LINE／FB 內建瀏覽器）\n2. 允許下載\n3. 若仍失敗，換一張底圖再試");
+ }
+}
+$("download").onclick=function(ev){if(ev)ev.preventDefault();download();return false};
+$("share").onclick=async function(ev){
+ if(ev)ev.preventDefault();
+ try{
+  if($("gifStatus"))$("gifStatus").textContent="準備分享…";
+  let b=null,name=fname("jpg");
+  try{b=await exportStillBlob("image/jpeg",0.92)}catch(e){}
+  if(!b){b=await exportStillBlob("image/png");name=fname("png")}
+  // 分享按鈕：先分享，失敗再下載
+  const ok=await deliverFile(b,name,"祝福卡",true);
+  if(!ok)await deliverFile(b,name,"祝福卡",false);
+ }catch(e){
+  if($("gifStatus"))$("gifStatus").textContent="分享失敗，請改按「下載祝福卡」。";
+ }
+};
+$("dlGif").onclick=async function(ev){
+ if(ev)ev.preventDefault();
+ try{
+  const b=await getGif();
+  if(b)await deliverFile(b,gifName(),"動態祝福卡",false);
+ }catch(e){if($("gifStatus"))$("gifStatus").textContent="GIF 下載失敗。"}
+};
+$("shGif").onclick=async function(ev){
+ if(ev)ev.preventDefault();
+ try{
+  const b=await getGif();
+  if(!b)return;
+  const ok=await deliverFile(b,gifName(),"動態祝福卡",true);
+  if(!ok)await deliverFile(b,gifName(),"動態祝福卡",false);
+ }catch(e){if($("gifStatus"))$("gifStatus").textContent="GIF 分享失敗。"}
 };
 
-const toBlob=async()=>{
- const sc=+$("pngScale").value;
- try{baseCv.getContext("2d").getImageData(0,0,1,1)}catch(e){alert("目前的底圖照片無法輸出圖片，請改選插畫底圖，或用「選擇本機照片」上傳照片。");throw e}
- if(sc===1)return new Promise(r=>baseCv.toBlob(r,"image/png"));
- HIRES=sc;
- try{textOnly=false;drawStatic();const c=$("art");drawBrand(c.getContext("2d"),c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/png"))}
- finally{HIRES=1;draw()}
-};
-const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `祝福卡_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.png`};
-async function download(){const b=await toBlob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-$("download").onclick=download;
-$("share").onclick=async()=>{const b=await toBlob(),f=new File([b],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else download()}catch(e){}};
 $("random").onclick=()=>{markTouched("msg");const map=allBlessings(),a=(map[activeCat]||baseBlessings["早安問候"]).filter(x=>x!==BLANK);applyPhrase(a[Math.floor(Math.random()*a.length)])};
 $("refresh").onclick=draw;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
@@ -3496,12 +3758,25 @@ $("logoFile").onchange=e=>{
  im.onload=()=>{logoImg=im;$("stampMode").value="logo";redraw()};im.src=u;
 };
 const vidName=ext=>fname().replace(/\.png$/,"."+ext);
-$("dlVid").onclick=async()=>{const v=await recordVideo();if(v)saveBlob(v.blob,vidName(v.ext))};
-$("shVid").onclick=async()=>{
- const v=await recordVideo();if(!v)return;
- const f=new File([v.blob],vidName(v.ext),{type:v.blob.type});
- try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"祝福卡"});else saveBlob(v.blob,vidName(v.ext))}
- catch(e){if(e&&e.name!=="AbortError"){saveBlob(v.blob,vidName(v.ext));$("gifStatus").textContent="無法直接分享，已改為下載影片。"}}
+$("dlVid").onclick=async function(ev){
+ if(ev)ev.preventDefault();
+ try{
+  if($("gifStatus"))$("gifStatus").textContent="錄製影片中…";
+  const v=await recordVideo();
+  if(v&&v.blob)await deliverFile(v.blob,vidName(v.ext),"動態祝福卡",false);
+  else if($("gifStatus")&&!$("gifStatus").textContent)$("gifStatus").textContent="影片錄製失敗（部分瀏覽器需用 Chrome／Safari，且需 https）。";
+ }catch(e){console.error(e);if($("gifStatus"))$("gifStatus").textContent="影片下載失敗，請改用 GIF 或 JPG。"}
+};
+$("shVid").onclick=async function(ev){
+ if(ev)ev.preventDefault();
+ try{
+  if($("gifStatus"))$("gifStatus").textContent="錄製影片中…";
+  const v=await recordVideo();
+  if(v&&v.blob){
+   const ok=await deliverFile(v.blob,vidName(v.ext),"動態祝福卡",true);
+   if(!ok)await deliverFile(v.blob,vidName(v.ext),"動態祝福卡",false);
+  }
+ }catch(e){if($("gifStatus"))$("gifStatus").textContent="影片分享失敗，請改用下載。"}
 };
 const PRESETS=[
  {name:"慈悲喜捨",tpl:"釋迦牟尼",cat:"佛學祝福",hf:"sans",bf:"sans",fx:"none",tx:"none",frame:"none",stamp:"none",dir:"horizontal",dateMode:"calendar",textColor:"#ffffff",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",heading:"慈悲喜捨，歡喜自在",message:"願你慈悲喜捨，四心圓滿，所願皆成。"},
@@ -3815,7 +4090,7 @@ const MUSIC=(()=>{
  const sel=$("musicSel"),vol=$("musicVol"),btn=$("musicBtn"),quick=$("musicQuick");
  try{const o=JSON.parse(localStorage.getItem("rrh-music")||"{}");if(["none","soul","nature","buddha"].includes(o.k))sel.value=o.k;if(typeof o.v==="number")vol.value=o.v}catch(e){}
  const sv=()=>{try{localStorage.setItem("rrh-music",JSON.stringify({k:sel.value,v:+vol.value}))}catch(e){}};
- const ui=()=>{const on=MUSIC.playing;btn.textContent=on?"⏸ 暫停音樂":"▶ 播放音樂";quick.textContent=on?"🔊":"🎵";quick.title=on?"停止背景音樂":"播放背景音樂";$("musicVolVal").textContent=vol.value+"%";const mm=sel.value!=="none";$("gifAudioNote").hidden=!mm;$("dlVid").textContent=mm?"下載動態影片（MP4・含音樂・6秒）":"下載動態影片（MP4）"};
+ const ui=()=>{const on=MUSIC.playing;btn.textContent=on?"⏸ 暫停音樂":"▶ 播放音樂";quick.textContent=on?"🔊":"🎵";quick.title=on?"停止背景音樂":"播放背景音樂";$("musicVolVal").textContent=vol.value+"%";const mm=sel.value!=="none";$("gifAudioNote").hidden=!mm;$("dlVid").textContent=mm?"下載動態影片（含音樂）":"下載動態影片"};
  const toggle=()=>{
   if(MUSIC.playing)MUSIC.stop();
   else{if(sel.value==="none"){sel.value="soul";sv()}MUSIC.setVol(vol.value/100);MUSIC.play(sel.value)}
