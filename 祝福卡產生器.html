@@ -114,6 +114,17 @@ main.below .actions{margin-top:2px}
 #sheet.listmode section:not([hidden])>.pick-list{display:grid;max-height:none}
 #backBtn{padding:7px 12px;font-size:13px}
 
+/* 錄製完成後需再次點擊才能觸發系統分享（瀏覽器手勢限制） */
+.share-stage{position:fixed;inset:0;z-index:600;background:rgba(40,30,20,.45);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.share-stage[hidden]{display:none!important}
+.share-stage-card{background:#fffdf8;border-radius:18px;padding:22px 20px 16px;max-width:340px;width:100%;box-shadow:0 16px 40px rgba(40,30,20,.25);text-align:center}
+.share-stage-card h3{margin:0 0 8px;font-size:18px;color:#4a3a2a}
+.share-stage-card p{margin:0 0 16px;font-size:13px;color:#6a5a4a;line-height:1.5}
+.share-stage-card .row{display:flex;flex-direction:column;gap:8px}
+.share-stage-card button{border:0;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.share-stage-card .go{background:linear-gradient(180deg,#c4a574,#9c7652);color:#fff}
+.share-stage-card .dl{background:#f3ebe0;color:#5a4634}
+.share-stage-card .x{background:transparent;color:#8a7a6a;font-size:13px;padding:8px}
 .dl-tip{background:#fff6e0;border:1px solid #f0cf86;border-left:5px solid #e0a52e;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.65;color:#5a4420}
 .dl-tip>b:first-child{display:block;font-size:14px;margin-bottom:2px}
 .dl-tip p{margin:2px 0}
@@ -545,6 +556,19 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   <a class="guide-btn" href="https://sincarchern.github.io/museum/%E7%A5%9D%E7%A6%8F%E5%8D%A1%E7%94%A2%E7%94%9F%E5%99%A8%EF%BD%9C%E4%BA%92%E5%8B%95%E5%BC%8F%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener noreferrer">📖 《祝福卡產生器｜互動式使用指南》</a>
 </div>
 <footer>日日好問候｜讓每一天，都有一句溫柔的話<br>企劃設計：小路_Joseph工作室</footer>
+
+<div class="share-stage" id="shareStage" hidden>
+  <div class="share-stage-card">
+    <h3 id="shareStageTitle">影片已就緒</h3>
+    <p id="shareStageMsg">瀏覽器規定：分享必須由你再點一次才會出現選單。</p>
+    <div class="row">
+      <button type="button" class="go" id="shareStageGo">立即分享</button>
+      <button type="button" class="dl" id="shareStageDl">改為下載</button>
+      <button type="button" class="x" id="shareStageClose">關閉</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 
@@ -3611,51 +3635,96 @@ async function deliverFile(blob,name,title,preferShare){
   if($("gifStatus"))$("gifStatus").textContent="無法產生檔案。";
   return false;
  }
- const type=blob.type||( /\.gif$/i.test(name)?"image/gif":/\.(mp4|webm)$/i.test(name)?"video/mp4":"image/jpeg");
- if(blob.type!==type){try{blob=new Blob([blob],{type})}catch(e){}}
- // 1) 分享（僅分享按鈕）
- if(preferShare){
+ // 正確 MIME（WebM 不可標成 mp4，否則系統分享會失敗）
+ let type=blob.type||"";
+ if(!type||type==="application/octet-stream"){
+  if(/\.gif$/i.test(name))type="image/gif";
+  else if(/\.webm$/i.test(name))type="video/webm";
+  else if(/\.mp4$/i.test(name))type="video/mp4";
+  else if(/\.png$/i.test(name))type="image/png";
+  else type="image/jpeg";
+ }
+ if(/\.webm$/i.test(name))type="video/webm";
+ if(/\.mp4$/i.test(name))type="video/mp4";
+ try{if(blob.type!==type)blob=new Blob([blob],{type})}catch(e){}
+
+ const isVideo=/\.(mp4|webm)$/i.test(name)||/^video\//.test(type);
+ const isGif=/\.gif$/i.test(name)||type==="image/gif";
+
+ // 1) 分享按鈕：真正叫出系統分享
+ if(preferShare&&navigator.share){
   try{
-   const file=new File([blob],name,{type});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    await navigator.share({files:[file],title:title||"祝福卡"});
-    if($("gifStatus"))$("gifStatus").textContent="已開啟分享選單。";
-    return true;
+   const file=new File([blob],name,{type,lastModified:Date.now()});
+   const canFiles=(!navigator.canShare)||navigator.canShare({files:[file]});
+   if(canFiles){
+    try{
+     await navigator.share({files:[file],title:title||"祝福卡",text:title||"祝福卡"});
+     if($("gifStatus"))$("gifStatus").textContent="已開啟分享選單，請選擇 LINE 或其他 App。";
+     return true;
+    }catch(e){
+     if(e&&e.name==="AbortError"){if($("gifStatus"))$("gifStatus").textContent="已取消分享。";return true}
+     // 有些裝置不吃 title/text
+     try{
+      await navigator.share({files:[file]});
+      if($("gifStatus"))$("gifStatus").textContent="已開啟分享選單。";
+      return true;
+     }catch(e2){
+      if(e2&&e2.name==="AbortError"){if($("gifStatus"))$("gifStatus").textContent="已取消分享。";return true}
+      console.warn("share files failed",e2);
+     }
+    }
+   }else{
+    // canShare 不支援此檔類型
+    console.warn("canShare false for",type,name);
    }
   }catch(e){
    if(e&&e.name==="AbortError"){if($("gifStatus"))$("gifStatus").textContent="已取消分享。";return true}
+   console.warn(e);
+  }
+  // 分享失敗：明確告知，再下載（不要靜默下載讓使用者以為分享壞了）
+  if(isVideo){
+   if($("gifStatus"))$("gifStatus").textContent="此瀏覽器無法直接分享影片"+(type.indexOf("webm")>=0?"（WebM）":"")+"，改為下載。請到「檔案／下載」後再傳到 LINE。";
+  }else if(isGif){
+   if($("gifStatus"))$("gifStatus").textContent="無法直接分享 GIF，改為下載。請到相簿或檔案再傳送。";
+  }else{
+   if($("gifStatus"))$("gifStatus").textContent="無法直接分享，改為下載檔案。";
   }
  }
+
  // 2) 標準下載
  try{
   const url=blobToObjectURL(blob);
   triggerDownloadURL(url,name);
   setTimeout(()=>URL.revokeObjectURL(url),8000);
-  if(isInAppBrowser()){
+  if(preferShare){
+   // 已在上面寫過說明
+  }else if(isInAppBrowser()){
    if($("gifStatus"))$("gifStatus").textContent="若未開始下載：右上角「⋯」→「用瀏覽器開啟」後再按一次。";
   }else if($("gifStatus"))$("gifStatus").textContent="已開始下載："+name;
   return true;
  }catch(e){console.error(e)}
- // 3) FileReader dataURL 後備（部分 iOS／WebView）
+
+ // 3) dataURL 後備
  try{
   const dataUrl=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});
   triggerDownloadURL(dataUrl,name);
-  if($("gifStatus"))$("gifStatus").textContent="已開始下載："+name;
+  if($("gifStatus"))$("gifStatus").textContent=(preferShare?"改為下載：":"已開始下載：")+name;
   return true;
  }catch(e){console.error(e)}
- // 4) 開新分頁顯示（最後手段，可長按儲存）
+
+ // 4) 新分頁
  try{
   const url=blobToObjectURL(blob);
   const w=window.open(url,"_blank");
   if(!w){
-   if($("gifStatus"))$("gifStatus").textContent="請允許彈出視窗，或改用 Safari／Chrome 開啟本頁。";
+   if($("gifStatus"))$("gifStatus").textContent="請允許彈出視窗，或改用 Safari／Chrome。";
    return false;
   }
-  if($("gifStatus"))$("gifStatus").textContent="已在新分頁開啟，請長按圖片／影片→儲存。";
+  if($("gifStatus"))$("gifStatus").textContent="已在新分頁開啟，可長按影片→分享或儲存。";
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   return true;
  }catch(e){
-  if($("gifStatus"))$("gifStatus").textContent="下載失敗，請改用 Safari 或 Chrome 開啟。";
+  if($("gifStatus"))$("gifStatus").textContent="操作失敗，請改用 Safari 或 Chrome。";
   return false;
  }
 }
@@ -3740,11 +3809,11 @@ $("dlGif").onclick=async function(ev){
 $("shGif").onclick=async function(ev){
  if(ev)ev.preventDefault();
  try{
+  if($("gifStatus"))$("gifStatus").textContent="製作 GIF 中…完成後請再點「立即分享」";
   const b=await getGif();
   if(!b)return;
-  const ok=await deliverFile(b,gifName(),"動態祝福卡",true);
-  if(!ok)await deliverFile(b,gifName(),"動態祝福卡",false);
- }catch(e){if($("gifStatus"))$("gifStatus").textContent="GIF 分享失敗。"}
+  openShareStage(b,gifName(),"動態祝福卡","gif");
+ }catch(e){if($("gifStatus"))$("gifStatus").textContent="GIF 準備失敗。"}
 };
 
 $("random").onclick=()=>{markTouched("msg");const map=allBlessings(),a=(map[activeCat]||baseBlessings["早安問候"]).filter(x=>x!==BLANK);applyPhrase(a[Math.floor(Math.random()*a.length)])};
@@ -3767,16 +3836,75 @@ $("dlVid").onclick=async function(ev){
   else if($("gifStatus")&&!$("gifStatus").textContent)$("gifStatus").textContent="影片錄製失敗（部分瀏覽器需用 Chrome／Safari，且需 https）。";
  }catch(e){console.error(e);if($("gifStatus"))$("gifStatus").textContent="影片下載失敗，請改用 GIF 或 JPG。"}
 };
+
+/* 錄製／編碼耗時後，必須再點一次才能 navigator.share */
+let _shareStageBlob=null,_shareStageName="",_shareStageTitle="";
+function openShareStage(blob,name,title,kind){
+ _shareStageBlob=blob;_shareStageName=name;_shareStageTitle=title||"祝福卡";
+ const st=$("shareStage"),tt=$("shareStageTitle"),msg=$("shareStageMsg");
+ if(!st){deliverFile(blob,name,title,true);return}
+ tt.textContent=(kind==="gif"?"GIF":"影片")+"已就緒";
+ msg.textContent="請再點「立即分享」開啟系統分享選單（可選 LINE）。若沒有出現選單，再選「改為下載」。";
+ st.hidden=false;
+}
+function closeShareStage(){
+ const st=$("shareStage");if(st)st.hidden=true;
+ _shareStageBlob=null;
+}
+(function wireShareStage(){
+ const go=$("shareStageGo"),dl=$("shareStageDl"),cl=$("shareStageClose");
+ if(go)go.onclick=async()=>{
+  if(!_shareStageBlob){closeShareStage();return}
+  const blob=_shareStageBlob,name=_shareStageName,title=_shareStageTitle;
+  // 這個 click 是新的使用者手勢，share 才能成功
+  let type=blob.type||"";
+  if(/\.webm$/i.test(name))type="video/webm";
+  else if(/\.mp4$/i.test(name))type="video/mp4";
+  else if(/\.gif$/i.test(name))type="image/gif";
+  else if(/\.png$/i.test(name))type="image/png";
+  else if(!type)type="image/jpeg";
+  try{
+   const file=new File([blob],name,{type,lastModified:Date.now()});
+   if(!navigator.share){
+    if($("gifStatus"))$("gifStatus").textContent="此瀏覽器沒有系統分享，改為下載。";
+    await deliverFile(blob,name,title,false);closeShareStage();return;
+   }
+   const can=(!navigator.canShare)||navigator.canShare({files:[file]});
+   if(!can){
+    if($("gifStatus"))$("gifStatus").textContent="系統不支援分享此檔案格式，改為下載。";
+    await deliverFile(blob,name,title,false);closeShareStage();return;
+   }
+   await navigator.share({files:[file],title:title,text:title});
+   if($("gifStatus"))$("gifStatus").textContent="已開啟分享選單。";
+   closeShareStage();
+  }catch(e){
+   if(e&&e.name==="AbortError"){if($("gifStatus"))$("gifStatus").textContent="已取消分享。";closeShareStage();return}
+   console.warn(e);
+   if($("gifStatus"))$("gifStatus").textContent="分享未成功，改為下載。";
+   await deliverFile(blob,name,title,false);
+   closeShareStage();
+  }
+ };
+ if(dl)dl.onclick=async()=>{
+  if(!_shareStageBlob){closeShareStage();return}
+  await deliverFile(_shareStageBlob,_shareStageName,_shareStageTitle,false);
+  closeShareStage();
+ };
+ if(cl)cl.onclick=()=>closeShareStage();
+})();
+
 $("shVid").onclick=async function(ev){
  if(ev)ev.preventDefault();
  try{
-  if($("gifStatus"))$("gifStatus").textContent="錄製影片中…";
+  if($("gifStatus"))$("gifStatus").textContent="錄製影片中…完成後請再點「立即分享」";
   const v=await recordVideo();
-  if(v&&v.blob){
-   const ok=await deliverFile(v.blob,vidName(v.ext),"動態祝福卡",true);
-   if(!ok)await deliverFile(v.blob,vidName(v.ext),"動態祝福卡",false);
-  }
- }catch(e){if($("gifStatus"))$("gifStatus").textContent="影片分享失敗，請改用下載。"}
+  if(!v||!v.blob){if($("gifStatus"))$("gifStatus").textContent="錄製失敗，請改用「分享動態 GIF」。";return}
+  // 錄影耗時會讓第一次點擊的「使用者手勢」失效，必須再點一次才能 share
+  openShareStage(v.blob,vidName(v.ext),"動態祝福卡","video");
+ }catch(e){
+  console.error(e);
+  if($("gifStatus"))$("gifStatus").textContent="影片準備失敗。請改用下載或 GIF。";
+ }
 };
 const PRESETS=[
  {name:"慈悲喜捨",tpl:"釋迦牟尼",cat:"佛學祝福",hf:"sans",bf:"sans",fx:"none",tx:"none",frame:"none",stamp:"none",dir:"horizontal",dateMode:"calendar",textColor:"#ffffff",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",heading:"慈悲喜捨，歡喜自在",message:"願你慈悲喜捨，四心圓滿，所願皆成。"},
