@@ -225,7 +225,7 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
     <button type="button" class="btn-mini primary" id="smartLayoutBtn2">✨ 一鍵智慧排版</button>
     <span class="note" style="margin:0">選主題後自動把標題放到留白處、避開臉，並套上適合的字色與底板（觀音等尤其有用）。</span>
   </div>
-  <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（讓文字更好讀）</label><select id="bgEnhance"><option value="none">無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
+  <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（讓文字更好讀）</label><select id="bgEnhance"><option value="none" selected>無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
   <h3>底圖濾鏡</h3>
   <p class="note">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預覽與下載成品一致，可隨時恢復原圖。</p>
   <div class="categories" id="filterPresets"></div>
@@ -373,7 +373,7 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   <select id="headSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
   <label>標題文字陰影</label><select id="headShadow"><option value="none">無陰影</option><option value="black" selected>黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
   <label>標題陰影強度</label><select id="headShadowLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select>
-  <label>標題文字底板</label><select id="headPlate"><option value="none">無底板</option><option value="dark">黑色半透明</option><option value="light">白色半透明</option><option value="gold">金邊黑底</option></select>
+  <label>標題文字底板</label><select id="headPlate"><option value="none" selected>無底板</option><option value="dark">黑色半透明</option><option value="light">白色半透明</option><option value="gold">金邊黑底</option></select>
   <label>標題文字描邊</label><select id="headStroke"><option value="none">無描邊</option><option value="gold">金邊</option><option value="white">白邊</option><option value="black">黑邊</option></select>
   <label>標題描邊粗細</label><select id="headStrokeW"><option value="thin">細</option><option value="mid" selected>中</option><option value="thick">粗</option></select>
   <label>標題文字漸層色</label><select id="headGrad"><option value="none">無（單色）</option><option value="gold">金色漸層</option><option value="sunrise">日出橘粉</option><option value="jade">翡翠青綠</option><option value="lotus">蓮花粉白</option><option value="sky">天空藍紫</option></select>
@@ -396,7 +396,7 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
   <select id="msgSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
   <label>祝福語文字陰影</label><select id="msgShadow"><option value="none">無陰影</option><option value="black" selected>黑色陰影</option><option value="white">白色陰影</option><option value="yellow">黃色陰影</option></select>
   <label>祝福語陰影強度</label><select id="msgShadowLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select>
-  <label>祝福語文字底板</label><select id="msgPlate"><option value="none">無底板</option><option value="dark">黑色半透明</option><option value="light">白色半透明</option><option value="gold">金邊黑底</option></select>
+  <label>祝福語文字底板</label><select id="msgPlate"><option value="none" selected>無底板</option><option value="dark">黑色半透明</option><option value="light">白色半透明</option><option value="gold">金邊黑底</option></select>
   <label>祝福語文字描邊</label><select id="msgStroke"><option value="none">無描邊</option><option value="gold">金邊</option><option value="white">白邊</option><option value="black">黑邊</option></select>
   <label>祝福語描邊粗細</label><select id="msgStrokeW"><option value="thin">細</option><option value="mid" selected>中</option><option value="thick">粗</option></select>
   <label>祝福語文字漸層色</label><select id="msgGrad"><option value="none">無（單色）</option><option value="gold">金色漸層</option><option value="sunrise">日出橘粉</option><option value="jade">翡翠青綠</option><option value="lotus">蓮花粉白</option><option value="sky">天空藍紫</option></select>
@@ -4219,6 +4219,7 @@ load();
   set("fx","none");set("textFx","none");set("stampMode","none");
   set("headShadow","black");set("msgShadow","black");
   set("headShadowLv","mid");set("msgShadowLv","mid");
+  set("bgEnhance","none");set("headPlate","none");set("msgPlate","none");
   try{customHeadingEdited=true;activeCat="佛學祝福"}catch(e){}
 })();
 autoDaily(false);syncSeg();makeButtons();markActive();makeCategories();draw();updatePills();window.histInit&&window.histInit();
