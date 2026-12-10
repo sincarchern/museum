@@ -236,6 +236,21 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
     <span class="note" style="margin:0">選主題後自動把標題放到留白處、避開臉，並套上適合的字色與底板（觀音等尤其有用）。</span>
   </div>
   <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（讓文字更好讀）</label><select id="bgEnhance"><option value="none" selected>無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
+  <h3>底圖位置與大小</h3>
+  <p class="note">可用滑桿調整，也可在預覽圖上：單指／滑鼠拖曳移動底圖，雙指捏合或 Ctrl+滾輪縮放。點到文字時仍是移動文字。</p>
+  <label>底圖縮放 <span class="range-val" id="bgZoomVal2">100%</span></label>
+  <div class="range-wrap"><input type="range" id="bgZoom2" min="80" max="200" step="2" value="100"><span></span></div>
+  <div class="grid2" style="margin-top:8px">
+    <div>
+      <label style="margin-top:0">左右移動 <span class="range-val" id="bgPanXVal">0</span></label>
+      <div class="range-wrap"><input type="range" id="bgPanX" min="-50" max="50" step="1" value="0"><span></span></div>
+    </div>
+    <div>
+      <label style="margin-top:0">上下移動 <span class="range-val" id="bgPanYVal">0</span></label>
+      <div class="range-wrap"><input type="range" id="bgPanY" min="-50" max="50" step="1" value="0"><span></span></div>
+    </div>
+  </div>
+  <button type="button" class="btn-mini" id="bgViewReset" style="margin-top:8px">重置底圖位置／大小</button>
   <h3>底圖濾鏡</h3>
   <p class="note">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預覽與下載成品一致，可隨時恢復原圖。</p>
   <div class="categories" id="filterPresets"></div>
@@ -284,6 +299,9 @@ canvas#art.canHit{cursor:grab}canvas#art.dragging{cursor:grabbing}
           <option value="cover">滿版裁切（Cover）</option>
           <option value="contain">完整顯示（Contain）</option>
         </select>
+        <label>底圖縮放 <span class="range-val" id="bgZoomVal">100%</span></label>
+        <div class="range-wrap"><input type="range" id="bgZoom" min="80" max="200" step="2" value="100"><span></span></div>
+        <p class="note" style="margin-top:4px">大於 100% 為放大裁切，可讓主體更近。</p>
       </div>
       <div>
         <label style="margin-top:0">柔焦／遮罩濃度</label>
@@ -592,11 +610,49 @@ Object.entries(FEATURED_IMAGE_DATA).forEach(([k,src])=>{
  im.onerror=()=>console.warn("精選底圖載入失敗：",k);
  im.src=src;FEATURED_IMAGES[k]=im;
 });
+
+function getBgZoom(){
+ const el=$("bgZoom");
+ const z=(+(el&&el.value)||100)/100;
+ return Math.max(0.8,Math.min(2.2,z));
+}
+function getBgPanX(){const el=$("bgPanX");return clampNum(+(el&&el.value)||0,-50,50)}
+function getBgPanY(){const el=$("bgPanY");return clampNum(+(el&&el.value)||0,-50,50)}
+function clampNum(v,a,b){return Math.max(a,Math.min(b,v))}
+/** cover 裁切＋縮放＋平移；focalY 0=頂 0.5=中 1=底（僅 panY=0 時參考） */
+function coverCrop(iw,ih,w,h,zoom,panX,panY,focalY){
+ const tr=w/h,sr=iw/ih;let sx=0,sy=0,sw=iw,sh=ih;
+ if(sr>tr){sw=ih*tr;sx=(iw-sw)/2}
+ else if(sr<tr){sh=iw/tr;sy=(focalY==null?0.5:focalY)*(ih-sh)}
+ const z=Math.max(0.8,zoom||1);
+ if(Math.abs(z-1)>0.001){
+  const nsw=sw/z,nsh=sh/z;sx+=(sw-nsw)/2;sy+=(sh-nsh)/2;sw=nsw;sh=nsh;
+ }
+ // 平移：±50 對應可移動範圍的滿幅
+ const px=clampNum(panX==null?getBgPanX():panX,-50,50)/50;
+ const py=clampNum(panY==null?getBgPanY():panY,-50,50)/50;
+ const maxSx=Math.max(0,iw-sw), maxSy=Math.max(0,ih-sh);
+ sx=clampNum(sx+px*(maxSx/2),0,maxSx);
+ sy=clampNum(sy+py*(maxSy/2),0,maxSy);
+ return {sx,sy,sw,sh};
+}
+function setBgZoomPct(pct){
+ const el=$("bgZoom");if(!el)return;
+ el.value=clampNum(Math.round(pct),80,220);
+ const lab=$("bgZoomVal");if(lab)lab.textContent=el.value+"%";
+ const lab2=$("bgZoomVal2");if(lab2)lab2.textContent=el.value+"%";
+}
+function setBgPan(x,y){
+ if(x!=null&&$("bgPanX")){$("bgPanX").value=clampNum(Math.round(x),-50,50);if($("bgPanXVal"))$("bgPanXVal").textContent=$("bgPanX").value}
+ if(y!=null&&$("bgPanY")){$("bgPanY").value=clampNum(Math.round(y),-50,50);if($("bgPanYVal"))$("bgPanYVal").textContent=$("bgPanY").value}
+}
+
+
 function drawFeaturedImage(ctx,w,h,key){
  const im=FEATURED_IMAGES[key];if(!im||!im.complete||!im.naturalWidth)return false;
- const iw=im.naturalWidth,ih=im.naturalHeight,cr=w/h,ir=iw/ih;let sx=0,sy=0,sw=iw,sh=ih;
- if(ir>cr){sw=ih*cr;sx=(iw-sw)/2;}else{sh=iw/cr;sy=(ih-sh)/2;}
- ctx.drawImage(im,sx,sy,sw,sh,0,0,w,h);
+ const iw=im.naturalWidth,ih=im.naturalHeight;
+ const c=coverCrop(iw,ih,w,h,getBgZoom(),getBgPanX(),getBgPanY());
+ ctx.drawImage(im,c.sx,c.sy,c.sw,c.sh,0,0,w,h);
  ctx.fillStyle=key==="moon"?"rgba(8,16,34,.08)":"rgba(255,248,235,.06)";ctx.fillRect(0,0,w,h);return true;
 }
 
@@ -1568,19 +1624,17 @@ function drawBuddhistScene(ctx,w,h,key){
   let dw,dh;
   if(iw/ih > boxW/boxH){ dw=boxW; dh=boxW*(ih/iw); }
   else { dh=boxH; dw=boxH*(iw/ih); }
-  const dx=sidePad+(boxW-dw)/2;
-  const dy=topPad+(boxH-dh)*0.08;
+  const z=getBgZoom();
+  if(Math.abs(z-1)>0.001){dw*=z;dh*=z}
+  const dx=sidePad+(boxW-dw)/2 + getBgPanX()/50*(boxW*0.25);
+  const dy=topPad+Math.max(0,(boxH-dh)*0.08) + getBgPanY()/50*(boxH*0.25);
   ctx.drawImage(im,0,0,iw,ih,dx,dy,dw,dh);
   return true;
  }
- // 其餘佛學圖：等比例滿版裁切（cover）
- let sx=0,sy=0,sw=iw,sh=ih;
- if(sr>tr){sw=ih*tr;sx=(iw-sw)/2;}
- else if(sr<tr){sh=iw/tr;
-  const keepHead=["maitreya"].includes(key);
-  sy=(ih-sh)*(keepHead?0.12:0.5);
- }
- ctx.drawImage(im,sx,sy,sw,sh,0,0,w,h);
+ // 其餘佛學圖：cover＋縮放＋平移
+ const keepHead=["maitreya"].includes(key);
+ const c=coverCrop(iw,ih,w,h,getBgZoom(),getBgPanX(),getBgPanY(),keepHead?0.12:0.5);
+ ctx.drawImage(im,c.sx,c.sy,c.sw,c.sh,0,0,w,h);
  if(key==="guanyin_white"||key==="guanyin_gold"||key==="guanyin_lotus_gold"||key==="guanyin_water_moon"){
   const g=ctx.createLinearGradient(0,0,0,h);
   if(key==="guanyin_white"||key==="guanyin_water_moon"){
@@ -1602,9 +1656,9 @@ BUDDHA_ART_IMAGE.onload=()=>{if(typeof redraw==='function')redraw();else if(type
 BUDDHA_ART_IMAGE.src=BUDDHA_ART_DATA;
 function drawBuddhaPortrait(ctx,w,h){
  const im=BUDDHA_ART_IMAGE;if(!im.complete||!im.naturalWidth)return false;
- const iw=im.naturalWidth,ih=im.naturalHeight,tr=w/h,sr=iw/ih;let sx=0,sy=0,sw=iw,sh=ih;
- if(sr>tr){sw=ih*tr;sx=(iw-sw)/2;}else if(sr<tr){sh=iw/tr;sy=(ih-sh)/2;}
- ctx.drawImage(im,sx,sy,sw,sh,0,0,w,h);
+ const iw=im.naturalWidth,ih=im.naturalHeight;
+ const c=coverCrop(iw,ih,w,h,getBgZoom(),getBgPanX(),getBgPanY());
+ ctx.drawImage(im,c.sx,c.sy,c.sw,c.sh,0,0,w,h);
  // 淡雅暖金罩色，讓祝福文字保持清晰，避免遮蓋佛像細節
  const veil=ctx.createLinearGradient(0,0,0,h);
  veil.addColorStop(0,'rgba(255,248,225,.08)');veil.addColorStop(.62,'rgba(255,248,225,.02)');veil.addColorStop(1,'rgba(70,43,18,.10)');
@@ -2415,16 +2469,18 @@ function drawCustomBg(ctx,w,h,p){
  ctx.globalAlpha=op;
  const fit=$("bgFit").value;
  const iw=customBgImg.naturalWidth||customBgImg.width,ih=customBgImg.naturalHeight||customBgImg.height;
+ const z=getBgZoom(),px=getBgPanX(),py=getBgPanY();
  if(fit==="contain"){
   ctx.fillStyle=p.a;
   ctx.fillRect(0,0,w,h);
-  const scale=Math.min(w/iw,h/ih);
+  const scale=Math.min(w/iw,h/ih)*z;
   const dw=iw*scale,dh=ih*scale;
-  ctx.drawImage(customBgImg,(w-dw)/2,(h-dh)/2,dw,dh);
+  const dx=(w-dw)/2 + px/50*(Math.abs(w-dw)/2+w*0.05);
+  const dy=(h-dh)/2 + py/50*(Math.abs(h-dh)/2+h*0.05);
+  ctx.drawImage(customBgImg,dx,dy,dw,dh);
  }else{
-  const scale=Math.max(w/iw,h/ih);
-  const dw=iw*scale,dh=ih*scale;
-  ctx.drawImage(customBgImg,(w-dw)/2,(h-dh)/2,dw,dh);
+  const c=coverCrop(iw,ih,w,h,z,px,py);
+  ctx.drawImage(customBgImg,c.sx,c.sy,c.sw,c.sh,0,0,w,h);
  }
  const scrim=$("bgScrim").value;
  if(scrim==="soft"){
@@ -2956,7 +3012,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","autoMsg","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
+const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgZoom","bgPanX","bgPanY","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","autoMsg","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -2993,6 +3049,36 @@ const posLabel=id=>{const v=+$(id).value||0;$(id+"Val").textContent=(id.endsWith
 POSKEYS.forEach(id=>{posLabel(id);$(id).addEventListener("input",()=>posLabel(id))});
 const zoomLabel=id=>{$(id+"Val").textContent="大小 "+(+$(id).value||100)+"%"};
 ["headZoom","msgZoom","dateZoom","sigZoom"].forEach(id=>{zoomLabel(id);$(id).addEventListener("input",()=>zoomLabel(id))});
+(function wireBgViewControls(){
+ const syncZoomLabels=()=>{
+  const v=(+$("bgZoom")&&$("bgZoom").value)||100;
+  if($("bgZoomVal"))$("bgZoomVal").textContent=v+"%";
+  if($("bgZoomVal2"))$("bgZoomVal2").textContent=v+"%";
+  if($("bgZoom2")&&String($("bgZoom2").value)!==String(v))$("bgZoom2").value=v;
+ };
+ const syncPanLabels=()=>{
+  if($("bgPanXVal")&&$("bgPanX"))$("bgPanXVal").textContent=String(+$("bgPanX").value||0);
+  if($("bgPanYVal")&&$("bgPanY"))$("bgPanYVal").textContent=String(+$("bgPanY").value||0);
+ };
+ const onZoom=src=>{
+  const v=+(src.value)||100;
+  if($("bgZoom"))$("bgZoom").value=v;
+  if($("bgZoom2"))$("bgZoom2").value=v;
+  syncZoomLabels();
+  if(typeof redraw==="function")redraw();
+ };
+ if($("bgZoom"))$("bgZoom").addEventListener("input",()=>onZoom($("bgZoom")));
+ if($("bgZoom2"))$("bgZoom2").addEventListener("input",()=>onZoom($("bgZoom2")));
+ ["bgPanX","bgPanY"].forEach(id=>{if($(id))$(id).addEventListener("input",()=>{syncPanLabels();if(typeof redraw==="function")redraw()})});
+ if($("bgViewReset"))$("bgViewReset").onclick=()=>{
+  if($("bgZoom"))$("bgZoom").value=100;if($("bgZoom2"))$("bgZoom2").value=100;
+  if($("bgPanX"))$("bgPanX").value=0;if($("bgPanY"))$("bgPanY").value=0;
+  syncZoomLabels();syncPanLabels();if(typeof redraw==="function")redraw();
+ };
+ syncZoomLabels();syncPanLabels();
+ if($("bgFit"))$("bgFit").addEventListener("change",()=>{if(typeof redraw==="function")redraw()});
+})();
+
 document.querySelectorAll("[data-resetpos]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.resetpos;[p+"X",p+"Y"].forEach(id=>{$(id).value=0;posLabel(id)});$(p+"Zoom").value=100;zoomLabel(p+"Zoom");redraw()}));
 let raf;
 const redraw=()=>{cancelAnimationFrame(raf);window.histSchedule&&window.histSchedule();raf=requestAnimationFrame(()=>{draw();save();window.onDrawn&&window.onDrawn()})};
@@ -4306,24 +4392,64 @@ $("autoMsg").addEventListener("change",()=>autoDaily(true));
   if(Math.abs(nx)<1.2)nx=0;if(Math.abs(ny)<1.2)ny=0;
   setPos(pre(g.role)+"X",clamp(Math.round(nx*2)/2,-60,60));setPos(pre(g.role)+"Y",clamp(Math.round(ny*2)/2,-60,60));redraw()};
  const startPinch=(role,a,b)=>{clearTimeout(hideT);g={mode:"pinch",role,d0:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z0:+$(pre(role)+"Zoom").value||100};showBox(role)};
- const endG=()=>{if(!g)return;g=null;cv.classList.remove("dragging");hideT=setTimeout(()=>{if(!g)box.style.display="none"},500);if(typeof markTouched==="function")markTouched("type");window.histCommit&&window.histCommit()};
+ const startBgDrag=(cx,cy)=>{clearTimeout(hideT);g={mode:"bgdrag",cx,cy,x0:getBgPanX(),y0:getBgPanY()};cv.classList.add("dragging");box.style.display="none"};
+ const moveBgDrag=(cx,cy)=>{
+  const r=cv.getBoundingClientRect();
+  // 拖曳方向與畫面一致：往右拖 → 底圖內容往右（pan+）
+  let nx=g.x0+(cx-g.cx)/r.width*100;
+  let ny=g.y0+(cy-g.cy)/r.height*100;
+  setBgPan(nx,ny);redraw();
+ };
+ const startBgPinch=(a,b)=>{clearTimeout(hideT);g={mode:"bgpinch",d0:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z0:+($("bgZoom")&&$("bgZoom").value)||100};box.style.display="none"};
+ const endG=()=>{if(!g)return;const was=g.mode;g=null;cv.classList.remove("dragging");hideT=setTimeout(()=>{if(!g)box.style.display="none"},500);if(typeof markTouched==="function")markTouched("type");window.histCommit&&window.histCommit()};
 
- cv.addEventListener("mousedown",e=>{if(e.button!==0)return;const r=pick(e.clientX,e.clientY);if(!r)return;e.preventDefault();startDrag(r,e.clientX,e.clientY)});
- window.addEventListener("mousemove",e=>{if(g&&g.mode==="drag"){e.preventDefault();moveDrag(e.clientX,e.clientY)}});
- window.addEventListener("mouseup",()=>{if(g&&g.mode==="drag")endG()});
+ cv.addEventListener("mousedown",e=>{
+  if(e.button!==0)return;
+  const r=pick(e.clientX,e.clientY);
+  e.preventDefault();
+  if(r)startDrag(r,e.clientX,e.clientY);
+  else startBgDrag(e.clientX,e.clientY);
+ });
+ window.addEventListener("mousemove",e=>{
+  if(!g)return;
+  if(g.mode==="drag"){e.preventDefault();moveDrag(e.clientX,e.clientY)}
+  else if(g.mode==="bgdrag"){e.preventDefault();moveBgDrag(e.clientX,e.clientY)}
+ });
+ window.addEventListener("mouseup",()=>{if(g&&(g.mode==="drag"||g.mode==="bgdrag"))endG()});
  cv.addEventListener("mousemove",e=>{if(!g)cv.classList.toggle("canHit",!!pick(e.clientX,e.clientY))});
- cv.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;const r=pick(e.clientX,e.clientY);if(!r)return;e.preventDefault();
-  setZoom(r,(+$(pre(r)+"Zoom").value||100)*(e.deltaY<0?1.06:.94));showBox(r);clearTimeout(hideT);hideT=setTimeout(()=>{if(!g)box.style.display="none"},600);if(typeof markTouched==="function")markTouched("type")},{passive:false});
+ cv.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();
+  const r=pick(e.clientX,e.clientY);
+  if(r){
+   setZoom(r,(+$(pre(r)+"Zoom").value||100)*(e.deltaY<0?1.06:.94));showBox(r);
+  }else{
+   const cur=+( $("bgZoom")&&$("bgZoom").value)||100;
+   setBgZoomPct(cur*(e.deltaY<0?1.06:.94));redraw();
+  }
+  clearTimeout(hideT);hideT=setTimeout(()=>{if(!g)box.style.display="none"},600);if(typeof markTouched==="function")markTouched("type")},{passive:false});
 
  cv.addEventListener("touchstart",e=>{
   const T=e.touches;
-  if(T.length===1){const r=pick(T[0].clientX,T[0].clientY);if(!r)return;e.preventDefault();startDrag(r,T[0].clientX,T[0].clientY)}
-  else if(T.length>=2){const a=T[0],b=T[1];const r=(g&&g.role)||pick((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)||pick(a.clientX,a.clientY)||pick(b.clientX,b.clientY);
-   if(!r)return;e.preventDefault();startPinch(r,a,b)}
+  if(T.length===1){
+   const r=pick(T[0].clientX,T[0].clientY);
+   e.preventDefault();
+   if(r)startDrag(r,T[0].clientX,T[0].clientY);
+   else startBgDrag(T[0].clientX,T[0].clientY);
+  }else if(T.length>=2){
+   const a=T[0],b=T[1];
+   const r=(g&&g.role)||pick((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)||pick(a.clientX,a.clientY)||pick(b.clientX,b.clientY);
+   e.preventDefault();
+   if(r)startPinch(r,a,b);
+   else startBgPinch(a,b);
+  }
  },{passive:false});
  cv.addEventListener("touchmove",e=>{if(!g)return;e.preventDefault();const T=e.touches;
   if(g.mode==="drag"&&T.length===1)moveDrag(T[0].clientX,T[0].clientY);
+  else if(g.mode==="bgdrag"&&T.length===1)moveBgDrag(T[0].clientX,T[0].clientY);
   else if(g.mode==="pinch"&&T.length>=2){const d=Math.hypot(T[0].clientX-T[1].clientX,T[0].clientY-T[1].clientY);setZoom(g.role,g.z0*d/g.d0)}
+  else if(g.mode==="bgpinch"&&T.length>=2){
+   const d=Math.hypot(T[0].clientX-T[1].clientX,T[0].clientY-T[1].clientY);
+   setBgZoomPct(g.z0*d/g.d0);redraw();
+  }
  },{passive:false});
  const tEnd=e=>{if(!g)return;const T=e.touches;
   if(g.mode==="pinch"&&T.length===1){const r=g.role;if(typeof markTouched==="function")markTouched("type");window.histCommit&&window.histCommit();startDrag(r,T[0].clientX,T[0].clientY)}
@@ -4450,7 +4576,7 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
     const el=$(id); if(el) el.onclick=()=>{smartLayout(); if(id!=="smartLayoutBtn") setTimeout(closeSheet,200);};
   });
 
-  const STYLE_KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","dateMode","eventMode","bgFit","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
+  const STYLE_KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","dateMode","eventMode","bgFit","bgZoom","bgPanX","bgPanY","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
   function loadMyStyles(){ try{return JSON.parse(localStorage.getItem("rrh-mystyles")||"[]")}catch(e){return[]} }
   function saveMyStyles(arr){ try{localStorage.setItem("rrh-mystyles",JSON.stringify(arr))}catch(e){} }
   function renderMyStyles(){
