@@ -2143,7 +2143,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   <div class="edit-sticky"><label>主標題（可自行輸入，或從下方選擇；選取時這裡會同步顯示）</label>
   <input id="heading" value="慈悲喜捨，歡喜自在" placeholder="輸入主標題"></div>
   
-  <h3>標題大類（與祝福語共用色系）</h3>
+  <h3>標題大類（與祝福語共用色系）</h3><p class="note">節慶祝福中新增「耶誕祝福」標題，可直接套用在耶誕主題卡片。</p>
   <div class="cat-bar" id="titleGroups"></div>
   <h3>標題細類（點選帶入）</h3>
   <div class="categories" id="hcats"></div>
@@ -2357,6 +2357,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
       <option value="none">無</option>
       <optgroup label="音樂">
       <option value="soul">心靈（琴韻・和弦鋪底）</option>
+      <option value="christmas">耶誕節（溫暖鋼琴・音樂鈴）</option>
       <option value="nature">自然（風聲・溪流・鳥鳴）</option>
       <option value="buddha">佛樂（頌缽・木魚・低吟）</option>
       </optgroup>
@@ -3226,7 +3227,7 @@ const baseBlessings={
 "鼓勵打氣":["慢一點沒關係，只要沒有放棄，就還在前進。","走過的路都算數，努力的你值得掌聲。","別怕今天不完美，明天仍有新的可能。","累了就休息，整理好心情，再繼續向前。","願你相信自己，眼前的難關終會走過。"],
 "祝福長輩":["祝福您福壽安康，日日舒心，笑口常開。","願您身體康健、心情愉快，平安喜樂每一天。","歲月添智慧，生活有清福，祝您健康長壽。","願家常有笑聲，身邊常有陪伴，幸福又安康。"],
 "節日佳節":["佳節愉快，願闔家平安，團圓喜樂。","節日到了，送上真心祝福，願美好常在。","願佳節的歡喜，化作日常裡長長久久的幸福。","祝福滿滿，心意暖暖，願你與家人平安順心。"],
-"耶誕祝福":["耶誕快樂！願平安、喜樂與溫暖，陪伴你和家人。","願這個耶誕節，為生活添一點溫柔，也為心中點亮希望。","願雪花捎來祝福，燈火帶來溫暖，耶誕佳節平安喜樂。","祝你耶誕佳節愉快，日日有盼望，歲歲皆安好。","願每一份善意都有回響，每一個平凡日子都閃閃發光。","平安夜裡送上祝福，願你心有所暖，身有所安。","願耶誕的鐘聲，帶走疲憊，迎來健康、幸福與好消息。","耶誕快樂，願所愛之人都平安，所盼之事皆有好方向。"],
+"耶誕祝福":["耶誕快樂！願平安、喜樂與溫暖，陪伴你和家人。","願這個耶誕節，為生活添一點溫柔，也為心中點亮希望。","願雪花捎來祝福，燈火帶來溫暖，耶誕佳節平安喜樂。","祝你耶誕佳節愉快，日日有盼望，歲歲皆安好。","願每一份善意都有回響，每一個平凡日子都閃閃發光。","平安夜裡送上祝福，願你心有所暖，身有所安。","願耶誕的鐘聲，帶走疲憊，迎來健康、幸福與好消息。","耶誕快樂，願所愛之人都平安，所盼之事皆有好方向。","願耶誕燭光照亮歸途，讓每個等待都化成團圓。","願你在歲末收穫溫暖，在新的一年迎來希望與好消息。","把祝福繫在松枝上，把平安送到你心上；耶誕快樂！","願這個冬天有熱茶、有笑聲，也有值得珍惜的相聚。"],
 "愛與陪伴":["願有人懂你的沉默，也珍惜你的真心。","不必時時相見，心裡有彼此，就是溫柔的陪伴。","願你被理解、被珍惜，也記得好好愛自己。","有些關心不必說得太多，願你一直都好。"],
 "四季節氣":["春有百花，夏有涼風，秋有明月，冬有暖陽。","順應四時，好好生活；願每個季節都有好心情。","春安夏祺，秋綏冬禧，四季平安。","風有信，花有期，願美好如約而至。"]
 };
@@ -3602,6 +3603,7 @@ const CAT_HEADINGS={
 "鼓勵打氣":"加油打氣，勇敢前行",
 "祝福長輩":"福壽安康，笑口常開",
 "節日佳節":"佳節愉快，闔家安康",
+"耶誕祝福":"耶誕快樂，平安喜樂",
 "愛與陪伴":"溫柔相伴，歲月靜好",
 "四季節氣":"四時安好，歲月清歡",
 "文青詩意":"詩意小語，與你分享",
@@ -3778,11 +3780,27 @@ function renderSceneBackground(ctx,w,h,p){
     for(let i=0;i<9;i++){const yy=y-2.45*u+i*.43*u,xx=x+Math.sin(i*1.7)*(.35+i*.13)*u;ctx.fillStyle=bulbs[i%bulbs.length];ctx.beginPath();ctx.arc(xx,yy,Math.max(2,5*s),0,Math.PI*2);ctx.fill()}
     ctx.fillStyle="#f5cf70";ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?9*s:20*s;const xx=x+Math.cos(a)*r,yy=y-3.65*u+Math.sin(a)*r;if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)}ctx.closePath();ctx.fill();
    };
-   tree(w*.5,h*.66,Math.min(w,h)*.105);
+   tree(w*.78,h*.70,Math.min(w,h)*.082);
+   tree(w*.17,h*.78,Math.min(w,h)*.050);
    // 禮物盒
-   [[.24,.88,"#a8443d"],[.72,.89,"#b88b42"],[.39,.93,"#315f50"]].forEach(([x,y,c],i)=>{const xx=w*x,yy=h*y,bw=w*(i===2?.14:.17),bh=h*.075;ctx.fillStyle=c;ctx.fillRect(xx-bw/2,yy-bh/2,bw,bh);ctx.fillStyle="#f4d98e";ctx.fillRect(xx-bw*.07,yy-bh/2,bw*.14,bh);ctx.fillRect(xx-bw/2,yy-bh*.12,bw,bh*.12);ctx.strokeStyle="#f4d98e";ctx.lineWidth=3*s;ctx.beginPath();ctx.ellipse(xx-bw*.12,yy-bh*.57,bw*.13,bh*.2,-.5,0,Math.PI*2);ctx.ellipse(xx+bw*.12,yy-bh*.57,bw*.13,bh*.2,.5,0,Math.PI*2);ctx.stroke()});
+   [[.31,.91,"#a8443d"],[.68,.91,"#b88b42"],[.48,.95,"#315f50"]].forEach(([x,y,c],i)=>{const xx=w*x,yy=h*y,bw=w*(i===2?.14:.17),bh=h*.075;ctx.fillStyle=c;ctx.fillRect(xx-bw/2,yy-bh/2,bw,bh);ctx.fillStyle="#f4d98e";ctx.fillRect(xx-bw*.07,yy-bh/2,bw*.14,bh);ctx.fillRect(xx-bw/2,yy-bh*.12,bw,bh*.12);ctx.strokeStyle="#f4d98e";ctx.lineWidth=3*s;ctx.beginPath();ctx.ellipse(xx-bw*.12,yy-bh*.57,bw*.13,bh*.2,-.5,0,Math.PI*2);ctx.ellipse(xx+bw*.12,yy-bh*.57,bw*.13,bh*.2,.5,0,Math.PI*2);ctx.stroke()});
    // 雪點與遠方星光
-   for(let i=0;i<85;i++){const x=((i*137.5)%997)/997*w,y=((i*211.7+37)%991)/991*h,r=(1.2+(i%4)*.7)*s;ctx.fillStyle=i%5===0?"rgba(255,224,157,.8)":"rgba(255,255,245,.62)";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+   for(let i=0;i<125;i++){const x=((i*137.5)%997)/997*w,y=((i*211.7+37)%991)/991*h,r=(1.1+(i%5)*.65)*s;ctx.fillStyle=i%6===0?"rgba(255,224,157,.9)":"rgba(255,255,248,.72)";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+   // 上緣松枝花環：以柔和金線串起松針、紅果與暖金燈串
+   ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+   const garland=ctx.createLinearGradient(0,0,w,0);garland.addColorStop(0,"rgba(30,76,57,.15)");garland.addColorStop(.5,"rgba(38,91,65,.95)");garland.addColorStop(1,"rgba(30,76,57,.15)");
+   ctx.strokeStyle=garland;ctx.lineWidth=13*s;ctx.beginPath();ctx.moveTo(w*.04,h*.055);ctx.bezierCurveTo(w*.28,h*.17,w*.70,h*.17,w*.96,h*.055);ctx.stroke();
+   for(let i=0;i<42;i++){const x=w*(.045+i*.91/41),y=h*(.055+.105*Math.sin(Math.PI*i/41));const side=i%2?1:-1;ctx.strokeStyle=i%3?"rgba(75,126,88,.95)":"rgba(188,157,91,.9)";ctx.lineWidth=2.2*s;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+side*12*s,y+side*7*s,x+side*23*s,y+side*13*s);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-side*10*s,y-side*7*s,x-side*19*s,y-side*11*s);ctx.stroke();}
+   // 懸掛式金色燈串
+   ctx.strokeStyle="rgba(244,207,128,.72)";ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(w*.08,h*.10);ctx.quadraticCurveTo(w*.5,h*.235,w*.92,h*.10);ctx.stroke();
+   for(let i=0;i<17;i++){const x=w*(.09+i*.82/16),y=h*(.10+.135*Math.sin(Math.PI*i/16));const rg=ctx.createRadialGradient(x,y,1*s,x,y,15*s);rg.addColorStop(0,"rgba(255,246,194,1)");rg.addColorStop(.25,"rgba(255,216,128,.92)");rg.addColorStop(1,"rgba(255,203,112,0)");ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,15*s,0,Math.PI*2);ctx.fill();}
+   // 兩側垂掛的玻璃球與紅色緞帶
+   [[.105,.28,"#b94f4b"],[.895,.31,"#d5b36b"],[.20,.19,"#d5b36b"],[.80,.20,"#b94f4b"]].forEach(([x,y,c],i)=>{const xx=w*x,yy=h*y;ctx.strokeStyle="rgba(237,211,157,.8)";ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(xx,yy-h*.12);ctx.lineTo(xx,yy-10*s);ctx.stroke();const gg=ctx.createRadialGradient(xx-7*s,yy-8*s,1*s,xx,yy,24*s);gg.addColorStop(0,"#fff5d8");gg.addColorStop(.25,c);gg.addColorStop(1,"#432f2b");ctx.fillStyle=gg;ctx.beginPath();ctx.arc(xx,yy,22*s,0,Math.PI*2);ctx.fill();ctx.strokeStyle="rgba(255,229,177,.85)";ctx.lineWidth=2*s;ctx.stroke();});
+   // 細緻金色內框與四角星芒
+   ctx.strokeStyle=gold?"rgba(255,220,157,.52)":"rgba(224,202,151,.38)";ctx.lineWidth=2*s;ctx.strokeRect(w*.035,h*.025,w*.93,h*.95);ctx.strokeStyle="rgba(255,232,180,.45)";ctx.lineWidth=1*s;ctx.strokeRect(w*.047,h*.037,w*.906,h*.926);
+   const sparkle=(x,y,r)=>{ctx.fillStyle="rgba(255,231,174,.9)";ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x+r*.18,y-r*.18,x+r,y);ctx.quadraticCurveTo(x+r*.18,y+r*.18,x,y+r);ctx.quadraticCurveTo(x-r*.18,y+r*.18,x-r,y);ctx.quadraticCurveTo(x-r*.18,y-r*.18,x,y-r);ctx.fill()};
+   [[.07,.23],[.93,.22],[.08,.68],[.92,.65],[.50,.30]].forEach(([x,y],i)=>sparkle(w*x,h*y,(i===4?13:9)*s));
+   ctx.restore();
    break;
   }
   case "landscape_mist":{
@@ -6507,6 +6525,7 @@ const HEAD_EXTRA={
 "鼓勵打氣":["相信自己，你可以的","加油，你比想像中勇敢","堅持下去，美好將至","別怕慢，只怕站"],
 "祝福長輩":["福如東海，壽比南山","健康長壽，福氣滿堂","笑口常開，福壽雙全","您辛苦了，願您安康"],
 "節日佳節":["佳節快樂，闔家歡喜","節日愉快，幸福團圓","良辰佳節，平安喜樂","佳節同慶，福氣滿滿"],
+"耶誕祝福":["耶誕快樂，平安喜樂","平安夜，願溫暖常在","冬日有光，心中有愛","鈴聲響起，幸福降臨","雪落無聲，祝福有情","耶誕佳節，闔家安康","願愛與希望照亮歲末","把平安與喜樂送給你"],
 "愛與陪伴":["有你相伴，歲月靜好","愛在身旁，暖在心上","陪伴是最長情的告白","執子之手，相伴一生"],
 "四季節氣":["節氣更迭，順時安好","順應四時，身心安康","四季平安，歲月靜好","時節如好，願君安康"],
 "午安問候":["午安，下午也美好","午後時光，愜意安好","午安，記得休息一下","午後陽光，暖心相伴"],
@@ -6764,6 +6783,27 @@ const MUSIC=(()=>{
   }
  };
  Object.assign(TRACKS,{
+  christmas(){
+   // 原創耶誕氛圍旋律：溫暖和弦、柔和低音與音樂鈴，不使用既有耶誕歌曲旋律
+   const chords=[[48,55,60,64],[43,50,55,59],[45,52,57,60],[41,48,53,57]];
+   const melody=[ [72,76,79,76,74,72,67,69], [71,74,79,74,72,71,67,64],
+                  [69,72,76,72,74,76,81,79], [65,69,72,69,67,65,60,64] ];
+   let bar=0;
+   const phrase=()=>{
+    const t=now()+.08,ci=bar%4;
+    pad(chords[ci].map(hz),t,7.6,.026);
+    tone(hz(chords[ci][0]-12),t,{type:"sine",a:.12,d:3.8,peak:.055,lp:500});
+    melody[ci].forEach((m,j)=>{
+     const at=t+j*.48;
+     if(j%2===0)pluck(hz(m),at,.035);
+     bell(hz(m+12),at+.08,j===0?.042:.025,2.8);
+    });
+    // 每小節尾端輕柔鈴聲點綴
+    if(bar%2===1)bell(hz([84,88,91,88][ci]),t+3.7,.035,3.8);
+    bar++;later(phrase,8000);
+   };
+   phrase();
+  },
   rain(){
    noise("bandpass",3200,.45,.085,.05,500);
    noise("highpass",6500,.4,.02,0,0);
