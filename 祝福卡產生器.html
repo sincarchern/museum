@@ -218,6 +218,51 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 #guideFrame{border:0;width:100%;height:auto;flex:1 1 auto;min-height:0;background:#f1f2e9;display:block}
 @media(max-width:600px){#guideDialog{height:96vh;border-radius:12px}#guideDialogHead{padding:9px 10px}}
 
+
+/* ===== 分類按鈕色系 ===== */
+.cat-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.cat-bar .chip{border-width:1.5px;font-weight:600}
+.chip-all{background:#f3f4f0;border-color:#c5cbb8;color:#3f4a32}
+.chip-all.active{background:#5a6b45;border-color:#5a6b45;color:#fff}
+.chip-nature{background:#e5f3ea;border-color:#9bc4a8;color:#2d5a3c}
+.chip-nature.active{background:#3d7a52;border-color:#3d7a52;color:#fff}
+.chip-flower{background:#fdeef3;border-color:#e8a8bc;color:#7a3048}
+.chip-flower.active{background:#c45a78;border-color:#c45a78;color:#fff}
+.chip-fruit{background:#fff3e0;border-color:#e0b878;color:#6b4a1a}
+.chip-fruit.active{background:#c4842a;border-color:#c4842a;color:#fff}
+.chip-still{background:#f5efe6;border-color:#d2c0a8;color:#5a4630}
+.chip-still.active{background:#7a6248;border-color:#7a6248;color:#fff}
+.chip-design{background:#eef1f8;border-color:#a8b4d0;color:#334066}
+.chip-design.active{background:#4a5a8a;border-color:#4a5a8a;color:#fff}
+.chip-ink{background:#f0eeea;border-color:#b8b4ac;color:#3a3834}
+.chip-ink.active{background:#4a4844;border-color:#4a4844;color:#fff}
+.chip-fest{background:#fdecea;border-color:#e8a090;color:#7a3028}
+.chip-fest.active{background:#c44a3a;border-color:#c44a3a;color:#fff}
+.chip-faith{background:#fbf3dc;border-color:#dcc070;color:#6a5018}
+.chip-faith.active{background:#a88428;border-color:#a88428;color:#fff}
+.chip-creative{background:#f3eef8;border-color:#c0a8d8;color:#5a3a78}
+.chip-creative.active{background:#7a5aa0;border-color:#7a5aa0;color:#fff}
+.chip-daily{background:#e8f4fc;border-color:#90c0e0;color:#2a5080}
+.chip-daily.active{background:#3a72a8;border-color:#3a72a8;color:#fff}
+.chip-soul{background:#eef6f0;border-color:#98c4a8;color:#2a5840}
+.chip-soul.active{background:#3a8058;border-color:#3a8058;color:#fff}
+.chip-inspire{background:#fff4e8;border-color:#e0b888;color:#6a4820}
+.chip-inspire.active{background:#c07a28;border-color:#c07a28;color:#fff}
+.chip-quote{background:#f0eef6;border-color:#b0a8c8;color:#403868}
+.chip-quote.active{background:#5a5088;border-color:#5a5088;color:#fff}
+.chip-social{background:#fceef4;border-color:#e0a0b8;color:#703048}
+.chip-social.active{background:#a84868;border-color:#a84868;color:#fff}
+.chip-life{background:#eef8f4;border-color:#98c8b8;color:#285848}
+.chip-life.active{background:#3a8870;border-color:#3a8870;color:#fff}
+.chip-biz{background:#eef2f6;border-color:#a0b4c8;color:#304858}
+.chip-biz.active{background:#486878;border-color:#486878;color:#fff}
+.chip-sport{background:#eef8ec;border-color:#98c890;color:#2a5828}
+.chip-sport.active{background:#488840;border-color:#488840;color:#fff}
+.chip-art{background:#f8eef6;border-color:#d0a0c0;color:#683058}
+.chip-art.active{background:#884878;border-color:#884878;color:#fff}
+.chip-meta{font-size:11px;padding:5px 9px;opacity:.95}
+.cat-section-label{font-size:12px;color:#6a6458;margin:10px 0 4px;font-weight:600;letter-spacing:.04em}
+
 </style>
 </head>
 <body>
@@ -248,7 +293,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   </div>
   <p class="note" id="gifStatus"></p>
   <p class="note" id="gifAudioNote" hidden>🔇 GIF 格式本身無法帶聲音。想要含背景音樂，請用「下載動態影片」。</p>
-  <p class="note">54 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描與佛學主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
+  <p class="note">70+ 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描、佛學與創意敘事主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
 </main>
 <div id="guideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="祝福卡產生器互動使用指南">
 <div id="guideDialog">
@@ -1974,6 +2019,8 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
     <button type="button" class="btn-mini primary" id="fltReset">↺ 恢復原圖</button>
   </div>
   <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
+  <p class="note" style="margin:0 0 4px">依類別篩選底圖（按鈕色系區分）</p>
+  <div class="cat-bar" id="themeCats"></div>
   <div class="templates" id="allTemplates"></div>
   <h3>實景照片（需連網載入）</h3>
   <div class="photos" id="photoGrid"></div>
@@ -2032,7 +2079,9 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
     <button type="button" class="btn-mini primary" id="random2">隨機一句</button>
   </div>
   
-  <h3>祝福語分類（點選帶入）</h3>
+  <h3>祝福語大類（色系區分）</h3>
+  <div class="cat-bar" id="blessGroups"></div>
+  <h3>細分類</h3>
   <div class="categories" id="categories"></div>
   <div class="phrases pick-list" id="phrases"></div>
 </section>
@@ -2041,7 +2090,9 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   <label>主標題（可自行輸入，或從下方選擇）</label>
   <input id="heading" value="慈悲喜捨，歡喜自在" placeholder="輸入主標題">
   
-  <h3>標題選擇（點選帶入）</h3>
+  <h3>標題大類（與祝福語共用色系）</h3>
+  <div class="cat-bar" id="titleGroups"></div>
+  <h3>標題細類（點選帶入）</h3>
   <div class="categories" id="hcats"></div>
   <div class="phrases pick-list" id="hlist"></div>
 </section>
@@ -2421,7 +2472,15 @@ const palettes=[
  {name:"白衣觀音",tag:"佛學",imageKey:"guanyin_white",a:"#eaf2f8",b:"#bcd3e6",ink:"#27425a",scene:"guanyin_white"},
  {name:"楊枝觀音",tag:"佛學",imageKey:"guanyin_gold",a:"#10282e",b:"#245158",ink:"#f3e6bf",scene:"guanyin_gold"},
  {name:"金蓮觀音",tag:"佛學",imageKey:"guanyin_lotus_gold",a:"#1a2a36",b:"#3d5a48",ink:"#f0e0b0",scene:"guanyin_lotus_gold"},
- {name:"水月觀音",tag:"佛學",imageKey:"guanyin_water_moon",a:"#e4eef6",b:"#9bb4c8",ink:"#2a4058",scene:"guanyin_water_moon"}
+ {name:"水月觀音",tag:"佛學",imageKey:"guanyin_water_moon",a:"#e4eef6",b:"#9bb4c8",ink:"#2a4058",scene:"guanyin_water_moon"},
+ {name:"月光詩箋",tag:"創意",a:"#1a2438",b:"#3d5270",ink:"#f4ecd8",scene:"landscape_night"},
+ {name:"宣紙留白",tag:"創意",a:"#f7f3ea",b:"#e4ddd0",ink:"#3a342c",scene:"design_ink"},
+ {name:"手帳日記",tag:"創意",a:"#f8f1e4",b:"#e0c9a0",ink:"#4a3a28",scene:"still_lamp"},
+ {name:"月光療癒",tag:"創意",a:"#e8eef6",b:"#a8bdd4",ink:"#2a3c52",scene:"landscape_sea"},
+ {name:"都市窗景",tag:"創意",a:"#f4ebe0",b:"#c9a88a",ink:"#4a3424",scene:"still_coffee"},
+ {name:"季節敘事・春",tag:"創意",a:"#fdeef2",b:"#f0b8c8",ink:"#5a2f3b",scene:"flower_sakura"},
+ {name:"季節敘事・秋",tag:"創意",a:"#fbf0d8",b:"#e0a86a",ink:"#5a3214",scene:"landscape_maple"},
+ {name:"短句極簡",tag:"創意",a:"#f2f0ea",b:"#c8c4b8",ink:"#2e2c28",scene:"design_geo"}
 ];
 const TWO_PI=Math.PI*2;
 function monkFace(ctx,x,y,u){
@@ -3245,6 +3304,116 @@ baseBlessings["地藏王菩薩祝福"]=[
 "南無地藏王菩薩，願慈悲護念，身心安穩，諸事吉祥。"
 ];
 
+
+/* ===== 創意祝福語（有別於 Canva 的標準客氣話） ===== */
+baseBlessings["文青詩意"]=[
+"願你被月光輕輕托住，也把心事慢慢放下。",
+"風過窗櫺，願你今日的煩惱，只如一陣輕響。",
+"願日子像一本書，翻到哪一頁，都有值得停下來的句子。",
+"願你與自己和解，與世界溫柔相待。",
+"晨光落在肩上，願你把昨夜的夢，好好收藏。",
+"願你在人群中保有自己的節奏，不疾不徐。",
+"有些美好不必大聲說出，願你懂，也願你被懂。",
+"願心中常有一片靜海，風起時也不至於翻湧。",
+"把喜歡的事情做久一點，願時間對你溫柔。",
+"願你遇見的人，都帶著善意；走過的路，都留下光。"
+];
+baseBlessings["現代生活"]=[
+"願今天的會議準時結束，願待辦清單比預期短。",
+"願通勤路上少塞車，午休能真正休息一下。",
+"願你的 Wi-Fi 穩定，檔案不會突然不見。",
+"願今天少一點突發狀況，多一點按部就班的安心。",
+"願加班有合理理由，下班後還有屬於自己的時間。",
+"願訊息回得完，事情做得完，心情也撐得住。",
+"願你的努力被看見，也願你的休息被允許。",
+"願今天的 prioritization 有效，重要的事排在前面。",
+"願咖啡夠熱、鍵盤不卡、靈感準時出現。",
+"願日子再忙，也記得吃飯、喝水、抬頭看天空。"
+];
+baseBlessings["幽默溫暖"]=[
+"願你今天被善待，也願那些讓你煩的人，都去忙自己的事。",
+"願你的好心情比電量更持久，煩惱比網路延遲更快消失。",
+"願你今天少踩雷，多踩到好運。",
+"願你笑點低一點，壓力就輕一點。",
+"願你被喜歡的人記得，也被麻煩的人忘記。",
+"願今天的小確幸比小麻煩多，至少多一個。",
+"願你的表情管理成功，心裡的吐槽也可以適度發洩。",
+"願你遇到的人都講理，遇到的事都講得通。",
+"願你今天運氣比平常好一點點，就夠了。",
+"願你被溫柔對待，也被自己好好對待。"
+];
+baseBlessings["療癒系"]=[
+"不必一直堅強，累了就允許自己休息，世界不會因此倒塌。",
+"願你把肩膀放鬆一點，把呼吸放慢一點。",
+"有些情緒來了就讓它坐一會兒，它走的時候，會比較輕。",
+"願你對自己說「已經夠了」的時候，真的可以停下來。",
+"今天沒有很完美，但你有出現、有努力，這就很了不起。",
+"願你被理解，若暫時沒有，也先好好理解自己。",
+"把心裡的重物放下一些，願你今晚睡得沉一點。",
+"願那些說不出口的委屈，慢慢被時間與溫柔接住。",
+"你不需要立刻好起來，慢慢來，也是一種勇氣。",
+"願你記得：休息不是偷懶，是為了走得更遠。"
+];
+baseBlessings["短句金句"]=[
+"今天也值得被溫柔對待。",
+"慢慢來，比較快。",
+"心安，就是最大的富足。",
+"先好好過今天。",
+"你已經很努力了。",
+"允許自己休息。",
+"好事正在發生。",
+"保持溫柔，也保持清醒。",
+"日子會好起來的。",
+"愛自己，是一切的開始。",
+"不比較，只專注。",
+"把力氣留給重要的事。",
+"今天，對自己好一點。",
+"願你被光包圍。",
+"一切都會過去，包括難過。"
+];
+baseBlessings["台灣味"]=[
+"安啦，慢慢來，日子會自己好起來。",
+"吃飽、睡好、心情好，其他的慢慢來。",
+"有空來坐，沒有最好，有你就好。",
+"別想太多，該來的自然會來，該走的也會走。",
+"保重身體最要緊，其他的都是其次。",
+"日子過得去就好，快樂一點更重要。",
+"有什麼事說一聲，大家都會幫忙。",
+"天氣變化大，記得多穿一件。",
+"忙歸忙，也要記得照顧自己。",
+"好好的，比什麼都重要。"
+];
+
+
+baseBlessings["經營管理"]=[
+"願團隊同心，方向清楚，一步一步把事情做對、做穩。",
+"願決策有智慧，執行有力度，結果有交代。",
+"願客戶被好好對待，口碑自然累積，生意細水長流。",
+"願忙得有重點，累得有價值，下班後也有自己的時間。",
+"願合作愉快，溝通順暢，彼此成就、共同成長。"
+];
+baseBlessings["運動休閒"]=[
+"願你流汗快樂，身心都更輕盈。",
+"願每一次運動，都讓心情與體能一起變好。",
+"願你找到喜歡的節奏，不勉強、不放棄。",
+"休息也是訓練的一部分，願你收放自如。",
+"願戶外有好天氣，室內有好心情，運動成為生活的祝福。"
+];
+baseBlessings["社會人文"]=[
+"願社會多一分理解，少一分對立，彼此都更安心。",
+"願歷史被記得，文化被珍惜，下一代有根可循。",
+"願公共事務有人關心，也有人願意動手改善。",
+"願弱勢被看見，善意被傳遞，城市更有溫度。",
+"願我們用理性與溫柔，一起把共同生活過得更好。"
+];
+baseBlessings["藝術美學"]=[
+"願美被創造，也被好好欣賞。",
+"願靈感準時出現，作品慢慢成形。",
+"願你的感官保持敏銳，日常裡處處有值得停留的細節。",
+"願創作帶來療癒，也帶來連結。",
+"願藝術走進生活，讓平凡的日子多一點光采。"
+];
+
 const CAT_HEADINGS={
 "禪宗祝福":"禪心祝福，平常是道",
 "佛學祝福":"佛光祝福，吉祥如意",
@@ -3282,7 +3451,17 @@ const CAT_HEADINGS={
 "祝福長輩":"福壽安康，笑口常開",
 "節日佳節":"佳節愉快，闔家安康",
 "愛與陪伴":"溫柔相伴，歲月靜好",
-"四季節氣":"四時安好，歲月清歡"
+"四季節氣":"四時安好，歲月清歡",
+"文青詩意":"詩意小語，與你分享",
+"現代生活":"生活小確幸，日常祝福",
+"幽默溫暖":"幽默一點，心情輕一點",
+"療癒系":"療癒小語，溫柔相伴",
+"短句金句":"短句金句，一句就夠",
+"台灣味":"台灣味祝福，親切暖心",
+"經營管理":"事業順遂，團隊同心",
+"運動休閒":"動得開心，身心輕盈",
+"社會人文":"理解與溫度，共同生活",
+"藝術美學":"美在生活，靈感相伴"
 };
 let customHeadingEdited=false;
 let customPhrases=[];
@@ -3312,39 +3491,37 @@ Object.entries(BUDDHIST_SCENE_DATA).forEach(([key,src])=>{const im=new Image();i
 function drawBuddhistScene(ctx,w,h,key){
  const im=BUDDHIST_SCENE_IMAGES[key];if(!im||!im.complete||!im.naturalWidth)return false;
  const iw=im.naturalWidth,ih=im.naturalHeight,tr=w/h,sr=iw/ih;
- // 56–60 全新全身精緻法像：完整入鏡，頭部（寶冠／肉髻／光圈）完整顯示
- const fullHeadKeys=["manjushri","samantabhadra","medicine_buddha","amitabha_buddha","ksitigarbha"];
- if(fullHeadKeys.includes(key)){
-  const bgMap={manjushri:"#c8d4b8",samantabhadra:"#e8dfd0",medicine_buddha:"#e6dcc8",amitabha_buddha:"#f2d9a0",ksitigarbha:"#e8d8b8"};
+ // 精緻法像：完整入鏡（contain），避免只裁到蓮座／下半身
+ // 含彌勒、文殊、普賢、藥師、阿彌陀、地藏，以及觀音系列
+ const fullBodyKeys=["maitreya","manjushri","samantabhadra","medicine_buddha","amitabha_buddha","ksitigarbha","guanyin_white","guanyin_gold","guanyin_lotus_gold","guanyin_water_moon"];
+ if(fullBodyKeys.includes(key)){
+  const bgMap={
+   maitreya:"#fff0d6",
+   manjushri:"#c8d4b8",samantabhadra:"#e8dfd0",
+   medicine_buddha:"#e6dcc8",amitabha_buddha:"#f2d9a0",ksitigarbha:"#e8d8b8",
+   guanyin_white:"#eaf2f8",guanyin_gold:"#10282e",
+   guanyin_lotus_gold:"#1a2a36",guanyin_water_moon:"#e4eef6"
+  };
   ctx.fillStyle=bgMap[key]||"#f0e8d8";
   ctx.fillRect(0,0,w,h);
-  const topPad=h*0.04, botPad=h*0.02, sidePad=w*0.015;
+  // 觀音深色底已填，淺色圖留邊
+  const topPad=h*0.03, botPad=h*0.03, sidePad=w*0.02;
   const boxW=w-sidePad*2, boxH=h-topPad-botPad;
   let dw,dh;
   if(iw/ih > boxW/boxH){ dw=boxW; dh=boxW*(ih/iw); }
   else { dh=boxH; dw=boxH*(iw/ih); }
   const z=getBgZoom();
   if(Math.abs(z-1)>0.001){dw*=z;dh*=z}
-  const dx=sidePad+(boxW-dw)/2 + getBgPanX()/50*(boxW*0.25);
-  const dy=topPad+Math.max(0,(boxH-dh)*0.08) + getBgPanY()/50*(boxH*0.25);
+  const dx=sidePad+(boxW-dw)/2 + getBgPanX()/50*(boxW*0.2);
+  // 彌勒／觀音略偏上，讓頭部與寶冠完整
+  const yBias=(key==="maitreya"||key.indexOf("guanyin")===0)?0.05:0.08;
+  const dy=topPad+Math.max(0,(boxH-dh)*yBias) + getBgPanY()/50*(boxH*0.2);
   ctx.drawImage(im,0,0,iw,ih,dx,dy,dw,dh);
   return true;
  }
- // 其餘佛學圖：cover＋縮放＋平移
- const keepHead=["maitreya"].includes(key);
- const c=coverCrop(iw,ih,w,h,getBgZoom(),getBgPanX(),getBgPanY(),keepHead?0.12:0.5);
+ // 其餘佛學圖（蓮座、古剎、法輪、禪石等）：cover＋縮放＋平移
+ const c=coverCrop(iw,ih,w,h,getBgZoom(),getBgPanX(),getBgPanY(),0.45);
  ctx.drawImage(im,c.sx,c.sy,c.sw,c.sh,0,0,w,h);
- if(key==="guanyin_white"||key==="guanyin_gold"||key==="guanyin_lotus_gold"||key==="guanyin_water_moon"){
-  const g=ctx.createLinearGradient(0,0,0,h);
-  if(key==="guanyin_white"||key==="guanyin_water_moon"){
-   g.addColorStop(0,"rgba(255,252,246,0)");g.addColorStop(.26,"rgba(255,252,246,.10)");
-   g.addColorStop(.5,"rgba(255,252,246,.22)");g.addColorStop(.74,"rgba(255,252,246,.06)");g.addColorStop(1,"rgba(255,252,246,0)");
-  }else{
-   g.addColorStop(0,"rgba(6,18,22,0)");g.addColorStop(.24,"rgba(6,18,22,.16)");
-   g.addColorStop(.5,"rgba(6,18,22,.30)");g.addColorStop(.76,"rgba(6,18,22,.10)");g.addColorStop(1,"rgba(6,18,22,0)");
-  }
-  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- }
  return true;
 }
 
@@ -3992,10 +4169,126 @@ function renderSceneBackground(ctx,w,h,p){
  ctx.restore();
 }
 
+
+/* ===== 主題底圖分類（色系按鈕） ===== */
+const THEME_GROUPS=[
+ {id:"all",name:"全部",cls:"chip-all",match:()=>true},
+ {id:"nature",name:"自然風景",cls:"chip-nature",match:p=>/風景/.test(p.tag||"")||(/精選實景/.test(p.tag||"")&&/sunrise|mist|moon|autumn|landscape/.test(p.imageKey||p.scene||""))},
+ {id:"flower",name:"花卉",cls:"chip-flower",match:p=>/花卉/.test(p.tag||"")||(/精選實景/.test(p.tag||"")&&/rose|lavender|flower|sakura|lotus|orchid/.test((p.imageKey||"")+(p.scene||"")))},
+ {id:"fruit",name:"水果",cls:"chip-fruit",match:p=>/水果/.test(p.tag||"")},
+ {id:"still",name:"靜物",cls:"chip-still",match:p=>/靜物/.test(p.tag||"")},
+ {id:"design",name:"設計",cls:"chip-design",match:p=>/設計/.test(p.tag||"")},
+ {id:"ink",name:"水墨素描",cls:"chip-ink",match:p=>/水墨|素描/.test(p.tag||"")},
+ {id:"fest",name:"節慶",cls:"chip-fest",match:p=>/節慶/.test(p.tag||"")},
+ {id:"faith",name:"宗教佛學",cls:"chip-faith",match:p=>/佛學/.test(p.tag||"")},
+ {id:"creative",name:"創意敘事",cls:"chip-creative",match:p=>/創意/.test(p.tag||"")}
+];
+let activeThemeGroup="all";
+function themeGroupOf(p){
+ for(const g of THEME_GROUPS){if(g.id!=="all"&&g.match(p))return g}
+ return THEME_GROUPS[0];
+}
+
+function renderTitleGroups(){
+ const box=$("titleGroups");if(!box||typeof BLESS_GROUPS==="undefined")return;
+ const map=allBlessings();
+ box.innerHTML="";
+ BLESS_GROUPS.forEach(g=>{
+  let n=0;
+  if(g.id==="all")n=Object.keys(map).length;
+  else n=(g.cats||[]).filter(c=>map[c]||c==="禪心禪詩").length;
+  if(g.id!=="all"&&n===0)return;
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="chip chip-meta "+g.cls+(g.id===activeBlessGroup?" active":"");
+  b.textContent=g.name;
+  b.onclick=()=>{
+   activeBlessGroup=g.id;
+   if(typeof renderBlessGroups==="function")renderBlessGroups();
+   renderTitleGroups();
+   if(g.cats&&g.cats.length){
+    const first=g.cats.find(c=>map[c]||c==="禪心禪詩");
+    if(first){activeHCat=first==="禪心禪詩"?"禪心禪意":first;activeCat=first}
+   }
+   renderHeadingChoices();
+   if(typeof makeCategories==="function")makeCategories();
+  };
+  box.append(b);
+ });
+}
+
+function renderThemeCats(){
+ const box=$("themeCats");if(!box)return;
+ box.innerHTML="";
+ THEME_GROUPS.forEach(g=>{
+  const n=g.id==="all"?palettes.length:palettes.filter(g.match).length;
+  if(g.id!=="all"&&n===0)return;
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="chip "+g.cls+(g.id===activeThemeGroup?" active":"");
+  b.textContent=g.name+(g.id==="all"?`（${n}）`:` ${n}`);
+  b.onclick=()=>{activeThemeGroup=g.id;renderThemeCats();makeButtons();};
+  box.append(b);
+ });
+}
+
+/* ===== 祝福語大類（色系） ===== */
+const BLESS_GROUPS=[
+ {id:"all",name:"全部",cls:"chip-all",cats:null},
+ {id:"daily",name:"日常問候",cls:"chip-daily",cats:["早安問候","午安問候","晚安祝福","平安健康","順心如意","幸福喜樂"]},
+ {id:"soul",name:"心靈雞湯",cls:"chip-soul",cats:["心靈雞湯","療癒系","文青詩意","短句金句","心理名言","台灣味"]},
+ {id:"faith",name:"宗教信仰",cls:"chip-faith",cats:["佛學祝福","禪宗祝福","禪心禪詩","佛學名句","彌勒佛祝福","文殊菩薩祝福","普賢菩薩祝福","佛門吉祥祝福","藥師佛祝福","阿彌陀佛祝福","地藏王菩薩祝福"]},
+ {id:"fest",name:"節慶祝福",cls:"chip-fest",cats:["節日佳節","新年春節","端午中秋","生日快樂","開業喜慶","新婚喜慶"]},
+ {id:"inspire",name:"勵志鼓勵",cls:"chip-inspire",cats:["鼓勵打氣"]},
+ {id:"quote",name:"名人名言",cls:"chip-quote",cats:["名人語錄"]},
+ {id:"social",name:"人際關係",cls:"chip-social",cats:["感謝珍惜","友情知己","愛與陪伴","家人親情","父母感恩","祝福長輩"]},
+ {id:"life",name:"生活情境",cls:"chip-life",cats:["現代生活","幽默溫暖","旅途平安","保重康復","畢業升學","四季節氣"]},
+ {id:"biz",name:"經營管理",cls:"chip-biz",cats:["經營管理"]},
+ {id:"sport",name:"運動休閒",cls:"chip-sport",cats:["運動休閒"]},
+ {id:"human",name:"社會人文",cls:"chip-fest",cats:["社會人文"]},
+ {id:"art",name:"藝術美學",cls:"chip-art",cats:["藝術美學"]}
+];
+let activeBlessGroup="all";
+function blessMetaOf(cat){
+ for(const g of BLESS_GROUPS){if(g.cats&&g.cats.includes(cat))return g}
+ return BLESS_GROUPS[0];
+}
+function renderBlessGroups(){
+ const box=$("blessGroups");if(!box)return;
+ const map=allBlessings();
+ box.innerHTML="";
+ BLESS_GROUPS.forEach(g=>{
+  let n=0;
+  if(g.id==="all")n=Object.keys(map).length;
+  else n=(g.cats||[]).filter(c=>map[c]).length;
+  if(g.id!=="all"&&n===0)return;
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="chip chip-meta "+g.cls+(g.id===activeBlessGroup?" active":"");
+  b.textContent=g.name;
+  b.onclick=()=>{
+   activeBlessGroup=g.id;
+   renderBlessGroups();
+   // 切大類時，若目前細類不在此大類，跳到該大類第一個
+   if(g.cats&&g.cats.length&&!g.cats.includes(activeCat)){
+    const first=g.cats.find(c=>map[c]);
+    if(first)activeCat=first;
+   }
+   makeCategories();
+  };
+  box.append(b);
+ });
+}
+
 function makeButtons(){
  const box=$("allTemplates");box.innerHTML="";
- $("tplTitle").textContent=`祝福主題底圖模板（共 ${palettes.length} 款：風景／花卉／節慶／靜物／水果／設計／水墨／素描／佛學）`;
- palettes.forEach((x,i)=>{
+ // 縮圖一律用預設構圖，不受目前平移／縮放影響
+ const _z=$("bgZoom")&&$("bgZoom").value,_x=$("bgPanX")&&$("bgPanX").value,_y=$("bgPanY")&&$("bgPanY").value;
+ if($("bgZoom"))$("bgZoom").value=100;if($("bgPanX"))$("bgPanX").value=0;if($("bgPanY"))$("bgPanY").value=0;
+ const tg=THEME_GROUPS.find(t=>t.id===activeThemeGroup)||THEME_GROUPS[0];
+ const list=palettes.map((x,i)=>({x,i})).filter(({x})=>tg.match(x));
+ if($("tplTitle"))$("tplTitle").textContent=tg.id==="all"?`祝福主題底圖（共 ${palettes.length} 款）`:`${tg.name}（${list.length} 款）`;
+ list.forEach(({x,i})=>{
   let b=document.createElement("button");
   b.type="button";
   b.className="tpl"+(i===activeTemplate?" active":"");
@@ -4010,9 +4303,20 @@ function makeButtons(){
   tag.className="t-tag";
   tag.textContent=x.tag;
   b.append(cv,title,tag);
-  b.onclick=()=>{activeTemplate=i;markActive();redraw();setTimeout(()=>{if(typeof smartLayout==='function')smartLayout()},80)};
+  b.onclick=()=>{
+   activeTemplate=i;markActive();
+   // 切換底圖時重置平移／縮放，避免精緻法像被舊的 pan/zoom 裁切跑位
+   if(typeof setBgZoomPct==='function')setBgZoomPct(100);
+   if(typeof setBgPan==='function')setBgPan(0,0);
+   if($("bgFit"))$("bgFit").value="cover";
+   redraw();
+   setTimeout(()=>{if(typeof smartLayout==='function')smartLayout()},80);
+  };
   box.append(b);
  });
+ if($("bgZoom")&&_z!=null)$("bgZoom").value=_z;
+ if($("bgPanX")&&_x!=null)$("bgPanX").value=_x;
+ if($("bgPanY")&&_y!=null)$("bgPanY").value=_y;
 }
 function markActive(){
  document.querySelectorAll(".tpl").forEach((x,i)=>{
@@ -4028,15 +4332,24 @@ function syncCategoryActive(){
  });
 }
 function makeCategories(){
- const map=allBlessings(),cats=Object.keys(map);
- if(!map[activeCat])activeCat=cats[0];
+ const map=allBlessings();
+ let cats=Object.keys(map);
+ const bg=BLESS_GROUPS.find(g=>g.id===activeBlessGroup)||BLESS_GROUPS[0];
+ if(bg.cats){
+  const allow=new Set(bg.cats);
+  cats=cats.filter(c=>allow.has(c));
+  // 大類內沒有的細類不顯示；若「我的自訂」存在且在全部時才顯示
+ }
+ if(!cats.length)cats=Object.keys(map);
+ if(!map[activeCat]||!cats.includes(activeCat))activeCat=cats[0];
  const box=$("categories");
  box.innerHTML="";
  cats.forEach(c=>{
   let b=document.createElement("button");
   b.type="button";
   b.dataset.cat=c;
-  b.className="chip"+(c===activeCat?" active":"");
+  const meta=blessMetaOf(c);
+  b.className="chip "+(meta.cls||"chip-all")+(c===activeCat?" active":"");
   b.textContent=c;
   b.addEventListener("click",()=>{
    activeCat=c;
@@ -4727,6 +5040,14 @@ function load(){
   KEYS.forEach(k=>{if(typeof o[k]==="string"&&$(k))$(k).value=o[k]});
   if(typeof o.t==="number"&&palettes[o.t])activeTemplate=o.t;
   if(Array.isArray(o.customPhrases))customPhrases=o.customPhrases;
+  try{
+   const p=palettes[activeTemplate];
+   if(p&&p.imageKey){
+    if($("bgZoom"))$("bgZoom").value=100;
+    if($("bgPanX"))$("bgPanX").value=0;
+    if($("bgPanY"))$("bgPanY").value=0;
+   }
+  }catch(e){}
   $("bgOpacityVal").textContent=($("bgOpacity").value||100)+"%";
   POSKEYS.forEach(posLabel);["headZoom","msgZoom","dateZoom","sigZoom"].forEach(zoomLabel);
   if(typeof syncFilterLabels==="function"){
@@ -5708,14 +6029,24 @@ const PRESETS=[
  {name:"小沙彌日常",tpl:"小沙彌打坐",cat:["早安問候","平安健康","幸福喜樂","順心如意"],hf:"round",bf:"round",fx:"firefly",tx:"rise",frame:"round",stamp:"none",dir:"horizontal"},
  {name:"觀音慈悲",tpl:"白衣觀音",cat:"佛學名句",hf:"wenkai",bf:"wenkai",fx:"none",tx:"fade",frame:"poem",stamp:"seal",stampText:"慈悲",stampStyle:"outline",dir:"horizontal"},
  {name:"彌勒笑口常開",tpl:"彌勒笑佛",cat:["幸福喜樂","順心如意","新年春節"],hf:"round",bf:"round",fx:"sparkle",tx:"rise",frame:"double",stamp:"none",dir:"horizontal"},
- {name:"墨梅傲雪",tpl:"墨梅傲雪",cat:"鼓勵打氣",hf:"wenkai",bf:"serif",fx:"snow",tx:"fade",frame:"poem",stamp:"seal",stampText:"小路",stampStyle:"solid",dir:"vertical"}
+ {name:"墨梅傲雪",tpl:"墨梅傲雪",cat:"鼓勵打氣",hf:"wenkai",bf:"serif",fx:"snow",tx:"fade",frame:"poem",stamp:"seal",stampText:"小路",stampStyle:"solid",dir:"vertical"},
+ {name:"月光詩意",tpl:"月光詩箋",cat:"文青詩意",hf:"wenkai",bf:"serif",fx:"meteor",tx:"fade",frame:"poem",stamp:"seal",stampText:"月",stampStyle:"outline",dir:"vertical",textColor:"#f4ecd8",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",heading:"月光詩意，心事安放",message:"願你被月光輕輕托住，也把心事慢慢放下。"},
+ {name:"宣紙詩心",tpl:"宣紙留白",cat:"文青詩意",hf:"serif",bf:"wenkai",fx:"none",tx:"wipe",frame:"poem",stamp:"seal",stampText:"靜",stampStyle:"solid",dir:"vertical",heading:"詩意小語",message:"願日子像一本書，翻到哪一頁，都有值得停下來的句子。"},
+ {name:"療癒留白",tpl:"月光療癒",cat:"療癒系",hf:"wenkai",bf:"sans",fx:"firefly",tx:"fade",frame:"poem",stamp:"none",dir:"horizontal",heading:"療癒小語，溫柔相伴",message:"不必一直堅強，累了就允許自己休息，世界不會因此倒塌。"},
+ {name:"手帳日常",tpl:"手帳日記",cat:"現代生活",hf:"choco",bf:"sans",fx:"none",tx:"typewriter",frame:"double",stamp:"none",dir:"horizontal",heading:"生活小確幸",message:"願今天的會議準時結束，願待辦清單比預期短。"},
+ {name:"都市咖啡",tpl:"都市窗景",cat:"現代生活",hf:"choco",bf:"sans",fx:"firefly",tx:"fade",frame:"single",stamp:"none",dir:"horizontal",heading:"忙裡偷閒",message:"願日子再忙，也記得吃飯、喝水、抬頭看天空。"},
+ {name:"幽默暖心",tpl:"蜜桃粉霞",cat:"幽默溫暖",hf:"round",bf:"round",fx:"sparkle",tx:"rise",frame:"round",stamp:"none",dir:"horizontal",heading:"幽默一點，心情輕一點",message:"願你今天被善待，也願那些讓你煩的人，都去忙自己的事。"},
+ {name:"短句金句",tpl:"短句極簡",cat:"短句金句",hf:"sans",bf:"sans",fx:"none",tx:"none",frame:"none",stamp:"none",dir:"horizontal",heading:"今天也值得",message:"今天也值得被溫柔對待。"},
+ {name:"台灣人情",tpl:"竹林清風",cat:"台灣味",hf:"round",bf:"sans",fx:"firefly",tx:"rise",frame:"round",stamp:"none",dir:"horizontal",heading:"安啦，慢慢來",message:"安啦，慢慢來，日子會自己好起來。"},
+ {name:"春日敘事",tpl:"季節敘事・春",cat:"文青詩意",hf:"iansui",bf:"iansui",fx:"petal",tx:"rise",frame:"round",stamp:"none",dir:"horizontal",heading:"春有百花",message:"晨光落在肩上，願你把昨夜的夢，好好收藏。"},
+ {name:"秋日敘事",tpl:"季節敘事・秋",cat:"療癒系",hf:"wenkai",bf:"wenkai",fx:"maple",tx:"fade",frame:"corner",stamp:"seal",stampText:"秋",stampStyle:"outline",dir:"horizontal",heading:"秋安",message:"把心裡的重物放下一些，願你今晚睡得沉一點。"}
 ];
 (function(){
  const box=$("presets");
  PRESETS.forEach(p=>{
   const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p.name;
   b.onclick=()=>{markTouched("theme","fx","type","frame","stamp","msg","title");
-   const ti=palettes.findIndex(x=>x.name===p.tpl);if(ti>=0){activeTemplate=ti;markActive()}
+   const ti=palettes.findIndex(x=>x.name===p.tpl);if(ti>=0){activeTemplate=ti;markActive();if(typeof setBgZoomPct==='function')setBgZoomPct(100);if(typeof setBgPan==='function')setBgPan(0,0);if($("bgFit"))$("bgFit").value="cover"}
    const set=(id,v)=>{if(v!==undefined&&$(id))$(id).value=v};
    set("headingFont",p.hf);set("bodyFont",p.bf);set("fx",p.fx);set("textFx",p.tx);set("frameStyle",p.frame);set("textDir",p.dir);
    set("stampMode",p.stamp);set("stampText",p.stampText);set("stampStyle",p.stampStyle);
@@ -5805,6 +6136,13 @@ HEAD_EXTRA["文殊菩薩祝福"]=["文殊智慧，慧光常明","智慧如燈，
 HEAD_EXTRA["普賢菩薩祝福"]=["普賢行願，善念同行","發願實踐，知行合一","廣修善行，福慧增長","不忘初心，步步踏實","善願成行，吉祥圓滿"];
 HEAD_EXTRA["佛門吉祥祝福"]=["佛光普照，福慧圓滿","三寶護念，闔家安康","身安心安，日日吉祥","慈悲為懷，智慧同行","平安喜樂，吉祥自在"];
 HEAD_EXTRA["佛學名句"]=["佛學名句，安住當下","應無所住而生其心——《金剛經》","一切有為法，如夢幻泡影——《金剛經》","色即是空，空即是色——《心經》","諸惡莫作，眾善奉行——《法句經》","一切唯心造——《華嚴經》","隨其心淨，則佛土淨——《維摩詰經》","知足之人，雖臥地上，猶為安樂——《佛遺教經》","諸行無常，諸法無我，涅槃寂靜","慈悲喜捨，四無量心","佛光普照，平安喜樂","福慧雙修，吉祥如意","放下與自在"];
+
+HEAD_EXTRA["文青詩意"]=["詩意小語，與你分享","願你被月光輕輕托住","風過窗櫺，心也安靜","與自己和解，與世界溫柔","日子像一本書","保持自己的節奏","有些美好不必大聲說出","心中常有一片靜海","把喜歡的事情做久一點","願你被懂，也願你懂"];
+HEAD_EXTRA["現代生活"]=["生活小確幸，日常祝福","願會議準時結束","願待辦比預期短","願通勤少塞車","願加班有理由","願努力被看見","願休息被允許","願咖啡夠熱","願靈感準時出現","記得吃飯喝水看天空"];
+HEAD_EXTRA["幽默溫暖"]=["幽默一點，心情輕一點","願你被善待","願煩惱都去忙自己的事","願好心情比電量持久","願少踩雷多踩好運","願笑點低一點","願被喜歡的人記得","願小確幸比小麻煩多","願運氣比平常好一點點","願被自己好好對待"];
+HEAD_EXTRA["療癒系"]=["療癒小語，溫柔相伴","不必一直堅強","允許自己休息","把肩膀放鬆一點","情緒來了就讓它坐一會兒","你有出現就很了不起","先好好理解自己","把重物放下一些","慢慢來也是勇氣","休息不是偷懶"];
+HEAD_EXTRA["短句金句"]=["短句金句，一句就夠","今天也值得被溫柔對待","慢慢來，比較快","心安就是富足","先好好過今天","你已經很努力了","允許自己休息","好事正在發生","日子會好起來的","愛自己是一切開始"];
+HEAD_EXTRA["台灣味"]=["台灣味祝福，親切暖心","安啦，慢慢來","吃飽睡好心情好","有空來坐","別想太多","保重身體最要緊","日子過得去就好","有什麼事說一聲","天氣變化大，多穿一件","好好的，比什麼都重要"];
 const HCAT_MAP={"禪心禪詩":"禪心禪意"};
 let activeHCat="早安問候";
 function headingOptions(cat){
@@ -5812,11 +6150,17 @@ function headingOptions(cat){
  return [...new Set([base,...ex].filter(Boolean))];
 }
 function renderHeadingChoices(){
- const cats=Object.keys(baseBlessings).flatMap(c=>c==="禪心禪詩"?["禪心禪意"]:[c]);
+ const map=allBlessings();
+ let cats=Object.keys(baseBlessings).flatMap(c=>c==="禪心禪詩"?["禪心禪意"]:[c]);
+ // 標題分類同步祝福語大類篩選
+ const bg=typeof BLESS_GROUPS!=="undefined"?(BLESS_GROUPS.find(g=>g.id===activeBlessGroup)||BLESS_GROUPS[0]):null;
+ if(bg&&bg.cats){const allow=new Set(bg.cats);cats=cats.filter(c=>allow.has(c)||c==="禪心禪意")}
+ if(!cats.length)cats=Object.keys(baseBlessings).flatMap(c=>c==="禪心禪詩"?["禪心禪意"]:[c]);
  if(!cats.includes(activeHCat))activeHCat=cats.includes(HCAT_MAP[activeCat]||activeCat)?(HCAT_MAP[activeCat]||activeCat):cats[0];
  const box=$("hcats");box.innerHTML="";
  cats.forEach(c=>{
-  const b=document.createElement("button");b.type="button";b.className="chip"+(c===activeHCat?" active":"");b.textContent=c;
+  const meta=(typeof blessMetaOf==="function")?blessMetaOf(c==="禪心禪意"?"禪心禪詩":c):{cls:"chip-all"};
+  const b=document.createElement("button");b.type="button";b.className="chip "+(meta.cls||"chip-all")+(c===activeHCat?" active":"");b.textContent=c;
   b.onclick=()=>{activeHCat=c;renderHeadingChoices();enterList(c)};box.append(b);
  });
  const L=$("hlist");L.innerHTML="";const cur=$("heading").value.trim();
@@ -6026,7 +6370,7 @@ function pickDaily(mode){
   for(const [re,c] of evMap)if(ev.some(e=>re.test(e))){cats=c;break}
   if(!cats&&ev.some(e=>solarTerms.includes(e)))cats=["四季節氣"];
  }
- if(!cats){const rot=["早安問候","平安健康","順心如意","幸福喜樂","禪宗祝福","感謝珍惜","鼓勵打氣","佛學祝福","心靈雞湯","愛與陪伴","禪心禪詩","名人語錄"];cats=[rot[doy%rot.length]]}
+ if(!cats){const rot=["早安問候","平安健康","順心如意","幸福喜樂","禪宗祝福","感謝珍惜","鼓勵打氣","佛學祝福","心靈雞湯","愛與陪伴","禪心禪詩","名人語錄","文青詩意","療癒系","短句金句","幽默溫暖"];cats=[rot[doy%rot.length]]}
  let pool=cats.flatMap(c=>all[c]||[]);
  if(mode==="event"&&ev.length){const kws=ev.map(e=>e.replace(/農曆|節$|日$/g,"")).filter(Boolean),hit=pool.filter(p=>kws.some(k=>p.includes(k)));if(hit.length)pool=hit}
  return pool.length?pool[(doy*7+d.getFullYear())%pool.length]:"";
@@ -6372,7 +6716,7 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
       for(const [re,c] of evMap) if(ev.some(e=>re.test(e))){cats=c;break}
       if(!cats&&ev.some(e=>solarTerms.includes(e)||/節$/.test(e))) cats=["四季節氣","節日佳節"];
     }
-    if(!cats){ const rot=["早安問候","平安健康","順心如意","幸福喜樂","禪宗祝福","感謝珍惜","鼓勵打氣","佛學祝福","心靈雞湯","愛與陪伴","禪心禪詩","名人語錄"]; cats=[rot[doy%rot.length]]; }
+    if(!cats){ const rot=["早安問候","平安健康","順心如意","幸福喜樂","禪宗祝福","感謝珍惜","鼓勵打氣","佛學祝福","心靈雞湯","愛與陪伴","禪心禪詩","名人語錄","文青詩意","療癒系","短句金句","幽默溫暖"]; cats=[rot[doy%rot.length]]; }
     let pool=cats.flatMap(c=>all[c]||[]);
     if(ev.length){ const kws=ev.map(e=>e.replace(/農曆|節$|日$/g,"")).filter(Boolean); const hit=pool.filter(p=>kws.some(k=>p.includes(k))); if(hit.length) pool=hit; }
     const phrase=pool.length?pool[(doy*7+d.getFullYear())%pool.length]:"";
@@ -6450,7 +6794,7 @@ load();
   set("bgEnhance","none");set("headPlate","none");set("msgPlate","none");
   try{customHeadingEdited=true;activeCat="佛學祝福"}catch(e){}
 })();
-autoDaily(false);syncSeg();makeButtons();markActive();makeCategories();draw();updatePills();window.histInit&&window.histInit();
+autoDaily(false);syncSeg();if(typeof renderThemeCats==="function")renderThemeCats();if(typeof renderBlessGroups==="function")renderBlessGroups();if(typeof renderTitleGroups==="function")renderTitleGroups();makeButtons();markActive();makeCategories();draw();updatePills();window.histInit&&window.histInit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script>
 </body></html>
