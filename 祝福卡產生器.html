@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;600&family=LXGW+WenKai+TC:wght@400;700&family=Huninn&family=Iansui&family=Chocolate+Classical+Sans&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;700&display=swap">
 <style>
 :root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#302d29;--muted:#777168;--accent:#687a43;--line:#e6dfd4;--shadow:0 12px 36px #493b2812}
 *{box-sizing:border-box}
@@ -263,15 +267,56 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .chip-meta{font-size:11px;padding:5px 9px;opacity:.95}
 .cat-section-label{font-size:12px;color:#6a6458;margin:10px 0 4px;font-weight:600;letter-spacing:.04em}
 
+/* ===== 貼圖與自由文字框 ===== */
+#lyrOv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.card-wrap .pill{z-index:8}
+.lyr{position:absolute;pointer-events:auto;touch-action:none;cursor:move;border:1.5px dashed transparent;min-width:26px;min-height:26px;box-sizing:border-box;border-radius:6px;-webkit-user-select:none;user-select:none;line-height:1}
+.lyr:hover{border-color:rgba(104,122,67,.55)}
+.lyr.sel{border-color:#687a43;background:rgba(104,122,67,.10)}
+.lyr-x,.lyr-h{display:none;position:absolute;width:26px;height:26px;border-radius:50%;background:#687a43;color:#fff;font-size:14px;line-height:26px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.lyr.sel .lyr-x,.lyr.sel .lyr-h{display:block}
+.lyr-x{right:-13px;top:-13px;cursor:pointer}
+.lyr-h{right:-13px;bottom:-13px;cursor:nwse-resize}
+.stk-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.stk-tab{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #d9cdb8;background:#fffdf8;color:#5a4a3a;cursor:pointer}
+.stk-tab.on{background:#687a43;border-color:#687a43;color:#fff}
+.stk-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:216px;overflow:auto;background:#f4eee3;border:1px solid #e3d8c6;border-radius:12px;padding:6px}
+.stk-grid button{font-size:24px;line-height:1.15;padding:5px 0;border:1px solid #eadfcd;border-radius:8px;background:#fffdf8;cursor:pointer;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.stk-grid button:active{background:#fbe9c8}
+.stk-words,.stk-ab,.stk-list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.stk-words button,.stk-ab button,.stk-list button{font:inherit;font-size:14px;padding:6px 11px;border-radius:10px;border:1px solid #d9cdb8;background:#fffdf8;color:#5a4a3a;cursor:pointer}
+.stk-list button.on,.stk-ab button.on{border-color:#687a43;background:#eef2e2;box-shadow:0 0 0 1px #687a43 inset}
+.stk-list button.emo{font-size:20px;padding:3px 8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#lyrEdit{margin-top:10px;padding:10px 12px;border:1px solid #e3d8c6;border-radius:12px;background:#fbf8f1}
+#lyrEdit textarea{width:100%;min-height:54px;box-sizing:border-box}
+#lyrEdit input[type=range]{width:100%}
+#lyrEdit input[type=color]{width:100%;height:34px;padding:2px;margin-top:6px}
+#lyrEdit .chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px}
+#lyrEdit .chk input{width:auto}
+
+#sheet.listmode section:not([hidden])>.edit-sticky{display:block;position:sticky;top:0;z-index:4;background:#fffdf8;padding:6px 0 8px;border-bottom:1px solid #e3d8c6;margin-bottom:6px}
+
+/* ===== 字體排版：各區底色與粗體標題 ===== */
+.zone{border:1.5px solid var(--zb);background:var(--zbg);border-radius:14px;padding:6px 12px 14px;margin:12px 0}
+.zone>.zone-t{margin:6px 0 4px;font-size:17px;font-weight:900;color:var(--zc);letter-spacing:.08em;line-height:1.3}
+.zone label{font-weight:700;color:var(--zc)}
+.zone .note{font-weight:600}
+.zone select,.zone textarea,.zone input:not([type=range]):not([type=color]){background:#fffdf8}
+.zone-head{--zb:#e6c26a;--zbg:#fff3d4;--zc:#7a4f00}
+.zone-msg{--zb:#9fc78e;--zbg:#e8f3e1;--zc:#2c5a1d}
+.zone-date{--zb:#8fb6e2;--zbg:#e4eefa;--zc:#1b4a7c}
+.zone-lay{--zb:#bea3da;--zbg:#f0e8f8;--zc:#583983}
+.zone-sig{--zb:#e5a3ab;--zbg:#fce8ea;--zc:#862d3a}
+
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="stage-top"><b>日日好問候</b><span>拖曳文字．雙指縮放</span><button type="button" class="btn-mini" id="musicQuick" title="播放背景音樂">🎵</button><button type="button" class="btn-mini" id="undoBtn" disabled title="復原 (Ctrl+Z)">↶ 復原</button><button type="button" class="btn-mini" id="redoBtn" disabled title="重做 (Ctrl+Shift+Z)">↷ 重做</button><button type="button" class="btn-mini" id="togglePills">隱藏按鈕</button><button type="button" class="btn-mini" id="safeZoneBtn" title="顯示 LINE / IG 安全區">安全區</button><button type="button" class="btn-mini" id="guideTopBtn" title="在產生器內開啟互動式使用指南">📖 使用指南</button></div>
-  <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><div class="safe-ov" id="safeOv" aria-hidden="true"><div class="band" style="top:0;height:14%"><span class="label" style="top:4px">IG 限動上方裁切區</span></div><div class="band" style="bottom:0;height:20%"><span class="label" style="bottom:6px">IG 限動／LINE 下方裁切區</span></div><div class="side" style="left:0"></div><div class="side" style="right:0"></div></div><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
+  <div class="card-wrap"><canvas id="art" width="960" height="1200" role="img" aria-label="祝福卡預覽"></canvas><div class="safe-ov" id="safeOv" aria-hidden="true"><div class="band" style="top:0;height:14%"><span class="label" style="top:4px">IG 限動上方裁切區</span></div><div class="band" style="bottom:0;height:20%"><span class="label" style="bottom:6px">IG 限動／LINE 下方裁切區</span></div><div class="side" style="left:0"></div><div class="side" style="right:0"></div></div><button type="button" class="pill" data-open="style" style="left:50%;top:4.5%">🎨 風格</button><button type="button" class="pill" data-open="theme" style="left:14%;top:12%">🖼 主題</button><button type="button" class="pill" data-open="fx" style="left:86%;top:12%">✨ 動態</button><button type="button" class="pill" data-open="msg" style="left:85%;top:50%">💬 祝福語</button><button type="button" class="pill" data-open="title" style="left:15%;top:34%">標題</button><button type="button" class="pill" data-open="date" style="left:50%;top:21%">📅 日期</button><button type="button" class="pill" data-open="type" style="left:86%;top:26%">Aa 字體</button><button type="button" class="pill" data-open="frame" style="left:13%;top:62%">▭ 邊框</button><button type="button" class="pill" data-open="sign" style="left:50%;top:81%">✍ 署名</button><button type="button" class="pill" data-open="stamp" style="left:84%;top:91%">印 印章</button><button type="button" class="pill" data-open="layers" style="left:84%;top:72%">😊 貼圖</button><button type="button" class="pill" data-open="out" style="left:16%;top:91%">⚙ 輸出</button></div>
 </div>
 <main class="below">
-  <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button><button type="button" class="qbtn" data-open="tools"><span>🧰</span>進階工具</button></div>
+  <div class="quick"><button type="button" class="qbtn" data-open="style"><span>🎨</span>風格組合</button><button type="button" class="qbtn" data-open="theme"><span>🖼</span>主題底圖</button><button type="button" class="qbtn" data-open="date"><span>📅</span>日期節日</button><button type="button" class="qbtn" data-open="title"><span>T</span>標題</button><button type="button" class="qbtn" data-open="msg"><span>💬</span>祝福語</button><button type="button" class="qbtn" data-open="type"><span>Aa</span>字體排版</button><button type="button" class="qbtn" data-open="layers"><span>😊</span>貼圖文字框</button><button type="button" class="qbtn" data-open="fx"><span>✨</span>動態效果</button><button type="button" class="qbtn" data-open="frame"><span>▭</span>邊框版型</button><button type="button" class="qbtn" data-open="sign"><span>✍</span>署名</button><button type="button" class="qbtn" data-open="stamp"><span>印</span>印章落款</button><button type="button" class="qbtn" data-open="out"><span>⚙</span>輸出尺寸</button><button type="button" class="qbtn" id="openPreview"><span>👁</span>祝福卡預覽</button><button type="button" class="qbtn" data-open="tools"><span>🧰</span>進階工具</button></div>
   <div class="dl-tip" id="dlTip">
     <b>📥 下載／分享說明</b>
     <p><b>建議用 Safari 或 Chrome 開啟本頁。</b>在 LINE、Facebook、Instagram 內建瀏覽器中，下載常被系統擋下。</p>
@@ -2087,8 +2132,8 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </section>
 
 <section data-sheet="title" hidden>
-  <label>主標題（可自行輸入，或從下方選擇）</label>
-  <input id="heading" value="慈悲喜捨，歡喜自在" placeholder="輸入主標題">
+  <div class="edit-sticky"><label>主標題（可自行輸入，或從下方選擇；選取時這裡會同步顯示）</label>
+  <input id="heading" value="慈悲喜捨，歡喜自在" placeholder="輸入主標題"></div>
   
   <h3>標題大類（與祝福語共用色系）</h3>
   <div class="cat-bar" id="titleGroups"></div>
@@ -2126,7 +2171,8 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </section>
 
 <section data-sheet="type" hidden>
-  <h3>字體、排列與大小</h3>
+  <p class="note">各區設定以不同底色區隔：標題、祝福語、日期節氣、版面、署名。</p>
+  <div class="zone zone-head"><h4 class="zone-t">📌 標題</h4>
   <label>主標題字體</label><select id="headingFont">
       <option value="serif">典雅宋體（Serif）</option>
       <option value="sans" selected>現代黑體（Sans）</option>
@@ -2136,6 +2182,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
       <option value="iansui">芫荽（手寫圓楷）</option>
       <option value="choco">朱古力黑體（復古黑體）</option>
     </select>
+  <div class="grid2"><div><label>標題填色</label><select id="headColor"><option value="auto">跟隨全域文字顏色</option></select></div><div><label>標題直排／橫排</label><select id="headDir"><option value="auto">跟隨全域方向</option><option value="horizontal">橫排</option><option value="vertical">直排（由右至左）</option></select></div></div>
   <label>標題排列方式（橫式／直式之外的變化）</label>
   <select id="headingLayout">
     <option value="normal">標準（依「文字方向」橫式或直式）</option>
@@ -2159,6 +2206,8 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   <div class="range-wrap"><input type="range" id="headY" min="-60" max="60" step="0.5" value="0" aria-label="標題垂直位置"><span class="range-val" id="headYVal">垂直 0</span></div>
   <div class="range-wrap"><input type="range" id="headZoom" min="40" max="250" step="1" value="100" aria-label="標題大小微調"><span class="range-val" id="headZoomVal">大小 100%</span></div>
   <button type="button" class="btn-mini" data-resetpos="head">↺ 重設標題位置</button>
+  </div>
+  <div class="zone zone-msg"><h4 class="zone-t">💬 祝福語</h4>
   <label>祝福內容字體</label><select id="bodyFont">
       <option value="sans">現代黑體（Sans）</option>
       <option value="serif">典雅宋體（Serif）</option>
@@ -2168,6 +2217,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
       <option value="iansui">芫荽（手寫圓楷）</option>
       <option value="choco">朱古力黑體（復古黑體）</option>
     </select>
+  <div class="grid2"><div><label>祝福語填色</label><select id="msgColor"><option value="auto">跟隨全域文字顏色</option></select></div><div><label>祝福語直排／橫排</label><select id="msgDir"><option value="auto">跟隨全域方向</option><option value="horizontal">橫排</option><option value="vertical">直排（由右至左）</option></select></div></div>
   <label>祝福語大小</label>
   <div class="seg" data-for="msgSize"><button type="button" data-v="0.85" style="font-size:12px">A－</button><button type="button" data-v="1" style="font-size:16px">A</button><button type="button" data-v="1.2" style="font-size:21px">A＋</button></div>
   <select id="msgSize" hidden><option value="0.85">小</option><option value="1" selected>標準</option><option value="1.2">大</option></select>
@@ -2182,23 +2232,21 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   <div class="range-wrap"><input type="range" id="msgY" min="-60" max="60" step="0.5" value="0" aria-label="祝福語垂直位置"><span class="range-val" id="msgYVal">垂直 0</span></div>
   <div class="range-wrap"><input type="range" id="msgZoom" min="40" max="250" step="1" value="100" aria-label="祝福語大小微調"><span class="range-val" id="msgZoomVal">大小 100%</span></div>
   <button type="button" class="btn-mini" data-resetpos="msg">↺ 重設祝福語位置</button>
+  </div>
+  <div class="zone zone-date"><h4 class="zone-t">📅 日期節氣</h4>
   <label>日期節氣位置微調</label>
   <div class="range-wrap"><input type="range" id="dateX" min="-60" max="60" step="0.5" value="0" aria-label="日期水平位置"><span class="range-val" id="dateXVal">水平 0</span></div>
   <div class="range-wrap"><input type="range" id="dateY" min="-60" max="60" step="0.5" value="0" aria-label="日期垂直位置"><span class="range-val" id="dateYVal">垂直 0</span></div>
   <div class="range-wrap"><input type="range" id="dateZoom" min="40" max="250" step="1" value="100" aria-label="日期大小微調"><span class="range-val" id="dateZoomVal">大小 100%</span></div>
   <button type="button" class="btn-mini" data-resetpos="date">↺ 重設日期位置</button>
-  <label>署名位置微調</label>
-  <div class="range-wrap"><input type="range" id="sigX" min="-60" max="60" step="0.5" value="0" aria-label="署名水平位置"><span class="range-val" id="sigXVal">水平 0</span></div>
-  <div class="range-wrap"><input type="range" id="sigY" min="-60" max="60" step="0.5" value="0" aria-label="署名垂直位置"><span class="range-val" id="sigYVal">垂直 0</span></div>
-  <div class="range-wrap"><input type="range" id="sigZoom" min="40" max="250" step="1" value="100" aria-label="署名大小微調"><span class="range-val" id="sigZoomVal">大小 100%</span></div>
-  <button type="button" class="btn-mini" data-resetpos="sig">↺ 重設署名位置</button>
-  <h3>版面設定</h3>
-  <div class="grid2"><div><label>文字顏色</label><select id="textColor">
+  </div>
+  <div class="zone zone-lay"><h4 class="zone-t">▭ 版面</h4>
+  <div class="grid2"><div><label>文字顏色（全域，各區可單獨覆蓋）</label><select id="textColor">
       <option value="auto">依版型自動</option>
       <option value="#ffffff" selected>白色</option>
       <option value="#302d29">深色</option>
       <option value="#8a573d">暖棕色</option>
-    </select></div><div><label>文字方向</label><select id="textDir">
+    </select></div><div><label>文字方向（全域，各區可單獨覆蓋）</label><select id="textDir">
       <option value="horizontal">橫式排列（由左至右）</option>
       <option value="vertical">直式書寫（由右至左）</option>
     </select></div></div>
@@ -2216,6 +2264,16 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
       <option value="relaxed">寬鬆詩意</option>
       <option value="compact">緊湊精煉</option>
     </select></div></div>
+  <p class="note">標題、祝福語、署名、自由文字框，各自有獨立的填色與直橫排；選「跟隨全域」則依「字體排版」裡的文字顏色與文字方向。</p>
+  </div>
+  <div class="zone zone-sig"><h4 class="zone-t">✍ 署名</h4>
+  <div class="grid2"><div><label>署名填色</label><select id="sigColor"><option value="auto">跟隨全域文字顏色</option></select></div><div><label>署名直排／橫排</label><select id="sigDir"><option value="auto">跟隨全域方向</option><option value="horizontal">橫排</option><option value="vertical">直排（由右至左）</option></select></div></div>
+  <label>署名位置微調</label>
+  <div class="range-wrap"><input type="range" id="sigX" min="-60" max="60" step="0.5" value="0" aria-label="署名水平位置"><span class="range-val" id="sigXVal">水平 0</span></div>
+  <div class="range-wrap"><input type="range" id="sigY" min="-60" max="60" step="0.5" value="0" aria-label="署名垂直位置"><span class="range-val" id="sigYVal">垂直 0</span></div>
+  <div class="range-wrap"><input type="range" id="sigZoom" min="40" max="250" step="1" value="100" aria-label="署名大小微調"><span class="range-val" id="sigZoomVal">大小 100%</span></div>
+  <button type="button" class="btn-mini" data-resetpos="sig">↺ 重設署名位置</button>
+  </div>
 </section>
 
 <section data-sheet="fx" hidden>
@@ -2282,6 +2340,20 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
       <option value="poem">詩集風（上下細線）</option>
       <option value="none" selected>無邊框</option>
     </select></div></div>
+</section>
+
+<section data-sheet="layers" hidden>
+  <h3>😊 表情貼</h3>
+  <div class="stk-tabs" id="stkTabs"></div>
+  <div class="stk-grid" id="stkGrid"></div>
+  <p class="note" id="stkStatus">點一下表情就加到卡片上，可連續加入多個。關閉視窗（或按「👁 看預覽」）後，直接在卡片上拖曳移動、拖右下角圓點縮放旋轉（手機可雙指）；再點一下已選取的貼圖，可回到這裡微調。</p>
+  <h3>吉祥字貼</h3>
+  <div class="stk-words" id="stkWords"></div>
+  <h3>✏️ 自由文字框（兩個）</h3>
+  <div class="stk-ab" id="stkAB"></div>
+  <h3>已加入的項目（點選可調整）</h3>
+  <div class="stk-list" id="stkList"></div>
+  <div id="lyrEdit"></div>
 </section>
 
 <section data-sheet="sign" hidden>
@@ -4584,6 +4656,7 @@ function applyShadow(ctx,role,s){
  ctx.shadowColor=`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,c[3]*L[0])})`;ctx.shadowBlur=L[1]*s;ctx.shadowOffsetX=L[2]*s;ctx.shadowOffsetY=L[2]*s;
 }
 function roleInk(role,ink){
+ {const pc={h:"headColor",m:"msgColor",s:"sigColor"}[role],pv=pc&&$(pc)?$(pc).value:"";if(/^#[0-9a-f]{6}$/i.test(pv))return pv}
  if($("textColor").value!=="auto")return ink;
  const v=role==="h"?$("headPlate").value:role==="m"?$("msgPlate").value:"none";
  return v==="dark"||v==="gold"?"#fffaf0":v==="light"?"#2a2118":ink;
@@ -4834,6 +4907,9 @@ function draw(){
 
  const needPlate=$("headPlate").value!=="none"||$("msgPlate").value!=="none";
  let snapCv=null;if(needPlate){snapCv=document.createElement("canvas");snapCv.width=w;snapCv.height=h;snapCv.getContext("2d").drawImage(c,0,0)}
+ {const gv=(dir==="vertical"&&hl==="normal"),rd=id=>{const v=$(id).value;return v==="vertical"||v==="horizontal"?v:null};
+  const dh=rd("headDir"),dmm=rd("msgDir"),dsg=rd("sigDir"),isDet=v=>!!v&&((v==="vertical")!==gv);
+  ROLE_DET={h:isDet(dh)&&hl!=="side",m:isDet(dmm),s:isDet(dsg),dirs:{h:dh,m:dmm,s:dsg}}}
  const paintText=()=>{
  if(dir==="vertical"&&hl==="normal"){
   drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spMul);
@@ -4858,7 +4934,7 @@ function draw(){
    }
    if(em!=="hide"&&d.events.length)add(`${24*s*dz}px ${bFont}`,"✦ "+d.events.join("・")+" ✦",w*.78*wf,40*s*spMul*dz,30*s*spMul*dz);
    const hz=58*s*k*hm,ht=$("heading").value;role="h";
-   if(!side&&ht.trim()){
+   if(!side&&ht.trim()&&!ROLE_DET.h){
     const parts=splitH(ht);
     if((hl==="split"||hl==="stair")&&parts.length===2){
      if(hl==="split"){
@@ -4877,8 +4953,8 @@ function draw(){
      else{const R=Math.max(W0/1.5,300*s),ang=W0/R;add(`600 ${fz}px ${hFont}`,ht,1e9,fz*1.5+R*(1-Math.cos(ang/2)),0,1,{noWrap:1,arc:R,sp,wid:W0,fz});}
     }else add(`600 ${hz}px ${hFont}`,ht,w*.78,80*s*k*hm*spMul,0);
    }
-   if(!side){B.push({rule:1,lh:48*s*spMul,gap:0,role:"h"});t+=48*s*spMul}
-   role="m";add(`${34*s*k*mm}px ${bFont}`,$("message").value,w*.76*wf,58*s*k*mm*spMul,0);role=null;
+   if(!side&&!ROLE_DET.h){B.push({rule:1,lh:48*s*spMul,gap:0,role:"h"});t+=48*s*spMul}
+   role="m";if(!ROLE_DET.m)add(`${34*s*k*mm}px ${bFont}`,$("message").value,w*.76*wf,58*s*k*mm*spMul,0);role=null;
    return{B,t};
   };
   let k=1,r=build(1);while(r.t>room&&k>.5){k-=.05;r=build(k)}
@@ -4925,7 +5001,7 @@ function draw(){
     hitAdd(b.role,x0+hx,y+hy,x0+mw+hx,y+b.L.length*b.lh+hy)}
    endRole(ctx);ctx.globalAlpha=1;clearShadow(ctx);ctx.restore();y+=b.L.length*b.lh+b.gap;
   }
-  if(side&&$("heading").value.trim()){
+  if(side&&$("heading").value.trim()&&!ROLE_DET.h){
    const ht=$("heading").value.trim(),fz=46*s*hm*Math.min(1,k),step=fz*1.2;
    const cols=wrapVerticalCols(ht,Math.max(4,Math.floor(h*.62/step))),colW=fz*1.55;
    const blockH=cols[0].length*step,startY=h*.12+(h*.74-blockH)/2,x0=w*.2+(cols.length-1)*colW/2;
@@ -4940,19 +5016,50 @@ function draw(){
    ctx.restore();
    ctx.textAlign="center";
   }
-  {const sz=zoomOf("sigZoom"),[ox,oy]=textOff("s",w,h);ctx.save();ctx.translate(ox,oy);
-   ctx.font=`${25*s*sz}px ${hFont}`;ctx.fillStyle=ink;
+  if(!ROLE_DET.s){const sz=zoomOf("sigZoom"),[ox,oy]=textOff("s",w,h);ctx.save();ctx.translate(ox,oy);
+   ctx.font=`${25*s*sz}px ${hFont}`;ctx.fillStyle=roleInk("s",ink);
    const sigStr=align==="left"?"— "+sigText:align==="right"?sigText+" —":"— "+sigText+" —";
    const sx=side?w/2:anchorX;ctx.fillText(sigStr,sx,h*.91);
    const mw=ctx.measureText(sigStr).width,ta=ctx.textAlign,x0=ta==="left"?sx:ta==="right"?sx-mw:sx-mw/2;
    ctx.restore();hitAdd("s",x0+ox,h*.91-14*s*sz+oy,x0+mw+ox,h*.91+14*s*sz+oy)}
  }
+ drawDetached(ctx,w,h,s,hFont,bFont,ink,sigText);
  };
  paintText();
  if(needPlate){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="copy";ctx.drawImage(snapCv,0,0);ctx.restore();drawPlates(ctx,s);paintText()}
 }
 
 
+/* ===== 標題／祝福語／署名：各自獨立的直排／橫排 ===== */
+let ROLE_DET={h:false,m:false,s:false,dirs:{}};
+function drawDetached(ctx,w,h,s,hFont,bFont,ink,sigText){
+ const det=ROLE_DET;if(!det.h&&!det.m&&!det.s)return;
+ const hm=(+$("headSize").value||1)*zoomOf("headZoom"),mm=(+$("msgSize").value||1)*zoomOf("msgZoom"),sz=zoomOf("sigZoom");
+ const vcol=(role,text,fz,font,cx,top,bottom,bold,bottomAlign)=>{
+  const step=fz*1.2,colW=fz*1.55,cols=wrapVerticalCols(text,Math.max(4,Math.floor((bottom-top)/step)));
+  const blockH=Math.max(1,...cols.map(c=>c.length))*step,startY=bottomAlign?Math.max(top,bottom-blockH):top+((bottom-top)-blockH)/2,x0=cx+(cols.length-1)*colW/2;
+  const[ox,oy]=textOff(role,w,h);
+  ctx.save();ctx.translate(ox,oy);ctx.font=(bold?"600 ":"")+fz+"px "+font;ctx.textAlign="center";ctx.textBaseline="middle";
+  setRoleFill(ctx,role,ink,startY,startY+blockH,s);applyShadow(ctx,role,s);
+  cols.forEach((chars,ci)=>{const x=x0-ci*colW;chars.forEach((ch,i)=>{const v=toVerticalChar(ch),y=startY+(i+.5)*step;
+   if(/[0-9A-Za-z]/.test(v)){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/2);ctx.fillText(v,0,0);ctx.restore()}else ctx.fillText(v,x,y)})});
+  endRole(ctx);clearShadow(ctx);ctx.restore();
+  hitAdd(role,x0-(cols.length-1)*colW-colW/2+ox,startY+oy,x0+colW/2+ox,startY+blockH+oy);
+ };
+ const hblock=(role,text,fz,font,cy,mw,bold,lhMul)=>{
+  const[ox,oy]=textOff(role,w,h);ctx.save();ctx.translate(ox,oy);
+  ctx.font=(bold?"600 ":"")+fz+"px "+font;ctx.textAlign="center";ctx.textBaseline="middle";
+  const lines=wrapLines(ctx,text,mw),lh=fz*(lhMul||1.4),blockH=lines.length*lh,y0=cy-blockH/2;
+  setRoleFill(ctx,role,ink,y0,y0+blockH,s);applyShadow(ctx,role,s);
+  let mwid=0;lines.forEach((l,i)=>{ctx.fillText(l,w/2,y0+(i+.5)*lh);mwid=Math.max(mwid,ctx.measureText(l).width)});
+  endRole(ctx);clearShadow(ctx);ctx.restore();
+  hitAdd(role,w/2-mwid/2+ox,y0+oy,w/2+mwid/2+ox,y0+blockH+oy);
+ };
+ const D=det.dirs||{};
+ if(det.h){const t=$("heading").value.trim();if(t){if(D.h==="vertical")vcol("h",t,46*s*hm,hFont,w*.87,h*.12,h*.86,true,false);else hblock("h",t,58*s*hm,hFont,h*.17,w*.78,true,1.3)}}
+ if(det.m){const t=$("message").value.trim();if(t){if(D.m==="vertical")vcol("m",t,31*s*mm,bFont,w*.15,h*.12,h*.86,false,false);else hblock("m",t,34*s*mm,bFont,h*.68,w*.76,false,1.7)}}
+ if(det.s){if(D.s==="vertical")vcol("s","—"+sigText,23*s*sz,hFont,w*.93,h*.45,h*.9,false,true);else hblock("s","— "+sigText+" —",25*s*sz,hFont,h*.91,w*.8,false,1.3)}
+}
 function toVerticalChar(ch){
  const map={"（":"︵","）":"︶","「":"﹁","」":"﹂","『":"﹃","』":"﹄","—":"｜","－":"｜","…":"⋮","：":"︰","；":"︔","、":"︑","，":"︐","。":"︒"};
  return map[ch]||ch;
@@ -4993,7 +5100,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
  }
  // 2. 主標題欄
  const headTxt=$("heading").value.trim();
- if(headTxt){
+ if(headTxt&&!ROLE_DET.h){
   const hSize=46*s*hm,hStep=54*s*spMul*hm;
   const maxH=Math.max(4,Math.floor(colH/hStep));
   wrapVerticalCols(headTxt,maxH).forEach((chars,idx)=>{
@@ -5002,7 +5109,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
  }
  // 3. 祝福內容欄
  const msgTxt=$("message").value.trim();
- if(msgTxt){
+ if(msgTxt&&!ROLE_DET.m){
   const bSize=31*s*mm,bStep=40*s*spMul*mm;
   const maxB=Math.max(5,Math.floor(colH/bStep));
   wrapVerticalCols(msgTxt,maxB).forEach(chars=>{
@@ -5010,7 +5117,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
   });
  }
  // 4. 署名落款欄（最左側，偏下方）
- const sz=zoomOf("sigZoom");columns.push({type:"sig",chars:[...("—"+sigText)],size:23*s*sz,step:28*s*spMul*sz,colW:42*s*spMul*sz,font:hFont,alpha:.9,isSig:true});
+ const sz=zoomOf("sigZoom");if(!ROLE_DET.s)columns.push({type:"sig",chars:[...("—"+sigText)],size:23*s*sz,step:28*s*spMul*sz,colW:42*s*spMul*sz,font:hFont,alpha:.9,isSig:true});
 
  const totalW=columns.reduce((acc,c)=>acc+c.colW,0);
  const maxAvailW=w*.82;
@@ -5032,7 +5139,7 @@ function drawVerticalLayout(ctx,w,h,s,hFont,bFont,ink,d,dm,em,sigText,valign,spM
   let startY=topLimit+(valign==="top"?freeY*.08:valign==="bottom"?freeY*.88:freeY*.35);
   if(col.isSig)startY=Math.max(topLimit,bottomLimit-blockH);
   {const rl=col.type==="heading"?"h":col.type==="body"?"m":col.type==="sig"?"s":"d",[hx,hy]=textOff(rl,w,h);hitAdd(rl,cx-cw/2+hx,startY+hy,cx+cw/2+hx,startY+blockH+hy)}
-  setRoleFill(ctx,col.type==="heading"?"h":col.type==="body"?"m":null,ink,startY,startY+blockH,s);
+  setRoleFill(ctx,col.type==="heading"?"h":col.type==="body"?"m":col.type==="sig"?"s":null,ink,startY,startY+blockH,s);
 
   col.chars.forEach((ch,idx)=>{
    const vch=toVerticalChar(ch);
@@ -5079,7 +5186,7 @@ function wrapLines(ctx,text,maxW){
  return L;
 }
 
-const KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgZoom","bgPanX","bgPanY","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","autoMsg","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
+const KEYS=["headColor","msgColor","sigColor","headDir","msgDir","sigDir","signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","heading","message","dateMode","eventMode","bgFit","bgZoom","bgPanX","bgPanY","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","autoMsg","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
 function save(){
  try{
   localStorage.setItem("rrh-v7",JSON.stringify({
@@ -6251,7 +6358,7 @@ const PRESETS=[
    const set=(id,v)=>{if(v!==undefined&&$(id))$(id).value=v};
    set("headingFont",p.hf);set("bodyFont",p.bf);set("fx",p.fx);set("textFx",p.tx);set("frameStyle",p.frame);set("textDir",p.dir);
    set("stampMode",p.stamp);set("stampText",p.stampText);set("stampStyle",p.stampStyle);
-   set("dateMode",p.dateMode);set("textColor",p.textColor||"auto");
+   set("dateMode",p.dateMode);set("textColor",p.textColor||"auto");["headDir","msgDir","sigDir","headColor","msgColor","sigColor"].forEach(k=>{if($(k))$(k).value="auto"});
    set("headShadow",p.headShadow);set("msgShadow",p.msgShadow);set("headShadowLv",p.headShadowLv);set("msgShadowLv",p.msgShadowLv);
    if(p.heading){$("heading").value=p.heading;customHeadingEdited=true}
    if(p.message){$("message").value=p.message}
@@ -6268,7 +6375,7 @@ const PRESETS=[
 })();
 
 /* ===== 卡片按鈕與設定視窗 ===== */
-const SHEET_TITLES={style:"🎨 一鍵風格組合",theme:"🖼 主題底圖",msg:"💬 祝福語",title:"標題",date:"📅 日期與節日",type:"Aa 字體與排版",fx:"✨ 動態效果",frame:"▭ 邊框與版型",sign:"✍ 署名",stamp:"印 印章與落款",out:"⚙ 輸出與尺寸",tools:"🧰 進階工具"};
+const SHEET_TITLES={style:"🎨 一鍵風格組合",theme:"🖼 主題底圖",msg:"💬 祝福語",title:"標題",date:"📅 日期與節日",type:"Aa 字體與排版",fx:"✨ 動態效果",frame:"▭ 邊框與版型",sign:"✍ 署名",stamp:"印 印章與落款",out:"⚙ 輸出與尺寸",tools:"🧰 進階工具",layers:"😊 貼圖與文字框"};
 let curSheet="";
 function enterList(label){
  $("sheet").classList.add("listmode");$("backBtn").hidden=false;
@@ -6384,7 +6491,7 @@ function renderHeadingChoices(){
   L.append(b);
  });
 }
-$("hlist").addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(closeSheet,180)});
+$("hlist").addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(renderHeadingChoices,30)});
 
 $("categories").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)enterList(b.dataset.cat||b.textContent)});
 $("random2").onclick=()=>$("random").click();
@@ -6921,7 +7028,7 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
     const el=$(id); if(el) el.onclick=()=>{smartLayout(); if(id!=="smartLayoutBtn") setTimeout(closeSheet,200);};
   });
 
-  const STYLE_KEYS=["signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","dateMode","eventMode","bgFit","bgZoom","bgPanX","bgPanY","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
+  const STYLE_KEYS=["headColor","msgColor","sigColor","headDir","msgDir","sigDir","signature","ratio","textColor","headingFont","bodyFont","textDir","textAlign","valign","lineSpacing","dateMode","eventMode","bgFit","bgZoom","bgPanX","bgPanY","bgScrim","bgOpacity","fx","textFx","gifSize","frameStyle","brandText","brandStr","stampMode","stampText","stampPos","stampStyle","stampSize","pngScale","headingLayout","headSize","msgSize","headShadow","msgShadow","headX","headY","msgX","msgY","headZoom","msgZoom","dateX","dateY","dateZoom","sigX","sigY","sigZoom","headShadowLv","msgShadowLv","headPlate","msgPlate","headStroke","headStrokeW","headGrad","msgStroke","msgStrokeW","msgGrad","bgEnhance","bgEnhanceLv","fltBright","fltContrast","fltSat","fltTemp","fltSoft","fltVig"];
   function loadMyStyles(){ try{return JSON.parse(localStorage.getItem("rrh-mystyles")||"[]")}catch(e){return[]} }
   function saveMyStyles(arr){ try{localStorage.setItem("rrh-mystyles",JSON.stringify(arr))}catch(e){} }
   function renderMyStyles(){
@@ -7077,6 +7184,357 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
   if($("safeZoneBtn2")) $("safeZoneBtn2").onclick=toggleSafe;
 
   if($("calBox")) refreshCalBox();
+})();
+
+
+/* ===== 貼圖、自由文字框、更多字體／顏色／漸層 ===== */
+(function(){
+ const cv=$("art");
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const fire=el=>{el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))};
+ const addOpt=(sel,v,n)=>{const o=document.createElement("option");o.value=v;o.textContent=n;sel.appendChild(o);return o};
+
+ /* --- 更多字體 --- */
+ const FONT_EXTRA=[
+  ["cactus","Cactus 古典宋體（雅緻）",'"Cactus Classical Serif","Noto Serif TC","Songti TC","PMingLiU",serif'],
+  ["chigo","Chiron 圓體（溫潤）",'"Chiron GoRound TC","Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'],
+  ["chihei","Chiron 黑體（清晰）",'"Chiron Hei HK","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'],
+  ["chisung","Chiron 宋體（書卷）",'"Chiron Sung HK","Noto Serif TC","Songti TC","PMingLiU",serif'],
+  ["xingkai","行楷（Mac／iOS 內建）",'"Xingkai TC","STXingkai","Kaiti TC","BiauKai","LXGW WenKai TC","Noto Serif TC",serif'],
+  ["hannotate","手札體（Mac／iOS 內建）",'"Hannotate TC","HanziPen TC","LXGW WenKai TC","Kaiti TC","Noto Serif TC",serif'],
+  ["yuanti","圓體（Mac／iOS 內建）",'"Yuanti TC","Huninn","Noto Sans TC","PingFang TC",sans-serif'],
+  ["libian","隸書（Mac／iOS 內建）",'"Libian TC","LiSu","Noto Serif TC","Songti TC",serif'],
+  ["wawati","娃娃體（Mac／iOS 內建）",'"Wawati TC","Huninn","Noto Sans TC",sans-serif']
+ ];
+ FONT_EXTRA.forEach(([k,,f])=>{FONT_MAP[k]=f});
+ ["headingFont","bodyFont"].forEach(id=>{const sel=$(id),g=document.createElement("optgroup");g.label="更多字體（內建字體無此字型時，自動改用相近字體）";FONT_EXTRA.forEach(([k,n])=>addOpt(g,k,n));sel.appendChild(g)});
+
+ /* --- 更多文字顏色（含自訂調色盤） --- */
+ const PAL=[["#fffdf8","米白"],["#f4ecd8","月光米"],["#000000","純黑"],["#4a3a2a","深咖啡"],["#b8860b","古金"],["#e0b84a","金黃"],["#ffd966","暖黃"],["#c0392b","朱紅"],["#e8506a","玫瑰紅"],["#f08fa6","櫻粉"],["#e67e22","南瓜橘"],["#2e7d32","森林綠"],["#7a8f4e","抹茶綠"],["#2a9d8f","湖水綠"],["#2a7f9e","天空藍"],["#1f3a5f","深海藍"],["#6a4c93","紫藤"],["#7f8c8d","霧灰"]];
+ let custom=[];try{custom=JSON.parse(localStorage.getItem("rrh-customColors")||"[]").filter(x=>/^#[0-9a-f]{6}$/i.test(x)).slice(0,8)}catch(e){}
+ const saveCustom=()=>{try{localStorage.setItem("rrh-customColors",JSON.stringify(custom))}catch(e){}};
+ const remember=hex=>{hex=hex.toLowerCase();if(!PAL.some(p=>p[0]===hex)&&!custom.includes(hex)){custom.unshift(hex);custom=custom.slice(0,8);saveCustom()}};
+ const ensureOpt=(sel,hex)=>{hex=String(hex||"").toLowerCase();let o=[...sel.options].find(x=>x.value.toLowerCase()===hex);if(!o){let g=[...sel.getElementsByTagName("optgroup")].find(x=>x.label==="自訂顏色");if(!g){g=document.createElement("optgroup");g.label="自訂顏色";sel.appendChild(g)}o=addOpt(g,hex,"自訂 "+hex)}return o};
+ const tc=$("textColor");
+ {const g=document.createElement("optgroup");g.label="更多顏色";PAL.forEach(([v,n])=>addOpt(g,v,n+" "+v));tc.appendChild(g)}
+ custom.forEach(h=>ensureOpt(tc,h));
+ try{const o=JSON.parse(localStorage.getItem("rrh-v7")||"{}");if(/^#[0-9a-f]{6}$/i.test(o.textColor||""))ensureOpt(tc,o.textColor)}catch(e){}
+ // 調色盤：即時預覽用單一暫存選項，放開後才記入常用自訂色
+ const bindPicker=(sel,pk,onSet)=>{let tmp=null;
+  pk.addEventListener("input",()=>{const hex=pk.value.toLowerCase();const ex=[...sel.options].find(x=>x!==tmp&&x.value.toLowerCase()===hex);
+   if(ex)sel.value=ex.value;else{if(!tmp){tmp=ensureOpt(sel,hex)}else{tmp.value=hex;tmp.textContent="自訂 "+hex}sel.value=hex}
+   onSet(hex)});
+  pk.addEventListener("change",()=>{remember(pk.value);tmp=null});
+  return()=>{tmp=null}};
+ {const lab=document.createElement("label");lab.textContent="自訂顏色（調色盤）";lab.style.marginTop="8px";
+  const pk=document.createElement("input");pk.type="color";pk.id="textColorPick";pk.value="#ffffff";pk.title="自訂文字顏色";pk.style.cssText="width:100%;height:34px;padding:2px;margin-top:4px";
+  tc.parentNode.append(lab,pk);
+  bindPicker(tc,pk,()=>fire(tc));
+  tc.addEventListener("change",()=>{if(/^#[0-9a-f]{6}$/i.test(tc.value))pk.value=tc.value})}
+
+ /* --- 更多漸層與描邊顏色 --- */
+ Object.assign(GRADS,{rainbow:["#ff6b6b","#ffb347","#ffe66d","#7bd88f","#5aa9e6","#a78bfa"],sunset:["#fff1b8","#ff9966","#c2457b","#5b3a8c"],ocean:["#e0fbff","#7fd6e8","#2e86c1","#1b3a6b"],forest:["#f4ffe0","#b5de7a","#4f9d5b","#1e5b3a"],sakura:["#fff5f8","#ffd1e0","#f58fb0","#c9507a"],silver:["#ffffff","#dfe5ea","#9aa7b2","#e8edf1"],fire:["#fff2a8","#ffb02e","#f26b21","#b3261e"],violet:["#f3e8ff","#c9a7ff","#8a5cd6","#4b2a8a"]});
+ [["rainbow","彩虹七彩"],["sunset","晚霞橘紫"],["ocean","海洋藍"],["forest","森林綠"],["sakura","櫻花粉"],["silver","銀灰金屬"],["fire","烈焰紅橘"],["violet","紫晶"]].forEach(([k,n])=>["headGrad","msgGrad"].forEach(id=>{const e=$(id);if(e)addOpt(e,k,n+"漸層")}));
+ Object.assign(STROKE_COL,{red:"#c0392b",brown:"#5a3a22",navy:"#1f3a5f",pink:"#f08fa6",green:"#2e7d32",purple:"#6a4c93"});
+ [["red","紅邊"],["brown","咖啡邊"],["navy","深藍邊"],["pink","粉邊"],["green","綠邊"],["purple","紫邊"]].forEach(([k,n])=>["headStroke","msgStroke"].forEach(id=>{const e=$(id);if(e)addOpt(e,k,n)}));
+
+ //<<PURE
+ const EMOJI_FONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+ function metrics(ctx,L,s){
+  const px=L.size*s,lh=px*1.3,lns=String(L.text||"").replace(/\s+$/,"").split("\n");
+  ctx.font=(L.bold?"700 ":"")+px+"px "+(FONT_MAP[L.font]||FONT_MAP.sans);
+  if(L.dir==="v"){const cols=lns.map(l=>[...l]),colW=px*1.25,rows=Math.max(1,...cols.map(c=>c.length));return{px,lh,cols,colW,w:cols.length*colW,h:rows*px*1.12,v:1}}
+  const ws=lns.map(l=>ctx.measureText(l).width);
+  return{px,lh,lns,w:Math.max(px*.6,...ws),h:lns.length*lh};
+ }
+ function drawTextLayer(ctx,L,s){
+  const m=metrics(ctx,L,s);ctx.textAlign="center";ctx.textBaseline="middle";
+  const run=stroke=>{
+   const put=(t,x,y)=>stroke?ctx.strokeText(t,x,y):ctx.fillText(t,x,y);
+   if(m.v){m.cols.forEach((col,ci)=>{const x=(m.cols.length-1)/2*m.colW-ci*m.colW;col.forEach((ch,ri)=>put(ch,x,-m.h/2+(ri+.5)*m.px*1.12))})}
+   else m.lns.forEach((ln,i)=>put(ln,0,(i-(m.lns.length-1)/2)*m.lh));
+  };
+  ctx.fillStyle=L.color;
+  if(L.grad&&typeof GRADS!=="undefined"&&GRADS[L.grad]){const g=ctx.createLinearGradient(0,-m.h/2,0,m.h/2);GRADS[L.grad].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));ctx.fillStyle=g}
+  if(L.fx==="outW"||L.fx==="outK"){ctx.lineJoin="round";ctx.lineWidth=m.px*.16;ctx.strokeStyle=L.fx==="outW"?"#ffffff":"#000000";run(true)}
+  if(L.fx==="shadow"){ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=m.px*.14;ctx.shadowOffsetX=m.px*.04;ctx.shadowOffsetY=m.px*.05}
+  if(L.fx==="glow"){ctx.shadowColor=L.color;ctx.shadowBlur=m.px*.45;run(false)}
+  run(false);
+ }
+ function drawLayer(ctx,w,h,L){
+  const s=Math.min(w/960,h/1200);
+  if(L.type==="text"&&!String(L.text||"").trim())return;
+  ctx.save();ctx.translate(L.x*w,L.y*h);ctx.rotate((L.rot||0)*Math.PI/180);if(L.flip)ctx.scale(-1,1);
+  ctx.globalAlpha=(L.op==null?100:L.op)/100;
+  if(L.type==="sticker"){ctx.font=(L.size*s)+"px "+EMOJI_FONT;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(L.ch,0,L.size*s*.04)}
+  else drawTextLayer(ctx,L,s);
+  ctx.restore();
+ }
+ //PURE>>
+
+ /* --- 圖層資料 --- */
+ const defaults=()=>[
+  {id:"tA",type:"text",fixed:1,name:"文字框 A",text:"",font:"wenkai",color:"#ffffff",size:56,rot:0,x:.5,y:.14,fx:"shadow",dir:"h",bold:0,op:100},
+  {id:"tB",type:"text",fixed:1,name:"文字框 B",text:"",font:"sans",color:"#ffffff",size:44,rot:0,x:.5,y:.88,fx:"shadow",dir:"h",bold:0,op:100}
+ ];
+ let LAYERS=[],SEL=null,G=null;
+ const hitEls=new Map(),mctx=document.createElement("canvas").getContext("2d");
+ const newId=()=>"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const byId=id=>LAYERS.find(l=>l.id===id);
+ const store=()=>{try{sessionStorage.setItem("rrh-layers",JSON.stringify(LAYERS))}catch(e){}};
+ (()=>{LAYERS=defaults();try{const a=JSON.parse(sessionStorage.getItem("rrh-layers")||"null");if(Array.isArray(a)){LAYERS.forEach(b=>{const f=a.find(x=>x&&x.id===b.id);if(f)Object.assign(b,f)});LAYERS=[...LAYERS,...a.filter(x=>x&&!x.fixed&&(x.type==="sticker"||x.type==="text"))]}}catch(e){}})();
+
+ const _brand=drawBrand;
+ drawBrand=function(ctx,w,h){
+  try{if(typeof endRole==="function")endRole(ctx);LAYERS.forEach(L=>drawLayer(ctx,w,h,L))}catch(e){}
+  _brand(ctx,w,h);
+ };
+
+ /* --- 字體載入 --- */
+ const loadedF=new Set();
+ function ensureFont(L){
+  if(L.type!=="text"||!document.fonts||!document.fonts.load)return;
+  const m=(FONT_MAP[L.font]||"").match(/"([^"]+)"/);if(!m)return;
+  const key=m[1]+"|"+L.text+"|"+L.bold;if(loadedF.has(key))return;loadedF.add(key);
+  document.fonts.load((L.bold?"700":"400")+' 40px "'+m[1]+'"',L.text||"福").then(()=>{redraw();syncHits()}).catch(()=>{});
+ }
+
+ /* --- 預覽上的操作框 --- */
+ const ov=document.createElement("div");ov.id="lyrOv";cv.insertAdjacentElement("afterend",ov);
+ function bbox(L){
+  const w=cv.width,h=cv.height,s=Math.min(w/960,h/1200);
+  if(L.type==="sticker"){const b=L.size*s*1.2;return[b,b]}
+  const m=metrics(mctx,L,s);return[m.w+m.px*.5,m.h+m.px*.3];
+ }
+ function syncHits(){
+  const w=cv.width,h=cv.height,seen=new Set();
+  LAYERS.forEach(L=>{
+   seen.add(L.id);let el=hitEls.get(L.id);
+   if(!el){el=document.createElement("div");el.className="lyr";el.dataset.id=L.id;el.innerHTML='<span class="lyr-x" title="刪除">✕</span><span class="lyr-h" title="拖曳縮放與旋轉">⤡</span>';ov.appendChild(el);hitEls.set(L.id,el)}
+   const hidden=L.type==="text"&&!String(L.text||"").trim();
+   el.style.display=hidden?"none":"block";if(hidden)return;
+   const[bw,bh]=bbox(L);
+   el.style.left=(L.x*100)+"%";el.style.top=(L.y*100)+"%";el.style.width=(bw/w*100)+"%";el.style.height=(bh/h*100)+"%";
+   el.style.transform="translate(-50%,-50%) rotate("+(L.rot||0)+"deg)";
+   el.classList.toggle("sel",L.id===SEL);
+  });
+  [...hitEls.keys()].forEach(id=>{if(!seen.has(id)){hitEls.get(id).remove();hitEls.delete(id)}});
+ }
+ const reorderHits=()=>{LAYERS.forEach(L=>{const el=hitEls.get(L.id);if(el)ov.appendChild(el)})};
+ const prevDrawn=window.onDrawn;window.onDrawn=()=>{if(prevDrawn)prevDrawn();syncHits()};
+
+ const SZ={sticker:[20,600],text:[16,300]};
+ function commit(){store();syncHits();redraw();renderChips()}
+ function select(id,scroll){
+  SEL=id;syncHits();renderChips();renderEdit();
+  if(scroll){const e=$("lyrEdit");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest",behavior:"smooth"})}
+ }
+ function removeLayer(id){
+  const L=byId(id);if(!L)return;
+  if(L.fixed){L.text="";commit();if(SEL===id)renderEdit();return}
+  LAYERS=LAYERS.filter(x=>x.id!==id);if(SEL===id)SEL=null;commit();renderEdit();
+ }
+ function addLayer(L){
+  if(LAYERS.filter(x=>!x.fixed).length>=40){$("stkStatus").textContent="最多 40 個貼圖／吉祥字，請先刪除一些。";return}
+  LAYERS.push(L);ensureFont(L);SEL=L.id;commit();renderEdit();
+  $("stkStatus").textContent="已加入 "+(L.type==="sticker"?L.ch:"「"+L.text+"」")+"（共 "+LAYERS.filter(x=>!x.fixed).length+" 個）。可再點選其他，或按「👁 看預覽」查看。";
+ }
+ const jit=()=>({x:.5+(Math.random()-.5)*.3,y:.5+(Math.random()-.5)*.2});
+ const addSticker=ch=>addLayer({id:newId(),type:"sticker",ch,...jit(),size:150,rot:0,op:100,flip:0});
+ const addWord=t=>addLayer({id:newId(),type:"text",text:t,font:"wenkai",color:"#c0392b",...jit(),size:t.length>2?110:170,rot:0,op:100,fx:"shadow",dir:"h",bold:0});
+
+ /* --- 手勢：拖曳、角落圓點縮放旋轉、雙指縮放旋轉 --- */
+ const rectOf=()=>cv.getBoundingClientRect();
+ const normRot=r=>{r=((r%360)+360)%360;return r>180?r-360:r};
+ function begin(kind,id,cx,cy){
+  const L=byId(id);if(!L)return;const r=rectOf(),wasSel=SEL===id;
+  if(!wasSel){SEL=id;syncHits();renderChips();renderEdit()}
+  const ccx=r.left+L.x*r.width,ccy=r.top+L.y*r.height;
+  G={kind,id,wasSel,cx0:cx,cy0:cy,x0:L.x,y0:L.y,size0:L.size,rot0:L.rot||0,ccx,ccy,d0:Math.hypot(cx-ccx,cy-ccy)||1,a0:Math.atan2(cy-ccy,cx-ccx),moved:false,t0:Date.now()};
+ }
+ function move(cx,cy){
+  if(!G||G.kind==="pinch")return;const L=byId(G.id);if(!L)return;
+  if(Math.hypot(cx-G.cx0,cy-G.cy0)>5)G.moved=true;
+  if(G.kind==="drag"){
+   const r=rectOf();let nx=G.x0+(cx-G.cx0)/r.width,ny=G.y0+(cy-G.cy0)/r.height;
+   if(Math.abs(nx-.5)<.012)nx=.5;if(Math.abs(ny-.5)<.012)ny=.5;
+   L.x=clamp(nx,-.1,1.1);L.y=clamp(ny,-.1,1.1);
+  }else{
+   const d=Math.hypot(cx-G.ccx,cy-G.ccy)||1,a=Math.atan2(cy-G.ccy,cx-G.ccx),z=SZ[L.type];
+   L.size=clamp(Math.round(G.size0*d/G.d0),z[0],z[1]);L.rot=Math.round(normRot(G.rot0+(a-G.a0)*180/Math.PI)*2)/2;
+  }
+  commit();syncEditVals();
+ }
+ function startPinch(T){
+  if(!G)return;const L=byId(G.id);if(!L)return;
+  G.kind="pinch";G.moved=true;G.size0=L.size;G.rot0=L.rot||0;
+  G.pd0=Math.hypot(T[0].clientX-T[1].clientX,T[0].clientY-T[1].clientY)||1;
+  G.pa0=Math.atan2(T[1].clientY-T[0].clientY,T[1].clientX-T[0].clientX);
+ }
+ function pinchMove(T){
+  const L=byId(G.id);if(!L)return;const z=SZ[L.type];
+  const d=Math.hypot(T[0].clientX-T[1].clientX,T[0].clientY-T[1].clientY)||1,a=Math.atan2(T[1].clientY-T[0].clientY,T[1].clientX-T[0].clientX);
+  L.size=clamp(Math.round(G.size0*d/G.pd0),z[0],z[1]);L.rot=Math.round(normRot(G.rot0+(a-G.pa0)*180/Math.PI)*2)/2;
+  commit();syncEditVals();
+ }
+ function endG(){
+  if(!G)return;const g=G;G=null;
+  if(g.kind==="drag"&&!g.moved&&g.wasSel&&Date.now()-g.t0<600){openSheet("layers");renderEdit();setTimeout(()=>{const e=$("lyrEdit");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest"})},60)}
+ }
+ const modeOf=t=>t.closest(".lyr-h")?"handle":"drag";
+ ov.addEventListener("mousedown",e=>{
+  if(e.button!==0)return;const el=e.target.closest(".lyr");if(!el)return;
+  e.preventDefault();e.stopPropagation();
+  if(e.target.closest(".lyr-x")){removeLayer(el.dataset.id);return}
+  begin(modeOf(e.target),el.dataset.id,e.clientX,e.clientY);
+ });
+ window.addEventListener("mousemove",e=>{if(G&&G.kind!=="pinch"){e.preventDefault();move(e.clientX,e.clientY)}});
+ window.addEventListener("mouseup",()=>{if(G&&G.kind!=="pinch")endG()});
+ ov.addEventListener("wheel",e=>{
+  if(!(e.ctrlKey||e.metaKey))return;const el=e.target.closest(".lyr");if(!el)return;e.preventDefault();
+  const L=byId(el.dataset.id),z=SZ[L.type];L.size=clamp(Math.round(L.size*(e.deltaY<0?1.06:.94)),z[0],z[1]);
+  if(SEL!==L.id){SEL=L.id;renderChips();renderEdit()}commit();syncEditVals();
+ },{passive:false});
+ ov.addEventListener("touchstart",e=>{
+  const el=e.target.closest&&e.target.closest(".lyr");if(!el)return;
+  e.preventDefault();e.stopPropagation();
+  if(e.target.closest(".lyr-x")){removeLayer(el.dataset.id);return}
+  const T=e.touches;
+  if(T.length===1)begin(modeOf(e.target),el.dataset.id,T[0].clientX,T[0].clientY);
+  else if(T.length>=2&&G)startPinch(T);
+ },{passive:false});
+ // 手勢進行中，第二根手指或後續移動不要傳給底下的畫布（避免同時拖動文字或背景）
+ window.addEventListener("touchstart",e=>{if(!G)return;if(e.touches.length>=2){if(G.kind!=="pinch")startPinch(e.touches);e.preventDefault();e.stopPropagation()}},{capture:true,passive:false});
+ window.addEventListener("touchmove",e=>{
+  if(!G)return;e.preventDefault();e.stopPropagation();const T=e.touches;
+  if(G.kind==="pinch"){if(T.length>=2)pinchMove(T)}else if(T.length===1)move(T[0].clientX,T[0].clientY);
+ },{capture:true,passive:false});
+ const tend=e=>{if(!G)return;e.stopPropagation();if(e.touches.length===0)endG();else if(G.kind==="pinch"&&e.touches.length<2)G=null};
+ window.addEventListener("touchend",tend,{capture:true});window.addEventListener("touchcancel",tend,{capture:true});
+ ["mousedown","touchstart"].forEach(ev=>cv.addEventListener(ev,()=>{if(SEL){SEL=null;syncHits();renderChips();renderEdit()}},{passive:true}));
+ document.addEventListener("keydown",e=>{
+  if((e.key==="Delete"||e.key==="Backspace")&&SEL){const t=e.target,tag=t&&t.tagName;
+   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;
+   if($("sheet").classList.contains("open"))return;removeLayer(SEL)}
+ });
+
+ /* --- 面板：表情貼、吉祥字、文字框、清單 --- */
+ const CATS=[
+  ["祝福花草",["🌸","🌺","🌼","🌻","🌹","🌷","💐","🏵️","💮","🍀","🌿","🍃","🌱","🌾","🌲","🌳","🌴","🌵","🍁","🍂","🍄","🌰","🎋","🎍"]],
+  ["吉祥節慶",["🧧","🏮","🎋","🎍","🎎","🎏","🎐","🎑","🎆","🎇","🧨","🎉","🎊","🎈","🎁","🎂","🥂","🍾","🎄","🎃","🥮","🍡","🐉","🐲"]],
+  ["愛心表情",["❤️","🧡","💛","💚","💙","💜","🤎","🖤","🤍","💕","💞","💓","💗","💖","💘","💝","😀","😃","😄","😁","😆","😊","😇","🙂","😉","😍","🥰","😘","😋","😎","🤩","🥳","🤗","😴","🤔","😅","😂","🤣"]],
+  ["手勢人物",["👍","👏","🙏","🤝","💪","✌️","👌","🤞","👋","🤲","🙌","☝️","👆","👇","👈","👉","✋","🖐️","🤟","🤘","💃","🕺","🙇","🙋","👶","👦","👧","👨","👩","👴","👵","👨‍👩‍👧"]],
+  ["天氣自然",["☀️","🌤️","⛅","🌥️","☁️","🌦️","🌧️","⛈️","🌩️","🌈","⭐","🌟","✨","💫","🌙","🌛","🌜","🌠","☄️","❄️","⛄","💧","🌊","🔥","⚡","🌬️","🌄","🌅","🏔️","⛰️"]],
+  ["早餐美食",["☕","🍵","🧋","🥛","🍼","🍳","🥚","🥞","🥓","🥪","🍞","🥐","🥖","🥯","🧀","🍔","🍟","🍕","🌭","🥗","🍜","🍲","🍙","🍚","🍛","🍣","🍱","🥟","🍤","🍡","🍰","🧁","🍩","🍪","🍫","🍬","🍭","🍎","🍊","🍋","🍌","🍉","🍇","🍓","🍑","🍍","🥭","🍒","🥝","🍅","🥕","🌽"]],
+  ["動物",["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐥","🐦","🦉","🦋","🐝","🐞","🐢","🐟","🐬","🐳","🐘","🦒","🐴","🦄","🐑","🐕","🐈"]],
+  ["佛禪平安",["🙏","☸️","🧘","🔔","🕯️","🏯","⛩️","📿","☯️","🕉️","🧿","🌸","🎋","🍵","🌅","🏔️","🍃","🌿","🕊️","☮️"]],
+  ["符號裝飾",["✨","💫","⭐","🌟","💥","💢","💤","💦","💨","🎵","🎶","🎼","📣","📢","💡","🔆","✅","❗","❓","‼️","⚠️","➕","➡️","⬅️","⬆️","⬇️","🔰","💯","🆗","🆒","🆕","🔝","🎯","🏆","🥇","🏅","👑","💎","🎀","📍","📌","✂️","✏️","📝","📅","⏰"]]
+ ];
+ const WORDS=["福","祿","壽","喜","囍","春","安","吉","平安","順心","如意","加油","謝謝","早安","晚安","好運","健康","感恩","祝福","幸福"];
+ let curCat=0;
+ const buildTabs=()=>{
+  $("stkTabs").innerHTML=CATS.map((c,i)=>'<button type="button" class="stk-tab'+(i===curCat?" on":"")+'" data-i="'+i+'">'+c[0]+'</button>').join("");
+  $("stkGrid").innerHTML=CATS[curCat][1].map(ch=>'<button type="button" data-ch="'+ch+'">'+ch+'</button>').join("");
+ };
+ $("stkTabs").addEventListener("click",e=>{const b=e.target.closest(".stk-tab");if(!b)return;curCat=+b.dataset.i;buildTabs()});
+ $("stkGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-ch]");if(b)addSticker(b.dataset.ch)});
+ $("stkWords").innerHTML=WORDS.map(t=>'<button type="button" data-w="'+t+'">'+t+'</button>').join("");
+ $("stkWords").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(b)addWord(b.dataset.w)});
+ function renderChips(){
+  $("stkAB").innerHTML=LAYERS.filter(l=>l.fixed).map(l=>'<button type="button" data-id="'+l.id+'" class="'+(SEL===l.id?"on":"")+'">✏️ '+l.name+(l.text.trim()?"："+esc(l.text.trim().replace(/\s+/g," ").slice(0,6)):"（空）")+'</button>').join("");
+  const ns=LAYERS.filter(l=>!l.fixed);
+  $("stkList").innerHTML=ns.length?ns.map(l=>'<button type="button" data-id="'+l.id+'" class="'+(l.type==="sticker"?"emo ":"")+(SEL===l.id?"on":"")+'">'+(l.type==="sticker"?l.ch:esc(l.text.slice(0,6))||"（空）")+'</button>').join("")+'<button type="button" data-clear="1" style="color:#a33">🗑 全部清除</button>':'<span class="note" style="margin:0">尚未加入任何貼圖或吉祥字。</span>';
+ }
+ const pickChip=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.clear){LAYERS=LAYERS.filter(l=>l.fixed);SEL=null;commit();renderEdit();return}if(b.dataset.id)select(b.dataset.id,true)};
+ $("stkAB").addEventListener("click",pickChip);$("stkList").addEventListener("click",pickChip);
+
+ /* --- 調整面板 --- */
+ const colorOptsHTML=(()=>{const c=$("textColor").cloneNode(true);const a=c.querySelector('option[value="auto"]');if(a)a.remove();return c.innerHTML})();
+ const fontOptsHTML=$("headingFont").innerHTML;
+ const gradOptsHTML=$("headGrad").innerHTML;
+ const fxOpts=[["none","無"],["shadow","陰影"],["outW","白色描邊"],["outK","黑色描邊"],["glow","發光"]];
+ const edit=$("lyrEdit");let editTmp=null;
+ function renderEdit(){
+  const L=byId(SEL);editTmp=null;
+  if(!L){edit.innerHTML='<p class="note" style="margin:0">點選上方的貼圖、吉祥字或文字框，就能在這裡調整文字、字體、顏色、大小、旋轉。</p>';return}
+  const isT=L.type==="text",z=SZ[L.type];
+  const title=isT?(L.fixed?L.name:"吉祥字／文字"):"貼圖 "+L.ch;
+  edit.innerHTML='<b>'+title+'</b>'+
+   (isT?'<textarea data-k="text" placeholder="輸入文字（可換行；清空＝不顯示）">'+esc(L.text)+'</textarea>'+
+   '<div class="grid2"><div><label>字體</label><select data-k="font">'+fontOptsHTML+'</select></div><div><label>顏色</label><select data-k="color">'+colorOptsHTML+'</select></div></div>'+
+   '<input type="color" data-k="pick" title="自訂顏色" value="#ffffff">'+
+   '<div class="grid2"><div><label>文字效果</label><select data-k="fx">'+fxOpts.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join("")+'</select></div><div><label>直排／橫排</label><select data-k="dir"><option value="h">橫排</option><option value="v">直排（由右至左）</option></select></div></div>'+
+   '<div class="grid2"><div><label>漸層填色（選了會取代單色）</label><select data-k="grad">'+gradOptsHTML+'</select></div><div></div></div>'+
+   '<label class="chk"><input type="checkbox" data-k="bold"> 粗體</label>':'')+
+   '<label>大小 <span data-v="size"></span></label><input type="range" data-k="size" min="'+z[0]+'" max="'+z[1]+'" step="1">'+
+   '<label>旋轉 <span data-v="rot"></span></label><input type="range" data-k="rot" min="-180" max="180" step="1">'+
+   '<label>透明度 <span data-v="op"></span></label><input type="range" data-k="op" min="10" max="100" step="1">'+
+   (isT?'':'<label class="chk"><input type="checkbox" data-k="flip"> 左右翻轉</label>')+
+   '<div class="stk-words" style="margin-top:10px"><button type="button" data-a="center">置中</button><button type="button" data-a="dup">複製</button><button type="button" data-a="front">移到最上層</button><button type="button" data-a="del" style="color:#a33">'+(L.fixed?"清空文字":"刪除")+'</button></div>';
+  if(isT){
+   edit.querySelector('[data-k="font"]').value=L.font;
+   const c=edit.querySelector('[data-k="color"]');ensureOpt(c,L.color);c.value=L.color.toLowerCase();
+   const pk=edit.querySelector('[data-k="pick"]');if(/^#[0-9a-f]{6}$/i.test(L.color))pk.value=L.color;
+   editTmp=bindPicker(c,pk,hex=>{const l=byId(SEL);if(l){l.color=hex;commit()}});
+   edit.querySelector('[data-k="fx"]').value=L.fx||"none";edit.querySelector('[data-k="grad"]').value=L.grad||"none";edit.querySelector('[data-k="dir"]').value=L.dir||"h";edit.querySelector('[data-k="bold"]').checked=!!L.bold;
+  }else edit.querySelector('[data-k="flip"]').checked=!!L.flip;
+  syncEditVals();
+ }
+ function syncEditVals(){
+  const L=byId(SEL);if(!L)return;
+  [["size",L.size,""],["rot",L.rot||0,"°"],["op",L.op==null?100:L.op,"%"]].forEach(([k,v,u])=>{
+   const r=edit.querySelector('input[data-k="'+k+'"]'),l=edit.querySelector('[data-v="'+k+'"]');
+   if(r&&document.activeElement!==r)r.value=v;if(l)l.textContent=v+u;
+  });
+ }
+ const onEdit=e=>{
+  const el=e.target,k=el.dataset&&el.dataset.k;if(!k||k==="pick")return;const L=byId(SEL);if(!L)return;
+  if(k==="text"){L.text=el.value;ensureFont(L)}
+  else if(k==="font"){L.font=el.value;ensureFont(L)}
+  else if(k==="color"){L.color=el.value;const pk=edit.querySelector('[data-k="pick"]');if(pk&&/^#[0-9a-f]{6}$/i.test(el.value))pk.value=el.value}
+  else if(k==="fx")L.fx=el.value;
+  else if(k==="grad")L.grad=el.value==="none"?"":el.value;
+  else if(k==="dir")L.dir=el.value;
+  else if(k==="bold"){L.bold=el.checked?1:0;ensureFont(L)}
+  else if(k==="flip")L.flip=el.checked?1:0;
+  else if(k==="size"||k==="rot"||k==="op"){L[k]=+el.value;const v=edit.querySelector('[data-v="'+k+'"]');if(v)v.textContent=el.value+(k==="rot"?"°":k==="op"?"%":"")}
+  commit();
+ };
+ edit.addEventListener("input",onEdit);edit.addEventListener("change",onEdit);
+ edit.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;const L=byId(SEL);if(!L)return;
+  const a=b.dataset.a;
+  if(a==="center"){L.x=.5;L.y=.5;commit()}
+  else if(a==="dup"){const c=JSON.parse(JSON.stringify(L));c.id=newId();c.fixed=0;delete c.name;c.x=clamp(L.x+.05,0,1);c.y=clamp(L.y+.05,0,1);addLayer(c)}
+  else if(a==="front"){LAYERS=[...LAYERS.filter(x=>x.id!==L.id),L];reorderHits();commit()}
+  else if(a==="del")removeLayer(L.id);
+ });
+
+ window.RRH_COLOR={bindPicker,ensureOpt,fire};
+ buildTabs();renderChips();renderEdit();
+ LAYERS.forEach(ensureFont);
+ window.addEventListener("resize",syncHits);
+ syncHits();
+ if(window.__RRH_TEST)window.__rrhT={metrics,drawLayer,drawTextLayer,LAYERS};
+})();
+
+
+/* ===== 標題／祝福語／署名：獨立填色選單 ===== */
+(function(){
+ const C=window.RRH_COLOR;if(!C)return;
+ const tc=$("textColor");let saved={};try{saved=JSON.parse(localStorage.getItem("rrh-v7")||"{}")}catch(e){}
+ const opts=(()=>{const c=tc.cloneNode(true);const a=c.querySelector('option[value="auto"]');if(a)a.remove();return c.innerHTML})();
+ [["headColor","標題"],["msgColor","祝福語"],["sigColor","署名"]].forEach(([id,name])=>{
+  const sel=$(id);if(!sel)return;
+  sel.innerHTML='<option value="auto">跟隨全域文字顏色</option>'+opts;
+  if(/^#[0-9a-f]{6}$/i.test(saved[id]||""))C.ensureOpt(sel,saved[id]);
+  const lab=document.createElement("label");lab.textContent=name+"自訂顏色（調色盤）";lab.style.marginTop="8px";
+  const pk=document.createElement("input");pk.type="color";pk.value="#ffffff";pk.title=name+"自訂顏色";pk.style.cssText="width:100%;height:34px;padding:2px;margin-top:4px";
+  sel.parentNode.append(lab,pk);
+  C.bindPicker(sel,pk,()=>C.fire(sel));
+  sel.addEventListener("change",()=>{if(/^#[0-9a-f]{6}$/i.test(sel.value))pk.value=sel.value});
+ });
 })();
 
 load();
