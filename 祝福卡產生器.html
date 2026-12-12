@@ -318,23 +318,24 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 
 /* 幸福快遞品牌刊頭與祝福語抽籤 */
-.brand-hero{position:relative;isolation:isolate;width:min(1120px,calc(100% - 24px));height:clamp(190px,31vw,330px);margin:14px auto 16px;border-radius:22px;overflow:hidden;background:#172d29;box-shadow:0 12px 34px rgba(37,48,37,.18)}
+.brand-hero{position:relative;isolation:isolate;width:min(1120px,calc(100% - 24px));height:clamp(95px,15.5vw,165px);margin:14px auto 16px;border-radius:22px;overflow:hidden;background:#172d29;box-shadow:0 12px 34px rgba(37,48,37,.18)}
 .brand-hero-slides{position:absolute;inset:0;z-index:-2}
 .brand-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:0;transition:opacity 1.6s ease-in-out}
 .brand-hero-img.is-on{opacity:1}
 .brand-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,25,.78),rgba(8,28,25,.36) 48%,rgba(8,28,25,.08));pointer-events:none}
-.brand-hero-copy{position:absolute;left:clamp(20px,5vw,58px);top:50%;transform:translateY(-50%);color:#fff8e8;text-shadow:0 2px 12px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:flex-start}
-.brand-kicker{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.24em;color:#f4d99b;margin-bottom:8px}
+.brand-hero-copy{position:absolute;left:clamp(16px,4vw,48px);top:0;bottom:0;right:12px;transform:none;color:#fff8e8;text-shadow:0 2px 12px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 0;box-sizing:border-box;overflow:hidden}
+.brand-kicker{font:600 9px/1.3 Arial,sans-serif;letter-spacing:.2em;color:#f4d99b;margin:0 0 2px;flex-shrink:0}
 .brand-hero-copy h1,
 .brand-hero-copy p,
-.brand-hero-copy span{position:relative;top:clamp(18px,4.2vw,36px)}
-.brand-hero-copy p{margin-top:2px}
-.brand-hero-copy span{margin-top:2px}
+.brand-hero-copy span{position:relative;top:clamp(8px,2vw,14px);margin:0;flex-shrink:0}
+.brand-hero-copy p{margin:0}
+.brand-hero-copy span{margin:0;line-height:1.35;max-width:min(520px,92%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-hero-copy h1{
   font-family:Georgia,"Noto Serif TC",serif;
-  font-size:clamp(30px,5.5vw,54px);
+  font-size:clamp(20px,3.6vw,32px);
   letter-spacing:.12em;
-  margin:0 0 6px;
+  margin:0;
+  line-height:1.15;
   font-weight:700;
   position:relative;
   display:inline-block;
@@ -372,8 +373,8 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   .brand-hero-copy h1,.brand-hero-copy h1::after{animation:none}
   .brand-hero-copy h1{background-position:40% 50%}
 }
-.brand-hero-copy p{font-size:clamp(15px,2.2vw,21px);letter-spacing:.18em;margin:0 0 7px;color:#ffe6b7}
-.brand-hero-copy span{font-size:clamp(11px,1.5vw,14px);letter-spacing:.08em;color:#fff9ed}
+.brand-hero-copy p{font-size:clamp(11px,1.4vw,14px);letter-spacing:.12em;margin:0;line-height:1.25;color:#ffe6b7}
+.brand-hero-copy span{font-size:clamp(10px,1.15vw,12px);letter-spacing:.05em;color:#fff9ed}
 .draw-intro{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e8d9bd;border-radius:14px;background:linear-gradient(135deg,#fffaf0,#f4ead8);margin-bottom:12px}
 .draw-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#8a342d;color:white;font-size:26px;flex:none}
 .draw-ticket{margin:14px 0;padding:24px 16px;text-align:center;border:1px solid #d7bd8e;border-radius:16px;background:radial-gradient(circle at 50% 0%,#fff9e8,#f2e3c7 70%,#ead8b7);box-shadow:inset 0 0 0 5px rgba(255,255,255,.38),0 5px 18px rgba(93,67,36,.08);color:#51402c;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:13px}
@@ -384,7 +385,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .draw-help{margin:12px 0;padding:10px 12px;border:1px solid #e8dfd0;border-radius:12px;background:#fffdf8}
 .draw-help summary{cursor:pointer;font-weight:650;color:#66543c}
 .draw-history-wrap{margin-top:16px}.draw-history{display:flex;flex-wrap:wrap;gap:7px}.draw-history span{font-size:12px;padding:6px 9px;border-radius:999px;background:#f3eee4;color:#655640}
-@media(max-width:560px){.brand-hero{width:calc(100% - 16px);margin:8px auto 12px;border-radius:15px;height:190px}.brand-hero-img{object-position:center}.brand-hero-copy{left:18px}.brand-hero-copy h1{letter-spacing:.08em}.brand-hero-copy h1,.brand-hero-copy p,.brand-hero-copy span{top:14px}.brand-hero-copy span{max-width:260px;display:block;line-height:1.5}}
+@media(max-width:560px){.brand-hero{width:calc(100% - 16px);margin:8px auto 12px;border-radius:15px;height:95px}.brand-hero-img{object-position:center}.brand-hero-copy{left:14px;right:10px;padding:6px 0;gap:1px}.brand-hero-copy h1,.brand-hero-copy p,.brand-hero-copy span{top:6px}.brand-hero-copy h1{letter-spacing:.08em;font-size:clamp(18px,5.5vw,24px)}.brand-hero-copy p{font-size:11px}.brand-hero-copy span{font-size:10px;max-width:100%;white-space:nowrap}}
 
 </style>
 </head>
@@ -2110,7 +2111,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
     <button type="button" class="btn-mini primary" id="smartLayoutBtn2">✨ 一鍵智慧排版</button>
     <span class="note" style="margin:0">選主題後自動把標題放到留白處、避開臉，並套上適合的字色與底板（觀音等尤其有用）。</span>
   </div>
-  <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（讓文字更好讀）</label><select id="bgEnhance"><option value="none" selected>無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
+  <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（手動，預設關閉）</label><select id="bgEnhance"><option value="none" selected>無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
   <h3>底圖位置與大小</h3>
   <p class="note">可用滑桿調整，也可在預覽圖上：單指／滑鼠拖曳移動底圖，雙指捏合或 Ctrl+滾輪縮放。點到文字時仍是移動文字。</p>
   <label>底圖縮放 <span class="range-val" id="bgZoomVal2">100%</span></label>
@@ -2127,7 +2128,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   </div>
   <button type="button" class="btn-mini" id="bgViewReset" style="margin-top:8px">重置底圖位置／大小</button>
   <h3>底圖濾鏡</h3>
-  <p class="note">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預覽與下載成品一致，可隨時恢復原圖。</p>
+  <p class="note">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預設為原圖；切換風格／底圖時也會回到原圖，需濾鏡請自行選擇或調整滑桿。</p>
   <div class="categories" id="filterPresets"></div>
   <div class="grid2" style="margin-top:8px">
     <div><label style="margin-top:0">亮度 <span class="range-val" id="fltBrightVal">100</span></label>
@@ -5442,6 +5443,8 @@ function makeButtons(){
   b.append(cv,title,tag);
   b.onclick=()=>{
    activeTemplate=i;markActive();
+   // 切換底圖時不沿用舊濾鏡，恢復原圖（使用者可再手動調整）
+   try{if(typeof setFilterPreset==="function")setFilterPreset("none");}catch(e){}
    // 切換底圖時重置平移／縮放，避免精緻法像被舊的 pan/zoom 裁切跑位
    if(typeof setBgZoomPct==='function')setBgZoomPct(100);
    if(typeof setBgPan==='function')setBgPan(0,0);
@@ -7409,13 +7412,13 @@ function applyPreset(p){
 
   // 套用版型預設
   const base=({
-    classic:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"normal",dateMode:"calendar",headY:-16,msgY:18,dateY:-10,sigY:10,headZoom:108,msgZoom:100,dateZoom:92,sigZoom:96,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"none",msgPlate:"none",bgEnhance:"auto",bgEnhanceLv:"mid",bgScrim:"soft"},
-    soft:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"relaxed",dateMode:"calendar",headY:-14,msgY:16,dateY:-8,sigY:12,headZoom:104,msgZoom:98,dateZoom:90,sigZoom:96,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"light",msgShadowLv:"light",headPlate:"none",msgPlate:"none",bgEnhance:"auto",bgEnhanceLv:"light",bgScrim:"soft"},
+    classic:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"normal",dateMode:"calendar",headY:-16,msgY:18,dateY:-10,sigY:10,headZoom:108,msgZoom:100,dateZoom:92,sigZoom:96,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"none",msgPlate:"none",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none"},
+    soft:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"relaxed",dateMode:"calendar",headY:-14,msgY:16,dateY:-8,sigY:12,headZoom:104,msgZoom:98,dateZoom:90,sigZoom:96,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"light",msgShadowLv:"light",headPlate:"none",msgPlate:"none",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none"},
     poetic:{textDir:"vertical",headingLayout:"normal",textAlign:"center",valign:"middle",lineSpacing:"relaxed",dateMode:"lunar",headY:0,msgY:0,dateY:0,sigY:0,headZoom:100,msgZoom:96,dateZoom:88,sigZoom:92,headSize:"1",msgSize:"1",headShadow:"none",msgShadow:"none",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"none",msgPlate:"none",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none",frame:"poem"},
-    faith:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"relaxed",dateMode:"calendar",headY:-20,msgY:22,dateY:-12,sigY:8,headZoom:106,msgZoom:98,dateZoom:90,sigZoom:94,headSize:"1",msgSize:"1",textColor:"#ffffff",headShadow:"black",msgShadow:"black",headShadowLv:"strong",msgShadowLv:"mid",headPlate:"dark",msgPlate:"dark",bgEnhance:"both",bgEnhanceLv:"mid",bgScrim:"soft"},
-    fest:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"normal",dateMode:"calendar",headY:-12,msgY:14,dateY:-6,sigY:10,headZoom:112,msgZoom:102,dateZoom:94,sigZoom:98,headSize:"1.2",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"none",msgPlate:"none",bgEnhance:"auto",bgEnhanceLv:"mid",bgScrim:"soft"},
+    faith:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"relaxed",dateMode:"calendar",headY:-20,msgY:22,dateY:-12,sigY:8,headZoom:106,msgZoom:98,dateZoom:90,sigZoom:94,headSize:"1",msgSize:"1",textColor:"#ffffff",headShadow:"black",msgShadow:"black",headShadowLv:"strong",msgShadowLv:"mid",headPlate:"dark",msgPlate:"dark",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none"},
+    fest:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"normal",dateMode:"calendar",headY:-12,msgY:14,dateY:-6,sigY:10,headZoom:112,msgZoom:102,dateZoom:94,sigZoom:98,headSize:"1.2",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"none",msgPlate:"none",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none"},
     modern:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"top",lineSpacing:"compact",dateMode:"solar",headY:-10,msgY:12,dateY:-4,sigY:14,headZoom:100,msgZoom:96,dateZoom:88,sigZoom:94,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"light",msgShadowLv:"light",headPlate:"none",msgPlate:"none",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none"},
-    quote:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"middle",lineSpacing:"relaxed",dateMode:"none",headY:-8,msgY:10,dateY:0,sigY:16,headZoom:104,msgZoom:102,dateZoom:88,sigZoom:96,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"light",msgPlate:"light",bgEnhance:"soften",bgEnhanceLv:"light",bgScrim:"soft"}
+    quote:{textDir:"horizontal",headingLayout:"normal",textAlign:"center",valign:"middle",lineSpacing:"relaxed",dateMode:"none",headY:-8,msgY:10,dateY:0,sigY:16,headZoom:104,msgZoom:102,dateZoom:88,sigZoom:96,headSize:"1",msgSize:"1",headShadow:"black",msgShadow:"black",headShadowLv:"mid",msgShadowLv:"mid",headPlate:"light",msgPlate:"light",bgEnhance:"none",bgEnhanceLv:"mid",bgScrim:"none"}
   })[layout];
 
   Object.entries(base).forEach(([k,v])=>{
@@ -7426,6 +7429,20 @@ function applyPreset(p){
   });
   if(typeof posLabel==="function")["headX","headY","msgX","msgY","dateX","dateY","sigX","sigY"].forEach(posLabel);
   if(typeof zoomLabel==="function")["headZoom","msgZoom","dateZoom","sigZoom"].forEach(zoomLabel);
+
+  // 底圖柔化／暗角：一律不自動開啟，僅保留使用者手動選擇
+  set("bgEnhance","none");
+  set("bgScrim","none");
+
+  // 底圖濾鏡：套用風格時一律恢復原圖，由使用者自行調整
+  if(typeof setFilterPreset==="function") setFilterPreset("none");
+  else {
+    set("fltBright",100);set("fltContrast",100);set("fltSat",100);
+    set("fltTemp",0);set("fltSoft",0);set("fltVig",0);
+    if(typeof activeFilter!=="undefined") activeFilter="none";
+    if(typeof syncFilterLabels==="function") syncFilterLabels();
+  }
+
 
   // 風格本體設定（覆蓋版型）
   set("headingFont",p.hf); set("bodyFont",p.bf);
@@ -8214,8 +8231,8 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
       if(leftL>rightL+12){ $("headX").value=-12; $("msgX").value=-8; }
       else if(rightL>leftL+12){ $("headX").value=12; $("msgX").value=8; }
       posLabel("headX"); posLabel("msgX");
-      $("bgEnhance").value="both";
-      $("bgEnhanceLv").value="mid";
+      // 不自動柔化／暗角，留給使用者手動選擇
+      // $("bgEnhance").value="both";
     }else{
       if(topL>bottomL+15){ $("valign").value="top"; $("headY").value=-6; $("msgY").value=-4; }
       else if(bottomL>topL+15){ $("valign").value="bottom"; $("headY").value=6; $("msgY").value=8; }
@@ -8227,7 +8244,7 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
         $("headPlate").value="light"; $("msgPlate").value="light";
         $("headShadow").value="white"; $("msgShadow").value="white";
       }
-      $("bgEnhance").value="auto";
+      // 不自動開啟底圖柔化／暗角
     }
 
     if(portrait){
@@ -8829,6 +8846,9 @@ window.syncUnifiedTextEditor&&window.syncUnifiedTextEditor();
   set("headShadow","black");set("msgShadow","black");
   set("headShadowLv","mid");set("msgShadowLv","mid");
   set("bgEnhance","none");set("headPlate","none");set("msgPlate","none");
+  set("fltBright",100);set("fltContrast",100);set("fltSat",100);set("fltTemp",0);set("fltSoft",0);set("fltVig",0);
+  try{if(typeof setFilterPreset==="function")setFilterPreset("none");else{activeFilter="none";if(typeof syncFilterLabels==="function")syncFilterLabels();}}catch(e){}
+
   try{customHeadingEdited=true;activeCat="佛學祝福"}catch(e){}
 })();
 autoDaily(false);syncSeg();if(typeof renderThemeCats==="function")renderThemeCats();if(typeof renderBlessGroups==="function")renderBlessGroups();if(typeof renderTitleGroups==="function")renderTitleGroups();makeButtons();markActive();makeCategories();draw();updatePills();window.histInit&&window.histInit();
