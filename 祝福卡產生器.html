@@ -118,9 +118,9 @@ main.below{display:block;max-width:760px;margin:12px auto 0;padding:0 14px 26px}
 .qbtn span{font-size:18px;line-height:1}
 .qbtn:active{background:#f7efe3;border-color:var(--accent)}
 main.below .actions{margin-top:2px}
-#sheet{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(40,32,24,.34);padding:14px}
+#sheet{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(40,32,24,.34);padding:14px}
 #sheet.open{display:flex}
-.sheet-card{background:var(--paper);border-radius:18px;width:min(94vw,540px);max-height:74vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0005;overflow:hidden;transition:opacity .15s}
+.sheet-card{background:var(--paper);border-radius:18px;width:min(94vw,540px);max-height:74vh;max-height:min(74dvh,100%);margin:auto;flex:none;display:flex;flex-direction:column;box-shadow:0 20px 60px #0005;overflow:hidden;transition:opacity .15s}
 .sheet-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line)}
 .sheet-head b{flex:1;font-size:16px}
 #sheetBody{padding:4px 14px 14px;overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
@@ -7599,15 +7599,18 @@ function exitList(){
  $("sheet").classList.remove("listmode");$("backBtn").hidden=true;
  $("sheetTitle").textContent=SHEET_TITLES[curSheet]||"設定";$("sheetBody").scrollTop=0;
 }
+function fitSheet(){const sh=$("sheet"),v=window.visualViewport;if(v&&sh.classList.contains("open")){sh.style.left=v.offsetLeft+"px";sh.style.top=v.offsetTop+"px";sh.style.width=v.width+"px";sh.style.height=v.height+"px"}else{sh.style.left=sh.style.top=sh.style.width=sh.style.height=""}}
+if(window.visualViewport){visualViewport.addEventListener("resize",fitSheet);visualViewport.addEventListener("scroll",fitSheet)}
+window.addEventListener("resize",fitSheet);
 function openSheet(k){
  curSheet=k;$("sheet").classList.remove("listmode");$("backBtn").hidden=true;
  document.querySelectorAll("#sheetBody>section").forEach(x=>{x.hidden=x.dataset.sheet!==k});
  $("sheetTitle").textContent=SHEET_TITLES[k]||"設定";
  $("sheet").classList.remove("peek");$("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
  if(k==="title"){activeHCat=HCAT_MAP[activeCat]||activeCat;renderHeadingChoices()}
- $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";
+ $("sheetBody").scrollTop=0;document.body.style.overflow="hidden";fitSheet();
 }
-function closeSheet(){if($("sheet").classList.contains("open")&&curSheet)markTouched(curSheet);$("sheet").classList.remove("open","peek","listmode");$("backBtn").hidden=true;$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function closeSheet(){if($("sheet").classList.contains("open")&&curSheet)markTouched(curSheet);$("sheet").classList.remove("open","peek","listmode");$("backBtn").hidden=true;$("sheet").setAttribute("aria-hidden","true");document.body.style.overflow="";fitSheet()}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.open)));
 $("closeX").onclick=closeSheet;$("backBtn").onclick=exitList;$("sheetDone").onclick=closeSheet;
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
@@ -8532,7 +8535,7 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
  //<<PURE
  const EMOJI_FONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
  function metrics(ctx,L,s){
-  const px=L.size*s,lh=px*(+L.lineSpacing||1.3),lns=String(L.text||"").replace(/\\s+$/,"").split("\\n");
+  const px=L.size*s,lh=px*(+L.lineSpacing||1.3),lns=String(L.text||"").replace(/\s+$/,"").split("\n");
   const style=(L.italic?"italic ":"")+(L.bold?"700 ":"");
   ctx.font=style+px+"px "+(FONT_MAP[L.font]||FONT_MAP.sans);
   if(L.dir==="v"){const cols=lns.map(l=>[...l]),colW=px*1.25,rows=Math.max(1,...cols.map(c=>c.length));return{px,lh,cols,colW,w:cols.length*colW,h:rows*px*1.12,v:1}}
