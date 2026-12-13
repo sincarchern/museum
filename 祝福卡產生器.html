@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="日期、農曆（中文字歲次）、節氣自動帶入的祝福圖產生器，內建152款風景、花卉、節慶、靜物、水果、設計、水墨、素描、專業設計、藝術人文、底紋、美術紙紋、休閒設計等藝術插畫底圖並支援上傳自訂底圖、自訂祝福語、耶誕節主題與完整自由文字編輯。">
+<meta name="description" content="日期、農曆（中文字歲次）、節氣自動帶入的祝福圖產生器，內建183款風景、花卉、節慶、靜物、水果、設計、水墨、素描、專業設計、藝術人文、底紋、美術紙紋、休閒設計、極簡風等藝術插畫底圖並支援上傳自訂底圖、自訂祝福語、耶誕節主題與完整自由文字編輯。">
 <title>幸福快遞｜一張卡片，一份心意</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -441,6 +441,36 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .brand-hero .brand-hero-copy span{bottom:9px}
 }
 
+
+/* 主題底圖：位置／濾鏡工具列（可展開，預設收合以露出底圖選擇） */
+
+/* 個人底圖：置中彈窗 */
+#personalBgModal{position:fixed;inset:0;z-index:320;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(28,24,18,.48);backdrop-filter:blur(3px)}
+#personalBgModal.open{display:flex}
+#personalBgModal .pbg-card{width:min(420px,94vw);max-height:min(86vh,86dvh);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(40,32,24,.28);padding:16px 16px 14px;-webkit-overflow-scrolling:touch}
+#personalBgModal .pbg-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#personalBgModal .pbg-head b{flex:1;font-size:16px;color:#465a30}
+#personalBgModal .bg-box{margin-top:0}
+
+/* 設計類分類同一橫排：設計／專業設計／休閒設計／極簡風 */
+.cat-bar{align-items:center}
+.cat-row{display:flex;flex-wrap:nowrap;gap:6px;width:100%;flex-basis:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:thin}
+.cat-row-design{background:linear-gradient(90deg,#eef1f8,#f3eef8 55%,#f0eeea);border:1px solid #d0d6e4;border-radius:14px;padding:6px 8px;box-sizing:border-box}
+.cat-row-design .chip{flex:0 0 auto;white-space:nowrap}
+
+.chip-personal{background:#fff6e8;border-color:#e0c090;color:#6a4a18;font-weight:700}
+.chip-personal.active{background:#c4842a;border-color:#c4842a;color:#fff}
+
+.theme-tools{margin:12px 0 8px;border:1px solid var(--line);border-radius:12px;background:#f7f5ee;padding:8px}
+.theme-tool-bar{display:flex;flex-wrap:wrap;gap:6px}
+.theme-tool-btn{flex:1;min-width:96px;font-weight:600}
+.theme-tool-btn[aria-expanded="true"]{background:#667a42;color:#fff;border-color:#667a42}
+.theme-tool-panel{margin-top:10px;padding-top:8px;border-top:1px dashed #d8d0c0}
+.theme-tool-panel[hidden]{display:none!important}
+@media(max-width:600px){
+  .theme-tool-bar{position:sticky;top:0;z-index:5;background:#f7f5ee;padding-bottom:6px}
+  #sheetBody .templates{max-height:min(48vh,360px)}
+}
 </style>
 </head>
 <body>
@@ -475,7 +505,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   </div>
   <p class="note" id="gifStatus"></p>
   <p class="note" id="gifAudioNote" hidden>🔇 GIF 格式本身無法帶聲音。想要含背景音樂，請用「下載動態影片」。</p>
-  <p class="note">150+ 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描、專業設計、藝術人文、底紋、美術紙紋、休閒設計、佛學與創意敘事主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
+  <p class="note">183+ 款底圖涵蓋風景、花卉、節慶、靜物、水果、設計、水墨、素描、專業設計、藝術人文、底紋、美術紙紋、休閒設計、極簡風、佛學與創意敘事主題，亦可置換為個人相片。「下載祝福卡」為靜態 PNG；選擇動態效果後，可下載 GIF 或影片。</p>
 </main>
 <p class="note" style="text-align:center;margin:8px 14px 0">幸福快遞 · 一張卡片，一份心意</p>
 <header class="brand-hero" aria-label="幸福快遞刊頭">
@@ -966,7 +996,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
             &lt;div class=&quot;flex items-center gap-3&quot;&gt;
               &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;01&lt;/span&gt;
               &lt;div&gt;
-                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;主題底圖（152 款精選插畫實景（含專業設計／藝術人文／底紋／美術紙紋／休閒設計與耶誕主題）＋ 自訂照片）&lt;/h3&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;主題底圖（183 款精選插畫實景（含專業設計／藝術人文／底紋／美術紙紋／休閒設計／極簡風與耶誕主題）＋ 自訂照片）&lt;/h3&gt;
                 &lt;p class=&quot;text-xs text-muted&quot;&gt;10 大主題分類、重繪觀音法像、自訂照片與 6 項底圖濾鏡調色&lt;/p&gt;
               &lt;/div&gt;
             &lt;/div&gt;
@@ -976,7 +1006,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
             &lt;div class=&quot;accordion-inner px-5 pb-5 pt-1 border-t border-line/60 text-sm space-y-3&quot;&gt;
               &lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-4 pt-2&quot;&gt;
                 &lt;div class=&quot;bg-bg/60 rounded-xl p-4&quot;&gt;
-                  &lt;h4 class=&quot;font-bold text-ink mb-1.5 flex items-center gap-1.5&quot;&gt;&lt;span&gt;🖼&lt;/span&gt; 內建 152 款底圖（15 大分類）&lt;/h4&gt;
+                  &lt;h4 class=&quot;font-bold text-ink mb-1.5 flex items-center gap-1.5&quot;&gt;&lt;span&gt;🖼&lt;/span&gt; 內建 183 款底圖（17 大分類）&lt;/h4&gt;
                   &lt;p class=&quot;text-muted leading-relaxed&quot;&gt;
                     涵蓋&lt;strong class=&quot;text-ink&quot;&gt;精選實景、風景、靜物、水果、設計、花卉、節慶、水墨、素描、佛學&lt;/strong&gt;十大類。一打開程式預設為雅致的「蓮座」底圖，無需等待就能開始製作。
                   &lt;/p&gt;
@@ -1555,7 +1585,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
         label: &#x27;🖼 主題&#x27;,
         position: &#x27;預覽圖左上角第 2 顆&#x27;,
         category: &#x27;背景視覺&#x27;,
-        summary: &#x27;切換內建 152 款精選底圖（15 大分類）或上傳個人照片，並可使用全新「底圖濾鏡」進行調色與柔焦。&#x27;,
+        summary: &#x27;切換內建 183 款精選底圖（17 大分類）或上傳個人照片，並可使用全新「底圖濾鏡」進行調色與柔焦。&#x27;,
         tips: [
           &#x27;佛學類包含重繪「白衣觀音」「楊枝觀音」與蓮座、古剎晨鐘、禪石靜水。&#x27;,
           &#x27;內建「底圖濾鏡」提供預設濾鏡套組與 6 項專業滑桿（亮度、對比、飽和度、色溫、柔焦、暗角），僅作用於底圖不影響文字，並支援「↺ 恢復原圖」。&#x27;
@@ -2170,9 +2200,20 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
     <button type="button" class="btn-mini primary" id="smartLayoutBtn2">✨ 一鍵智慧排版</button>
     <span class="note" style="margin:0">選主題後自動把標題放到留白處、避開臉，並套上適合的字色與底板（觀音等尤其有用）。</span>
   </div>
-  <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（手動，預設關閉）</label><select id="bgEnhance"><option value="none" selected>無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
-  <h3>底圖位置與大小</h3>
-  <p class="note">可用滑桿調整，也可在預覽圖上：單指／滑鼠拖曳移動底圖，雙指捏合或 Ctrl+滾輪縮放。點到文字時仍是移動文字。</p>
+  
+  <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
+  <p class="note" style="margin:0 0 4px">依類別篩選底圖（按鈕色系區分）。選好底圖後，可用下方工具調整位置與濾鏡。</p>
+  <div class="cat-bar" id="themeCats"></div>
+  <div class="templates" id="allTemplates"></div>
+
+  <div class="theme-tools" id="themeTools">
+    <div class="theme-tool-bar">
+      <button type="button" class="btn-mini theme-tool-btn" data-tool="pos" aria-expanded="false">📐 位置大小</button>
+      <button type="button" class="btn-mini theme-tool-btn" data-tool="flt" aria-expanded="false">🎛 底圖濾鏡</button>
+      <button type="button" class="btn-mini theme-tool-btn" data-tool="enh" aria-expanded="false">🌫 暗角柔化</button>
+    </div>
+    <div class="theme-tool-panel" data-tool-panel="pos" hidden>
+      <p class="note" style="margin-top:0">可用滑桿調整，也可在預覽圖上：單指／滑鼠拖曳移動底圖，雙指捏合或 Ctrl+滾輪縮放。點到文字時仍是移動文字。</p>
   <label>底圖縮放 <span class="range-val" id="bgZoomVal2">100%</span></label>
   <div class="range-wrap"><input type="range" id="bgZoom2" min="80" max="200" step="2" value="100"><span></span></div>
   <div class="grid2" style="margin-top:8px">
@@ -2186,8 +2227,9 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
     </div>
   </div>
   <button type="button" class="btn-mini" id="bgViewReset" style="margin-top:8px">重置底圖位置／大小</button>
-  <h3>底圖濾鏡</h3>
-  <p class="note">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預設為原圖；切換風格／底圖時也會回到原圖，需濾鏡請自行選擇或調整滑桿。</p>
+    </div>
+    <div class="theme-tool-panel" data-tool-panel="flt" hidden>
+      <p class="note" style="margin-top:0">濾鏡只作用於底圖，不影響標題、祝福語、日期與署名。預設為原圖；切換風格／底圖時也會回到原圖。</p>
   <div class="categories" id="filterPresets"></div>
   <div class="grid2" style="margin-top:8px">
     <div><label style="margin-top:0">亮度 <span class="range-val" id="fltBrightVal">100</span></label>
@@ -2210,54 +2252,66 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
   <div class="custom-bar" style="margin-top:8px">
     <button type="button" class="btn-mini primary" id="fltReset">↺ 恢復原圖</button>
   </div>
-  <h3><span id="tplTitle">祝福主題底圖模板</span></h3>
-  <p class="note" style="margin:0 0 4px">依類別篩選底圖（按鈕色系區分）</p>
-  <div class="cat-bar" id="themeCats"></div>
-  <div class="templates" id="allTemplates"></div>
+    </div>
+    <div class="theme-tool-panel" data-tool-panel="enh" hidden>
+      <div class="grid2"><div><label style="margin-top:0">底圖暗角／柔化（手動，預設關閉）</label><select id="bgEnhance"><option value="none" selected>無</option><option value="auto">自動（依底圖判斷）</option><option value="vignette">暗角</option><option value="soften">文字區柔化</option><option value="both">暗角＋柔化</option></select></div><div><label style="margin-top:0">強度</label><select id="bgEnhanceLv"><option value="light">淡</option><option value="mid" selected>中</option><option value="strong">濃</option></select></div></div>
+    </div>
+  </div>
+
   <h3>實景照片（需連網載入）</h3>
   <div class="photos" id="photoGrid"></div>
   <p class="note" id="photoStatus" style="color:#a1432b"></p>
   <p class="note">照片來自 Unsplash（免費授權）。點選後會當作底圖，文字清晰度可在下方調整；要回到插畫底圖，按「還原主題底圖」。</p>
-  <div class="bg-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-    <span style="font-size:13px;font-weight:600;color:#574e44">置換底圖（上傳個人照片／背景圖）</span>
-    <span id="bgStatus" style="font-size:11px;color:#777168">目前：模板主題底圖</span>
-  </div>
-  <div class="bg-row" style="margin-top:8px">
-    <input type="file" id="bgFile" accept="image/*" style="display:none">
-    <button type="button" class="btn-mini primary" id="chooseBg">選擇本機圖片</button>
-    <button type="button" class="btn-mini" id="clearBg">還原主題底圖</button>
-  </div>
-  <div id="bgControls" style="display:none">
-    <div class="grid2" style="margin-top:8px">
-      <div>
-        <label style="margin-top:0">底圖填滿方式</label>
-        <select id="bgFit">
-          <option value="cover">滿版裁切（Cover）</option>
-          <option value="contain">完整顯示（Contain）</option>
-        </select>
-        <label>底圖縮放 <span class="range-val" id="bgZoomVal">100%</span></label>
-        <div class="range-wrap"><input type="range" id="bgZoom" min="80" max="200" step="2" value="100"><span></span></div>
-        <p class="note" style="margin-top:4px">大於 100% 為放大裁切，可讓主體更近。</p>
+  <p class="note" id="personalBgHint" style="margin:8px 0 0">也可點分類列的「個人底圖」，在畫面中央上傳自己的照片。</p>
+</section>
+
+<div id="personalBgModal" aria-hidden="true">
+  <div class="pbg-card" role="dialog" aria-modal="true" aria-labelledby="pbgTitle">
+    <div class="pbg-head">
+      <b id="pbgTitle">個人底圖・置換底圖</b>
+      <button type="button" class="btn-mini" id="pbgClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="bg-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:600;color:#574e44">上傳個人照片／背景圖</span>
+        <span id="bgStatus" style="font-size:11px;color:#777168">目前：模板主題底圖</span>
       </div>
-      <div>
-        <label style="margin-top:0">柔焦／遮罩濃度</label>
-        <select id="bgScrim">
-          <option value="soft">輕柔半透遮罩</option>
-          <option value="strong">加強文字可讀性</option>
-          <option value="none">無遮罩（原圖亮度）</option>
-        </select>
+      <div class="bg-row" style="margin-top:8px">
+        <input type="file" id="bgFile" accept="image/*" style="display:none">
+        <button type="button" class="btn-mini primary" id="chooseBg">選擇本機圖片</button>
+        <button type="button" class="btn-mini" id="clearBg">還原主題底圖</button>
+      </div>
+      <div id="bgControls" style="display:none">
+        <div class="grid2" style="margin-top:8px">
+          <div>
+            <label style="margin-top:0">底圖填滿方式</label>
+            <select id="bgFit">
+              <option value="cover">滿版裁切（Cover）</option>
+              <option value="contain">完整顯示（Contain）</option>
+            </select>
+            <label>底圖縮放 <span class="range-val" id="bgZoomVal">100%</span></label>
+            <div class="range-wrap"><input type="range" id="bgZoom" min="80" max="200" step="2" value="100"><span></span></div>
+            <p class="note" style="margin-top:4px">大於 100% 為放大裁切，可讓主體更近。</p>
+          </div>
+          <div>
+            <label style="margin-top:0">柔焦／遮罩濃度</label>
+            <select id="bgScrim">
+              <option value="soft">輕柔半透遮罩</option>
+              <option value="strong">加強文字可讀性</option>
+              <option value="none">無遮罩（原圖亮度）</option>
+            </select>
+          </div>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="bgOpacity" min="20" max="100" value="100">
+          <span class="range-val" id="bgOpacityVal">100%</span>
+        </div>
       </div>
     </div>
-    <div class="range-wrap">
-      <input type="range" id="bgOpacity" min="20" max="100" value="100">
-      <span class="range-val" id="bgOpacityVal">100%</span>
-    </div>
+    <p class="note" style="margin:10px 0 0">選好照片後可關閉此窗，繼續調整文字；若要換回插畫底圖，按「還原主題底圖」。</p>
   </div>
 </div>
 
-
-</section>
 
 <section data-sheet="draw" hidden>
   <div class="draw-intro"><div class="draw-icon">🎁</div><div><h3 style="margin:0">抽一份今日的祝福</h3><p class="note" style="margin:4px 0 0">選擇祝福情境，讓一段溫暖的話，替你傳遞心意。</p></div></div>
@@ -2769,6 +2823,26 @@ const palettes=[
  {name:"墨梅傲雪",tag:"水墨",a:"#f4f1ea",b:"#dcd7cc",ink:"#2a2424",scene:"ink_plum"},
  {name:"素描花語",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_flower"},
  {name:"素描山林",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_land"},
+ /* ===== 水墨素描加厚 19 款（合計 24） ===== */
+ {name:"墨蘭清雅",tag:"水墨",a:"#f3f1ea",b:"#d8d4c8",ink:"#242824",scene:"ink_orchid"},
+ {name:"墨荷清夏",tag:"水墨",a:"#f2f0e8",b:"#d4d0c4",ink:"#252926",scene:"ink_lotus"},
+ {name:"墨松蒼勁",tag:"水墨",a:"#f1efe7",b:"#d2cec2",ink:"#222624",scene:"ink_pine"},
+ {name:"墨鶴飛鳴",tag:"水墨",a:"#f4f2eb",b:"#dad6ca",ink:"#242622",scene:"ink_crane"},
+ {name:"墨魚戲水",tag:"水墨",a:"#f2f1e9",b:"#d6d2c6",ink:"#232724",scene:"ink_fish"},
+ {name:"墨雲煙嵐",tag:"水墨",a:"#f3f1ea",b:"#d8d5ca",ink:"#252828",scene:"ink_cloud"},
+ {name:"墨柳扶風",tag:"水墨",a:"#f4f2ea",b:"#dad6ca",ink:"#242624",scene:"ink_willow"},
+ {name:"墨石奇峰",tag:"水墨",a:"#f2f0e8",b:"#d4d0c4",ink:"#222522",scene:"ink_rock"},
+ {name:"墨瀑飛泉",tag:"水墨",a:"#f1efe8",b:"#d2d0c6",ink:"#232624",scene:"ink_waterfall"},
+ {name:"墨鳥棲枝",tag:"水墨",a:"#f3f1e9",b:"#d8d4c8",ink:"#242622",scene:"ink_bird"},
+ {name:"素描蝶舞",tag:"素描",a:"#f4f0e8",b:"#ded6c8",ink:"#3a3632",scene:"sketch_butterfly"},
+ {name:"素描落葉",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_leaf"},
+ {name:"素描瓶花",tag:"素描",a:"#f4f1e9",b:"#ded8ca",ink:"#383430",scene:"sketch_vase"},
+ {name:"素描枯枝",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_branch"},
+ {name:"素描飛鳥",tag:"素描",a:"#f4f0e8",b:"#ded6c8",ink:"#3a3632",scene:"sketch_bird"},
+ {name:"素描波浪",tag:"素描",a:"#f2efe8",b:"#dcd6ca",ink:"#363430",scene:"sketch_wave"},
+ {name:"素描古寺",tag:"素描",a:"#f3f0e8",b:"#ddd8cc",ink:"#3a3632",scene:"sketch_temple"},
+ {name:"素描貓咪",tag:"素描",a:"#f4f1e9",b:"#ded8ca",ink:"#383430",scene:"sketch_cat"},
+ {name:"素描茶器",tag:"素描",a:"#f3efe7",b:"#ddd6c8",ink:"#3a3733",scene:"sketch_tea"},
  {name:"佛光普照",tag:"佛學",a:"#fcf3d9",b:"#e8c47c",ink:"#4a3512",scene:"buddha_halo"},
  {name:"蓮座清淨",tag:"佛學",imageKey:"lotus_scene",a:"#eaf4ee",b:"#a9d0c0",ink:"#1f4034",scene:"buddha_lotus"},
  {name:"古剎晨鐘",tag:"佛學",imageKey:"temple_bell",a:"#f2ede3",b:"#c8bda8",ink:"#3a3128",scene:"temple_pagoda"},
@@ -2889,6 +2963,20 @@ const palettes=[
  {name:"陽光窗台",tag:"休閒設計",a:"#f8f4e8",b:"#e8d8b0",ink:"#3a3220",scene:"cas_window"},
  {name:"市集手作",tag:"休閒設計",a:"#f4ebe2",b:"#d8c4a8",ink:"#3a2e24",scene:"cas_market"},
  {name:"週末慢活",tag:"休閒設計",a:"#f2f0e8",b:"#d4d0c0",ink:"#2e2c28",scene:"cas_weekend"},
+
+ /* ===== 極簡風底圖 12 款 ===== */
+ {name:"純白留白",tag:"極簡風",a:"#fafaf8",b:"#f0f0ec",ink:"#2a2a28",scene:"min_white"},
+ {name:"淺灰細線",tag:"極簡風",a:"#f4f4f2",b:"#e4e4e0",ink:"#2e2e2c",scene:"min_lines"},
+ {name:"黑白對比",tag:"極簡風",a:"#f7f7f5",b:"#2a2a28",ink:"#1a1a18",scene:"min_bw"},
+ {name:"單色色塊",tag:"極簡風",a:"#f6f2ea",b:"#e8dfd0",ink:"#3a342c",scene:"min_block"},
+ {name:"細邊框",tag:"極簡風",a:"#faf8f4",b:"#ebe6dc",ink:"#2e2a24",scene:"min_frame"},
+ {name:"水平分割",tag:"極簡風",a:"#f5f3ee",b:"#e0dcd2",ink:"#2c2a26",scene:"min_split"},
+ {name:"圓點陣列",tag:"極簡風",a:"#f8f6f2",b:"#e8e4dc",ink:"#2a2824",scene:"min_dots"},
+ {name:"細直紋",tag:"極簡風",a:"#f6f4f0",b:"#e6e2da",ink:"#2c2a26",scene:"min_stripe"},
+ {name:"柔和米色",tag:"極簡風",a:"#f7f3ea",b:"#ebe4d6",ink:"#3a3428",scene:"min_beige"},
+ {name:"雙線邊框",tag:"極簡風",a:"#faf9f6",b:"#ece8e0",ink:"#2a2824",scene:"min_double"},
+ {name:"角落標記",tag:"極簡風",a:"#f8f7f4",b:"#e8e6e0",ink:"#2e2c28",scene:"min_corner"},
+ {name:"漸層淡彩",tag:"極簡風",a:"#f6f4f0",b:"#e4e0d8",ink:"#2c2a26",scene:"min_softgrad"},
 ];
 const TWO_PI=Math.PI*2;
 function monkFace(ctx,x,y,u){
@@ -4651,6 +4739,312 @@ function renderSceneBackground(ctx,w,h,p){
    const sun=[];for(let a=0;a<=Math.PI*2+.1;a+=.4)sun.push([w*.78+Math.cos(a)*44*s,h*.2+Math.sin(a)*44*s]);pencil(ctx,sun,s,true);
    break;}
 
+  /* ===== 水墨素描加厚 19 款 ===== */
+  case "ink_orchid":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(30,34,32,0.55)";
+   // long elegant leaves
+   for(let i=0;i<6;i++){
+    const x=w*(.15+i*.12), lean=(i%2?1:-1)*(20+i*4)*s;
+    ctx.lineWidth=(3+i%3)*s;
+    ctx.beginPath();ctx.moveTo(x,h*.95);ctx.quadraticCurveTo(x+lean,h*.55,x+lean*.4,h*.18);ctx.stroke();
+   }
+   // orchid blooms
+   ctx.fillStyle="rgba(30,34,32,0.45)";
+   for(let i=0;i<8;i++){
+    const x=w*(.2+i*.08), y=h*(.22+rnd(i*5,40)*.2);
+    for(let p=0;p<5;p++){
+     const a=p*Math.PI*2/5;
+     ctx.beginPath();ctx.ellipse(x+Math.cos(a)*10*s,y+Math.sin(a)*8*s,7*s,4*s,a,0,Math.PI*2);ctx.fill();
+    }
+   }
+   ctx.fillStyle="rgba(255,255,255,0.35)";ctx.beginPath();ctx.arc(w*.78,h*.2,50*s,0,Math.PI*2);ctx.fill();
+   break;}
+  case "ink_lotus":{
+   ctx.lineCap="round";
+   // pond wash
+   ctx.fillStyle="rgba(40,48,46,0.08)";ctx.beginPath();ctx.ellipse(w*.5,h*.72,w*.48,h*.18,0,0,Math.PI*2);ctx.fill();
+   // large leaves
+   [[.3,.62],[.55,.7],[.72,.58]].forEach(([lx,ly],i)=>{
+    ctx.fillStyle=`rgba(28,34,32,${.25+i*.08})`;
+    ctx.beginPath();ctx.ellipse(w*lx,h*ly,70*s*(1-i*.1),40*s*(1-i*.08),-.2+i*.15,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="rgba(28,34,32,0.35)";ctx.lineWidth=1.5*s;
+    ctx.beginPath();ctx.moveTo(w*lx,h*ly);ctx.quadraticCurveTo(w*lx+30*s,h*ly-10*s,w*lx+50*s,h*ly);ctx.stroke();
+   });
+   // bloom
+   const cx=w*.48,cy=h*.42;
+   ctx.fillStyle="rgba(30,34,32,0.4)";
+   for(let i=0;i<10;i++){const a=i*Math.PI/5;ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*22*s,cy+Math.sin(a)*18*s,18*s,10*s,a,0,Math.PI*2);ctx.fill()}
+   ctx.fillStyle="rgba(30,34,32,0.55)";ctx.beginPath();ctx.arc(cx,cy,12*s,0,Math.PI*2);ctx.fill();
+   // stem
+   ctx.strokeStyle="rgba(30,34,32,0.4)";ctx.lineWidth=3*s;
+   ctx.beginPath();ctx.moveTo(cx,cy+12*s);ctx.quadraticCurveTo(cx+8*s,h*.55,cx-5*s,h*.7);ctx.stroke();
+   break;}
+  case "ink_pine":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(28,32,30,0.6)";
+   // trunk
+   ctx.lineWidth=14*s;ctx.beginPath();ctx.moveTo(w*.28,h);ctx.bezierCurveTo(w*.3,h*.7,w*.22,h*.45,w*.35,h*.2);ctx.stroke();
+   ctx.lineWidth=8*s;ctx.beginPath();ctx.moveTo(w*.35,h*.35);ctx.quadraticCurveTo(w*.5,h*.28,w*.62,h*.22);ctx.stroke();
+   ctx.lineWidth=6*s;ctx.beginPath();ctx.moveTo(w*.32,h*.5);ctx.quadraticCurveTo(w*.18,h*.42,w*.12,h*.38);ctx.stroke();
+   // needle clusters
+   ctx.strokeStyle="rgba(28,32,30,0.45)";ctx.lineWidth=1.4*s;
+   [[.35,.2],[.55,.24],[.18,.4],[.4,.32],[.28,.45]].forEach(([x,y],i)=>{
+    for(let k=0;k<14;k++){const a=-Math.PI/2+(k-7)*.12;ctx.beginPath();ctx.moveTo(w*x,h*y);ctx.lineTo(w*x+Math.cos(a)*28*s,h*y+Math.sin(a)*22*s);ctx.stroke()}
+   });
+   ctx.fillStyle="rgba(255,255,255,0.35)";ctx.beginPath();ctx.arc(w*.78,h*.18,45*s,0,Math.PI*2);ctx.fill();
+   break;}
+  case "ink_crane":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(28,30,32,0.55)";ctx.lineWidth=2.5*s;
+   // body
+   ctx.beginPath();ctx.ellipse(w*.55,h*.55,55*s,28*s,-.4,0,Math.PI*2);ctx.stroke();
+   // neck & head
+   ctx.beginPath();ctx.moveTo(w*.48,h*.5);ctx.quadraticCurveTo(w*.35,h*.35,w*.32,h*.28);ctx.stroke();
+   ctx.beginPath();ctx.arc(w*.3,h*.26,8*s,0,Math.PI*2);ctx.stroke();
+   // beak
+   ctx.beginPath();ctx.moveTo(w*.27,h*.26);ctx.lineTo(w*.2,h*.27);ctx.stroke();
+   // legs
+   ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(w*.52,h*.62);ctx.lineTo(w*.5,h*.82);ctx.moveTo(w*.58,h*.62);ctx.lineTo(w*.62,h*.82);ctx.stroke();
+   // wing suggestion
+   ctx.lineWidth=2*s;
+   for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(w*.55,h*.5);ctx.quadraticCurveTo(w*(.65+i*.03),h*(.42-i*.02),w*(.72+i*.02),h*(.48+i*.03));ctx.stroke()}
+   // ink wash ground
+   ctx.fillStyle="rgba(30,32,30,0.12)";ctx.beginPath();ctx.ellipse(w*.55,h*.88,120*s,18*s,0,0,Math.PI*2);ctx.fill();
+   break;}
+  case "ink_fish":{
+   ctx.lineCap="round";
+   // water lines
+   ctx.strokeStyle="rgba(40,50,55,0.15)";ctx.lineWidth=1.2*s;
+   for(let i=0;i<8;i++){const y=h*(.2+i*.09);ctx.beginPath();ctx.moveTo(w*.05,y);ctx.bezierCurveTo(w*.3,y-8*s,w*.6,y+8*s,w*.95,y);ctx.stroke()}
+   // fish
+   [[.35,.45,.9],[.62,.6,1.1],[.48,.72,.75]].forEach(([fx,fy,sc],i)=>{
+    ctx.strokeStyle=`rgba(28,32,34,${.4+i*.08})`;ctx.lineWidth=2*s*sc;
+    ctx.beginPath();ctx.ellipse(w*fx,h*fy,40*s*sc,18*s*sc,i*.2-0.2,0,Math.PI*2);ctx.stroke();
+    // tail
+    ctx.beginPath();ctx.moveTo(w*fx-35*s*sc,h*fy);ctx.lineTo(w*fx-55*s*sc,h*fy-18*s*sc);ctx.lineTo(w*fx-50*s*sc,h*fy);ctx.lineTo(w*fx-55*s*sc,h*fy+18*s*sc);ctx.closePath();ctx.stroke();
+    // eye
+    ctx.fillStyle="rgba(28,32,34,0.5)";ctx.beginPath();ctx.arc(w*fx+22*s*sc,h*fy-3*s,3*s*sc,0,Math.PI*2);ctx.fill();
+   });
+   break;}
+  case "ink_cloud":{
+   // layered mist mountains + clouds
+   const layer=(base,amp,al,seed)=>{
+    ctx.fillStyle=`rgba(32,36,34,${al})`;
+    ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,base);
+    for(let x=0;x<=w;x+=w/10)ctx.quadraticCurveTo(x+w/20,base-amp*(.3+rnd(Math.round(x/8)+seed,100)),x+w/10,base-amp*rnd(Math.round(x/6)+seed*2,100)*.4);
+    ctx.lineTo(w,h);ctx.fill();
+   };
+   layer(h*.55,h*.18,.18,1);layer(h*.68,h*.14,.28,3);layer(h*.8,h*.1,.4,5);
+   ctx.fillStyle="rgba(255,255,255,0.5)";
+   [[.3,.35],[.55,.28],[.75,.4]].forEach(([x,y],i)=>{
+    ctx.beginPath();ctx.ellipse(w*x,h*y,(70-i*10)*s,(22-i*3)*s,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(w*x+40*s,h*y+5*s,(50-i*8)*s,(18-i*2)*s,0,0,Math.PI*2);ctx.fill();
+   });
+   break;}
+  case "ink_willow":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(30,36,32,0.5)";
+   // trunk
+   ctx.lineWidth=10*s;ctx.beginPath();ctx.moveTo(w*.22,h);ctx.quadraticCurveTo(w*.2,h*.5,w*.28,h*.2);ctx.stroke();
+   // hanging branches
+   for(let i=0;i<9;i++){
+    const bx=w*(.25+i*.07), by=h*(.22+rnd(i,30)*.08);
+    ctx.lineWidth=(1.5+i%3*.5)*s;
+    ctx.beginPath();ctx.moveTo(w*.28,h*.22);ctx.quadraticCurveTo(bx,by,bx+(i%2?1:-1)*15*s,h*(.55+rnd(i*2,40)*.25));ctx.stroke();
+    // leaves
+    ctx.lineWidth=1*s;
+    for(let k=0;k<4;k++){const t=.3+k*.15;const x=w*.28*(1-t)+bx*t,y=h*.22*(1-t)+h*(.55)*t;
+     ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+8*s,y+5*s,x+4*s,y+14*s);ctx.stroke()}
+   }
+   break;}
+  case "ink_rock":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(28,30,30,0.55)";ctx.lineWidth=2.5*s;
+   // tall scholar rock
+   const pts=[[w*.45,h*.9],[w*.35,h*.7],[w*.3,h*.45],[w*.38,h*.25],[w*.5,h*.12],[w*.62,h*.22],[w*.68,h*.4],[w*.65,h*.65],[w*.55,h*.9]];
+   ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.stroke();
+   // texture holes
+   [[.42,.4],[.55,.35],[.48,.55]].forEach(([x,y])=>{ctx.beginPath();ctx.ellipse(w*x,h*y,18*s,22*s,0,0,Math.PI*2);ctx.stroke()});
+   // ground
+   ctx.strokeStyle="rgba(28,30,30,0.3)";ctx.lineWidth=2*s;
+   ctx.beginPath();ctx.moveTo(w*.15,h*.9);ctx.quadraticCurveTo(w*.5,h*.95,w*.85,h*.88);ctx.stroke();
+   // small plant
+   ctx.lineWidth=1.5*s;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(w*.72,h*.88);ctx.quadraticCurveTo(w*(.74+i*.02),h*.75,w*(.76+i*.03),h*.68);ctx.stroke()}
+   break;}
+  case "ink_waterfall":{
+   // cliffs
+   ctx.fillStyle="rgba(30,34,32,0.35)";
+   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w*.35,0);ctx.lineTo(w*.28,h);ctx.lineTo(0,h);ctx.fill();
+   ctx.beginPath();ctx.moveTo(w,0);ctx.lineTo(w*.55,0);ctx.lineTo(w*.62,h);ctx.lineTo(w,h);ctx.fill();
+   // waterfall strokes
+   ctx.strokeStyle="rgba(255,255,255,0.55)";ctx.lineWidth=3*s;ctx.lineCap="round";
+   for(let i=0;i<7;i++){const x=w*(.38+i*.03);ctx.beginPath();ctx.moveTo(x,h*.05);ctx.bezierCurveTo(x+8*s,h*.3,x-6*s,h*.6,x+4*s,h*.85);ctx.stroke()}
+   ctx.strokeStyle="rgba(30,34,32,0.25)";ctx.lineWidth=1.5*s;
+   for(let i=0;i<5;i++){const x=w*(.4+i*.035);ctx.beginPath();ctx.moveTo(x,h*.08);ctx.lineTo(x+(i%2?5:-5)*s,h*.8);ctx.stroke()}
+   // mist bottom
+   ctx.fillStyle="rgba(255,255,255,0.4)";ctx.beginPath();ctx.ellipse(w*.5,h*.88,w*.25,30*s,0,0,Math.PI*2);ctx.fill();
+   break;}
+  case "ink_bird":{
+   ctx.lineCap="round";ctx.strokeStyle="rgba(28,30,30,0.55)";
+   // branch
+   ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(0,h*.55);ctx.quadraticCurveTo(w*.4,h*.5,w*.9,h*.62);ctx.stroke();
+   ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(w*.55,h*.55);ctx.quadraticCurveTo(w*.6,h*.4,w*.58,h*.28);ctx.stroke();
+   // bird
+   ctx.lineWidth=2.2*s;
+   ctx.beginPath();ctx.ellipse(w*.55,h*.48,22*s,14*s,-.3,0,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.arc(w*.48,h*.45,7*s,0,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(w*.44,h*.45);ctx.lineTo(w*.38,h*.44);ctx.stroke(); // beak
+   // tail
+   ctx.beginPath();ctx.moveTo(w*.62,h*.5);ctx.quadraticCurveTo(w*.72,h*.52,w*.75,h*.58);ctx.stroke();
+   // leaves
+   ctx.fillStyle="rgba(28,30,30,0.35)";
+   for(let i=0;i<6;i++){const x=w*(.2+i*.12),y=h*(.52+Math.sin(i)*0.03);
+    ctx.beginPath();ctx.ellipse(x,y-12*s,14*s,6*s,-.5,0,Math.PI*2);ctx.fill()}
+   break;}
+  case "sketch_butterfly":{
+   const cx=w*.5,cy=h*.45;
+   // body
+   pencil(ctx,[[cx,cy-30*s],[cx,cy+30*s]],s);
+   // wings
+   [[-1,.9],[1,.9],[-1,1.15],[1,1.15]].forEach(([d,sc],i)=>{
+    const pts=[];
+    for(let t=0;t<=1;t+=.12){
+     const a=t*Math.PI;
+     pts.push([cx+d*(20+Math.sin(a)*55*sc)*s, cy-10*s+(i>1?20:-10)*s+Math.cos(a)*40*sc*s]);
+    }
+    pencil(ctx,pts,s,true);
+    hatchClip(ctx,()=>{pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},cx-80*s,cy-60*s,cx+80*s,cy+60*s,5*s,.8,s,.25);
+   });
+   // antennae
+   pencil(ctx,[[cx,cy-28*s],[cx-12*s,cy-48*s]],s);
+   pencil(ctx,[[cx,cy-28*s],[cx+12*s,cy-48*s]],s);
+   break;}
+  case "sketch_leaf":{
+   for(let i=0;i<7;i++){
+    const x=w*(.15+i*.12), y=h*(.3+rnd(i*3,50)*.4), r=(40+rnd(i,30)*30)*s, ang=rnd(i*7,60)*Math.PI;
+    const pts=[];
+    for(let t=0;t<=1;t+=.1){const a=t*Math.PI*2;pts.push([x+Math.cos(a+ang)*r*(t<.5||t>.5?1:.3)*Math.sin(t*Math.PI),y+Math.sin(a+ang)*r*.45])}
+    // simpler leaf outline
+    const leaf=[];
+    for(let t=0;t<=1;t+=.08)leaf.push([x+Math.sin(t*Math.PI)*r*Math.cos(ang)-Math.cos(t*Math.PI)*r*.35*Math.sin(ang), y+Math.sin(t*Math.PI)*r*Math.sin(ang)+Math.cos(t*Math.PI)*r*.35*Math.cos(ang)]);
+    for(let t=1;t>=0;t-=.08)leaf.push([x+Math.sin(t*Math.PI)*r*Math.cos(ang)+Math.cos(t*Math.PI)*r*.35*Math.sin(ang), y+Math.sin(t*Math.PI)*r*Math.sin(ang)-Math.cos(t*Math.PI)*r*.35*Math.cos(ang)]);
+    pencil(ctx,leaf,s,true);
+    pencil(ctx,[[x,y],[x+Math.cos(ang)*r*.9,y+Math.sin(ang)*r*.9]],s);
+   }
+   break;}
+  case "sketch_vase":{
+   const cx=w*.5;
+   // vase body
+   const vase=[[cx-30*s,h*.55],[cx-40*s,h*.7],[cx-35*s,h*.85],[cx+35*s,h*.85],[cx+40*s,h*.7],[cx+30*s,h*.55],[cx+22*s,h*.48],[cx-22*s,h*.48]];
+   pencil(ctx,vase,s,true);
+   hatchClip(ctx,()=>{vase.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},cx-50*s,h*.48,cx+50*s,h*.9,6*s,.7,s,.22);
+   // neck
+   pencil(ctx,[[cx-18*s,h*.48],[cx-16*s,h*.4],[cx+16*s,h*.4],[cx+18*s,h*.48]],s,true);
+   // flowers
+   for(let i=0;i<5;i++){
+    const fx=cx+(i-2)*28*s, fy=h*(.28+rnd(i,20)*.08);
+    const petal=[];for(let a=0;a<=Math.PI*2+.1;a+=.5)petal.push([fx+Math.cos(a)*16*s,fy+Math.sin(a)*16*s]);
+    pencil(ctx,petal,s,true);
+    pencil(ctx,[[cx+(i-2)*8*s,h*.4],[fx,fy]],s);
+   }
+   break;}
+  case "sketch_branch":{
+   // gnarled branch
+   const pts=[[w*.05,h*.7]];
+   for(let i=1;i<=10;i++)pts.push([w*(i/10),h*(.55+Math.sin(i*.8)*.12+rnd(i*3,30)*.05)]);
+   pencil(ctx,pts,s);
+   // side twigs
+   for(let i=2;i<9;i+=2){
+    const x=pts[i][0],y=pts[i][1];
+    pencil(ctx,[[x,y],[x+30*s,y-40*s],[x+50*s,y-55*s]],s);
+    pencil(ctx,[[x,y],[x-20*s,y-35*s]],s);
+   }
+   // buds
+   for(let i=0;i<6;i++){
+    const x=w*(.2+i*.12),y=h*(.4+rnd(i,40)*.15);
+    const c=[];for(let a=0;a<=Math.PI*2+.1;a+=.5)c.push([x+Math.cos(a)*8*s,y+Math.sin(a)*8*s]);
+    pencil(ctx,c,s,true);
+   }
+   break;}
+  case "sketch_bird":{
+   // flying birds silhouettes as pencil strokes
+   for(let i=0;i<5;i++){
+    const x=w*(.2+i*.15), y=h*(.25+rnd(i*4,40)*.2), sc=.7+rnd(i,20)*.5;
+    pencil(ctx,[[x-30*s*sc,y],[x,y-8*s*sc],[x+30*s*sc,y]],s);
+    pencil(ctx,[[x-5*s,y],[x+5*s,y+6*s]],s);
+   }
+   // ground line
+   const g=[];for(let x=0;x<=w;x+=w/12)g.push([x,h*.78+Math.sin(x/w*4)*12*s]);
+   pencil(ctx,g,s);
+   break;}
+  case "sketch_wave":{
+   for(let row=0;row<6;row++){
+    const pts=[];
+    for(let x=0;x<=w;x+=w/16)pts.push([x,h*(.25+row*.1)+Math.sin(x/w*Math.PI*3+row)*18*s]);
+    pencil(ctx,pts,s);
+   }
+   // foam dots
+   for(let i=0;i<20;i++){
+    const x=w*rnd(i*3,1000), y=h*(.3+rnd(i*7,1000)*.5);
+    pencil(ctx,[[x,y],[x+4*s,y-3*s],[x+8*s,y]],s);
+   }
+   break;}
+  case "sketch_temple":{
+   const baseY=h*.75, cx=w*.5;
+   // steps
+   for(let i=0;i<3;i++)pencil(ctx,[[cx-80*s+i*8*s,baseY+i*12*s],[cx+80*s-i*8*s,baseY+i*12*s]],s);
+   // body
+   const body=[[cx-55*s,baseY],[cx-55*s,h*.45],[cx+55*s,h*.45],[cx+55*s,baseY]];
+   pencil(ctx,body,s,true);
+   hatchClip(ctx,()=>{body.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},cx-60*s,h*.45,cx+60*s,baseY,7*s,.5,s,.2);
+   // roof tiers
+   for(let i=0;i<3;i++){
+    const y=h*(.42-i*.1), hw=70*s-i*12*s;
+    pencil(ctx,[[cx-hw-15*s,y+18*s],[cx-hw,y],[cx,y-12*s],[cx+hw,y],[cx+hw+15*s,y+18*s]],s);
+   }
+   // door
+   pencil(ctx,[[cx-15*s,baseY],[cx-15*s,h*.58],[cx+15*s,h*.58],[cx+15*s,baseY]],s,true);
+   break;}
+  case "sketch_cat":{
+   const cx=w*.5, cy=h*.55;
+   // body
+   const body=[];for(let a=0;a<=Math.PI*2+.1;a+=.3)body.push([cx+Math.cos(a)*50*s,cy+Math.sin(a)*40*s]);
+   pencil(ctx,body,s,true);
+   // head
+   const head=[];for(let a=0;a<=Math.PI*2+.1;a+=.3)head.push([cx+Math.cos(a)*28*s,cy-50*s+Math.sin(a)*26*s]);
+   pencil(ctx,head,s,true);
+   // ears
+   pencil(ctx,[[cx-22*s,cy-65*s],[cx-28*s,cy-95*s],[cx-8*s,cy-70*s]],s,true);
+   pencil(ctx,[[cx+22*s,cy-65*s],[cx+28*s,cy-95*s],[cx+8*s,cy-70*s]],s,true);
+   // eyes nose
+   pencil(ctx,[[cx-12*s,cy-55*s],[cx-8*s,cy-52*s]],s);
+   pencil(ctx,[[cx+12*s,cy-55*s],[cx+8*s,cy-52*s]],s);
+   pencil(ctx,[[cx,cy-48*s],[cx-4*s,cy-44*s],[cx+4*s,cy-44*s]],s,true);
+   // tail
+   pencil(ctx,[[cx+48*s,cy],[cx+80*s,cy-20*s],[cx+90*s,cy-50*s]],s);
+   // whiskers
+   pencil(ctx,[[cx-20*s,cy-48*s],[cx-55*s,cy-52*s]],s);
+   pencil(ctx,[[cx-20*s,cy-44*s],[cx-55*s,cy-42*s]],s);
+   pencil(ctx,[[cx+20*s,cy-48*s],[cx+55*s,cy-52*s]],s);
+   pencil(ctx,[[cx+20*s,cy-44*s],[cx+55*s,cy-42*s]],s);
+   break;}
+  case "sketch_tea":{
+   const cx=w*.45, cy=h*.55;
+   // teapot body
+   const pot=[];for(let a=0.2;a<=Math.PI*2-0.2;a+=.25)pot.push([cx+Math.cos(a)*45*s,cy+Math.sin(a)*35*s]);
+   pencil(ctx,pot,s,true);
+   hatchClip(ctx,()=>{pot.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()},cx-50*s,cy-40*s,cx+50*s,cy+40*s,5*s,.6,s,.2);
+   // lid
+   pencil(ctx,[[cx-30*s,cy-30*s],[cx-25*s,cy-42*s],[cx+25*s,cy-42*s],[cx+30*s,cy-30*s]],s,true);
+   pencil(ctx,[[cx,cy-42*s],[cx,cy-52*s]],s);
+   // spout
+   pencil(ctx,[[cx+40*s,cy-5*s],[cx+70*s,cy-20*s],[cx+75*s,cy-10*s],[cx+42*s,cy+8*s]],s,true);
+   // handle
+   pencil(ctx,[[cx-42*s,cy-10*s],[cx-65*s,cy-15*s],[cx-65*s,cy+15*s],[cx-42*s,cy+12*s]],s);
+   // cup
+   const cupX=w*.72, cupY=h*.7;
+   pencil(ctx,[[cupX-22*s,cupY],[cupX-20*s,cupY+30*s],[cupX+20*s,cupY+30*s],[cupX+22*s,cupY]],s,true);
+   pencil(ctx,[[cupX-22*s,cupY],[cupX+22*s,cupY]],s);
+   // steam
+   for(let i=0;i<3;i++)pencil(ctx,[[cupX+(i-1)*8*s,cupY-5*s],[cupX+(i-1)*10*s,cupY-25*s],[cupX+(i-1)*6*s,cupY-40*s]],s);
+   break;}
+
   /* ===== 專業設計 12 款 ===== */
   case "pro_marble":{
    for(let i=0;i<18;i++){
@@ -5353,6 +5747,71 @@ function renderSceneBackground(ctx,w,h,p){
    ctx.fillStyle="rgba(140,90,60,0.2)";ctx.fillRect(w*.2,h*.65,w*.25,h*.08);
    ctx.fillStyle="rgba(200,180,140,0.25)";ctx.fillRect(w*.22,h*.62,w*.21,h*.04);
    break;}
+
+  /* ===== 極簡風 12 款 ===== */
+  case "min_white":{
+   ctx.fillStyle="rgba(255,255,255,0.35)";ctx.fillRect(0,0,w,h);
+   ctx.strokeStyle="rgba(40,40,36,0.08)";ctx.lineWidth=1*s;
+   const m=Math.min(w,h)*.04;ctx.strokeRect(m,m,w-2*m,h-2*m);
+   break;}
+  case "min_lines":{
+   ctx.strokeStyle="rgba(60,60,56,0.12)";ctx.lineWidth=1*s;
+   const gap=Math.min(w,h)*.06;
+   for(let y=gap;y<h;y+=gap){ctx.beginPath();ctx.moveTo(gap,y);ctx.lineTo(w-gap,y);ctx.stroke()}
+   break;}
+  case "min_bw":{
+   ctx.fillStyle="rgba(28,28,26,0.92)";ctx.fillRect(0,0,w,h*.42);
+   ctx.fillStyle="rgba(255,255,255,0.08)";ctx.fillRect(0,h*.42,w,h*.58);
+   ctx.strokeStyle="rgba(28,28,26,0.35)";ctx.lineWidth=2*s;
+   ctx.beginPath();ctx.moveTo(0,h*.42);ctx.lineTo(w,h*.42);ctx.stroke();
+   break;}
+  case "min_block":{
+   ctx.fillStyle="rgba(220,210,195,0.35)";ctx.fillRect(w*.12,h*.18,w*.76,h*.22);
+   ctx.fillStyle="rgba(200,190,175,0.28)";ctx.fillRect(w*.12,h*.48,w*.4,h*.28);
+   ctx.fillStyle="rgba(180,170,155,0.22)";ctx.fillRect(w*.56,h*.48,w*.32,h*.28);
+   break;}
+  case "min_frame":{
+   const m=Math.min(w,h)*.08;
+   ctx.strokeStyle="rgba(40,38,34,0.35)";ctx.lineWidth=1.5*s;ctx.strokeRect(m,m,w-2*m,h-2*m);
+   break;}
+  case "min_split":{
+   ctx.fillStyle="rgba(40,38,34,0.06)";ctx.fillRect(0,0,w,h*.5);
+   ctx.strokeStyle="rgba(40,38,34,0.28)";ctx.lineWidth=1.5*s;
+   ctx.beginPath();ctx.moveTo(w*.1,h*.5);ctx.lineTo(w*.9,h*.5);ctx.stroke();
+   break;}
+  case "min_dots":{
+   ctx.fillStyle="rgba(40,38,34,0.18)";
+   const step=Math.min(w,h)*.09;
+   for(let y=step;y<h-step*.5;y+=step)for(let x=step;x<w-step*.5;x+=step){ctx.beginPath();ctx.arc(x,y,1.6*s,0,Math.PI*2);ctx.fill()}
+   break;}
+  case "min_stripe":{
+   ctx.strokeStyle="rgba(40,38,34,0.1)";ctx.lineWidth=1*s;
+   const gap=Math.min(w,h)*.045;
+   for(let x=gap;x<w;x+=gap){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+   break;}
+  case "min_beige":{
+   const g=ctx.createRadialGradient(w*.5,h*.45,Math.min(w,h)*.15,w*.5,h*.5,Math.min(w,h)*.7);
+   g.addColorStop(0,"rgba(255,252,245,0.25)");g.addColorStop(1,"rgba(200,190,170,0.12)");
+   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+   break;}
+  case "min_double":{
+   const m=Math.min(w,h)*.07;
+   ctx.strokeStyle="rgba(40,38,34,0.4)";ctx.lineWidth=1.2*s;ctx.strokeRect(m,m,w-2*m,h-2*m);
+   ctx.strokeStyle="rgba(40,38,34,0.22)";ctx.lineWidth=1*s;ctx.strokeRect(m*1.55,m*1.55,w-3.1*m,h-3.1*m);
+   break;}
+  case "min_corner":{
+   const m=Math.min(w,h)*.08, len=Math.min(w,h)*.1;
+   ctx.strokeStyle="rgba(40,38,34,0.45)";ctx.lineWidth=1.5*s;ctx.lineCap="square";
+   const corner=(x,y,sx,sy)=>{ctx.beginPath();ctx.moveTo(x,y+sy*len);ctx.lineTo(x,y);ctx.lineTo(x+sx*len,y);ctx.stroke()};
+   corner(m,m,1,1);corner(w-m,m,-1,1);corner(m,h-m,1,-1);corner(w-m,h-m,-1,-1);
+   break;}
+  case "min_softgrad":{
+   const g=ctx.createLinearGradient(0,0,0,h);
+   g.addColorStop(0,"rgba(255,255,255,0.2)");g.addColorStop(.45,"rgba(240,236,228,0.08)");g.addColorStop(1,"rgba(210,205,195,0.18)");
+   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+   ctx.strokeStyle="rgba(40,38,34,0.1)";ctx.lineWidth=1*s;
+   const m=Math.min(w,h)*.05;ctx.strokeRect(m,m,w-2*m,h-2*m);
+   break;}
  }
  ctx.restore();
 }
@@ -5365,13 +5824,14 @@ const THEME_GROUPS=[
  {id:"flower",name:"花卉",cls:"chip-flower",match:p=>/花卉/.test(p.tag||"")||(/精選實景/.test(p.tag||"")&&/rose|lavender|flower|sakura|lotus|orchid/.test((p.imageKey||"")+(p.scene||"")))},
  {id:"fruit",name:"水果",cls:"chip-fruit",match:p=>/水果/.test(p.tag||"")},
  {id:"still",name:"靜物",cls:"chip-still",match:p=>/靜物/.test(p.tag||"")},
- {id:"design",name:"設計",cls:"chip-design",match:p=>/^設計$/.test(p.tag||"")},
- {id:"prodesign",name:"專業設計",cls:"chip-design",match:p=>/專業設計/.test(p.tag||"")},
+ {id:"design",name:"設計",cls:"chip-design",match:p=>/^設計$/.test(p.tag||""),row:"design"},
+ {id:"prodesign",name:"專業設計",cls:"chip-design",match:p=>/專業設計/.test(p.tag||""),row:"design"},
+ {id:"casual",name:"休閒設計",cls:"chip-creative",match:p=>/休閒設計/.test(p.tag||""),row:"design"},
+ {id:"minimal",name:"極簡風",cls:"chip-ink",match:p=>/極簡風/.test(p.tag||""),row:"design"},
  {id:"ink",name:"水墨素描",cls:"chip-ink",match:p=>/水墨|素描/.test(p.tag||"")},
  {id:"arthuman",name:"藝術人文",cls:"chip-art",match:p=>/藝術人文/.test(p.tag||"")},
  {id:"pattern",name:"底紋",cls:"chip-design",match:p=>/^底紋$/.test(p.tag||"")},
  {id:"paper",name:"美術紙紋",cls:"chip-still",match:p=>/美術紙紋/.test(p.tag||"")},
- {id:"casual",name:"休閒設計",cls:"chip-creative",match:p=>/休閒設計/.test(p.tag||"")},
  {id:"fest",name:"節慶",cls:"chip-fest",match:p=>/節慶/.test(p.tag||"")},
  {id:"faith",name:"宗教佛學",cls:"chip-faith",match:p=>/佛學/.test(p.tag||"")},
  {id:"creative",name:"創意敘事",cls:"chip-creative",match:p=>/創意/.test(p.tag||"")}
@@ -5410,9 +5870,18 @@ function renderTitleGroups(){
  });
 }
 
+function openPersonalBgModal(){
+ const m=$("personalBgModal");if(!m)return;
+ m.classList.add("open");m.setAttribute("aria-hidden","false");
+}
+function closePersonalBgModal(){
+ const m=$("personalBgModal");if(!m)return;
+ m.classList.remove("open");m.setAttribute("aria-hidden","true");
+}
 function renderThemeCats(){
  const box=$("themeCats");if(!box)return;
  box.innerHTML="";
+ let designRow=null;
  THEME_GROUPS.forEach(g=>{
   const n=g.id==="all"?palettes.length:palettes.filter(g.match).length;
   if(g.id!=="all"&&n===0)return;
@@ -5421,7 +5890,27 @@ function renderThemeCats(){
   b.className="chip "+g.cls+(g.id===activeThemeGroup?" active":"");
   b.textContent=g.name+(g.id==="all"?`（${n}）`:` ${n}`);
   b.onclick=()=>{activeThemeGroup=g.id;renderThemeCats();makeButtons();};
-  box.append(b);
+  if(g.row==="design"){
+   if(!designRow){
+    designRow=document.createElement("div");
+    designRow.className="cat-row cat-row-design";
+    designRow.setAttribute("role","group");
+    designRow.setAttribute("aria-label","設計類底圖");
+    box.append(designRow);
+   }
+   designRow.append(b);
+  }else{
+   box.append(b);
+  }
+  if(g.id==="all"){
+   const pb=document.createElement("button");
+   pb.type="button";
+   pb.className="chip chip-personal";
+   pb.textContent="個人底圖";
+   pb.title="上傳自己的照片當底圖";
+   pb.onclick=()=>{openPersonalBgModal();};
+   box.append(pb);
+  }
  });
 }
 
@@ -8887,6 +9376,40 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
   Object.entries(defaults).forEach(([k,v])=>{if(r[k])setVal(r[k],v)});$(r.bold).checked=false;$(r.italic).checked=false;sync();
  });
  sync();window.syncUnifiedTextEditor=sync;
+})();
+
+
+
+/* 個人底圖彈窗 */
+(function(){
+  const m=$("personalBgModal");if(!m)return;
+  const close=()=>closePersonalBgModal();
+  if($("pbgClose"))$("pbgClose").onclick=close;
+  m.addEventListener("click",e=>{if(e.target===m)close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("open"))close()});
+})();
+
+/* 主題底圖工具列：位置大小／濾鏡展開收合 */
+(function(){
+  const root=document.getElementById("themeTools");
+  if(!root)return;
+  root.addEventListener("click",e=>{
+    const btn=e.target.closest(".theme-tool-btn");
+    if(!btn||!root.contains(btn))return;
+    const key=btn.getAttribute("data-tool");
+    const panel=root.querySelector('[data-tool-panel="'+key+'"]');
+    if(!panel)return;
+    const open=btn.getAttribute("aria-expanded")==="true";
+    // close others (accordion)
+    root.querySelectorAll(".theme-tool-btn").forEach(b=>{
+      b.setAttribute("aria-expanded","false");
+    });
+    root.querySelectorAll(".theme-tool-panel").forEach(p=>{p.hidden=true});
+    if(!open){
+      btn.setAttribute("aria-expanded","true");
+      panel.hidden=false;
+    }
+  });
 })();
 
 load();
