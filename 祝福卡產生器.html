@@ -1268,7 +1268,7 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
             &lt;div class=&quot;flex items-center gap-3&quot;&gt;
               &lt;span class=&quot;w-8 h-8 rounded-xl bg-accent/15 text-accent font-serif font-bold flex items-center justify-center text-sm shrink-0&quot;&gt;07&lt;/span&gt;
               &lt;div&gt;
-                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;動態與音樂（17 種背景特效・7 種文字動畫・12 款即時合成配樂與環境聲）&lt;/h3&gt;
+                &lt;h3 class=&quot;font-serif text-lg font-bold text-ink&quot;&gt;動態與音樂（17 種背景特效・7 種文字動畫・20+ 款即時合成配樂與環境聲）&lt;/h3&gt;
                 &lt;p class=&quot;text-xs text-muted&quot;&gt;免下載外部音檔，瀏覽器即時生成無版權心靈、自然與佛樂&lt;/p&gt;
               &lt;/div&gt;
             &lt;/div&gt;
@@ -1286,8 +1286,8 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
                   &lt;p class=&quot;text-xs text-muted leading-relaxed&quot;&gt;包含淡入浮現、逐字展開、柔和呼吸、金色掃光等 7 種文字進場與循環動態。&lt;/p&gt;
                 &lt;/div&gt;
                 &lt;div class=&quot;bg-sageLight/70 rounded-xl p-4 border border-sage/15&quot;&gt;
-                  &lt;h4 class=&quot;font-bold text-sage mb-1&quot;&gt;🎵 12 種即時合成音樂與環境聲&lt;/h4&gt;
-                  &lt;p class=&quot;text-xs text-ink/85 leading-relaxed&quot;&gt;內建音訊合成引擎，無版權疑慮！提供&lt;strong&gt;「心靈舒緩」、「自然清音」、「莊嚴佛樂」&lt;/strong&gt;三種曲風，另有雨聲、雷雨、蟬聲、蟲聲、蛙鳴、夏夜蛙蟲、海浪、風鈴、柴火等環境聲，可自由調整音量並由頂端 🎵 按鈕控制播放。&lt;/p&gt;
+                  &lt;h4 class=&quot;font-bold text-sage mb-1&quot;&gt;🎵 20+ 種即時合成音樂與環境聲&lt;/h4&gt;
+                  &lt;p class=&quot;text-xs text-ink/85 leading-relaxed&quot;&gt;內建音訊合成引擎，無版權疑慮！提供&lt;strong&gt;心靈療癒、輕鬆舒緩、快樂開朗、耶誕氣氛&lt;/strong&gt;多組曲風（靜心、蓮心、禪笛、搖籃曲、快樂時光等），另有雨聲、雷雨、蟬聲、蟲聲、蛙鳴、海浪、風鈴、柴火等環境聲，可自由調整音量並由頂端 🎵 按鈕控制播放。&lt;/p&gt;
                 &lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
@@ -2568,17 +2568,30 @@ main.below .quick{grid-template-columns:repeat(6,minmax(0,1fr))}}
     </select></div></div>
   <div class="grid2" style="margin-top:12px"><div><label>背景音樂／環境聲</label><select id="musicSel">
       <option value="none">無</option>
-      <optgroup label="音樂">
+      <optgroup label="心靈・療癒">
       <option value="soul">心靈（琴韻・和弦鋪底）</option>
+      <option value="meditation">靜心冥想（長音・呼吸感）</option>
+      <option value="lotus">蓮心（五聲音階・空靈）</option>
+      <option value="zenflute">禪笛（竹笛感・緩慢）</option>
+      <option value="buddha">佛樂（頌缽・木魚・低吟）</option>
+      </optgroup>
+      <optgroup label="輕鬆・舒緩">
+      <option value="relax">輕鬆午後（溫柔琶音）</option>
+      <option value="lullaby">搖籃曲（慢速溫柔）</option>
+      <option value="breeze">微風（輕柔鋪底・鈴音）</option>
+      <option value="nature">自然（風聲・溪流・鳥鳴）</option>
+      </optgroup>
+      <optgroup label="快樂・開朗">
+      <option value="happy">快樂時光（明快大調）</option>
+      <option value="sunny">陽光早晨（輕快）</option>
+      <option value="cheer">歡喜（跳躍感）</option>
+      </optgroup>
+      <optgroup label="耶誕氣氛">
       <option value="christmas">耶誕氛圍（溫暖鋼琴・音樂鈴）</option>
-      <optgroup label="經典耶誕曲（合成演奏）">
       <option value="jingle">Jingle Bells（叮叮噹）</option>
       <option value="wewish">We Wish You a Merry Christmas（祝你聖誕快樂）</option>
       <option value="silentnight">Silent Night（平安夜）</option>
       <option value="deckhalls">Deck the Halls（普世歡騰／裝飾大廳）</option>
-      </optgroup>
-      <option value="nature">自然（風聲・溪流・鳥鳴）</option>
-      <option value="buddha">佛樂（頌缽・木魚・低吟）</option>
       </optgroup>
       <optgroup label="環境聲">
       <option value="rain">雨聲（淅瀝細雨）</option>
@@ -8378,6 +8391,127 @@ const MUSIC=(()=>{
    const bw=()=>{bowl(pick([hz(62),hz(69),hz(66),hz(74)]),now()+.05,.1);later(bw,R(8000,12500))};later(bw,1200);
    const mk=()=>{const t=now()+.05,n=8;for(let k=0;k<n;k++)wood(t+k*.84,.16-k*.008);later(mk,n*840+R(6500,9500))};later(mk,4200);
    const bl=()=>{bell(hz(50),now()+.05,.09,11);later(bl,R(22000,34000))};later(bl,14000);
+  },
+  // —— 心靈・療癒 ——
+  meditation(){
+   // 長音呼吸感：緩慢起伏 pad + 偶發高泛音
+   const drones=[[48,.03],[55,.022],[60,.016],[67,.01]];
+   drones.forEach(([m,pk])=>{
+    const os=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+    os.type="sine";os.frequency.value=hz(m);
+    lfo.frequency.value=R(.07,.12);lg.gain.value=pk*.55;lfo.connect(lg);lg.connect(g.gain);
+    g.gain.value=pk*.45;os.connect(g);g.connect(bus);os.start();lfo.start();nodes.push(os,lfo);
+   });
+   const breath=()=>{const t=now()+.05;pad([hz(60),hz(67),hz(72)],t,10,.028);tone(hz(48),t,{type:"sine",a:.6,d:8,peak:.03,lp:400});later(breath,R(9000,12000))};breath();
+   const spark=()=>{if(Math.random()<.55)bell(hz(pick([79,81,84,86,88])),now()+.05,R(.018,.032),R(4,7));later(spark,R(4000,9000))};later(spark,3000);
+  },
+  lotus(){
+   // 五聲音階空靈：Gong 調感慢旋律
+   const penta=[60,62,64,67,69,72,74,76,79,81];
+   const chords=[[48,55,60,64],[45,52,57,62],[43,50,55,60],[41,48,53,57]];
+   let i=0;
+   const bar=()=>{const t=now()+.06;pad(chords[i%4].map(hz),t,8.5,.032);i++;later(bar,7800)};bar();
+   const line=()=>{
+    const t=now()+.05;let tt=t;
+    const notes=[pick(penta),pick(penta),pick(penta),pick(penta.slice(3))];
+    notes.forEach((m,j)=>{pluck(hz(m),tt,.04);if(j%2===0)bell(hz(m+12),tt+.05,.02,3.2);tt+=R(.55,1.1)});
+    later(line,R(3200,5200));
+   };later(line,1800);
+  },
+  zenflute(){
+   // 竹笛感：正弦+輕顫音，緩慢五聲音階短句
+   const scale=[67,69,71,72,74,76,79,81];
+   const flute=(f,t,dur,peak)=>{
+    const os=ac.createOscillator(),g=ac.createGain(),vib=ac.createOscillator(),vg=ac.createGain(),fl=ac.createBiquadFilter();
+    os.type="sine";os.frequency.value=f;vib.frequency.value=5.2;vg.gain.value=f*.006;vib.connect(vg);vg.connect(os.frequency);
+    fl.type="lowpass";fl.frequency.value=2200;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.12);g.gain.setValueAtTime(peak*.85,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);
+    os.connect(fl);fl.connect(g);g.connect(bus);os.start(t);vib.start(t);os.stop(t+dur+.1);vib.stop(t+dur+.1);
+   };
+   const phrase=()=>{
+    const t=now()+.08;let tt=t;
+    const n=Math.floor(R(3,6));
+    for(let i=0;i<n;i++){const m=pick(scale);flute(hz(m),tt,R(.9,2.2),R(.04,.07));tt+=R(.7,1.6)}
+    // 低音鋪底
+    pad([hz(48),hz(55)],t,tt-t+1.5,.02);
+    later(phrase,Math.max(3500,(tt-t)*1000+R(1500,3500)));
+   };phrase();
+  },
+  // —— 輕鬆・舒緩 ——
+  relax(){
+   // 溫柔琶音：大調七和弦緩慢分解
+   const chords=[[48,52,55,59],[45,48,52,57],[41,45,48,53],[43,47,50,55]];
+   let i=0;
+   const bar=()=>{
+    const t=now()+.05,c=chords[i%4];
+    pad(c.map(hz),t,7.5,.028);
+    tone(hz(c[0]-12),t,{type:"sine",a:.15,d:3.5,peak:.04,lp:450});
+    c.concat(c.slice().reverse()).forEach((m,j)=>pluck(hz(m+12),t+j*.28,.032));
+    i++;later(bar,7200);
+   };bar();
+  },
+  lullaby(){
+   // 慢速搖籃：3/4 感溫柔旋律（原創）
+   const mel=[[67,1],[69,.5],[71,1.5],[72,1],[71,.5],[69,1.5],[67,1],[64,2],[62,1],[64,.5],[67,1.5],[69,1],[67,2]];
+   const chords=[[48,55,60],[45,52,57],[43,50,55],[41,48,53]];
+   let bar=0;
+   const run=()=>{
+    const t=now()+.08,c=chords[bar%4];
+    pad(c.map(hz),t,8.2,.03);
+    tone(hz(c[0]),t,{type:"sine",a:.2,d:4,peak:.035,lp:500});
+    let tt=t;
+    mel.forEach(([m,b])=>{pluck(hz(m),tt,.038);if(b>=1)bell(hz(m+12),tt+.04,.018,2.5);tt+=b*.55});
+    bar++;later(run,Math.max(4500,(tt-t)*1000+800));
+   };run();
+  },
+  breeze(){
+   // 微風：輕柔噪音鋪底 + 偶發風鈴
+   noise("lowpass",380,.35,.1,.05,120);
+   noise("bandpass",1800,.4,.02,.08,250);
+   const soft=()=>{pad([hz(pick([60,62,64,67])),hz(pick([67,69,72]))],now()+.05,R(6,10),.018);later(soft,R(7000,11000))};soft();
+   const ch=()=>{const t=now()+.05;for(let i=0;i<Math.floor(R(1,4));i++)bell(hz(pick([84,86,88,91,93])),t+i*R(.15,.4),R(.02,.04),R(2.5,4));later(ch,R(3500,8000))};later(ch,2000);
+  },
+  // —— 快樂・開朗 ——
+  happy(){
+   // 明快大調：輕快分解和弦 + 跳躍短句（原創）
+   const chords=[[48,52,55,60],[43,47,50,55],[45,48,52,57],[41,45,48,53]];
+   const motifs=[[72,76,79,76],[74,77,81,77],[76,79,84,79],[71,74,79,74]];
+   let i=0;
+   const bar=()=>{
+    const t=now()+.05,c=chords[i%4],m=motifs[i%4];
+    pad(c.map(hz),t,3.6,.03);
+    tone(hz(c[0]-12),t,{type:"triangle",a:.04,d:1.8,peak:.04,lp:600});
+    c.forEach((n,j)=>pluck(hz(n+12),t+j*.18,.04));
+    m.forEach((n,j)=>{pluck(hz(n),t+.9+j*.2,.045);if(j===0)bell(hz(n+12),t+.92,.03,1.8)});
+    i++;later(bar,3600);
+   };bar();
+  },
+  sunny(){
+   // 陽光早晨：較高音域、明亮鈴音點綴
+   const chords=[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]];
+   let i=0;
+   const bar=()=>{
+    const t=now()+.05,c=chords[i%4];
+    pad(c.map(hz),t,4.2,.026);
+    c.forEach((n,j)=>pluck(hz(n),t+j*.16,.036));
+    bell(hz(c[3]+12),t+1.1,.035,2.2);
+    if(i%2===1)bell(hz(c[2]+12),t+2.2,.028,2);
+    i++;later(bar,4000);
+   };bar();
+  },
+  cheer(){
+   // 歡喜：短促跳躍節奏感
+   const steps=[[72,.25],[76,.25],[79,.5],[76,.25],[74,.25],[72,.5],[67,.25],[69,.25],[72,.5],[74,.25],[76,.25],[79,1]];
+   const chords=[[48,55,60,64],[43,50,55,59],[45,52,57,60],[41,48,53,57]];
+   let bar=0;
+   const run=()=>{
+    const t=now()+.06,c=chords[bar%4];
+    pad(c.map(hz),t,4.5,.028);
+    tone(hz(c[0]-12),t,{type:"triangle",a:.03,d:1.5,peak:.035,lp:550});
+    let tt=t;
+    steps.forEach(([m,b])=>{pluck(hz(m),tt,.042);if(b>=.5)bell(hz(m+12),tt+.02,.022,1.6);tt+=b*.42});
+    bar++;later(run,Math.max(2800,(tt-t)*1000+400));
+   };run();
   }
  };
  // 公有領域傳統耶誕歌曲：以 Web Audio 即時合成簡單鈴音／鋼琴音色，不使用錄音檔
