@@ -9076,7 +9076,8 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
  /* --- 圖層資料 --- */
  const defaults=()=>[
   {id:"tA",type:"text",fixed:1,name:"文字框 A",text:"",font:"wenkai",color:"#ffffff",size:56,rot:0,x:.5,y:.14,fx:"shadow",dir:"h",bold:0,italic:0,underline:0,align:"center",lineSpacing:1.3,spacing:0,plate:0,plateColor:"#18251e",plateAlpha:48,op:100},
-  {id:"tB",type:"text",fixed:1,name:"文字框 B",text:"",font:"sans",color:"#ffffff",size:44,rot:0,x:.5,y:.88,fx:"shadow",dir:"h",bold:0,italic:0,underline:0,align:"center",lineSpacing:1.3,spacing:0,plate:0,plateColor:"#18251e",plateAlpha:48,op:100}
+  {id:"tB",type:"text",fixed:1,name:"文字框 B",text:"",font:"sans",color:"#ffffff",size:44,rot:0,x:.5,y:.88,fx:"shadow",dir:"h",bold:0,italic:0,underline:0,align:"center",lineSpacing:1.3,spacing:0,plate:0,plateColor:"#18251e",plateAlpha:48,op:100},
+  {id:"tC",type:"text",fixed:1,name:"瀏覽器提醒",text:"若在Line、FB、IG內建瀏覽器中打開，\n請點右上角或右下角「⋯」→\n「用瀏覽器開啟」再做編輯。",font:"sans",color:"#c00000",size:38,rot:0,x:.5,y:.755,fx:"none",dir:"h",bold:1,italic:0,underline:0,align:"center",lineSpacing:1.2,spacing:0,plate:0,plateColor:"#ffffff",plateAlpha:0,op:100}
  ];
  let LAYERS=[],SEL=null,G=null;
  const hitEls=new Map(),mctx=document.createElement("canvas").getContext("2d");
@@ -9178,9 +9179,43 @@ function markTouched(...ks){let ch=false;ks.forEach(k=>{if(!touched[k]){touched[
   L.size=clamp(Math.round(G.size0*d/G.pd0),z[0],z[1]);L.rot=Math.round(normRot(G.rot0+(a-G.pa0)*180/Math.PI)*2)/2;
   commit();syncEditVals();
  }
+ function startInlineTextEdit(L){
+  if(!L||L.type!=="text")return;
+  const host=hitEls.get(L.id);if(!host)return;
+  const old=host.querySelector(".lyr-inline-edit");if(old){old.focus();return}
+  const r=rectOf(),w=cv.width,h=cv.height,scale=Math.min(w/960,h/1200);
+  const editor=document.createElement("div");editor.className="lyr-inline-edit";editor.contentEditable="true";editor.setAttribute("role","textbox");editor.setAttribute("aria-label","直接編輯預覽文字");editor.setAttribute("data-placeholder","點此輸入文字");
+  editor.textContent=L.text||"";
+  editor.style.cssText=[
+   "position:absolute","left:50%","top:50%","transform:translate(-50%,-50%) rotate("+(L.rot||0)+"deg)",
+   "min-width:160px","max-width:min(82vw,560px)","min-height:42px","width:max-content","max-height:45%","overflow:auto",
+   "box-sizing:border-box","padding:8px 12px","border:2px solid #687a43","border-radius:8px",
+   "background:rgba(255,255,255,.94)","color:"+(L.color||"#222"),"font-family:"+(FONT_MAP[L.font]||"inherit"),
+   "font-size:"+Math.max(14,L.size*scale)+"px","font-weight:"+(L.bold?"700":"400"),"font-style:"+(L.italic?"italic":"normal"),
+   "text-align:"+(L.align||"center"),"line-height:"+(L.lineSpacing||1.3),"white-space:pre-wrap","overflow-wrap:anywhere",
+   "outline:none","z-index:20","pointer-events:auto","touch-action:pan-y","-webkit-user-select:text","user-select:text"
+  ].join(";");
+  host.appendChild(editor);
+  const finish=()=>{
+   if(!editor.isConnected)return;
+   const value=(editor.innerText||editor.textContent||"").replace(/\r/g,"");
+   L.text=value;ensureFont(L);editor.remove();commit();if(typeof markTouched==="function")markTouched("layers");window.histCommit&&window.histCommit();
+  };
+  editor.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();editor.textContent=L.text||"";editor.blur()}else if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();editor.blur()}});
+  editor.addEventListener("blur",finish,{once:true});
+  requestAnimationFrame(()=>{editor.focus();const sel=window.getSelection();if(sel){const range=document.createRange();range.selectNodeContents(editor);range.collapse(false);sel.removeAllRanges();sel.addRange(range)}});
+ }
  function endG(){
   if(!G)return;const g=G;G=null;
-  if(g.kind==="drag"&&!g.moved&&g.wasSel&&Date.now()-g.t0<600){openSheet("layers");renderEdit();setTimeout(()=>{const e=$("lyrEdit");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest"})},60)}
+  if(g.kind==="drag"&&!g.moved&&g.wasSel&&Date.now()-g.t0<600){
+   const L=byId(g.id);
+   // 非標題、祝福語、日期、署名的自訂文字圖層：第二次點選後直接在預覽位置編輯
+   if(L&&L.type==="text"){
+    startInlineTextEdit(L);
+   }else{
+    openSheet("layers");renderEdit();setTimeout(()=>{const e=$("lyrEdit");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest"})},60)
+   }
+  }
  }
  const modeOf=t=>t.closest(".lyr-h")?"handle":"drag";
  ov.addEventListener("mousedown",e=>{
