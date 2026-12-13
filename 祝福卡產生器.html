@@ -5999,14 +5999,15 @@ function makeButtons(){
   b.append(cv,title,tag);
   b.onclick=()=>{
    activeTemplate=i;markActive();
-   // 切換底圖時不沿用舊濾鏡，恢復原圖（使用者可再手動調整）
-   try{if(typeof setFilterPreset==="function")setFilterPreset("none");}catch(e){}
-   // 切換底圖時重置平移／縮放，避免精緻法像被舊的 pan/zoom 裁切跑位
+   // 只換底圖：不改標題／祝福語／日期／署名的位置與文字設定
+   // 不自動智慧排版；不重設字色、陰影、底板、字級等
+   // 底圖本身的平移／縮放重置，避免新圖被舊裁切跑位
    if(typeof setBgZoomPct==='function')setBgZoomPct(100);
    if(typeof setBgPan==='function')setBgPan(0,0);
    if($("bgFit"))$("bgFit").value="cover";
+   // 自訂照片模式改回模板底圖
+   try{if(typeof customBgImg!=="undefined")customBgImg=null;if($("bgStatus"))$("bgStatus").textContent="目前：模板主題底圖";if($("bgControls"))$("bgControls").style.display="none"}catch(e){}
    redraw();
-   setTimeout(()=>{if(typeof smartLayout==='function')smartLayout()},80);
   };
   box.append(b);
  });
@@ -7349,13 +7350,13 @@ async function recordVideo(){
  if(!mime){setGifBusy(false,"這個瀏覽器不支援影片錄製，請改用 GIF。");return null}
  const willBeMp4=mime.indexOf("mp4")>=0;
  if($("gifStatus"))$("gifStatus").textContent=willBeMp4?"準備錄製 MP4"+(wantMusic?"（含音樂）":"")+"…":"準備錄製 WebM"+(wantMusic?"（含音樂）":"")+"（傳 LINE 建議改用 GIF）…";
- const sig=["V2",baseVer,key,tk,musicKind,autoFx?1:0].join("|");
+ const sig=["V3-10s",baseVer,key,tk,musicKind,autoFx?1:0].join("|");
  if(videoCache&&videoCache.sig===sig)return videoCache;
 
  const li=loopInfo();
- // 有文字動態時用 loopInfo；僅背景特效時也至少錄 3.2 秒
+ // 下載／分享影片固定片長 10 秒（動畫循環會在其間重複播放）
  const loop=Math.max(3.2,(li.anim||3.2)+(li.hold||0));
- const total=wantMusic?Math.max(loop,6):loop;
+ const total=10;
 
  // 錄影專用畫布（固定尺寸，持續重繪）
  const W=Math.min(baseCv.width,720), H=Math.round(W*baseCv.height/baseCv.width);
@@ -8035,23 +8036,9 @@ function applyPreset(p){
   if($("signature") && !$("signature").value.trim()) $("signature").value="小路Joseph 祝福您";
 
   draw(); save();
-  // 不再自動跑 smartLayout，避免把精心排好的層級打亂；人像主題才輕量避讓
-  setTimeout(()=>{
-    try{
-      const name=(palettes[activeTemplate]&&palettes[activeTemplate].name)||"";
-      const portrait=/觀音|佛|彌勒|沙彌|釋迦|文殊|普賢|藥師|阿彌陀|地藏|聖誕老人/.test(name);
-      if(portrait){
-        set("valign","top"); set("headY",-22); set("msgY",24); set("dateY",-14); set("sigY",10);
-        set("headPlate", $("headPlate").value==="none"?"dark":$("headPlate").value);
-        set("msgPlate", $("msgPlate").value==="none"?"dark":$("msgPlate").value);
-        set("textColor","#ffffff");
-        set("headShadow","black"); set("msgShadow","black");
-        if(typeof posLabel==="function")["headY","msgY","dateY","sigY"].forEach(posLabel);
-        redraw();
-      }
-    }catch(e){}
-  },60);
+  // 不自動改文字位置／字色／底板（僅手動「一鍵智慧排版」才會調整）
 }
+
 function renderPresetGroups(){
   const box=$("presetGroups"); if(!box) return;
   box.innerHTML="";
@@ -8647,6 +8634,26 @@ $("autoMsg").addEventListener("change",()=>autoDaily(true));
  const startBgPinch=(a,b)=>{clearTimeout(hideT);g={mode:"bgpinch",d0:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z0:+($("bgZoom")&&$("bgZoom").value)||100};box.style.display="none"};
  const endG=()=>{if(!g)return;const was=g.mode;g=null;cv.classList.remove("dragging");hideT=setTimeout(()=>{if(!g)box.style.display="none"},500);if(typeof markTouched==="function")markTouched("type");window.histCommit&&window.histCommit()};
 
+ // 連續點兩下（雙擊／雙觸）：文字開對應設定、空白底圖開主題底圖
+ const roleSheet={h:"title",m:"msg",d:"date",s:"sign"};
+ let lastTapT=0,lastTapRole=null,lastTapX=0,lastTapY=0;
+ const openByRole=r=>{
+  if(typeof openSheet!=="function")return;
+  openSheet(r&&roleSheet[r]?roleSheet[r]:"theme");
+ };
+ const isDoubleTap=(role,cx,cy)=>{
+  const now=Date.now(),near=Math.hypot(cx-lastTapX,cy-lastTapY)<28;
+  const ok=near&&(now-lastTapT)<380&&lastTapRole===role;
+  lastTapT=now;lastTapX=cx;lastTapY=cy;lastTapRole=role;
+  return ok;
+ };
+ cv.addEventListener("dblclick",e=>{
+  e.preventDefault();e.stopPropagation();
+  const r=pick(e.clientX,e.clientY);
+  // 取消可能已開始的拖曳，改開設定框
+  if(g){g=null;cv.classList.remove("dragging");clearTimeout(hideT);box.style.display="none"}
+  openByRole(r);
+ });
  cv.addEventListener("mousedown",e=>{
   if(e.button!==0)return;
   const r=pick(e.clientX,e.clientY);
@@ -8676,6 +8683,12 @@ $("autoMsg").addEventListener("change",()=>autoDaily(true));
   if(T.length===1){
    const r=pick(T[0].clientX,T[0].clientY);
    e.preventDefault();
+   // 雙觸第二下：直接開設定，不進入拖曳
+   if(isDoubleTap(r,T[0].clientX,T[0].clientY)){
+    if(g){g=null;cv.classList.remove("dragging");clearTimeout(hideT);box.style.display="none"}
+    openByRole(r);
+    return;
+   }
    if(r)startDrag(r,T[0].clientX,T[0].clientY);
    else startBgDrag(T[0].clientX,T[0].clientY);
   }else if(T.length>=2){
