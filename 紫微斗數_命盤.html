@@ -134,6 +134,24 @@ header{position:relative}
 .vn{display:block;text-align:center;font-size:12px;line-height:1.15;font-weight:600}
 .vcol.aux .vn{font-weight:400;color:var(--muted)}
 .vcol .hua{position:static;margin:1px 0;font-size:8px;padding:0 2px}.vcol .br{font-size:8px;margin:1px 0}
+
+.lun{margin-top:14px;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;line-height:1.85;font-size:14px}
+.lun-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lun-head h2{margin:0;color:var(--name);letter-spacing:.2em;font-size:20px}
+.lun-btns{display:flex;gap:8px}.lun-btns button{padding:5px 12px;font-size:13px}
+.lun h3{color:var(--name);font-size:15px;letter-spacing:.08em;margin:18px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--soft)}
+.lun p{margin:5px 0}.lun ul{padding-left:1.2em;margin:5px 0}.lun small{color:var(--muted);font-size:12px}
+.lun .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.lun .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px;line-height:1.7;color:var(--sub);background:var(--field)}
+.lun .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.lun .card{border:1px solid var(--soft);border-radius:8px;padding:8px 10px;background:var(--field);font-size:13px;line-height:1.7}.lun .card b{color:var(--name)}
+.lun details{border:1px solid var(--soft);border-radius:8px;margin:6px 0;background:var(--field)}
+.lun summary{cursor:pointer;padding:7px 10px;font-weight:700;color:var(--name);line-height:1.6}.lun summary small{font-weight:400}
+.lun details>div{padding:0 12px 8px}
+.t-good{color:var(--lu)}.t-bad{color:var(--ji)}.t-mix{color:var(--ke)}.t-mid{color:var(--muted)}
+.lun .chip.t-good{color:var(--lu);border-color:var(--lu)}.lun .chip.t-bad{color:var(--ji);border-color:var(--ji)}.lun .chip.t-mix{color:var(--ke);border-color:var(--ke)}
+@media(max-width:760px){.lun{padding:10px 12px;font-size:13px}.lun .cards{grid-template-columns:1fr}}
+@media print{.lun-btns{display:none}.lun{border:0;padding:0}.lun details{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -160,14 +178,14 @@ header{position:relative}
     <div class="field"><label for="ming">命宮／身宮</label><input id="ming" placeholder="自動排出"></div>
     <div class="field"><label for="si">生年四化</label><input id="si" placeholder="自動排出"></div>
     <div class="field"><label for="decade">起運大限</label><input id="decade" placeholder="自動排出"></div>
-    <div class="actions"><button onclick="window.print()">列印／儲存 PDF</button></div>
+    <div class="actions"><button type="button" class="lunbtn">論命</button><button onclick="window.print()">列印／儲存 PDF</button></div>
   </section>
   <p id="msg" class="msg" role="status">請選擇出生日期與時辰，系統會自動排盤。</p>
 
   <div class="nav">
     <span>大限 <button class="secondary" id="dprev" type="button">‹</button><select id="dsel" aria-label="十年大限"></select><button class="secondary" id="dnext" type="button">›</button></span>
     <span>流年 <button class="secondary" id="yprev" type="button">‹</button><b id="ylab">—</b><button class="secondary" id="ynext" type="button">›</button></span>
-    <span class="seg" id="modeseg"><button type="button" data-m="simple">簡易盤</button><button type="button" data-m="quick">快速盤</button><button type="button" data-m="full">完整盤</button></span><span class="seg" id="lseg"><button type="button" data-l="飛星">飛星</button><button type="button" data-l="三合">三合</button><button type="button" data-l="四化">四化</button></span><div id="xs" style="flex-basis:100%;line-height:1.7"></div>
+    <span class="seg" id="modeseg"><button type="button" data-m="simple">簡易盤</button><button type="button" data-m="quick">快速盤</button><button type="button" data-m="full">完整盤</button></span><span class="seg" id="lseg"><button type="button" data-l="飛星">飛星</button><button type="button" data-l="三合">三合</button><button type="button" data-l="四化">四化</button></span><span><button type="button" class="lunbtn">論命</button></span><div id="xs" style="flex-basis:100%;line-height:1.7"></div>
   </div>
   <div class="nav" id="flowbar"><span>流月 <select id="fm"></select></span><span>流日 <select id="fd"></select></span><span>流時 <select id="ft"></select></span></div>
   <div class="chart-wrap">
@@ -208,6 +226,10 @@ header{position:relative}
     </section>
   </div>
   <section class="detail" id="detail" aria-live="polite">點選任一宮位，查看星曜解說與三方四正。</section>
+  <section class="lun" id="lun" hidden aria-live="polite">
+    <div class="lun-head"><h2>論命</h2><div class="lun-btns"><button class="secondary" id="lunCopy" type="button">複製全文</button><button class="secondary" id="lunClose" type="button">收合</button></div></div>
+    <div id="lunBody"></div>
+  </section>
   <div class="bottom-tools">
     <div class="legend"><span><i class="dot"></i>四化／提示</span><span>點選宮位內文字即可編輯</span></div>
     <div>排盤版型示意｜星曜資料請依可靠曆法排盤結果填入</div>
@@ -388,6 +410,113 @@ $('ft').innerHTML='<option value="">—</option>'+[...DZ].map((z,i)=>`<option va
 ['fm','fd','ft'].forEach(i=>$(i).addEventListener('change',()=>{if($('fm').value!='0')setView('流年盤');calc()}));
 syncUI();
 if(location.hash.length>1)try{setState(JSON.parse(decodeURIComponent(location.hash.slice(1))))}catch(e){}
+</script>
+<script>
+(()=>{
+const PS=['自身與一生格局','手足與合夥','感情與婚姻','子女與創作','財運與理財','身心健康','外出與外在機運','人際與部屬','事業與工作','家宅與資產','精神與享受','長輩與文書'];
+const HT={祿:'多機緣與資源，順遂有成',權:'主導力強，肯主動掌控與爭取',科:'有名聲與貴人，平穩有序',忌:'易有執著、牽絆或壓力，需多留意'};
+const SELF={祿:'有來有去，福氣易外流而難久存',權:'凡事自己主導，卻容易反覆自我折騰',科:'名聲貴人自成一格，但少外力助益',忌:'內耗或損耗，需留意該領域的流失'};
+const SHA=['擎羊','陀羅','火星','鈴星','地空','地劫'],JI=['左輔','右弼','文昌','文曲','天魁','天鉞'];
+const MZ=['貪狼','巨門','祿存','文曲','廉貞','武曲','破軍','武曲','廉貞','文曲','祿存','巨門'];
+const SZ=['火星','天相','天梁','天同','文昌','天機','火星','天相','天梁','天同','文昌','天機'];
+const BODY={命宮:'身命同宮：先天性格與後天作為相呼應，一生重自我實現',夫妻宮:'身居夫妻：後天重感情、家庭與伴侶互動',財帛宮:'身居財帛：後天重財務規劃與實際收穫',遷移宮:'身居遷移：後天重外在環境、人脈與外出發展',官祿宮:'身居官祿：後天重事業成就與責任承擔',福德宮:'身居福德：後天重精神生活、興趣與內心滿足'};
+const TN={good:'吉星相助較多，運勢較順',bad:'煞忌偏重，宜多謹慎',mix:'吉煞互見，起伏中有助力',mid:'平穩，需視三方四正與流年而定'};
+const TS={good:'吉助',bad:'煞忌',mix:'吉煞互見',mid:'平穩'};
+const GOOD=['廟','旺'],WEAK=['不','陷'];
+const sd=n=>(SD[n]||'').replace(/。$/,'');
+
+function R(){
+ const box=$('lunBody');
+ if(!G){box.innerHTML='<p>請先輸入出生日期與時辰完成排盤，再按「論命」。</p>';return}
+ const c=G.c,H=c.H,sc=$('school').value;
+ const all=b=>{const p=c.P[b];return[...p.a,...p.b,...p.c,...p.d]};
+ const core=b=>{const p=c.P[b];return[...p.a,...p.b,...p.c]};
+ const pn=b=>PN[w(c.M-b)];
+ const lab0=(n,b)=>n+(LVT[n]?'（'+FULL[LVT[n][b]]+'）':'');
+ const lab=(n,b)=>lab0(n,b)+(H[n]?'化'+H[n]:'');
+ const tone=b=>{const s=all(b),g=s.filter(n=>JI.includes(n)||n=='祿存'||'祿權科'.includes(H[n]||'x')).length,k=s.filter(n=>SHA.includes(n)||H[n]=='忌').length;return g&&!k?'good':k&&!g?'bad':g&&k?'mix':'mid'};
+ const bev=(src,sb)=>{const a=src.map(n=>LVT[n]?LVT[n][sb]:null).filter(Boolean);if(!a.length)return'';
+  const g=a.filter(x=>GOOD.includes(x)).length,k=a.filter(x=>WEAK.includes(x)).length;
+  return g==a.length?'主星皆得地，天賦與特質發揮順暢':k==a.length?'主星皆失輝，特質較難發揮，須靠吉星與四化補足':g&&k?'主星旺弱互見，表現隨環境與時機起伏':g?'主星多半得地，發揮尚稱順暢':k?'主星多半偏弱，宜靠後天努力與吉星補足':'主星力量中等，穩健但需後天努力'};
+ const mainOf=b=>{const p=c.P[b],o=w(b+6),bor=!p.a.length;return{bor,o,src:bor?c.P[o].a:p.a,sb:bor?o:b}};
+ const stars=b=>{const m=mainOf(b);return(m.bor?'借對宮 ':'')+(m.src.map(n=>lab(n,m.sb)).join('、')||'無主星')};
+ const hv=(st,ref,tag)=>'<ul>'+sihua(st,sc).map((n,k)=>{const b=c.loc[n],i=w(ref-b);return`<li><b>化${LV[k]}</b>：${lab0(n,b)}入<b>${PN[i]}</b>${tag?'（本命'+pn(b)+'）':''}。${PS[i]}方面，${HT[LV[k]]}。</li>`}).join('')+'</ul>';
+
+ const block=i=>{
+  const b=w(c.M-i),p=c.P[b],m=mainOf(b),o=m.o,tc=tone(b);
+  let h=`<p><span class="chip">${TG[c.st(b)]}${DZ[b]}</span> <span class="chip t-${tc}">${TS[tc]}</span>${b==c.S?' <span class="chip">身宮</span>':''}</p><p><small>主題：${PD[i]}</small></p>`;
+  h+=m.bor?(m.src.length?`<p>此宮無主星，借對宮（${pn(o)}）${m.src.map(n=>lab(n,o)).join('、')}參看。</p>`:`<p>此宮與對宮（${pn(o)}）皆無主星，宜多看三方四正與四化。</p>`):`<p>坐${p.a.map(n=>lab(n,b)).join('、')}。</p>`;
+  const ev=bev(m.src,m.sb);if(ev)h+=`<p>${ev}。</p>`;
+  const L=[...m.src.map(n=>`<li><b>${lab(n,m.sb)}</b>：${SD[n]||''}</li>`),...[...p.b,...p.c].map(n=>`<li><b>${lab(n,b)}</b>：${SD[n]||''}</li>`)];
+  if(L.length)h+='<ul>'+L.join('')+'</ul>';
+  if(p.d.length)h+=`<p><small>雜曜：${p.d.join('、')}</small></p>`;
+  const hh=all(b).filter(n=>H[n]).map(n=>`<li>生年化${H[n]}（${n}）入${PN[i]}：${PS[i]}方面，${HT[H[n]]}。</li>`);
+  const zz=sihua(c.st(b),sc).map((n,k)=>c.loc[n]==b?`<li>宮干自化${LV[k]}（${n}）：${SELF[LV[k]]}。<small>（飛星派說法，僅供參考）</small></li>`:'').filter(Boolean);
+  if(hh.length||zz.length)h+='<ul>'+hh.join('')+zz.join('')+'</ul>';
+  h+=`<p><small>三方四正　對宮${pn(o)}：${core(o).join(' ')||'無星'}；三合${pn(w(b+4))}：${core(w(b+4)).join(' ')||'無星'}；三合${pn(w(b-4))}：${core(w(b-4)).join(' ')||'無星'}</small></p>`;
+  h+=`<p>綜合：${PN[i]}${TN[tc]}。</p>`;
+  return h};
+ const card=i=>{const b=w(c.M-i),tc=tone(b);return`<div class="card"><b>${PN[i]}</b><br>${stars(b)}<br><span class="t-${tc}">${TS[tc]}</span></div>`};
+
+ const name=$('name').value.trim(),mi=c.M,bi=c.S,bn=pn(bi);
+ let h='';
+ h+=`<h3>一、命盤總覽</h3><div class="chips">${[name||'命主',$('gender').value+'命',$('school').selectedOptions[0].text,c.BT,'命宮'+TG[c.st(mi)]+DZ[mi],'身宮在'+bn+'（'+DZ[bi]+'）','命主'+MZ[mi],'身主'+SZ[c.yb],'生年四化 '+c.sh.map((n,k)=>n+LV[k]).join(' ')].map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
+ h+=`<p>${c.BT}，${c.BN}歲起運，大限${c.fw?'順':'逆'}行。${BODY[bn]||''}。</p>`;
+ h+=`<p>命主「${MZ[mi]}」（${sd(MZ[mi])}）代表先天內在動力；身主「${SZ[c.yb]}」（${sd(SZ[c.yb])}）代表後天行事風格。</p>`;
+ h+=`<p><b>重點速覽</b></p><div class="cards">${[8,4,2].map(card).join('')}</div><p><small>依序為事業（官祿）、財運（財帛）、感情（夫妻）。</small></p>`;
+
+ h+=`<h3>二、命宮論性格與天賦</h3>`+block(0);
+
+ const b0=c.M,san=[b0,w(b0+4),w(b0-4),w(b0+6)],SS=new Set(san.flatMap(all)),has=(...a)=>a.every(x=>SS.has(x)),where=n=>pn(c.loc[n]);
+ const br=n=>LVT[n]?LVT[n][c.loc[n]]:null,hasLu=()=>SS.has('祿存')||[...SS].some(n=>H[n]=='祿');
+ const P1=[],add=(t,d)=>P1.push(`<li><b>${t}</b>：${d}</li>`);
+ if(has('七殺','破軍','貪狼'))add('殺破狼','七殺、破軍、貪狼會於命宮三方四正。一生變動多、重開創與突破，起伏較大；得吉星與吉化相助可開創格局，逢煞忌則易動盪。');
+ if(has('天機','太陰','天同','天梁'))add('機月同梁','天機、太陰、天同、天梁會於命宮三方四正。心思細膩、重謀略與穩定，適合公職、文教、幕僚或專業輔助型工作。');
+ if(has('紫微','天府'))add('紫府會照','紫微與天府會於命宮三方四正。帝星與財庫相會，格局穩重，有領導與管理才能，重名譽與積蓄。');
+ if(has('太陽','太陰')){const a=br('太陽'),b=br('太陰');
+  if(GOOD.includes(a)&&GOOD.includes(b))add('日月並明','太陽、太陰皆得地，主光明磊落、內外兼修，有名望與貴人緣。');
+  else if(WEAK.includes(a)&&WEAK.includes(b))add('日月失輝','太陽、太陰皆失輝，付出多而回報慢，宜靠吉星與四化補強，勿過度操勞。');
+  else add('日月會照','太陽、太陰會於三方四正，一明一暗，外在作為與內在情感需取得平衡。')}
+ if(san.some(b=>{const s=all(b);return s.includes('天馬')&&(s.includes('祿存')||s.some(n=>H[n]=='祿'))}))add('祿馬交馳','天馬與祿存或化祿同宮於三方四正。動中求財，宜外出、流動與奔波，機會隨行動而來。');
+ if(has('太陽','天梁','文昌')&&hasLu())add('陽梁昌祿','太陽、天梁、文昌與祿星會照。利考試、學術、公職與文書之事。');
+ if(san.some(b=>{const s=all(b);return s.includes('貪狼')&&(s.includes('火星')||s.includes('鈴星'))}))add('火貪／鈴貪','貪狼與火星或鈴星同宮於三方四正。機運來得急、爆發力強，宜把握突發機會，亦防急起急落。');
+ const hs=new Set([...SS].map(n=>H[n]).filter(Boolean));
+ if(hs.has('祿')&&hs.has('權')&&hs.has('科'))add('三奇嘉會','生年化祿、化權、化科齊會命宮三方四正，主機遇佳、有名有利，貴人與資源皆不缺。');
+ [...SS].filter(n=>H[n]=='忌').forEach(n=>add('忌入三方',`生年化忌（${n}）落在${where(n)}，位於命宮三方四正，${PS[w(c.M-c.loc[n])]}方面較易有執著或牽絆，宜多留心。`));
+ const nb1=all(w(b0+1)),nb2=all(w(b0-1)),pair=(x,y)=>(nb1.includes(x)&&nb2.includes(y))||(nb1.includes(y)&&nb2.includes(x));
+ [['擎羊','陀羅','羊陀夾命','命宮兩側被擎羊、陀羅所夾，易感壓力與阻滯，行事宜穩，防衝突與拖延。'],
+  ['火星','鈴星','火鈴夾命','命宮兩側被火星、鈴星所夾，個性易急躁、情緒起伏，宜培養耐性。'],
+  ['地空','地劫','空劫夾命','命宮兩側被地空、地劫所夾，想法超脫但易落空，理財與投資宜保守。'],
+  ['左輔','右弼','左右夾命','命宮兩側得左輔、右弼相夾，貴人助力多、人緣佳。'],
+  ['文昌','文曲','昌曲夾命','命宮兩側得文昌、文曲相夾，利學習、文才與藝術表現。'],
+  ['天魁','天鉞','魁鉞夾命','命宮兩側得天魁、天鉞相夾，易得長輩或貴人提攜。']].forEach(([x,y,t,d])=>{if(pair(x,y))add(t,d)});
+ const sh=SHA.filter(n=>SS.has(n)),ji=JI.filter(n=>SS.has(n));
+ if(sh.length>=3)add('煞星偏多',`三方四正見${sh.join('、')}，競爭與波折較多，磨練大於順遂，宜穩紮穩打。`);
+ if(ji.length>=4)add('輔佐吉星齊集',`三方四正見${ji.join('、')}，助力與貴人較多，遇事較易化險為夷。`);
+ h+=`<h3>三、格局觀察</h3><p><small>以命宮三方四正（${san.map(pn).join('、')}）所見星曜判斷。</small></p>`+(P1.length?'<ul>'+P1.join('')+'</ul>':'<p>命宮三方四正未見明顯成格組合，以主星性質與四化為主論。</p>');
+
+ h+=`<h3>四、生年四化論</h3><p><small>生年${TG[c.ys]}干，依「${$('school').selectedOptions[0].text}」四化表：</small></p>`+hv(c.ys,c.M,false);
+
+ const fy=parseInt($('yearnum').value)||new Date().getFullYear(),age=fy-G.ly+1,dk=G.dk,dkb=c.fw?w(c.M+dk):w(c.M-dk),dst=c.st(dkb),fb=w(fy-4),fst=((fy-4)%10+10)%10;
+ h+=`<h3>五、大限與流年</h3><p><b>目前大限</b>（${c.BN+10*dk}–${c.BN+10*dk+9}歲，${TG[dst]}${DZ[dkb]}）：大限命宮落在本命${pn(dkb)}，坐${stars(dkb)}。這十年重心偏向「${PS[w(c.M-dkb)]}」，${TN[tone(dkb)]}。</p><p><small>大限四化（${TG[dst]}干）：</small></p>`+hv(dst,dkb,true);
+ h+=`<p><b>${fy}年流年</b>（${TG[fst]}${DZ[fb]}，虛歲${age}）：流年命宮落在本命${pn(fb)}，坐${stars(fb)}。這一年重心偏向「${PS[w(c.M-fb)]}」，${TN[tone(fb)]}。</p><p><small>流年四化（${TG[fst]}干）：</small></p>`+hv(fst,fb,true)+'<p><small>可用上方「流年」切換年份，此處會同步更新。</small></p>';
+
+ h+=`<h3>六、十二宮逐宮論</h3><p><small>命宮已於第二節詳述，其餘十一宮可點開查看。</small></p>`+[...Array(11).keys()].map(k=>{const i=k+1,b=w(c.M-i),tc=tone(b);return`<details><summary>${PN[i]}　<small>${stars(b)}</small>　<span class="t-${tc}">${TS[tc]}</span></summary><div>${block(i)}</div></details>`}).join('');
+
+ const T=i=>TN[tone(w(c.M-i))];
+ h+=`<h3>七、綜合結語</h3><p>整體來看：命宮${T(0)}；事業（官祿）${T(8)}；財運（財帛）${T(4)}；感情（夫妻）${T(2)}。</p><p><small>以上為依命盤星曜、廟旺與四化自動產生的傳統釋義概要，供學習參考。各派斷法不一，命運亦非定數，重要決定請以實際情況與專業意見為準。</small></p>`;
+ box.innerHTML=h;
+}
+
+const _d=draw;draw=function(){_d();if(!$('lun').hidden)R()};
+const open=()=>{$('lun').hidden=false;R();$('lun').scrollIntoView({behavior:'smooth',block:'start'})};
+document.querySelectorAll('.lunbtn').forEach(b=>b.onclick=()=>{if(!G)hint('請先輸入出生日期與時辰完成排盤，再按「論命」。');open()});
+$('lunClose').onclick=()=>{$('lun').hidden=true};
+$('lunCopy').onclick=async()=>{const t=$('lunBody').innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents($('lunBody'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(x){}s.removeAllRanges()}
+ const b=$('lunCopy'),o=b.textContent;b.textContent='已複製';setTimeout(()=>b.textContent=o,1500)};
+addEventListener('beforeprint',()=>document.querySelectorAll('#lun details').forEach(d=>d.open=true));
+})();
 </script>
 </body>
 </html>
