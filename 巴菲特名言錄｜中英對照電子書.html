@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>巴菲特名言錄｜中英對照電子書</title>
+<meta name="claude:search" content="Interactive bilingual (Chinese/English) e-book of 40 Warren Buffett quotes with sources, with a biography of Buffett and five chapters of quotes. Includes page turning, language toggle, search, favorites and font size. Also known as Buffett quotes, value investing wisdom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5efe3;--card:#fffaf0;--ink:#1d2433;--mute:#6b6f7a;--gold:#a8741a;--line:#e2d6bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a20;--card:#173a2c;--ink:#eef5f0;--mute:#a8c2b4;--gold:#e0b25a;--line:#2c5744}}
+:root[data-theme="dark"]{--bg:#0f2a20;--card:#173a2c;--ink:#eef5f0;--mute:#a8c2b4;--gold:#e0b25a;--line:#2c5744}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",Georgia,serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:1.5rem;color:var(--gold);margin:8px 0 2px}.sub{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button,input{font:inherit}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+.btn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+input[type=search]{flex:1;min-width:140px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.toc{display:grid;gap:8px}
+.ch{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);cursor:pointer}
+.ch b{color:var(--gold)}.ch small{color:var(--mute)}
+.page{animation:turn .35s ease}
+@keyframes turn{from{opacity:0;transform:translateX(var(--dx,24px))}to{opacity:1;transform:none}}
+h2{font-size:1.15rem;margin:10px 0;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;position:relative}
+.n{color:var(--gold);font-weight:700;font-size:.85rem}
+.zh{font-size:var(--fs,1.05rem);margin:4px 0}.en{font-style:italic;color:var(--mute);font-size:calc(var(--fs,1.05rem) - .1rem);margin:4px 0}
+.src{font-size:.78rem;color:var(--mute);margin-top:6px}
+.fav{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--gold)}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;align-items:center}
+.nav span{color:var(--mute);font-size:.85rem;min-width:70px;text-align:center}
+.tl{list-style:none;padding:0;margin:12px 0}.tl li{border-left:2px solid var(--gold);padding:0 0 12px 12px;margin-left:6px;font-size:var(--fs,1.05rem)}.tl b{color:var(--gold)}
+details{margin-top:8px;font-size:.88rem}summary{cursor:pointer;color:var(--gold)}details[open] summary{margin-bottom:4px}
+.note{font-size:.78rem;color:var(--mute);margin-top:20px;border-top:1px dashed var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>巴菲特名言錄</h1>
+<p class="sub">投資自己、理解價值、在波動中保持冷靜 ・ 中英對照＋出處</p>
+<p class="sub" style="margin-top:-8px">企劃設計：小路(Joseph)工作室</p>
+<div class="bar">
+<button class="btn on" data-l="both">中英</button><button class="btn" data-l="zh">中文</button><button class="btn" data-l="en">English</button>
+<button class="btn" id="toc">目錄</button><button class="btn on" data-fs="1.05">A 正常</button><button class="btn" data-fs="1.25">A 大</button><button class="btn" data-fs="1.5">A 特大</button><button class="btn" id="th">☾/☀</button>
+<input type="search" id="s" placeholder="搜尋關鍵字 / search">
+</div>
+<div id="v"></div>
+<p class="note">說明：前 25 句依你提供的圖片整理，出處為圖片所標註；第 26–50 句為延伸精選，出處為通行說法。網路流傳的巴菲特名言，部分出處與原文用字各家說法不一，英文為通行版本或意譯，引用前建議查證原始股東信／訪談。「解說」為編者簡要詮釋，非巴菲特原話，亦非投資建議。</p>
+<p class="note" style="text-align:center;border:0">© 小路(Joseph)工作室　企劃設計</p>
+</div>
+<div class="nav"><button class="btn" id="pv">‹ 上一章</button><span id="pg"></span><button class="btn" id="nx">下一章 ›</button></div>
+<script>
+const C=[
+["一、價值投資：買進好企業","勝過盲目追逐低價",[
+["以合理價格買進一家優秀企業，遠勝於以便宜價格買進一家平庸企業。","It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.","1989 致股東信"],
+["價格是你所付出的，價值是你所得到的。","Price is what you pay; value is what you get.","2008 致股東信"],
+["重要的是 know what you know 和 know what you don't know。","What counts is knowing what you know and what you don't know.","2011 專訪"],
+["我們要買自己了解的東西，而且要以非常便宜的價格買進。","Buy things you understand, and buy them at a very cheap price.","1991 演講"],
+["無論是襪子還是股票，我都喜歡趁打折時買進優質商品。","Whether it's socks or stocks, I like buying quality merchandise when it's marked down.","2008 致股東信"]]],
+["二、市場策略：保持冷靜","在波動中掌握機會",[
+["第一條投資法則是永遠不要賠錢，第二條法則是永遠不要忘記第一條。","Rule No. 1: never lose money. Rule No. 2: never forget Rule No. 1.","2017 紀錄片"],
+["華爾街靠頻繁交易賺錢，你則靠不頻繁交易賺錢。","Wall Street makes money through activity; you make money through inactivity.","1998 演講"],
+["別人貪婪時我恐懼，別人恐懼時我貪婪。","Be fearful when others are greedy, and greedy when others are fearful.","2008 紐約時報"],
+["不確定性其實是長期價值投資者的朋友。","Uncertainty is the long-term value investor's friend.","1979 富比士"],
+["每隔10年左右，經濟天空就會烏雲密布、短暫下起黃金雨。這時要拿大盆子出去接，而非湯匙。","Every decade or so, dark clouds gather and it briefly rains gold. Go out with a big bucket, not a thimble.","2016 致股東信"],
+["不要因為期待明天有更好的機會，就放棄今天已經出現的好機會。","Don't pass up a good opportunity today hoping for a better one tomorrow.","2009 演講"],
+["市場的行為越愚蠢，理性的投資人就越有機會。","The more foolish the market's behavior, the greater the opportunity for the rational investor.","《智慧型股票投資人》前言"],
+["只有當潮水退去，才知道誰在裸泳。","Only when the tide goes out do you discover who's been swimming naked.","2002 致股東信"],
+["思考投資最好的方式，就是獨自待在房間裡靜下心來思考。","The best way to think about investing is to sit alone in a room and think.","1998 演講"],
+["自1776年以來，押注美國失敗始終是個錯誤。","Betting against America has been a mistake since 1776.","2011 專訪"]]],
+["三、企業經營：誠信","判斷力與長期經營之道",[
+["建立聲譽需要20年，毀掉聲譽卻只需要5分鐘。","It takes 20 years to build a reputation and five minutes to ruin it.","2017 報導"],
+["你不可能和一個品行不端的人做成一筆好生意。","You can't make a good deal with a bad person.","2019 專訪"],
+["企業併購就像結婚，往往在雙方說完「我願意」之後，才會出現意想不到的狀況。","Acquisitions are like marriage: surprises come after both say \"I do.\"","2016 致股東信"],
+["無論是經營企業還是投資，都不必做出非凡之舉，才能取得非凡的成果。","You don't have to do extraordinary things to get extraordinary results.","1988 財星"],
+["選執行長時，往往不會挑選強悍的比特犬，而是溫順的可卡犬。","Boards often pick the docile cocker spaniel over the fierce pit bull for CEO.","2019 致股東信"],
+["我們與剛畢業的MBA合作經驗不太好，要教一隻新狗老把戲並不容易。","Our experience with fresh MBAs hasn't been great; old tricks are hard to teach.","1988 致股東信"]]],
+["四、人生與財富","金錢之外，更重要的是如何生活",[
+["我已經擁有自己想要的一切。有些朋友擁有比我更多的財物，卻彷彿是財物擁有了他們。","I already have everything I want. Some friends have more possessions, but it's as if the possessions own them.","2012 專訪"],
+["富人應該留給孩子足夠的財富，讓他們能做任何想做的事，卻不能多到讓他們什麼事都不用做。","Leave kids enough to do anything, but not so much that they can do nothing.","2006 專訪"],
+["我的財富來自3個因素：生活在美國、幸運的基因，以及複利。","My wealth came from three things: living in America, lucky genes, and compound interest.","2010 承諾書"],
+["最好的投資就是投資自己，沒有任何投資能與之相比。","The best investment is in yourself; nothing else comes close.","校友雜誌"]]],
+["五、延伸精選","25 句補充名言",[
+["我們最喜歡的持有期間是永遠。","Our favorite holding period is forever.","1988 致股東信"],
+["時間是好企業的朋友，是平庸企業的敵人。","Time is the friend of the wonderful business, the enemy of the mediocre.","1989 致股東信"],
+["若你身處一條老是漏水的船，與其忙著補洞，不如把力氣花在換一艘船。","If you're in a chronically leaking boat, changing vessels beats patching leaks.","1979 致股東信"],
+["預測下雨沒有用，建造方舟才算數。","Predicting rain doesn't count; building arks does.","2001 致股東信"],
+["風險來自於你不知道自己在做什麼。","Risk comes from not knowing what you're doing.","多場演講（通行說法）"],
+["分散投資是對無知的保護，如果你知道自己在做什麼，它就沒什麼意義。","Diversification is protection against ignorance. It makes little sense if you know what you're doing.","1993 股東會（通行說法）"],
+["在商場上，後照鏡永遠比擋風玻璃清楚。","In business, the rearview mirror is always clearer than the windshield.","通行說法"],
+["投資人最重要的特質是性格，而非智商。","The most important quality for an investor is temperament, not intellect.","多場訪談（通行說法）"],
+["如果你不願意持有一檔股票10年，就連10分鐘也不要持有。","If you aren't willing to own a stock for 10 years, don't even think about owning it for 10 minutes.","通行說法"],
+["從自己的錯誤中學習是好事，從別人的錯誤中學習更好。","It's good to learn from your mistakes. It's better to learn from other people's mistakes.","通行說法"],
+["商學院獎勵複雜的行為勝過簡單的行為，但簡單的行為更有效。","Business schools reward complex behavior over simple behavior, but simple is more effective.","通行說法"],
+["贏得比賽的人專注在球場上，而不是緊盯著記分板。","Games are won by players who focus on the playing field, not those glued to the scoreboard.","致股東信（通行說法）"],
+["股市的設計，是把金錢從積極的人轉移到有耐心的人手中。","The stock market is designed to transfer money from the Active to the Patient.","通行說法"],
+["今天有人在樹蔭下乘涼，是因為很久以前有人種了一棵樹。","Someone is sitting in the shade today because someone planted a tree a long time ago.","通行說法"],
+["危機中，現金加上勇氣是無價的。","Cash combined with courage in a crisis is priceless.","致股東信（通行說法）"],
+["人生就像滾雪球，重要的是找到濕的雪和一條夠長的坡道。","Life is like a snowball. The important thing is finding wet snow and a really long hill.","《雪球》傳記引述（通行說法）"],
+["絕不要投資你不了解的生意。","Never invest in a business you cannot understand.","多場演講（通行說法）"],
+["我不去跳七英尺高的欄，而是找一英尺高、能輕鬆跨過去的欄。","I don't look for seven-foot bars to jump over; I look for one-foot bars I can step over.","1989 致股東信"],
+["小心那些博得掌聲的投資行為，偉大的決定往往只換來哈欠。","Beware investment activity that produces applause; great moves are usually greeted by yawns.","通行說法"],
+["投資一家連傻瓜都能經營的企業，因為總有一天會由傻瓜來經營。","Invest in a business any fool can run, because someday a fool will.","通行說法"],
+["成功與非常成功的差別，在於非常成功的人對幾乎所有事都說不。","Really successful people say no to almost everything.","通行說法"],
+["不要把花剩下的錢拿去存，而要把存剩下的錢拿去花。","Do not save what is left after spending; spend what is left after saving.","通行說法"],
+["習慣的鎖鏈輕得讓人感覺不到，直到重得再也掙不開。","Chains of habit are too light to be felt until they are too heavy to be broken.","巴菲特引述 Samuel Johnson（通行說法）"],
+["聰明人一開始就做的事，傻瓜到最後才去做。","What the wise do in the beginning, fools do in the end.","通行說法"],
+["誠實是非常昂貴的禮物，別指望從廉價的人身上得到。","Honesty is a very expensive gift. Don't expect it from cheap people.","通行說法"]]]];
+let ch=0,lang="both",fs=1.05,all=[],fav=new Set,q="",favOnly=false;
+try{fav=new Set(JSON.parse(localStorage.getItem("bf")||"[]"))}catch(e){}
+const N=["買好企業才是重點，便宜但體質差的公司常是陷阱；這是他受芒格影響後的轉變。","價格是市場的報價，價值是企業真正的獲利能力；兩者的差距就是機會。","認清能力圈：不懂的就不碰，是避免大錯的第一步。","能力圈加安全邊際：懂得的東西，等到夠便宜才出手。","用日常消費的邏輯看股市：打折是機會，不是危機。","本金虧損後要賺回更多才能打平，所以先守住本金。","少交易可降低成本與情緒性決策，讓複利慢慢工作。","逆向思考：群眾情緒極端時，往往是風險與機會反轉之處。","長期投資者看重企業的長期價值，短期波動反而提供便宜買點。","機會稀少但會出現，平時要備好現金與膽識，出手要夠大。","好機會不等人；等待「更完美」可能一直落空。","市場偶爾失去理性，紀律與耐心的投資人便能受益。","景氣好時過度槓桿與風險不易被看見，退潮才現形。","獨立思考，遠離雜訊與群體意見。","對長期國運與創新能力的信心，是其長期持有美股的底氣。","信譽是長期累積的資產，一次失誤就可能全毀。","合作對象的誠信比條件更重要。","併購前看不見的整合與文化問題，常在交易之後才浮現。","持續做對簡單的事，比追求驚人之舉更有效。","董事會常選擇好相處的人，而非最有魄力的人，這是公司治理的盲點。","經驗法則：人才要靠實際磨練，而非只看學歷。","物質欲望若失控，人反而被財物綁住。","給孩子機會與底氣，但不要讓他們失去奮鬥的動力。","承認運氣與環境的作用，複利則是他主張可被善用的力量。","學習、健康、技能與品格是不會被拿走、也不會貶值的資產。","長期持有好企業，讓時間替你創造報酬，並降低交易成本。","時間會放大優質企業的價值，也會消耗平庸企業。","當生意本身有問題時，換標的比修補更有效。","風險管理要在風暴來臨之前做好，而不是事後預測。","風險多半來自不了解，而非市場本身。","集中在你真正了解的少數標的；分散的必要性取決於你的理解程度。","歷史資料看起來清楚，未來卻充滿不確定，別因事後諸葛而過度自信。","成功的投資更依賴情緒穩定與紀律，而非聰明才智。","用「持有十年」的標準檢驗每一筆投資。","向別人的失敗取經，成本最低。","簡單、可重複的方法，往往勝過複雜的模型。","專注企業本身的價值，而不是每天盯著股價。","耐心的人長期占優，頻繁交易的人付出較多成本。","今日的成果來自過去的長期投入；投資亦同。","危機時有現金的人才能撿到便宜。","複利像滾雪球：要有長期的「坡道」和持續的「濕雪」。","不懂的生意無法評估風險，所以不要碰。","不必追求最難的機會，選擇容易判斷、勝率高的。","真正好的決定通常不熱鬧，甚至讓人覺得無聊。","企業要設計成不依賴天才也能運作，才有長期韌性。","專注力來自拒絕：說不，才能把時間留給重要的事。","先儲蓄再消費，是累積財富最基本的順序。","壞習慣要趁輕時戒除，好習慣同理，要及早養成。","重要的事該盡早行動，不要等到被迫才做。","誠信是稀缺資源，也是選擇夥伴的重要篩選條件。"];
+const BIO=`<h2>📜 巴菲特生平：奧馬哈先知</h2><div class="q"><div class="zh">華倫・巴菲特（Warren Buffett，1930 年 8 月 30 日生於美國內布拉斯加州奧馬哈，2026 年 12 月 1 日逝世，享壽 96 歲），把一家瀕臨沒落的紡織廠經營成全球最具代表性的控股集團波克夏・海瑟威，以長期價值投資、誠信與簡樸聞名，人稱「奧馬哈先知」。</div><div class="en">Born in Omaha in 1930 and died on December 1, 2026 at 96, Buffett turned a struggling textile mill into Berkshire Hathaway and became the world's best-known long-term value investor, the "Oracle of Omaha."</div></div><ol class="tl"><li><b>1930</b>　生於奧馬哈。父親霍華・巴菲特是股票經紀人，後來擔任國會議員。</li><li><b>童年</b>　從小做生意：賣口香糖、可口可樂、送報紙；11 歲第一次買股票。</li><li><b>1950–51</b>　內布拉斯加大學畢業；被哈佛商學院拒絕後轉進哥倫比亞大學，師從班傑明・葛拉漢（《智慧型股票投資人》作者），奠定價值投資基礎。</li><li><b>1954–56</b>　在葛拉漢－紐曼公司工作；1956 年回奧馬哈成立合夥投資事業。</li><li><b>1962–69</b>　開始買進波克夏股票，1965 年取得控制權；1969 年解散合夥事業。</li><li><b>1970 起</b>　擔任波克夏董事長。以保險業的「浮存金」作為長期資金來源，持續買進企業與股票。</li><li><b>1972–88</b>　受查理・蒙格影響，從「撿便宜」轉向「以合理價格買進優秀企業」：喜斯糖果（1972）、蓋可保險（1976 年起投資）、可口可樂（1988 年起買進）。</li><li><b>1991</b>　所羅門兄弟醜聞時臨危出任臨時董事長，強調誠信與聲譽。</li><li><b>2008–10</b>　金融海嘯期間出手挹注資金（如高盛）；2009–10 年併購柏林頓北方聖塔菲鐵路（BNSF）。</li><li><b>2006 / 2010</b>　宣布將絕大部分財富捐作慈善；2010 年與蓋茲等人發起「捐贈誓言」。</li><li><b>2025–26</b>　2025 年 5 月宣布卸任執行長；2026 年初由格雷格・阿貝爾接任 CEO。2026 年 9 月 18 日改任榮譽董事長，由兒子霍華・巴菲特接任董事長，他仍留任董事。</li><li><b>2026.12.1</b>　於奧馬哈逝世，享壽 96 歲；波克夏公告稱他「平靜辭世」。他的剩餘財富預計全數捐作慈善。</li></ol><div class="q"><div class="n">成績與生活</div><div class="zh">據波克夏年報，1965–2024 年每股帳面價值年複合成長約 19.9%，同期標普 500（含息）約 10.4%。他長年住在 1958 年買下的奧馬哈老宅，生活簡樸，育有三名子女。</div></div><div class="q"><div class="n">思想核心（對應本書名言）</div><div class="zh">① 能力圈（#3、#4）　② 安全邊際與價格紀律（#1、#2、#5）　③ 長期持有與複利（#7、#24、#26）　④ 市場先生與逆向思考（#8、#12、#13）　⑤ 誠信與聲譽（#16、#17）</div></div><div class="q"><div class="n">延伸閱讀（含照片）</div><div class="zh">📚 <a href="https://zh.wikipedia.org/wiki/%E8%8F%AF%E5%80%AB%C2%B7%E5%B7%B4%E8%8F%B2%E7%89%B9" target="_blank" rel="noopener" style="color:var(--gold)">維基百科：華倫・巴菲特（中文）</a><br>📚 <a href="https://en.wikipedia.org/wiki/Warren_Buffett" target="_blank" rel="noopener" style="color:var(--gold)">Wikipedia: Warren Buffett (English)</a></div></div><div class="note">資料整理自公開報導與波克夏致股東信，近況截至 2026 年 12 月；年份、數字與細節請以原始資料為準。</div>`;
+let k=0;C.forEach((c,i)=>c[2].forEach(x=>{x.n=++k;x.c=i;all.push(x)}));
+const v=document.getElementById("v");
+function card(x){const z=lang!="en"?`<div class="zh">${x[0]}</div>`:"",e=lang!="zh"?`<div class="en">${x[1]}</div>`:"";
+return `<div class="q"><span class="n">#${x.n}</span><button class="fav" data-n="${x.n}">${fav.has(x.n)?"♥":"♡"}</button>${z}${e}<div class="src">📖 ${x[2]}</div><details><summary>💡 解說</summary>${N[x.n-1]||""}</details></div>`}
+function render(dir){
+document.documentElement.style.setProperty("--fs",fs+"rem");
+v.style.setProperty("--dx",(dir||1)*24+"px");
+let h="";
+if(q||favOnly){const r=all.filter(x=>(!favOnly||fav.has(x.n))&&(!q||(x[0]+x[1]+x[2]).toLowerCase().includes(q)));
+h=`<h2>${favOnly?"我的收藏":"搜尋結果"}（${r.length}）</h2>`+r.map(card).join("");pg.textContent="";}
+else if(ch==-2){h=BIO;pg.textContent="生平"}
+else if(ch<0){h=`<h2>目錄</h2><div class="toc"><button class="ch" data-b="1"><span><b>📜 巴菲特生平介紹</b></span><small>必讀</small></button>`+C.map((c,i)=>`<button class="ch" data-c="${i}"><span><b>${c[0]}</b><br><small>${c[1]}</small></span><small>${c[2].length} 句</small></button>`).join("")+`<button class="ch" data-f="1"><span><b>♥ 我的收藏</b></span><small>${fav.size} 句</small></button></div>`;pg.textContent="目錄"}
+else{const c=C[ch];h=`<h2>${c[0]}：${c[1]}</h2>`+c[2].map(x=>card(x)).join("");pg.textContent=(ch+1)+" / "+C.length}
+v.className="";void v.offsetWidth;v.className="page";v.innerHTML=h;scrollTo(0,0)}
+function go(d){q="";favOnly=false;s.value="";ch=Math.max(-2,Math.min(C.length-1,ch+d));render(d)}
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll("[data-l]").forEach(o=>o.classList.toggle("on",o==b));render(0)});
+document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{fs=+b.dataset.fs;document.querySelectorAll("[data-fs]").forEach(o=>o.classList.toggle("on",o==b));render(0)});
+document.getElementById("toc").onclick=()=>{q="";favOnly=false;s.value="";ch=-1;render(0)};
+document.getElementById("th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+s.oninput=()=>{q=s.value.trim().toLowerCase();favOnly=false;if(!q&&ch>=0)render(0);else render(0)};
+v.onclick=e=>{const f=e.target.closest(".fav"),t=e.target.closest("[data-c]"),o=e.target.closest("[data-f]");
+if(f){const n=+f.dataset.n;fav.has(n)?fav.delete(n):fav.add(n);try{localStorage.setItem("bf",JSON.stringify([...fav]))}catch(x){}f.textContent=fav.has(n)?"♥":"♡"}
+else if(e.target.closest("[data-b]")){ch=-2;render(1)}else if(t){ch=+t.dataset.c;render(1)}else if(o){favOnly=true;render(1)}};
+ch=-2;render(0);
+</script>
+</body>
+</html>
