@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>第一性原理完整指南 · First Principles</title>
+  <meta name="description" content="從亞里斯多德到馬斯克，再到量子物理——完整理解與應用第一性原理" />
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --paper: #fffcf7;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-dark: #92400e;
+      --border: #e7e5e4;
+      --shadow: 0 4px 24px rgba(28, 25, 23, 0.07);
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --header-h: 56px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75;
+    }
+
+    /* ===== 頂部固定工具列 ===== */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: calc(var(--header-h) + var(--safe-top));
+      padding-top: var(--safe-top);
+      background: rgba(255, 252, 247, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-left: 16px; padding-right: 16px; z-index: 100;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .toc-btn {
+      width: 40px; height: 40px; border: none;
+      background: var(--accent-soft); color: var(--accent);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .toc-btn:active { transform: scale(0.94); }
+    .toc-btn svg { width: 22px; height: 22px; }
+    .book-title { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+    .page-indicator { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
+
+    /* ===== 目錄側邊欄 ===== */
+    .toc-overlay {
+      position: fixed; inset: 0; background: rgba(28, 25, 23, 0.38);
+      z-index: 200; opacity: 0; visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+    }
+    .toc-overlay.open { opacity: 1; visibility: visible; }
+    .toc-panel {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: min(340px, 86vw); background: var(--paper);
+      z-index: 210; transform: translateX(-105%);
+      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 8px 0 32px rgba(0,0,0,0.12);
+      display: flex; flex-direction: column; padding-top: var(--safe-top);
+    }
+    .toc-panel.open { transform: translateX(0); }
+    .toc-header {
+      padding: 20px 20px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .toc-header h2 { margin: 0; font-size: 18px; font-weight: 700; }
+    .toc-close {
+      width: 36px; height: 36px; border: none; background: transparent;
+      border-radius: 10px; cursor: pointer; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .toc-close:hover { background: var(--bg); }
+    .toc-list { flex: 1; overflow-y: auto; padding: 10px 12px 40px; -webkit-overflow-scrolling: touch; }
+    .toc-section {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--accent); text-transform: uppercase;
+      padding: 16px 14px 6px; margin-top: 4px;
+    }
+    .toc-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; cursor: pointer;
+      transition: background 0.15s; margin-bottom: 1px;
+    }
+    .toc-item:hover, .toc-item.active { background: var(--accent-soft); }
+    .toc-item.active .toc-num { background: var(--accent); color: #fff; }
+    .toc-num {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+      background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .toc-text .title { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+    .toc-text .subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ===== 主內容區 ===== */
+    .book-stage {
+      position: fixed; top: calc(var(--header-h) + var(--safe-top));
+      left: 0; right: 0; bottom: 0; overflow: hidden; touch-action: pan-y;
+    }
+    .pages-track {
+      display: flex; height: 100%;
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform;
+    }
+    .page {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 20px 16px calc(92px + var(--safe-bottom));
+    }
+    .page-inner {
+      max-width: 660px; margin: 0 auto;
+      background: var(--paper); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 36px 26px 44px;
+      min-height: calc(100% - 12px);
+    }
+
+    /* 封面 */
+    .page.cover .page-inner {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; min-height: 520px; padding: 48px 28px;
+      background: linear-gradient(165deg, #1c1917 0%, #292524 50%, #44403c 100%);
+      color: #fafaf9;
+    }
+    .cover-badge {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #fbbf24; border: 1px solid rgba(251,191,36,0.45);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 28px;
+    }
+    .cover-title {
+      font-size: clamp(26px, 7.5vw, 38px); font-weight: 800;
+      line-height: 1.25; margin: 0 0 14px; letter-spacing: -0.02em;
+    }
+    .cover-sub { font-size: 15.5px; color: #a8a29e; margin: 0 0 32px; max-width: 300px; line-height: 1.6; }
+    .cover-meta { font-size: 12.5px; color: #78716c; margin-bottom: 8px; }
+    .cover-credit {
+      font-size: 12px; color: #a8a29e; margin-top: 28px;
+      letter-spacing: 0.04em;
+    }
+    .cover-tip {
+      margin-top: 36px; padding: 12px 18px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px; font-size: 13px; color: #fde68a;
+      display: flex; align-items: center; gap: 10px;
+      max-width: 280px; text-align: left; line-height: 1.5;
+    }
+    .cover-tip svg { flex-shrink: 0; width: 20px; height: 20px; color: #fbbf24; }
+    .toc-hint-pulse {
+      animation: tocPulse 2.2s ease-in-out 3;
+    }
+    @keyframes tocPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(180, 83, 9, 0); }
+    }
+
+    /* 一般排版 */
+    .page-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1.page-h {
+      font-size: clamp(21px, 5.2vw, 27px); font-weight: 800;
+      line-height: 1.3; margin: 0 0 18px; letter-spacing: -0.02em;
+    }
+    h2 { font-size: 17px; font-weight: 700; margin: 28px 0 10px; }
+    h3 { font-size: 15.5px; font-weight: 700; margin: 20px 0 8px; }
+    p { margin: 0 0 13px; font-size: 15.2px; color: #292524; }
+    .lead { font-size: 16px; color: #44403c; margin-bottom: 18px; }
+    ul, ol { margin: 0 0 14px; padding-left: 1.3em; }
+    li { margin-bottom: 7px; font-size: 14.8px; }
+
+    .callout {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0; padding: 13px 15px; margin: 18px 0; font-size: 14.3px;
+    }
+    .callout strong { color: var(--accent-dark); }
+
+    .quote {
+      border-left: 3px solid var(--border); padding: 2px 0 2px 15px;
+      margin: 18px 0; color: var(--muted); font-style: italic; font-size: 14.8px;
+    }
+    .quote cite { display: block; margin-top: 7px; font-style: normal; font-size: 12.5px; color: #a8a29e; }
+
+    .step-card {
+      background: var(--bg); border-radius: 13px; padding: 14px 16px;
+      margin: 11px 0; border: 1px solid var(--border);
+    }
+    .step-card .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 700; border-radius: 7px; margin-right: 7px;
+    }
+    .step-card h3 { display: inline; margin: 0; font-size: 15px; }
+    .step-card p { margin: 9px 0 0; font-size: 14.2px; color: #44403c; }
+
+    .example-box {
+      background: #1c1917; color: #fafaf9; border-radius: 13px;
+      padding: 18px 16px; margin: 16px 0;
+    }
+    .example-box h3 { margin: 0 0 9px; color: #fbbf24; font-size: 14.5px; }
+    .example-box p { color: #e7e5e4; font-size: 14.2px; margin-bottom: 9px; }
+    .example-box .result {
+      background: rgba(251,191,36,0.12); border-radius: 8px;
+      padding: 10px 12px; font-size: 13.8px; color: #fde68a; margin-top: 10px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 14px 0; }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+    .col-card {
+      background: var(--bg); border-radius: 12px; padding: 13px;
+      border: 1px solid var(--border);
+    }
+    .col-card h4 { margin: 0 0 7px; font-size: 13.5px; color: var(--accent); }
+    .col-card p, .col-card ul { font-size: 13.2px; margin: 0; color: #44403c; }
+
+    .origin-timeline {
+      position: relative; padding-left: 20px; margin: 16px 0;
+    }
+    .origin-timeline::before {
+      content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 18px; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -20px; top: 7px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--paper);
+    }
+    .timeline-item .time { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+    .timeline-item .desc { font-size: 14.2px; color: #44403c; }
+
+    .principle-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 15px; margin: 10px 0;
+    }
+    .principle-card .num {
+      font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px;
+    }
+    .principle-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .principle-card p { margin: 0; font-size: 13.8px; color: #44403c; }
+
+    /* 底部導航 */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      background: linear-gradient(to top, rgba(245,242,235,0.97) 55%, transparent);
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      z-index: 90; pointer-events: none;
+    }
+    .nav-btn {
+      pointer-events: auto; width: 46px; height: 46px; border-radius: 50%;
+      border: none; background: var(--paper);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s, opacity 0.15s;
+    }
+    .nav-btn:active { transform: scale(0.92); }
+    .nav-btn:disabled { opacity: 0.32; cursor: default; }
+    .nav-btn svg { width: 21px; height: 21px; }
+    .dots { pointer-events: auto; display: flex; gap: 5px; align-items: center; padding: 0 6px; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #d6d3d1;
+      transition: all 0.25s; cursor: pointer;
+    }
+    .dot.active { background: var(--accent); width: 16px; border-radius: 3px; }
+
+    @media (min-width: 768px) {
+      .page { padding: 28px 36px calc(100px + var(--safe-bottom)); }
+      .page-inner { padding: 44px 48px 52px; }
+      .topbar { padding-left: 28px; padding-right: 28px; }
+    }
+
+    .pages-track { user-select: none; -webkit-user-select: none; }
+    .page-inner { user-select: text; -webkit-user-select: text; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="toc-btn toc-hint-pulse" id="tocBtn" aria-label="開啟目錄" title="點此開啟目錄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+      </button>
+      <span class="book-title">第一性原理完整指南</span>
+    </div>
+    <span class="page-indicator" id="pageIndicator">1 / 10</span>
+  </header>
+
+  <div class="toc-overlay" id="tocOverlay"></div>
+  <aside class="toc-panel" id="tocPanel">
+    <div class="toc-header">
+      <h2>目錄</h2>
+      <button class="toc-close" id="tocClose" aria-label="關閉">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="toc-list" id="tocList"></nav>
+  </aside>
+
+  <main class="book-stage" id="bookStage">
+    <div class="pages-track" id="pagesTrack">
+
+      <!-- 0 封面 -->
+      <section class="page cover" data-title="封面" data-sub="" data-section="">
+        <div class="page-inner">
+          <div class="cover-badge">From Aristotle to Musk · Quantum Foundations</div>
+          <h1 class="cover-title">第一性原理<br>完整指南</h1>
+          <p class="cover-sub">從古老哲學根源，到現代商業應用，再到量子物理的底層公設——一次完整掌握</p>
+          <p class="cover-meta">重新整理 · 強化優化版</p>
+          <p class="cover-credit">企劃設計：小路(Joseph)工作室</p>
+          <div class="cover-tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h10M4 18h14"/>
+            </svg>
+            <span>點擊左上角目錄按鈕，可快速跳至任一章節</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1 什麼是第一性原理 -->
+      <section class="page" data-title="什麼是第一性原理" data-sub="定義與核心精神" data-section="基礎概念">
+        <div class="page-inner">
+          <div class="page-label">基礎概念 · 01</div>
+          <h1 class="page-h">什麼是第一性原理？</h1>
+          <p class="lead">第一性原理（First Principles Thinking）是一種從最基本、不可再拆分的事實出發，重新推導結論的思考方式。它拒絕依賴「別人怎麼做」或「以前怎麼做」的類比思維。</p>
+
+          <div class="quote">
+            「把事情拆解到最基本的真理，然後從那裡開始推理，而不是用類比來推理。」
+            <cite>— Elon Musk</cite>
+          </div>
+
+          <h2>核心精神</h2>
+          <p>人類日常決策大多依賴「類比」：觀察他人做法，稍作調整後套用。這在熟悉場景很有效，但遇到全新、昂貴或被視為「不可能」的問題時，類比會把錯誤假設一併繼承。</p>
+          <p>第一性原理要求我們：</p>
+          <ul>
+            <li>剝離所有假設、慣例、行業共識</li>
+            <li>只保留「不可再質疑」的基本事實（物理、邏輯、數學）</li>
+            <li>從這些事實重新向上建構解法</li>
+          </ul>
+
+          <div class="callout">
+            <strong>關鍵區別：</strong>類比思維問「別人怎麼做？」；第一性原理問「這件事最底層的事實是什麼？如果從零開始，我該怎麼做？」
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 歷史源頭 -->
+      <section class="page" data-title="歷史源頭" data-sub="從亞里斯多德到馬斯克" data-section="基礎概念">
+        <div class="page-inner">
+          <div class="page-label">基礎概念 · 02</div>
+          <h1 class="page-h">第一性原理源自何處？</h1>
+          <p class="lead">這個概念並非現代發明，而是有超過 2300 年歷史的哲學與科學傳統。</p>
+
+          <div class="origin-timeline">
+            <div class="timeline-item">
+              <div class="time">約西元前 4 世紀</div>
+              <div class="desc"><strong>亞里斯多德《形而上學》</strong><br>提出「第一原理」（ἀρχή / archē）。真正的知識必須建立在不可再被證明、也不需要再被證明的基本起點上。這些起點就是第一原理——最根本、自明、無法從其他東西推導的真理。</div>
+            </div>
+            <div class="timeline-item">
+              <div class="time">17 世紀</div>
+              <div class="desc"><strong>笛卡兒《方法導論》</strong><br>強調先找到「清楚且分明」的第一原理（如「我思故我在」），再由此推導其他知識，避免被既有意見與權威綁架。</div>
+            </div>
+            <div class="timeline-item">
+              <div class="time">17–18 世紀</div>
+              <div class="desc"><strong>牛頓等物理學家</strong><br>用「第一原理」指稱最基本的物理定律，再從這些定律推導出各種現象。</div>
+            </div>
+            <div class="timeline-item">
+              <div class="time">21 世紀</div>
+              <div class="desc"><strong>Elon Musk 的普及</strong><br>把這個古老概念重新包裝成實用思考工具，明確對比「類比推理」與「第一性原理思考」，並在火箭、電池等問題上反覆實踐。</div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>重點：</strong>第一性原理本身不是馬斯克發明的。他的貢獻在於把它從學術殿堂拉到現實世界，變成一套可以反覆練習、用來打破行業常識的思考方法。
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 類比 vs 第一性 -->
+      <section class="page" data-title="類比 vs 第一性" data-sub="兩種思考路徑的對比" data-section="基礎概念">
+        <div class="page-inner">
+          <div class="page-label">基礎概念 · 03</div>
+          <h1 class="page-h">類比思維 vs 第一性原理</h1>
+
+          <div class="two-col">
+            <div class="col-card">
+              <h4>類比思維</h4>
+              <ul>
+                <li>參考既有做法</li>
+                <li>在現有框架內微調</li>
+                <li>速度快、認知負擔低</li>
+                <li>容易繼承錯誤假設</li>
+                <li>適合日常與成熟領域</li>
+              </ul>
+            </div>
+            <div class="col-card">
+              <h4>第一性原理</h4>
+              <ul>
+                <li>回到基本事實</li>
+                <li>從零重新推導</li>
+                <li>耗費腦力、速度較慢</li>
+                <li>能跳出既有框架</li>
+                <li>適合突破性問題</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2>什麼時候該用第一性原理？</h2>
+          <ul>
+            <li>問題被認為「太貴」或「不可能」</li>
+            <li>現有解法反覆失敗、卡關</li>
+            <li>需要數量級（10x）而非小幅改進</li>
+            <li>進入全新領域、沒有可靠先例</li>
+            <li>發現「大家都這樣做」卻說不出為什麼</li>
+          </ul>
+
+          <div class="callout">
+            <strong>實用建議：</strong>不是每件事都要用第一性原理。日常小事用類比即可；當問題卡住或成本失控時，才切換到第一性原理模式。
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 核心步驟 -->
+      <section class="page" data-title="核心操作步驟" data-sub="可落地的四步法" data-section="方法論">
+        <div class="page-inner">
+          <div class="page-label">方法論 · 04</div>
+          <h1 class="page-h">核心操作步驟</h1>
+          <p class="lead">把第一性原理拆成可執行的四步，從辨識假設到重新建構。</p>
+
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>寫下所有假設</h3>
+            <p>把你目前對這個問題「以為知道」的事情全部列出來。包括行業共識、過往經驗、別人告訴你的「事實」。不要篩選，先全部寫下。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>拆解到基本事實</h3>
+            <p>對每一條假設問：「這是不可推翻的事實，還是慣例／假設？」持續追問「為什麼」，直到無法再拆。只保留物理定律、數學關係、可驗證的客觀數據。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>從事實重新推導</h3>
+            <p>假設你對舊解法一無所知，只拿著步驟 2 留下的基本事實，從零設計解法。問自己：「如果現在要重新發明，最合理的路徑是什麼？」</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>驗證與迭代</h3>
+            <p>把新構想做成最小可行版本，用真實回饋檢驗。失敗也有價值——它會暴露你遺漏的假設，讓下一輪更精準。</p>
+          </div>
+
+          <div class="callout">
+            <strong>追問技巧：</strong>對每個「為什麼」繼續問，直到答案變成「因為物理／數學／可測量的事實」。若答案是「因為以前都這樣」或「專家說的」，那仍是假設，不是第一性。
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 火箭案例 -->
+      <section class="page" data-title="經典案例：火箭" data-sub="SpaceX 如何打破成本常識" data-section="經典案例">
+        <div class="page-inner">
+          <div class="page-label">經典案例 · 05</div>
+          <h1 class="page-h">經典案例：火箭成本</h1>
+          <p class="lead">這是馬斯克最常被引用的第一性原理實戰。</p>
+
+          <h2>當時的「常識」</h2>
+          <p>2000 年代初，想把火箭送上太空，市場報價動輒數千萬美元。業界共識是：「火箭本來就很貴，這是航太的正常價格。」</p>
+
+          <div class="example-box">
+            <h3>第一性原理拆解</h3>
+            <p>馬斯克沒有接受「火箭就是貴」這個結論，而是問：</p>
+            <p>「火箭是由什麼組成的？」→ 航空級鋁合金、鈦、銅、碳纖維、燃料……</p>
+            <p>「這些原材料在公開市場上值多少錢？」</p>
+            <div class="result">
+              結果：原材料成本大約只佔成品火箭售價的 <strong>2%</strong>。其餘 98% 來自製造流程、供應鏈、中間商與「一次性使用」的假設。
+            </div>
+          </div>
+
+          <h2>重新建構的解法</h2>
+          <ul>
+            <li>不買現成昂貴火箭，而是自己辦公司（SpaceX）採購原材料</li>
+            <li>垂直整合，自己製造大部分零件</li>
+            <li>挑戰「火箭必須一次性」的假設 → 發展可回收技術</li>
+          </ul>
+          <p>後來 Falcon 9 發射成本大幅下降，且主體可重複使用多次，徹底改寫了產業成本結構。</p>
+
+          <div class="callout">
+            <strong>啟示：</strong>當價格與基本材料成本差距極大時，中間往往藏著可被挑戰的流程與假設，而非真正的物理極限。
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 電池案例 -->
+      <section class="page" data-title="經典案例：電池" data-sub="Tesla 如何重看電池成本" data-section="經典案例">
+        <div class="page-inner">
+          <div class="page-label">經典案例 · 06</div>
+          <h1 class="page-h">經典案例：電池成本</h1>
+
+          <h2>當時的「常識」</h2>
+          <p>電動車發展早期，普遍認為電池組太貴，導致整車成本居高不下。市場價格約在每千瓦時 600 美元左右，被視為難以突破的瓶頸。</p>
+
+          <div class="example-box">
+            <h3>第一性原理拆解</h3>
+            <p>馬斯克團隊不問「如何跟供應商殺價」，而是問：</p>
+            <p>「電池到底由哪些材料組成？」→ 鋰、鈷、鎳、鋁、石墨、鋼殼、電解液……</p>
+            <p>「這些原材料在大宗商品市場的價格是多少？」</p>
+            <div class="result">
+              結果：原材料成本大約只要 <strong>80 美元 / kWh</strong> 左右，遠低於當時 600 美元的模組售價。差距來自製造方式、設計選擇與供應鏈結構。
+            </div>
+          </div>
+
+          <h2>重新建構的方向</h2>
+          <ul>
+            <li>重新思考電芯形式與組裝方式</li>
+            <li>追求垂直整合與製程創新</li>
+            <li>持續把「設計約束」與「物理約束」分開，挑戰前者</li>
+          </ul>
+          <p>多年後，電動車電池成本已大幅下降，逼近更接近原材料理論底限的水平。</p>
+
+          <div class="callout">
+            <strong>通用公式：</strong>「白痴指數」≈ 成品總成本 ÷ 原材料市場總成本。指數越高，代表中間可優化的空間越大。
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 量子物理的第一性原理 -->
+      <section class="page" data-title="量子物理的第一性" data-sub="科學中的底層公設" data-section="深入應用">
+        <div class="page-inner">
+          <div class="page-label">深入應用 · 07</div>
+          <h1 class="page-h">量子物理的第一性原理</h1>
+          <p class="lead">量子力學把古典直覺全部剝掉後，剩下幾條不可再拆、必須直接接受的基本公設。其餘現象都從這些公設推導而來。</p>
+
+          <h2>先剝掉的古典假設</h2>
+          <div class="two-col">
+            <div class="col-card">
+              <h4>古典假設</h4>
+              <ul>
+                <li>粒子有確定軌跡</li>
+                <li>位置與動量可同時精確知道</li>
+                <li>測量不干擾系統</li>
+                <li>能量可連續取值</li>
+              </ul>
+            </div>
+            <div class="col-card">
+              <h4>量子現實</h4>
+              <ul>
+                <li>沒有軌跡，只有機率幅</li>
+                <li>測不準原理成立</li>
+                <li>測量會改變狀態</li>
+                <li>某些量必須量子化</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2>量子力學的核心公設</h2>
+          <div class="principle-card">
+            <div class="num">公設 1</div>
+            <h3>狀態公設</h3>
+            <p>系統的完整描述是希爾伯特空間中的態向量（或密度矩陣）。最基本的東西不是「位置 + 速度」，而是「態」。</p>
+          </div>
+          <div class="principle-card">
+            <div class="num">公設 2</div>
+            <h3>疊加原理</h3>
+            <p>若兩個態都可能，則它們的任意線性組合也是可能態。這是量子最核心、最反直覺的一條。</p>
+          </div>
+          <div class="principle-card">
+            <div class="num">公設 3</div>
+            <h3>可觀測量對應厄米算符</h3>
+            <p>任何可測量的物理量都對應一個厄米算符，測量結果只能是該算符的本徵值。</p>
+          </div>
+          <div class="principle-card">
+            <div class="num">公設 4</div>
+            <h3>波恩規則</h3>
+            <p>測量得到某個結果的機率，等於態向量在對應本徵態上投影的模平方。機率是本質，而非無知。</p>
+          </div>
+          <div class="principle-card">
+            <div class="num">公設 5</div>
+            <h3>么正時間演化</h3>
+            <p>沒有測量時，態的演化由薛丁格方程式決定，完全可逆且決定論。隨機性只出現在測量環節。</p>
+          </div>
+          <div class="principle-card">
+            <div class="num">公設 6</div>
+            <h3>複合系統用張量積</h3>
+            <p>由此自然產生糾纏——古典世界完全沒有的非定域關聯。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 日常應用 -->
+      <section class="page" data-title="日常如何應用" data-sub="把方法變成習慣" data-section="實踐">
+        <div class="page-inner">
+          <div class="page-label">實踐 · 08</div>
+          <h1 class="page-h">日常如何應用</h1>
+          <p class="lead">第一性原理不只適用於火箭與量子，也可轉化為日常決策工具。</p>
+
+          <h2>五個實用問題</h2>
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>這真的是事實，還是假設？</h3>
+            <p>每次聽到「一定要…」「不可能…」「業界都是…」時，先標記為待驗證假設。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>最底層不可拆的東西是什麼？</h3>
+            <p>對問題連續問「為什麼」或「由什麼組成」，直到答案變成可測量的事實或物理限制。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>真正目標是什麼？（不是手段）</h3>
+            <p>人們要的是「牆上的洞」，不是「電鑽」。先寫下真正想達成的結果，暫時禁止寫解法。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>如果從零開始，我會怎麼做？</h3>
+            <p>假設沒有歷史包袱、沒有現有供應商、沒有「以前都這樣」，重新設計最短路徑。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">5</span>
+            <h3>最小可驗證版本是什麼？</h3>
+            <p>不要一次做完整方案。用最小成本、最短時間做出能驗證核心假設的版本。</p>
+          </div>
+
+          <h2>適合練習的場景</h2>
+          <ul>
+            <li>專案成本突然失控</li>
+            <li>流程繁瑣卻說不出為何必要</li>
+            <li>學習新領域卻被細節淹沒</li>
+            <li>產品功能越加越多，核心價值卻模糊</li>
+            <li>被「專家說不行」卡住時</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9 陷阱與總結 -->
+      <section class="page" data-title="常見陷阱與總結" data-sub="避免誤用 + 行動清單" data-section="實踐">
+        <div class="page-inner">
+          <div class="page-label">實踐 · 09</div>
+          <h1 class="page-h">常見陷阱與總結</h1>
+
+          <h2>容易踩的坑</h2>
+          <ul>
+            <li><strong>把類比當第一性：</strong>只是換個說法重複舊做法，並未真正拆到基本事實。</li>
+            <li><strong>過度拆解日常小事：</strong>買菜、回訊息不必每次用第一性原理，會耗盡意志力。</li>
+            <li><strong>忽略真實物理限制：</strong>有些事確實受能量、時間、材料約束，強行「從零」反而浪費資源。</li>
+            <li><strong>只拆不解：</strong>拆完假設後沒有重新建構，等於只完成一半。</li>
+            <li><strong>拒絕一切經驗：</strong>第一性原理不是否定所有既有知識，而是拒絕「未經檢驗就繼承」。</li>
+          </ul>
+
+          <h2>一句話總結</h2>
+          <div class="callout">
+            <strong>別急著抄答案。</strong>先把問題剝到最底層你確信為真的事實，再從那裡重新長出屬於你的解法。
+          </div>
+
+          <h2>立刻可做的練習</h2>
+          <ol>
+            <li>選一個你目前卡住或成本偏高的問題。</li>
+            <li>列出所有「以為的事實」。</li>
+            <li>逐條標註：事實 / 假設 / 慣例。</li>
+            <li>只保留事實，試著從零寫一個新方案。</li>
+            <li>找出最小可驗證步驟，本週執行一次。</li>
+          </ol>
+
+          <p style="margin-top: 32px; color: var(--muted); font-size: 13.5px; text-align: center;">
+            — 完整指南完 —<br>
+            左右滑動或使用底部按鈕翻頁
+          </p>
+          <p style="margin-top: 24px; color: #a8a29e; font-size: 12px; text-align: center; letter-spacing: 0.03em;">
+            企劃設計：小路(Joseph)工作室
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" id="prevBtn" aria-label="上一頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn" aria-label="下一頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const track = document.getElementById('pagesTrack');
+      const indicator = document.getElementById('pageIndicator');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsEl = document.getElementById('dots');
+      const tocBtn = document.getElementById('tocBtn');
+      const tocClose = document.getElementById('tocClose');
+      const tocOverlay = document.getElementById('tocOverlay');
+      const tocPanel = document.getElementById('tocPanel');
+      const tocList = document.getElementById('tocList');
+      const stage = document.getElementById('bookStage');
+
+      let current = 0;
+      const total = pages.length;
+      let lastSection = '';
+
+      pages.forEach((page, i) => {
+        const title = page.dataset.title || `第 ${i + 1} 頁`;
+        const sub = page.dataset.sub || '';
+        const section = page.dataset.section || '';
+
+        if (section && section !== lastSection) {
+          const sec = document.createElement('div');
+          sec.className = 'toc-section';
+          sec.textContent = section;
+          tocList.appendChild(sec);
+          lastSection = section;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'toc-item' + (i === 0 ? ' active' : '');
+        item.innerHTML = `
+          <span class="toc-num">${i === 0 ? '封面' : String(i).padStart(2, '0')}</span>
+          <div class="toc-text">
+            <div class="title">${title}</div>
+            ${sub ? `<div class="subtitle">${sub}</div>` : ''}
+          </div>
+        `;
+        item.addEventListener('click', () => { goTo(i); closeToc(); });
+        tocList.appendChild(item);
+
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(dot);
+      });
+
+      function updateUI() {
+        track.style.transform = `translateX(-${current * 100}%)`;
+        indicator.textContent = `${current + 1} / ${total}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+        document.querySelectorAll('.toc-item').forEach((el, i) => el.classList.toggle('active', i === current));
+        document.querySelectorAll('.dot').forEach((el, i) => el.classList.toggle('active', i === current));
+        pages[current].scrollTop = 0;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        updateUI();
+      }
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      function openToc() {
+        tocPanel.classList.add('open');
+        tocOverlay.classList.add('open');
+        tocBtn.classList.remove('toc-hint-pulse');
+      }
+      function closeToc() { tocPanel.classList.remove('open'); tocOverlay.classList.remove('open'); }
+      tocBtn.addEventListener('click', openToc);
+      // 動畫結束後也移除提示脈衝，避免一直閃
+      setTimeout(() => tocBtn.classList.remove('toc-hint-pulse'), 7000);
+      tocClose.addEventListener('click', closeToc);
+      tocOverlay.addEventListener('click', closeToc);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
+        if (e.key === 'Escape') closeToc();
+      });
+
+      let startX = 0, startY = 0, deltaX = 0, isSwiping = false;
+      const threshold = 50;
+
+      stage.addEventListener('touchstart', (e) => {
+        if (tocPanel.classList.contains('open')) return;
+        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+        deltaX = 0; isSwiping = false; track.style.transition = 'none';
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (tocPanel.classList.contains('open')) return;
+        const x = e.touches[0].clientX, y = e.touches[0].clientY;
+        deltaX = x - startX; const deltaY = y - startY;
+        if (!isSwiping && Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) isSwiping = true;
+        if (isSwiping) {
+          const offset = -current * 100 + (deltaX / stage.offsetWidth) * 100;
+          track.style.transform = `translateX(${offset}%)`;
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchend', () => {
+        track.style.transition = '';
+        if (!isSwiping) return;
+        if (deltaX < -threshold) next();
+        else if (deltaX > threshold) prev();
+        else updateUI();
+        isSwiping = false;
+      });
+
+      let mouseDown = false, mouseStartX = 0, mouseDelta = 0;
+      stage.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button, a, .toc-item')) return;
+        mouseDown = true; mouseStartX = e.clientX; mouseDelta = 0; track.style.transition = 'none';
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!mouseDown) return;
+        mouseDelta = e.clientX - mouseStartX;
+        const offset = -current * 100 + (mouseDelta / stage.offsetWidth) * 100;
+        track.style.transform = `translateX(${offset}%)`;
+      });
+      window.addEventListener('mouseup', () => {
+        if (!mouseDown) return;
+        mouseDown = false; track.style.transition = '';
+        if (mouseDelta < -threshold) next();
+        else if (mouseDelta > threshold) prev();
+        else updateUI();
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
