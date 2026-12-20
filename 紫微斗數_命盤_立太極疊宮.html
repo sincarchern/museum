@@ -380,7 +380,7 @@ html[data-theme=dark] .rm-tag{background:#342c21;color:#f0c987;border-color:#6b5
     <div class="modal-foot"><button type="button" id="closeCompare2">關閉</button></div>
   </div>
 </div>
-<footer class="credit">小路_Joseph工作室製作<br>Claude AI協作</footer>
+<footer class="credit">小路_Joseph工作室製作<br>Claude,Gemini,ChatGPT,Grok AI 協作</footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),yearStem=fy=>((fy-4)%10+10)%10;
 const $=i=>document.getElementById(i),TG='甲乙丙丁戊己庚辛壬癸',DZ='子丑寅卯辰巳午未申酉戌亥',N='一二三四五六七八九十',MN='正二三四五六七八九十冬臘';
@@ -725,9 +725,16 @@ function buildReading(){
  const dxb=O.dxb, lnb=O.lnb, fy=parseInt($('yearnum').value)||new Date().getFullYear(), age=fy-G.ly+1;
  const dxH=sihua(c.st(dxb),sc).map((n,k)=>`${LV[k]}${n}→${PN[w(c.M-c.loc[n])]}`).join('、');
  const lnH=sihua(yearStem(fy),sc).map((n,k)=>`${LV[k]}${n}→${PN[w(c.M-c.loc[n])]}`).join('、');
+ const dxHits=sihua(c.st(dxb),sc).filter((n,k)=>k===0||k===3).map((n,k)=>`大限${k===0?'祿':'忌'}(${n})→${PN[w(c.M-c.loc[n])]}`);
+ const lnHits=sihua(yearStem(fy),sc).filter((n,k)=>k===0||k===3).map((n,k)=>`流年${k===0?'祿':'忌'}(${n})→${PN[w(c.M-c.loc[n])]}`);
+ const linkNotes=[];
+ if(dxb===lnb)linkNotes.push('大限命宮與流年命宮重疊，本年為十年主軸放大期');
+ if(c.loc[sihua(c.st(dxb),sc)[3]]===lnb)linkNotes.push('大限化忌直入流年命宮，宜控管壓力與決策節奏');
+ if(c.loc[sihua(yearStem(fy),sc)[0]]===dxb)linkNotes.push('流年化祿回照大限命宮，順勢借力較易有成');
  out+=sec('六、當前大限與流年動態',`${fy}年（虛歲${age}）`,
   `<p><b>目前大限：</b>行至 <b>本命${PN[w(c.M-dxb)]}（${TG[c.st(dxb)]}${DZ[dxb]}）</b>，主星：${mainStars(dxb)}。<br>大限四化：${dxH}。</p>`+
-  `<p><b>${fy} 流年：</b>流年命宮在 <b>本命${PN[w(c.M-lnb)]}（${DZ[lnb]}）</b>，流年四化：${lnH}。</p>`);
+  `<p><b>${fy} 流年：</b>流年命宮在 <b>本命${PN[w(c.M-lnb)]}（${DZ[lnb]}）</b>，流年四化：${lnH}。</p>`+
+  `<p><b>限年連動摘要：</b>${linkNotes.length?linkNotes.join('；')+'。':'限年各自運作，'}焦點落於 ${dxHits.concat(lnHits).join('、')}。</p>`);
  // 7. 若有開啟立太極，額外附上太極專題
  if(tjm==='taiji'){
   const tb=w(c.M-tj.off), stem=c.st(tb);
@@ -745,6 +752,7 @@ function buildReading(){
    `<p><b>太極點飛出：</b>${land}。</p>`+
    `<p><b>雙向飛入提醒：</b>${flyIn.length?flyIn.join('；')+'。':'本命、財帛、官祿三宮無直接四化飛入此太極點。'}</p>`+
    `<p><b>自化／向心狀態：</b>${zSummary.length?zSummary.join('、')+'。':'無本宮離心自化或對宮向心四化。'}</p>`+
+   `<p><b>太極 × 限年連動：</b>此太極點對應大限<b>${PN[w(dxb-tb)]}</b>、流年<b>${PN[w(lnb-tb)]}</b>；若限年四化祿忌落入太極點或對宮，該人事物在本階段將成為事件焦點。</p>`+
    (tj.note?`<p><b>個人觀察筆記：</b>${esc(tj.note).replace(/\n/g,'<br>')}</p>`:''));
  }
  out+=`<div style="font-size:12px;color:var(--muted);margin-top:8px">※ 以上論命為依排盤星曜與四化自動生成之傳統釋義總覽，供學習與參考；重要人生決策請綜合現實條件判斷。</div>`;
@@ -882,7 +890,9 @@ function tjRender(){if(tjm!='taiji'||!G)return;const c=G.c,tb=w(c.M-tj.off),stem
 function tjPre(b){if(tjm=='off'||!G)return'';const c=G.c,i=w(c.M-b),stem=c.st(b),sc=$('school').value,PALACES=PN,bo=i,
  fly=sihua(stem,sc).map((n,k)=>`<i class="hua h${k}">${LV[k]}</i>${n}→${PN[w(c.M-c.loc[n])]}`).join(' ');
  if(tjm=='taiji'){const to=w(w(c.M-tj.off)-b),baseName='本命'+PN[bo],newName=tj.id=='self'?'本命'+PN[to]:`${tj.prefix}的${PN[to]}`;
-  return `<div class="dual"><span>第一層：原盤宮職（體）<b>${baseName}</b></span><span>第二層：立太極宮職（用）<b class="r">${newName}</b></span></div><div class="mini"><strong>✦ 宮位角色定義：</strong>${REL_EXPLAIN[to]}</div>`+`<div style="margin-top:6px;color:var(--sub)"><strong>✦ 疊宮實戰斷訣：</strong>此宮同時承載「${baseName}」與「${newName}」的雙重資訊。若此宮星曜吉美或得祿，代表你在<strong>${PALACES[bo]}</strong>的表現能直接助旺<strong>${newName}</strong>；若逢化忌沖破，則兩者容易產生連動牽制。</div>`+`<div class="mini">【${TG[stem]}干】飛出四化：${fly}</div>`}
+  const O2=G.o||{dxb:c.M,lnb:c.M};
+  const dxRel=PN[w(O2.dxb-b)],lnRel=PN[w(O2.lnb-b)];
+  return `<div class="dual"><span>第一層：原盤宮職（體）<b>${baseName}</b></span><span>第二層：立太極宮職（用）<b class="r">${newName}</b></span></div><div class="mini"><strong>✦ 宮位角色定義：</strong>${REL_EXPLAIN[to]}</div>`+`<div style="margin-top:6px;color:var(--sub)"><strong>✦ 疊宮實戰斷訣：</strong>此宮同時承載「${baseName}」與「${newName}」的雙重資訊。若此宮星曜吉美或得祿，代表你在<strong>${PALACES[bo]}</strong>的表現能直接助旺<strong>${newName}</strong>；若逢化忌沖破，則兩者容易產生連動牽制。</div>`+`<div class="mini"><strong>✦ 限年連動：</strong>此宮在目前大限為<b>${dxRel}</b>、流年為<b>${lnRel}</b>。</div>`+`<div class="mini">【${TG[stem]}干】飛出四化：${fly}</div>`}
  const O=G.o,bn='本命'+PN[i],dn='大限'+PN[w(O.dxb-b)],ln='流年'+PN[w(O.lnb-b)],mn=O.mb>=0?'流月'+PN[w(O.mb-b)]:'';
  return `<div class="dual" style="grid-template-columns:${mn?'repeat(4,1fr)':'1fr 1fr 1fr'}"><span>本命（體）<b>${bn}</b></span><span>大限（十年）<b style="color:var(--ke)">${dn}</b></span><span>流年（當年）<b style="color:var(--qu)">${ln}</b></span>${mn?`<span>流月（當月）<b style="color:var(--lu)">${mn}</b></span>`:''}</div><div class="mini"><strong>✦ 疊宮斷訣：</strong>此宮同時是「${bn}」「${dn}」「${ln}」${mn?`「${mn}」`:''}。星曜得祿、吉化，多層同得助力；遇化忌或煞星，多層同受牽制。以本命為底，大限看十年趨勢，流年定當年應期。</div><div class="mini">【${TG[stem]}干】飛出四化：${fly}</div>`}
 PRESETS.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.id=p.id;b.textContent=p.label;b.onclick=()=>applyPreset(p.id);$('tjpresets').appendChild(b)});
@@ -890,7 +900,7 @@ $('clseg').onclick=e=>{const k=e.target.dataset.c;if(!k)return;tj.click=k;[...$(
 $('tjseg').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tjm=t;foc=null;if(t=='taiji')lmode='三合';syncUI();if(G)draw()};
 let lmode='三合';
 function syncUI(){const m=$('mode').value;[...$('modeseg').children].forEach(b=>b.classList.toggle('on',b.dataset.m==m));$('flowbar').hidden=m!='full';[...$('lseg').children].forEach(b=>b.classList.toggle('on',b.dataset.l==lmode));$('chart').classList.toggle('simple',m=='simple');$('chart').classList.toggle('quick',m=='quick');[...$('tjseg').children].forEach(b=>b.classList.toggle('on',b.dataset.t==tjm));$('tjbar').hidden=tjm!='taiji';$('tjpanel').hidden=tjm!='taiji'}
-$('modeseg').onclick=e=>{const m=e.target.dataset.m;if(!m)return;$('mode').value=m;syncUI();calc();if(m=='simple'&&innerWidth<=760)setTimeout(()=>$('chart').scrollIntoView({block:'center'}),50)};
+$('modeseg').onclick=e=>{const m=e.target.dataset.m;if(!m)return;$('mode').value=m;const tb=$('toolbarBox');if(tb)tb.open=false;syncUI();calc();if(m=='simple'&&innerWidth<=760)setTimeout(()=>$('chart').scrollIntoView({block:'center'}),50)};
 $('lseg').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lmode=lmode==l?'':l;syncUI();lines()};
 $('fm').innerHTML='<option value="0">—</option>'+[...Array(12).keys()].map(i=>`<option value="${i+1}">${MN[i]}月</option>`).join('');
 $('fd').innerHTML='<option value="0">—</option>'+[...Array(30).keys()].map(i=>`<option value="${i+1}">${dn(i+1)}</option>`).join('');
@@ -940,13 +950,43 @@ function getHuaOverlap(c,b,o){
  return out;
 }
 // 格局成立條件與破格提示
+const LV_SCORE={廟:3,旺:2,得:1,利:0,平:-1,不:-2,陷:-3};
+function getStarBrightnessSummary(c,b){
+ const stars=c.P[b].a||[];
+ if(!stars.length)return {score:0,text:'空宮（借對宮）',hasXian:false};
+ let total=0,hasXian=false;
+ const parts=stars.map(n=>{
+  const lv=LVT[n]?LVT[n][b]:'';
+  const sc=LV_SCORE[lv]??0;
+  total+=sc;
+  if(lv==='陷'||lv==='不')hasXian=true;
+  return `${n}${lv?`(${FULL[lv]||lv})`:''}`;
+ });
+ return {score:total,text:parts.join('、'),hasXian};
+}
 function getPatternAudit(c){
  const sf=[c.M,w(c.M+4),w(c.M-4),w(c.M+6)];
  const sfStars=new Set(sf.flatMap(b=>[...c.P[b].a,...c.P[b].b,...c.P[b].c,...c.P[b].d]));
  const has=(s)=>sfStars.has(s);
+ const shaList=['擎羊','陀羅','火星','鈴星','地空','地劫'].filter(has);
+ const jiStar=c.sh[3];
+ const jiHitSf=jiStar&&sfStars.has(jiStar);
  const notes=[];
- if(['七殺','破軍','貪狼'].every(has))notes.push('<span class="pat-ok">✓ 殺破狼</span>：三方齊會，利開創變革。'+(has('地空')||has('地劫')?' <span class="pat-warn">（逢空劫，起伏較大）</span>':''));
- if(['天機','太陰','天同','天梁'].every(has))notes.push('<span class="pat-ok">✓ 機月同梁</span>：三方齊會，利幕僚與專業。'+(has('擎羊')||has('陀羅')?' <span class="pat-warn">（見羊陀，宜防辛勞阻力）</span>':''));
+ const mBr=getStarBrightnessSummary(c,c.M);
+ notes.push(`<b>三方四正亮度與煞忌</b>：命宮${mBr.text}（權重${mBr.score>=0?'+':''}${mBr.score}）｜煞忌：${shaList.length?shaList.join('、'):'無'}${jiHitSf?`、生年忌(${jiStar})入三方`:''}`);
+ if(['七殺','破軍','貪狼'].every(has)){
+  const broken=(has('地空')||has('地劫'))||(shaList.length>=3&&jiHitSf);
+  notes.push((broken?'<span class="pat-warn">△ 殺破狼（破格警示）</span>':'<span class="pat-ok">✓ 殺破狼</span>')+'：三方齊會，利開創變革。'+(has('地空')||has('地劫')?' <span class="pat-warn">逢空劫，起伏較大</span>':'')+(jiHitSf?' <span class="pat-warn">逢生年忌沖照，宜防決策過急</span>':''));
+ }
+ if(['天機','太陰','天同','天梁'].every(has)){
+  const broken=(has('擎羊')||has('陀羅'))&&jiHitSf;
+  notes.push((broken?'<span class="pat-warn">△ 機月同梁（受制）</span>':'<span class="pat-ok">✓ 機月同梁</span>')+'：三方齊會，利幕僚與專業。'+(has('擎羊')||has('陀羅')?' <span class="pat-warn">見羊陀，宜防辛勞阻力</span>':''));
+ }
+ if(has('太陽')&&has('天梁')&&has('文昌')&&has('祿存')){
+  const sunBr=LVT['太陽']?LVT['太陽'][c.loc['太陽']]:'';
+  const broken=(sunBr==='陷'||sunBr==='不')||jiHitSf;
+  notes.push((broken?'<span class="pat-warn">△ 陽梁昌祿（亮度／忌沖留意）</span>':'<span class="pat-ok">✓ 陽梁昌祿</span>')+'：考運與專業名聲佳。');
+ }
  if(c.P[c.M].a.length===0)notes.push('<span class="pat-warn">! 命無主星</span>：借對宮遷移主星論斷，環境影響力大。');
  if(c.laiyin>=0){
   const lyStars=[...c.P[c.laiyin].a,...c.P[c.laiyin].b,...c.P[c.laiyin].c,...c.P[c.laiyin].d];
