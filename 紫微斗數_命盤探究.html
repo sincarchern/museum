@@ -224,8 +224,10 @@ html[data-theme=dark] .rm-tag{background:#342c21;color:#f0c987;border-color:#6b5
 .pat-item b{color:var(--name)}
 
 
-/* v13 附加研究區塊 */
+/* v16 附加研究區塊 */
 .research-box{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.8;color:var(--sub)}
+.research-toggle{margin-left:auto;padding:3px 10px;font-size:12px;border-radius:999px;background:transparent;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+.research-toggle:hover{border-color:var(--gold);color:var(--ink)}
 .research-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .research-head>strong{color:var(--name);font-size:14px;letter-spacing:.08em}
 .research-btns{display:flex;flex-wrap:wrap;gap:6px}
@@ -371,7 +373,9 @@ html[data-theme=dark] .rm-tag{background:#342c21;color:#f0c987;border-color:#6b5
         <button type="button" data-r="xiongyou">兄友線：仲介論</button>
         <button type="button" data-r="axes">五組軸線耦合推演</button>
         <button type="button" data-r="system">三方四正・立太極・空宮</button>
+        <button type="button" data-r="fengshui">斗數與風水：居家／店面</button>
       </div>
+      <button type="button" class="research-toggle" id="researchToggle" hidden>收合</button>
     </div>
     <div class="research-panel" id="researchPanel" hidden></div>
   </section>
@@ -1126,7 +1130,7 @@ $('importJsonFile').onchange=e=>{
 };
 
 
-// === v13 附加研究互動模組 ===
+// === v16 附加研究互動模組 ===
 const RESEARCH_CONTENT = {
   logic: `
     <h4>一、核心拓撲：六組「二元對立與辯證」的軸線（六線）</h4>
@@ -1172,6 +1176,25 @@ const RESEARCH_CONTENT = {
       <li><b>命遷線（內外校準儀／總介面）：</b>所有其他宮位的總參照系。切換太極點後，原盤的命遷線決定了「你這個主體」在該議題裡是強勢主導，還是被動承受。</li>
     </ul>
   `,
+  fengshui: `
+    <h4>斗數與地理風水：空間映射（居家／店面分論）</h4>
+    <p>紫微斗數與地理風水在理論上屬「同源異流」，共用天干地支、陰陽五行與方位語彙。但斗數主<b>「人盤／時間軸」</b>，風水主<b>「地盤／空間場域」</b>。若將十二宮轉譯為空間場域，可依<b>居家生活</b>與<b>店面營運</b>分開檢視：</p>
+    <table class="research-tbl">
+      <thead><tr><th>對應宮位／軸線</th><th>居家生活（藏風聚氣・安身）</th><th>店面營運（納氣引流・生財）</th></tr></thead>
+      <tbody>
+        <tr><td><b>田宅宮</b><br><small>（庫位／宅氣底盤）</small></td><td><b>臥室、核心起居空間、家庭資產</b><br>重採光、通風、動線安定與收納整潔，忌長期潮濕雜亂。</td><td><b>庫房、工作台、收銀／內場動線</b><br>重備料效率、設備穩定與空間容積，避免過手財或耗損。</td></tr>
+        <tr><td><b>命宮 ↔ 遷移宮</b><br><small>（總介面／明堂）</small></td><td><b>大門、玄關、窗景與採光</b><br>決定回家第一刻的放鬆感與對外隱私邊界。</td><td><b>店面招牌、騎樓、出入口與明堂</b><br>決定路人視線、進店意願與第一印象。</td></tr>
+        <tr><td><b>官祿宮 ↔ 夫妻宮</b><br><small>（運作與對待）</small></td><td><b>書房／工作桌、餐桌與共處區</b><br>反映在家是否能安靜專注，以及家人互動的舒緩度。</td><td><b>營業前台、出餐區、點餐與候位區</b><br>反映服務節奏、翻桌流暢度與客戶回訪意願。</td></tr>
+        <tr><td><b>財帛宮 ↔ 福德宮</b><br><small>（資源與靜氣）</small></td><td><b>居家舒適度、留白與休息角落</b><br>手段與目的的平衡：住得安穩，身心才得以修復。</td><td><b>定價策略、結帳體驗與空間氛圍</b><br>顧客不只為剛需買單，也為便利與感受停留。</td></tr>
+        <tr><td><b>兄友線</b><br><small>（側翼耦合／人流）</small></td><td><b>鄰里關係、公共梯間與採光棟距</b><br>外圍環境是否清靜、鄰居素質與出入安全。</td><td><b>街邊人流、鄰店生態、外送與熟客圈</b><br>決定外部導流是「互相托舉」還是「惡性截流」。</td></tr>
+        <tr><td><b>父疾線</b><br><small>（規訓與硬體極限）</small></td><td><b>建築結構、水電管線、噪音與採光</b><br>硬體健康永遠優先，遇煞忌提示「先修漏、先安檢」。</td><td><b>租約條款、消防衛生、排煙與法規</b><br>體制與硬體是營運底線，合規比擺件更關鍵。</td></tr>
+      </tbody>
+    </table>
+    <blockquote><b>⚠️ 警語與使用邊界：</b><br>
+    1. <b>文學與象數映射 ≠ 物理實證</b>：風水與斗數的對應屬於「空間思考框架」，不可取代採光、通風、動線、噪音、租約、結構安全與財務試算等客觀條件。<br>
+    2. <b>勿迷信單一方位貼標籤</b>：同一空間對不同命主有不同體感，遇宮位化忌或煞星時，應優先檢查「漏水、悶熱、動線阻塞、法規風險」等實際問題，而非盲目購買開運擺件。<br>
+    3. <b>工具定位</b>：本頁僅供立太極與空間耦合推演參考；實際看屋、店面選址、裝修與結構修繕，仍須以現場勘查與相關專業人士評估為準。</blockquote>
+  `,
   system: `
     <h4>一、三方四正的系統論（控制論閉環）</h4>
     <p>紫微斗數不孤立看單一宮位，而是強制看「本宮 + 對宮 + 兩個三合宮」。以最核心的「命財官」三合為例，恰好構成完整的<b>控制論閉環（Cybernetic Loop）</b>：</p>
@@ -1183,23 +1206,29 @@ const RESEARCH_CONTENT = {
   `
 };
 (function initResearch(){
-  const bar = $('researchBtns'), panel = $('researchPanel');
+  const bar = $('researchBtns'), panel = $('researchPanel'), toggle = $('researchToggle');
   if(!bar || !panel) return;
   let active = '';
+  function collapse(){
+    active = '';
+    panel.hidden = true;
+    if(toggle) toggle.hidden = true;
+    bar.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  }
+  if(toggle) toggle.addEventListener('click', collapse);
   bar.addEventListener('click', e=>{
     const btn = e.target.closest('button[data-r]');
     if(!btn) return;
     const key = btn.dataset.r;
     if(active === key){
-      active = '';
-      panel.hidden = true;
-      bar.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+      collapse();
       return;
     }
     active = key;
     bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.r === key));
     panel.innerHTML = RESEARCH_CONTENT[key] || '';
     panel.hidden = false;
+    if(toggle) toggle.hidden = false;
     panel.scrollIntoView({block:'nearest', behavior:'smooth'});
   });
 })();
