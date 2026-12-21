@@ -256,25 +256,30 @@
     white-space: nowrap;
   }
 
-  /* Floating CMYK + TAC Sample Badge on Image */
-  .sample-tooltip {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    background: rgba(22, 22, 28, 0.94);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  /* Docked CMYK + TAC Sample Readout Bar (never overlaps image) */
+  .sample-readout-bar {
+    flex-shrink: 0;
+    background: #15151a;
+    border-top: 1px solid var(--border);
+    padding: 7px 14px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    z-index: 15;
-    backdrop-filter: blur(8px);
+    z-index: 24;
   }
-
-  .sample-tooltip.hidden {
-    display: none;
+  body.light-theme .sample-readout-bar {
+    background: #f3f5f8;
+  }
+  .sample-tooltip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .sample-tooltip.hidden .sample-info {
+    opacity: 0.65;
   }
 
   .sample-swatch {
@@ -1110,6 +1115,20 @@
       background-color: var(--bg-app);
       padding: 10px;
     }
+    .sample-readout-bar {
+      padding: 6px 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sample-swatch {
+      width: 28px !important;
+      height: 28px !important;
+    }
+    .sample-cmyk {
+      font-size: 12px !important;
+      gap: 5px !important;
+      flex-wrap: wrap;
+    }
     .workspace-toolbar {
       padding: 6px 10px;
       gap: 8px;
@@ -1127,6 +1146,13 @@
       border-left: none;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      padding-right: 36px; /* 手機版右側保留安全滑動區，避免捲動時誤觸滑桿 */
+    }
+    aside .panel-section {
+      padding-right: 10px;
+    }
+    aside .control-group input[type="range"] {
+      touch-action: pan-y;
     }
     .app-footer {
       flex-shrink: 0;
@@ -1168,7 +1194,12 @@
 <main>
   <div class="preview-column">
   <section class="workspace" id="workspace">
-    <!-- Floating CMYK + TAC Picker Readout -->
+    <div id="modeBanner" class="mode-banner hidden">請點擊圖片設定基準點</div>
+    <div id="samplePin" class="sample-pin hidden"></div>
+    <canvas id="previewCanvas"></canvas>
+    <div class="canvas-hint">點擊圖片任意處顯示該點 C% M% Y% K% 與總墨量 ｜ 支援拖曳與 Ctrl+V 貼上圖片</div>
+  </section>
+  <div class="sample-readout-bar" aria-label="取樣點 CMYK 資訊列">
     <div id="sampleTooltip" class="sample-tooltip hidden">
       <div id="sampleSwatch" class="sample-swatch"></div>
       <div class="sample-info">
@@ -1182,12 +1213,7 @@
         <div class="sample-rgb" id="sp-rgb">RGB(0, 0, 0) ｜ 點擊圖片更新取樣</div>
       </div>
     </div>
-
-    <div id="modeBanner" class="mode-banner hidden">請點擊圖片設定基準點</div>
-    <div id="samplePin" class="sample-pin hidden"></div>
-    <canvas id="previewCanvas"></canvas>
-    <div class="canvas-hint">點擊圖片任意處顯示該點 C% M% Y% K% 與總墨量 ｜ 支援拖曳與 Ctrl+V 貼上圖片</div>
-  </section>
+  </div>
   <div class="workspace-toolbar" aria-label="調色操作工具列">
     <button id="undoBtn" title="還原上一個動作 (Ctrl+Z)" disabled>↩ 還原</button>
     <button id="compareBtn" title="按住檢視原圖">👁 比對原圖</button>
@@ -2187,6 +2213,7 @@
         imgSizeLabel.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
         state.samplePos = null;
         sampleTooltip.classList.add('hidden');
+        spRGB.textContent = '尚未取樣 ｜ 點擊圖片任意處顯示 C% M% Y% K% 與總墨量';
         samplePin.classList.add('hidden');
         preparePreview();
       };
