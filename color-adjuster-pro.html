@@ -1557,7 +1557,18 @@
           </div>
           <input type="range" id="filterStrength" min="0" max="100" value="100">
         </div>
-        <p class="tip-text">濾鏡會與您前面的色彩調整、曲線與黑白點疊加計算，可自由調整套用強度。</p>
+        <div class="sel-card" style="margin-top:12px;">
+          <div class="sel-card-header"><span>細節銳利化（Sharpen）</span></div>
+          <div class="control-group">
+            <div class="control-label">
+              <span data-reset="sharpen" title="雙擊歸零">銳利化強度</span>
+              <span class="control-value" id="val-sharpen">0%</span>
+            </div>
+            <input type="range" id="sharpen" min="0" max="100" value="0">
+          </div>
+          <p class="tip-text">透過 3×3 高通卷積增強邊緣細節與質感；雙擊「銳利化強度」可快速歸零。</p>
+        </div>
+        <p class="tip-text">濾鏡與銳利化會與您前面的色彩調整、曲線與黑白點疊加計算。</p>
       </div>
     </div>
 
@@ -1984,6 +1995,7 @@
     // Filter
     filter: 'none',
     filterStrength: 100,
+    sharpen: 0,
     // Curves
     curveChannel: 'rgb',
     curves: {
@@ -2029,6 +2041,7 @@
       c: state.c, m: state.m, y: state.y, k: state.k,
       filter: state.filter,
       filterStrength: state.filterStrength,
+      sharpen: state.sharpen,
       curves: {
         rgb: state.curves.rgb.map(p => ({ x: p.x, y: p.y })),
         r:   state.curves.r.map(p => ({ x: p.x, y: p.y })),
@@ -2077,6 +2090,7 @@
     state.c = snap.c; state.m = snap.m; state.y = snap.y; state.k = snap.k;
     state.filter = snap.filter;
     state.filterStrength = snap.filterStrength;
+    state.sharpen = snap.sharpen || 0;
     state.curves = {
       rgb: snap.curves.rgb.map(p => ({ x: p.x, y: p.y })),
       r:   snap.curves.r.map(p => ({ x: p.x, y: p.y })),
@@ -2710,6 +2724,23 @@
       dst[i + 2] = b;
       dst[i + 3] = src[i + 3];
     }
+
+    // 9. Sharpen (3x3 convolution kernel)
+    if (state.sharpen > 0) {
+      const amount = (state.sharpen / 100) * 1.4;
+      const copy = new Uint8ClampedArray(dst);
+      const rowStride = imgW * 4;
+      for (let y = 1; y < imgH - 1; y++) {
+        for (let x = 1; x < imgW - 1; x++) {
+          const idx = (y * imgW + x) * 4;
+          for (let ch = 0; ch < 3; ch++) {
+            const c = copy[idx + ch];
+            const n = copy[idx - rowStride + ch] + copy[idx + rowStride + ch] + copy[idx - 4 + ch] + copy[idx + 4 + ch];
+            dst[idx + ch] = clamp(c + (4 * c - n) * amount * 0.25, 0, 255);
+          }
+        }
+      }
+    }
   }
 
   function scheduleRender() {
@@ -3043,6 +3074,7 @@
     { id: 'r', unit: '' }, { id: 'g', unit: '' }, { id: 'b', unit: '' },
     { id: 'c', unit: '%' }, { id: 'm', unit: '%' }, { id: 'y', unit: '%' }, { id: 'k', unit: '%' },
     { id: 'filterStrength', unit: '%' },
+    { id: 'sharpen', unit: '%' },
   ];
 
   function syncSlidersUI() {
@@ -3057,7 +3089,7 @@
       } else if (id === 'ps_gamma') {
         valEl.textContent = (state[id] / 100).toFixed(2);
       } else {
-        const noPlus = (id === 'gb_range' || id === 'filterStrength' || id === 'ucr' || id === 'gcr' || id === 'ps_vignette' || id === 'ps_fade');
+        const noPlus = (id === 'gb_range' || id === 'filterStrength' || id === 'sharpen' || id === 'ucr' || id === 'gcr' || id === 'ps_vignette' || id === 'ps_fade');
         const pfx = (state[id] > 0 && !noPlus) ? '+' : '';
         valEl.textContent = `${pfx}${state[id]}${unit}`;
       }
@@ -3212,6 +3244,7 @@
     state.c = state.m = state.y = state.k = 0;
     state.filter = 'none';
     state.filterStrength = 100;
+    state.sharpen = 0;
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'none'));
     state.curves = {
       rgb: [{ x: 0, y: 0 }, { x: 255, y: 255 }],
