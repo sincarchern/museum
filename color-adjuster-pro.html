@@ -76,6 +76,19 @@
     align-items: center;
     gap: 8px;
   }
+  /* 清楚可見的回首頁入口 */
+  #homeCoverBtn {
+    color:#f7e4bd;
+    background:linear-gradient(180deg,#536477 0%,#344456 58%,#263443 100%);
+    border:1px solid #8193a7;
+    border-bottom:3px solid #172331;
+    border-radius:9px;
+    box-shadow:0 3px 0 #172331,0 5px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);
+    font-weight:800;
+    min-height:34px;
+  }
+  #homeCoverBtn:hover { transform:translateY(-1px);filter:brightness(1.12); }
+  #homeCoverBtn:active { transform:translateY(2px);box-shadow:0 0 0 #172331,inset 0 2px 4px rgba(0,0,0,.28); }
 
   button, .btn {
     background: var(--bg-card);
@@ -128,38 +141,64 @@
 
   /* Main Course Unit Menu Bar */
   .course-menubar {
-    height: 40px;
-    background: #16161a;
-    border-bottom: 1px solid var(--border);
+    min-height: 54px;
+    background: linear-gradient(180deg, #20232a 0%, #15171c 100%);
+    border-bottom: 1px solid rgba(255,255,255,.12);
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 0 16px;
+    gap: 9px;
+    padding: 8px 16px;
     flex-shrink: 0;
     overflow-x: auto;
+    scrollbar-width: thin;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 3px 9px rgba(0,0,0,.2);
   }
   .course-menu-btn {
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid transparent;
-    padding: 5px 12px;
-    border-radius: 6px;
+    position: relative;
+    background: linear-gradient(180deg, #3a414c 0%, #292e37 52%, #222730 100%);
+    color: #e2e7ef;
+    border: 1px solid rgba(255,255,255,.17);
+    border-bottom-color: rgba(0,0,0,.62);
+    padding: 8px 13px 9px;
+    border-radius: 9px;
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.15s ease;
+    box-shadow: 0 3px 0 #11151b, 0 5px 9px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.13);
+    text-shadow: 0 1px 1px rgba(0,0,0,.35);
+    transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
   }
   .course-menu-btn:hover {
-    background: var(--bg-card);
-    color: var(--text-main);
-    border-color: var(--border);
+    filter: brightness(1.16);
+    transform: translateY(-1px);
+    color: #fff;
+    box-shadow: 0 4px 0 #11151b, 0 7px 12px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .course-menu-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #11151b, 0 2px 4px rgba(0,0,0,.25), inset 0 2px 5px rgba(0,0,0,.22);
   }
   .course-menu-btn.active {
-    background: rgba(78, 154, 241, 0.18);
-    color: var(--accent-hover);
-    border-color: rgba(78, 154, 241, 0.45);
-    font-weight: 600;
+    background: linear-gradient(180deg, #70b8ff 0%, #3988d8 55%, #2869b2 100%);
+    color: #fff;
+    border-color: rgba(190,225,255,.8);
+    border-bottom-color: #174b80;
+    font-weight: 750;
+    box-shadow: 0 2px 0 #174b80, 0 4px 9px rgba(27,105,180,.3), inset 0 1px 0 rgba(255,255,255,.42);
+    text-shadow: 0 1px 2px rgba(0,0,0,.25);
+  }
+  #unit5MenuBtn {
+    background: linear-gradient(180deg, #e4b96c 0%, #bd8736 58%, #986522 100%);
+    color: #241707;
+    border-color: #f4d69e;
+    border-bottom-color: #684313;
+    box-shadow: 0 3px 0 #684313, 0 5px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  #unit5MenuBtn.active {
+    background: linear-gradient(180deg, #ffe2a0 0%, #e6ad4f 58%, #c8892d 100%);
+    color: #241707;
+    box-shadow: 0 2px 0 #684313, 0 3px 8px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.65);
   }
 
   /* Main Layout */
@@ -778,8 +817,30 @@
   }
   .unit-nav-btn {
     font-size: 12px;
-    padding: 5px 11px;
-    border-radius: 999px;
+    font-weight: 650;
+    padding: 7px 12px 8px;
+    border-radius: 9px;
+    color: var(--text-main);
+    background: linear-gradient(180deg, #343b46 0%, #242a33 100%);
+    border: 1px solid rgba(255,255,255,.15);
+    border-bottom-color: rgba(0,0,0,.55);
+    box-shadow: 0 2px 0 #101319, 0 3px 6px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.12);
+    cursor: pointer;
+    transition: transform .13s ease, box-shadow .13s ease, filter .13s ease;
+  }
+  .unit-nav-btn:hover { filter: brightness(1.18); transform: translateY(-1px); }
+  .unit-nav-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #101319, inset 0 2px 4px rgba(0,0,0,.2); }
+  .unit-nav-btn.active {
+    color: #fff;
+    background: linear-gradient(180deg, #65aef4 0%, #367fc8 100%);
+    border-color: rgba(190,225,255,.65);
+    box-shadow: 0 2px 0 #1b4f7c, 0 3px 7px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  #unit5ModalBtn {
+    color: #251909;
+    background: linear-gradient(180deg, #f2cf8b 0%, #c58c3b 100%);
+    border-color: #f4d69e;
+    box-shadow: 0 2px 0 #76501d, 0 3px 7px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.5);
   }
   .unit-grid {
     display: grid;
@@ -1175,6 +1236,32 @@
   .practice-controls{display:flex;flex-direction:column;gap:12px;min-width:0}.practice-heading h3{font-size:17px;margin:3px 0}.practice-heading p{font-size:12px;color:var(--text-muted);line-height:1.65}.practice-controls input:not([type=color]){width:100%;min-height:40px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg-panel);color:var(--text-main);font:inherit}.practice-color-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.practice-color-row input{width:100%;height:40px;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);padding:3px}.practice-actions{display:flex;gap:8px;flex-wrap:wrap}.practice-actions button{flex:1;justify-content:center;min-height:40px}.practice-preview-wrap{min-width:0;display:flex;flex-direction:column;gap:8px}.practice-preview-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)}.practice-canvas{--p:#244B50;--s:#E8DCC5;--a:#D9784D;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;width:min(100%,470px);margin:auto;background:var(--p);color:var(--s);border-radius:5px;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 34px rgba(0,0,0,.25)}.practice-topline{font-size:clamp(8px,1.2vw,11px);letter-spacing:2px;opacity:.8;border-bottom:1px solid currentColor;padding-bottom:10px}.practice-artmark{position:absolute;z-index:-1;right:-8%;top:20%;width:64%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--s) 35%,transparent);border-radius:50%;display:grid;place-items:center}.practice-artmark span{position:absolute;width:76%;height:76%;border:1px solid color-mix(in srgb,var(--a) 70%,transparent);border-radius:50%;transform:rotate(35deg)}.practice-artmark span:nth-child(2){transform:rotate(95deg) scaleX(.65)}.practice-artmark span:nth-child(3){width:18%;height:18%;background:var(--a);border:0}.practice-copy{margin-top:auto;margin-bottom:12%}.practice-eyebrow{font-size:clamp(8px,1.2vw,11px);letter-spacing:2px;color:var(--a);font-weight:800;margin-bottom:12px}.practice-copy h2{font-size:clamp(26px,5vw,54px);line-height:1.2;letter-spacing:.03em;overflow-wrap:anywhere}.practice-copy p{font-size:clamp(10px,1.6vw,15px);margin-top:14px;line-height:1.7;max-width:85%}.practice-rule{height:3px;width:34%;background:var(--a);margin:22px 0 12px}.practice-copy small{font-size:clamp(9px,1.3vw,12px);letter-spacing:.04em}.practice-number{font-size:11px;letter-spacing:2px;align-self:flex-end}.practice-number i{font-style:normal;opacity:.55}.practice-canvas.layout-minimal{background:var(--s);color:var(--p);border:1px solid var(--p)}.practice-canvas.layout-minimal .practice-artmark{right:-15%;top:13%;width:76%;opacity:.6}.practice-canvas.layout-minimal .practice-copy{margin-bottom:5%}.practice-canvas.layout-minimal .practice-copy h2{font-weight:500}.practice-canvas.layout-editorial{background:var(--s);color:#252525;border-radius:0}.practice-canvas.layout-editorial .practice-topline{border-color:var(--p);color:var(--p)}.practice-canvas.layout-editorial .practice-copy h2{font-family:Georgia,"Noto Serif TC",serif;font-weight:700}.practice-canvas.layout-editorial .practice-artmark{border-color:var(--p);right:-12%;top:12%}.practice-hint{font-size:11px;line-height:1.65;color:var(--text-muted);max-width:470px;margin:0 auto}.practice-checklist{margin-top:14px}.practice-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.practice-check-grid label{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-main);line-height:1.6}.practice-check-grid input{accent-color:var(--accent);margin-top:3px;flex-shrink:0}
   @media(max-width:760px){.practice-studio{grid-template-columns:1fr}.practice-intro{align-items:flex-start;flex-direction:column}.practice-pill{white-space:normal}.practice-canvas{width:min(100%,420px)}.practice-check-grid{grid-template-columns:1fr}}
 
+
+  /* ===== Design Review Workbench ===== */
+  .design-review-panel{padding:15px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card)}
+  .review-upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .review-upload{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border-radius:9px;background:var(--accent);color:white;font-size:13px;font-weight:700;cursor:pointer}
+  .review-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .review-muted,.review-disclaimer{font-size:11px;color:var(--text-muted);line-height:1.65}
+  .review-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px}
+  .review-preview-box{min-width:0;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-panel)}
+  .review-subhead{font-size:12px;font-weight:800;color:var(--text-main);margin:0 0 9px}
+  .review-preview-box img{display:block;max-width:100%;max-height:520px;object-fit:contain;margin:8px auto;border-radius:6px}
+  .review-empty{min-height:220px;display:grid;place-items:center;text-align:center;padding:20px;border:1px dashed var(--border);border-radius:8px;color:var(--text-muted);font-size:12px}
+  .review-stats{font-size:11px;line-height:1.7;color:var(--text-muted);margin-top:10px;overflow-wrap:anywhere}
+  .review-form{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .review-form input{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);color:var(--text-main);font:inherit}
+  .review-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .review-score-grid label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--text-muted)}
+  .review-score-grid select{min-width:0;width:100%;min-height:38px;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);color:var(--text-main)}
+  .review-result{padding:11px;border-radius:9px;background:var(--accent-soft);font-size:12px;line-height:1.7;color:var(--text-main)}
+  .review-ai-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:11px;background:var(--bg-panel)}
+  .review-ai-box h4{font-size:14px;margin:0 0 4px}.review-ai-box p{font-size:11.5px;color:var(--text-muted);line-height:1.65;max-width:620px}
+  .review-disclaimer{margin-top:10px}
+  .review-mode-note{display:flex;flex-direction:column;gap:5px;margin:12px 0;padding:12px 14px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;background:var(--bg-panel);font-size:12px;line-height:1.7;color:var(--text-main)}
+  .review-mode-note strong{font-size:13px}.review-mode-note span{color:var(--text-muted)}.review-ai-note{border-left-color:#8b78c8}
+  @media(max-width:760px){.review-grid{grid-template-columns:1fr}.review-score-grid{grid-template-columns:1fr 1fr}.review-ai-box{align-items:flex-start;flex-direction:column}.review-ai-box button{width:100%}}
+
   /* ===== 色彩學 / 平面設計 / UX 強化 ===== */
   :root { --accent-soft: rgba(78,154,241,.13); }
   button, .btn, select, input { touch-action: manipulation; }
@@ -1227,8 +1314,10 @@
     .unit-modal-header { padding:12px 14px; }
     .unit-modal-header h2 { font-size:14px; }
     .unit-modal-body { padding:12px 13px 28px; }
-    .unit-nav { top:-12px; flex-wrap:nowrap; overflow-x:auto; padding:8px 0 10px; }
-    .unit-nav-btn { white-space:nowrap; flex:0 0 auto; }
+    .course-menubar { min-height:54px; gap:8px; padding:8px 12px; }
+    .course-menu-btn { min-height:38px; padding:8px 12px; }
+    .unit-nav { top:-12px; flex-wrap:nowrap; overflow-x:auto; padding:8px 2px 12px; }
+    .unit-nav-btn { white-space:nowrap; flex:0 0 auto; min-height:38px; }
     .lab-controls { grid-template-columns:1fr 1fr; }
     .lab-preview { grid-template-columns:1fr; }
     .palette-color { height:58px; }
@@ -1243,9 +1332,91 @@
   }
   @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 
+
+  /* 統一實作工具：輕立體按鈕 */
+  .tab-btn, .curve-ch-btn, .preset-btn, .filter-btn,
+  .workspace-toolbar button, .palette-meta button {
+    border: 1px solid rgba(255,255,255,.19);
+    border-bottom: 2px solid rgba(0,0,0,.55);
+    background: linear-gradient(180deg, #414854 0%, #303640 55%, #252b34 100%);
+    color: #edf2f8;
+    border-radius: 8px;
+    box-shadow: 0 2px 0 #11151b, 0 4px 7px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.14);
+    text-shadow: 0 1px 1px rgba(0,0,0,.35);
+    transition: transform .13s ease, box-shadow .13s ease, filter .13s ease;
+    min-height: 34px;
+  }
+  .tab-btn:hover, .curve-ch-btn:hover, .preset-btn:hover, .filter-btn:hover,
+  .workspace-toolbar button:hover, .palette-meta button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.15);
+    box-shadow: 0 3px 0 #11151b, 0 6px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .tab-btn:active, .curve-ch-btn:active, .preset-btn:active, .filter-btn:active,
+  .workspace-toolbar button:active, .palette-meta button:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #11151b, inset 0 2px 5px rgba(0,0,0,.3);
+  }
+  .tab-btn.active, .curve-ch-btn.active, .filter-btn.active {
+    background: linear-gradient(180deg, #70b8ff 0%, #3988d8 58%, #2869b2 100%);
+    color: #fff;
+    border-color: rgba(190,225,255,.75);
+    border-bottom-color: #174b80;
+    box-shadow: 0 2px 0 #174b80, 0 4px 8px rgba(27,105,180,.28), inset 0 1px 0 rgba(255,255,255,.38);
+  }
+  .preset-btn { background:linear-gradient(180deg,#52634f,#354633); border-bottom-color:#1d2b1b; }
+  .filter-btn { min-height:38px; }
+  .curve-ch-btn { min-height:34px; }
+
+  /* 封面／目錄頁 */
+  .cover-screen { position:fixed; inset:0; z-index:9999; overflow-y:auto; padding:clamp(18px,4vw,48px); background:radial-gradient(circle at 18% 12%,rgba(69,133,190,.25),transparent 32%),radial-gradient(circle at 88% 80%,rgba(194,145,65,.16),transparent 30%),linear-gradient(145deg,#10151d,#202a36 55%,#11151b); display:flex; align-items:center; justify-content:center; }
+  .cover-inner { width:min(1080px,100%); margin:auto; }
+  .cover-hero { text-align:center; padding:clamp(24px,5vw,56px) 18px 30px; border:1px solid rgba(255,255,255,.14); border-radius:24px; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 24px 65px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12); }
+  .cover-mark { width:72px;height:72px;margin:0 auto 18px;border-radius:22px;background:conic-gradient(#ff6262,#ffd45b,#62d68a,#42d4d4,#5c9dff,#c17ae8,#ff6262);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 2px 5px rgba(255,255,255,.45); }
+  .cover-kicker { color:#e3bd78; letter-spacing:.28em; font-size:11px; font-weight:700; }
+  .cover-hero h1 { font-size:clamp(28px,5vw,48px); margin:12px 0 10px; letter-spacing:.06em; }
+  .cover-hero p { color:#c1cad5; font-size:clamp(13px,2vw,16px); line-height:1.8; max-width:650px; margin:0 auto; }
+  .cover-actions { margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .cover-enter { padding:12px 24px; border-radius:12px; font-size:14px; font-weight:800; color:#241707; background:linear-gradient(180deg,#ffe4a8,#d59b43 60%,#a87327); border:1px solid #ffe2a0; border-bottom:3px solid #704817; box-shadow:0 5px 0 #382611,0 10px 20px rgba(0,0,0,.28),inset 0 1px 0 #fff4d8; }
+  .cover-enter:active { transform:translateY(3px);box-shadow:0 2px 0 #382611,inset 0 2px 5px rgba(0,0,0,.2); }
+  .cover-index-title { text-align:center; margin:28px 0 14px; color:#dce5ef; font-size:14px; letter-spacing:.18em; }
+  .cover-index { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .cover-index button { min-height:86px; padding:13px; text-align:left; white-space:normal; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:7px; border-radius:13px; background:linear-gradient(180deg,#3c4653,#252d38); border:1px solid rgba(255,255,255,.17); border-bottom:3px solid #111820; box-shadow:0 4px 0 #0c1117,0 8px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.14); }
+  .cover-index button:hover { transform:translateY(-2px);filter:brightness(1.14); }
+  .cover-index button strong { font-size:13px; color:#f5f7fa; }
+  .cover-index button small { font-size:11px; color:#b8c4d1; line-height:1.4; }
+  .cover-index button:last-child { background:linear-gradient(180deg,#e5bd78,#a97732); border-color:#f5d9a5; border-bottom-color:#65451c; }
+  .cover-index button:last-child strong,.cover-index button:last-child small { color:#241707; }
+  .cover-foot { text-align:center; color:#8492a3; font-size:11px; margin:20px 0 4px; }
+  @media(max-width:760px) { .cover-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover-index button{min-height:76px;padding:10px}.cover-hero{border-radius:18px} }
+  @media(max-width:380px) { .cover-index{grid-template-columns:1fr 1fr}.cover-index button strong{font-size:12px}.cover-index button small{font-size:10px} }
+
 </style>
 </head>
 <body>
+
+<section class="cover-screen" id="coverScreen" aria-label="色彩調整器封面與目錄">
+  <div class="cover-inner">
+    <div class="cover-hero">
+      <div class="cover-mark" aria-hidden="true"></div>
+      <div class="cover-kicker">COLOR · DESIGN · IMAGE WORKSHOP</div>
+      <h1>色彩調整器 PRO</h1>
+      <p>從色彩原理、平面設計到專業修色與印前觀念，<br>結合理論學習、視覺檢測與實際影像調整。</p>
+      <div class="cover-actions"><button class="cover-enter" id="coverEnterBtn">進入調色工作室　→</button></div>
+    </div>
+    <h2 class="cover-index-title">課程目錄・七大單元</h2>
+    <div class="cover-index">
+      <button data-cover-sec="sec1"><strong>01｜色彩學</strong><small>認識色彩、色相與色彩關係</small></button>
+      <button data-cover-sec="sec2"><strong>02｜設計色彩學</strong><small>配色原則、情緒與應用</small></button>
+      <button data-cover-sec="sec3"><strong>03｜平面設計概論</strong><small>版面、層級與視覺溝通</small></button>
+      <button data-cover-sec="sec4"><strong>04｜修色與印前</strong><small>影像校正、網點與印刷觀念</small></button>
+      <button data-cover-sec="sec5"><strong>05｜設計實戰教室</strong><small>配色練習與設計實務</small></button>
+      <button data-cover-sec="sec6"><strong>06｜設計檢測與 AI 評審</strong><small>檢查作品並整理評審資料</small></button>
+      <button data-cover-studio="1"><strong>07｜調色實作</strong><small>上傳圖片、曲線、濾鏡與精修</small></button>
+    </div>
+    <div class="cover-foot">支援桌面與手機操作｜影像調整於本機瀏覽器中進行</div>
+  </div>
+</section>
 
 <header>
   <div class="brand">
@@ -1253,6 +1424,7 @@
     <span>平面設計&amp;色彩複製</span>
   </div>
   <div class="header-actions">
+    <button id="homeCoverBtn" type="button" title="返回封面與七大單元目錄" aria-label="返回封面與目錄">⌂ 回首頁</button>
     <button id="fontSizeBtn" title="切換文字大小">字體：標準</button>
     <button id="themeToggleBtn" title="切換深色／淺色顯示">☀️ 淺色模式</button>
     <input type="file" id="fileInput" accept="image/*">
@@ -1267,7 +1439,8 @@
   <button class="course-menu-btn" data-open-sec="sec3">第三單元：平面設計概論</button>
   <button class="course-menu-btn" data-open-sec="sec4">第四單元：修色</button>
   <button class="course-menu-btn" data-open-sec="sec5">第五單元：設計實戰教室</button>
-  <button class="course-menu-btn active" id="unit5MenuBtn" data-action="studio">第六單元：調色實作</button>
+  <button class="course-menu-btn" data-open-sec="sec6">第六單元：設計檢測與 AI 評審</button>
+  <button class="course-menu-btn active" id="unit5MenuBtn" data-action="studio">第七單元：調色實作</button>
 </nav>
 
 <main>
@@ -1452,21 +1625,21 @@
       <div class="tab-pane" id="tab-prepress">
         <div class="sel-card">
           <div class="sel-card-header">
-            <span>印材紙質與網點擴大補償（Dot Gain / TVI）</span>
+            <span>印前色彩管理｜紙張條件與網點擴大補償（Dot Gain / TVI）</span>
           </div>
           <div class="paper-select-row">
             <select id="paperStockSelect" aria-label="選擇印材紙質">
-              <option value="none">不套用紙質補償 (0%)</option>
-              <option value="coated">銅版紙 / 特銅 (Coated・擴大 14%・TAC 320%)</option>
-              <option value="matte">雪銅 / 霧面塗佈 (Matte・擴大 16%・TAC 300%)</option>
-              <option value="art">高白藝術紙 / 萊妮 (Art・擴大 20%・TAC 280%)</option>
-              <option value="uncoated">道林 / 模造非塗佈 (Uncoated・擴大 24%・TAC 260%)</option>
-              <option value="newsprint">新聞紙 / 再生紙 (Newsprint・擴大 32%・TAC 220%)</option>
+              <option value="none">不套用示意補償 (0%)</option>
+              <option value="coated">銅版紙／特銅（Coated・示意 TVI 14%・TAC 320%）</option>
+              <option value="matte">雪銅／霧面塗佈（Matte・示意 TVI 16%・TAC 300%）</option>
+              <option value="art">高白藝術紙／萊妮（Art・示意 TVI 20%・TAC 280%）</option>
+              <option value="uncoated">道林／模造非塗佈（Uncoated・示意 TVI 24%・TAC 260%）</option>
+              <option value="newsprint">新聞紙／再生紙（Newsprint・示意 TVI 32%・TAC 220%）</option>
             </select>
-            <button id="autoPaperAdjustBtn" class="primary paper-auto-btn" title="依所選紙質網點擴大率自動補償 CMYK 曲線與 UCR/GCR">✨ 自動調整</button>
+            <button id="autoPaperAdjustBtn" class="primary paper-auto-btn" title="依教學示意預設建立 CMYK 曲線與 UCR/GCR">套用示意補償</button>
           </div>
           <div id="paperStockInfo" class="paper-info-badge">目前紙質：未選擇補償｜建議先選取紙質，再點「自動調整」套用網點擴大逆向補償曲線。</div>
-          <p class="tip-text">不同紙張吸墨性會造成網點擴大（TVI），使中間調偏深、細節糊化。按下「自動調整」會自動在 <strong>CMYK 曲線</strong>建立 50% 中間調逆向減墨補償，並同步調整建議的 UCR/GCR 與總墨量上限。</p>
+          <p class="tip-text">紙張、油墨、網點形式、印刷機與印刷條件都會影響網點擴大（TVI）。本工具數值是<strong>教學示意預設</strong>，不是該紙張的固定標準；按下「套用示意補償」會建立一條示範 CMYK 曲線，並調整 UCR/GCR 與 TAC。正式印刷請依印刷廠提供的 ICC／印刷特性檔、控制條量測或打樣結果設定。</p>
         </div>
         <div class="sel-card">
           <div class="sel-card-header">
@@ -1684,7 +1857,8 @@
         <button class="unit-nav-btn" data-sec="sec3">第三單元：平面設計概論</button>
         <button class="unit-nav-btn" data-sec="sec4">第四單元：修色</button>
         <button class="unit-nav-btn" data-sec="sec5">第五單元：設計實戰教室</button>
-        <button class="unit-nav-btn" id="unit5ModalBtn" data-action="studio">第六單元：調色實作（進入畫布）</button>
+        <button class="unit-nav-btn" data-sec="sec6">第六單元：設計檢測與 AI 評審</button>
+        <button class="unit-nav-btn" id="unit5ModalBtn" data-action="studio">第七單元：調色實作（進入畫布）</button>
       </div>
 
       <!-- 第一單元：色彩學 -->
@@ -1920,7 +2094,7 @@
               (5) <em>同時對比</em>（防止灰字在彩底上產生髒色錯覺）、
               (6) <em>彩度對比</em>（以大面積低彩襯托高彩重點）、
               (7) <em>面積對比</em>（高明度黃色只需極小面積即可平衡大面積深紫）。</li>
-            <li><strong>印刷網點擴大（Dot Gain / TVI）：</strong>非塗佈紙（如道林紙、模造紙）吸墨性高，網點擴大常達 18%–25%，遠高於銅版紙（12%–15%）；設計師在排版時應適度提亮中間調並避免極細微的淺灰漸層。</li>
+
           </ul>
         </div>
 
@@ -2047,6 +2221,17 @@
           </div>
         </div>
         <div class="unit-card" style="margin-top:12px;">
+          <h3>印刷網點擴大（Dot Gain／TVI）與補償</h3>
+          <ul>
+            <li><strong>TVI 是什麼：</strong>印刷後網點的測得調值，相較於印版／數位網點的名義調值增加多少；包含機械性網點擴大與光學效應，常以百分點表示，並非單純「紙張吸墨率」。</li>
+            <li><strong>影響因素：</strong>紙張塗佈與吸收性、油墨流變特性、網線數與網點形狀、印刷壓力、橡皮布、印刷速度及設備狀態都會影響 TVI。</li>
+            <li><strong>補償方式：</strong>依印刷條件量測控制條，建立或採用對應的印刷特性／ICC Profile，再透過 RIP 或色彩管理曲線補償；不能只憑紙張名稱套用固定百分比。</li>
+            <li><strong>本工具的紙張選項：</strong>目前提供的是教學用示意參數，方便理解曲線補償概念，不代表 ISO、Fogra 或任何印刷廠的標準數值，也不能取代正式打樣。</li>
+          </ul>
+          <div class="ux-callout"><strong>位置調整：</strong>網點擴大率與補償已歸入「第四單元：修色／印前色彩管理」，實作控制則保留在「印前」分頁，與紙張條件、UCR／GCR、TAC 一起管理。</div>
+        </div>
+
+        <div class="unit-card" style="margin-top:12px;">
           <h3>專業印前修色標準作業流程（SOP）</h3>
           <ol style="padding-left:18px;font-size:12.5px;">
             <li><strong>定黑白點（Set Highlight &amp; Shadow）：</strong>先鎖定白點（C3, M3, Y5, K0）與黑點（C88, M88, Y92, K80），建立動態範圍。</li>
@@ -2087,6 +2272,45 @@
           </div>
         </section>
         <div class="unit-card practice-checklist"><h3>作品完成前的設計師自我檢核</h3><div class="practice-check-grid"><label><input type="checkbox"> 主訊息清楚，第一眼知道作品在說什麼</label><label><input type="checkbox"> 主標、副標、細節有明確字級層次</label><label><input type="checkbox"> 主色、輔色、點綴色比例有節制</label><label><input type="checkbox"> 文字與背景對比足夠，手機也容易閱讀</label><label><input type="checkbox"> 對齊、間距與留白具有一致性</label><label><input type="checkbox"> 縮小檢視仍能辨識重點，沒有資訊過載</label></div><p class="lab-note">練習提醒：本頁為版面與色彩概念練習，PNG 為示意作品輸出；正式印刷仍須依成品尺寸、解析度、出血、色彩設定及印刷廠規範完稿。</p></div>
+      </div>
+
+      <!-- 第六單元：設計檢測與 AI 評審 -->
+      <div id="sec6" class="unit-sec" style="display:none;">
+        <div class="practice-intro">
+          <div><span class="practice-kicker">DESIGN REVIEW WORKBENCH</span><h3>設計檢測與 AI 評審</h3><p>分成兩種獨立模式：本機模式只提供可量測的影像數據與自我檢核；AI 模式才負責理解作品內容、視覺焦點與設計意圖。兩者不混用、不冒充。</p></div>
+          <div class="practice-pill">雙模式｜客觀檢測 × AI 視覺評審</div>
+        </div>
+        <section class="design-review-panel">
+          <div class="review-upload-row">
+            <label class="review-upload">📁 選擇作品圖片<input type="file" id="reviewImageInput" accept="image/*"></label>
+            <span id="reviewFileName" class="review-muted">尚未選擇圖片</span>
+          </div>
+          <div class="review-mode-note"><strong>模式 A｜本機客觀檢測</strong><span>不需要網路或 AI。可量測尺寸、亮度、亮度分布與彩度指標；這些數據不能單獨證明作品好看，也不會自動判斷主題是否清楚。</span></div>
+          <div class="review-grid">
+            <div class="review-preview-box"><div class="review-subhead">作品預覽與影像數據</div><img id="reviewImagePreview" alt="待評審作品預覽" hidden><div id="reviewEmpty" class="review-empty">上傳圖片後，將在此顯示作品</div><div id="reviewImageStats" class="review-stats">影像分析：等待上傳</div></div>
+            <div class="review-form">
+              <label class="lab-field">作品類型<select id="reviewType"><option>活動海報</option><option>促銷 DM／菜單</option><option>社群貼文</option><option>賀卡／祝福圖</option><option>品牌識別</option><option>其他平面設計</option></select></label>
+              <label class="lab-field">主要受眾<input id="reviewAudience" value="一般消費者" maxlength="80"></label>
+              <label class="lab-field">作品目的<input id="reviewGoal" value="清楚傳達主訊息並引導閱讀" maxlength="120"></label>
+              <p class="review-subhead">作者自我檢核（每項 1–5 分；分數由你填寫，不是程式自動評審）</p>
+              <div class="review-score-grid">
+                <label>色彩配置<select class="review-score" data-dimension="色彩配置"><option value="3">3｜普通</option><option value="1">1｜待改善</option><option value="2">2｜偏弱</option><option value="4">4｜良好</option><option value="5">5｜非常好</option></select></label>
+                <label>資訊層級<select class="review-score" data-dimension="資訊層級"><option value="3">3｜普通</option><option value="1">1｜待改善</option><option value="2">2｜偏弱</option><option value="4">4｜良好</option><option value="5">5｜非常好</option></select></label>
+                <label>字體易讀性<select class="review-score" data-dimension="字體易讀性"><option value="3">3｜普通</option><option value="1">1｜待改善</option><option value="2">2｜偏弱</option><option value="4">4｜良好</option><option value="5">5｜非常好</option></select></label>
+                <label>構圖與對齊<select class="review-score" data-dimension="構圖與對齊"><option value="3">3｜普通</option><option value="1">1｜待改善</option><option value="2">2｜偏弱</option><option value="4">4｜良好</option><option value="5">5｜非常好</option></select></label>
+                <label>留白與節奏<select class="review-score" data-dimension="留白與節奏"><option value="3">3｜普通</option><option value="1">1｜待改善</option><option value="2">2｜偏弱</option><option value="4">4｜良好</option><option value="5">5｜非常好</option></select></label>
+              </div>
+              <button type="button" class="primary" id="reviewEvaluateBtn">計算自我檢核分數</button>
+              <div id="reviewScoreResult" class="review-result" aria-live="polite">尚未評分。請依作品實際狀況選擇各項分數。</div>
+            </div>
+          </div>
+          <div class="review-mode-note review-ai-note"><strong>模式 B｜AI 視覺評審（需要外部 AI）</strong><span>本 HTML 不會直接連線 AI。請複製下方指令，再把作品圖片一起附到支援圖片理解的 AI 對話中；AI 才能根據實際畫面分析。</span></div>
+          <div class="review-ai-box"><div><h4>🤖 AI 專業設計評審指令</h4><p>要求 AI 逐項說明證據、問題位置、修改方式與評分理由；若看不清楚，必須標示無法判斷，不得猜測。</p></div><button type="button" id="reviewCopyPromptBtn">複製 AI 評審指令</button></div>
+          <div class="review-mode-note review-ai-note"><strong>📦 評審資料包使用說明</strong><span>下載後，請使用您慣用、熟悉且支援圖片理解的 AI（例如平常使用的 ChatGPT、Gemini 或其他視覺 AI）。解壓縮資料包後，將作品圖片與「AI評審Prompt.txt」一起附加到該 AI 對話中，再請它依評審規準分析。資料包不會自動連線或指定任何 AI 平台。</span></div>
+          <div class="review-download-row" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button type="button" class="primary" id="reviewDownloadPackBtn" disabled>📦 下載完整評審資料包 ZIP</button><button type="button" id="reviewDownloadPromptBtn">下載 Prompt TXT</button></div>
+          <p class="review-muted" id="reviewPackStatus">請先選擇作品圖片，才能打包圖片、評審指令與使用說明。</p>
+          <p class="review-disclaimer">能力界線：本機數據是影像統計，不等於設計品質判定；自我檢核分數由使用者自行填寫。AI 評審指令只是提示文字，必須將圖片另行交給支援視覺理解的 AI，才會有圖像判讀。AI 評分仍屬依評分規準所做的專業意見，不是客觀定論。</p>
+        </section>
       </div>
     </div>
   </div>
@@ -2989,9 +3213,9 @@
     const spec = PAPER_STOCKS[state.paperStock] || PAPER_STOCKS.none;
     paperStockSelect.value = state.paperStock;
     if (state.paperStock === 'none') {
-      paperStockInfo.textContent = '目前紙質：不套用補償｜建議先選取紙質，再點「自動調整」套用網點擴大逆向補償曲線。';
+      paperStockInfo.textContent = '目前未套用示意補償｜請依實際印刷條件選擇教學情境，再套用示意曲線；正式印刷不可直接以紙張名稱推定 TVI。';
     } else {
-      paperStockInfo.textContent = `紙質：${spec.name}｜網點擴大率：${spec.dotGain}%｜建議總墨上限：${spec.tac}%｜${spec.note}`;
+      paperStockInfo.textContent = `紙質：${spec.name}｜示意 TVI 參數：${spec.dotGain}%（非通用標準）｜示意 TAC：${spec.tac}%｜${spec.note}`;
     }
   }
 
@@ -3029,7 +3253,7 @@
         state.gcr = spec.gcr;
         state.ps_gamma = spec.gamma;
         state.tacLimitEnable = true;
-        showToast(`已依「${spec.name}」自動補償 ${spec.dotGain}% 網點擴大`);
+        showToast(`已套用「${spec.name}」教學示意曲線（${spec.dotGain}%）`);
       }
       updatePaperStockInfo();
       syncSlidersUI();
@@ -3541,6 +3765,116 @@
     update();
   })();
 
+
+  // ===== Design Review Workbench: local image metrics + AI prompt helper =====
+  (() => {
+    const input = document.getElementById('reviewImageInput');
+    if (!input) return;
+    const preview = document.getElementById('reviewImagePreview');
+    const empty = document.getElementById('reviewEmpty');
+    const stats = document.getElementById('reviewImageStats');
+    const fileName = document.getElementById('reviewFileName');
+    let imageMetrics = null;
+    let currentObjectUrl = null;
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(file);
+      preview.src = currentObjectUrl;
+      preview.hidden = false; empty.hidden = true; fileName.textContent = file.name;
+      preview.onload = () => {
+        const maxSide = 420, scale = Math.min(1, maxSide / Math.max(preview.naturalWidth, preview.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(preview.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(preview.naturalHeight * scale));
+        const ctx = canvas.getContext('2d', {willReadFrequently:true});
+        ctx.drawImage(preview, 0, 0, canvas.width, canvas.height);
+        const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+        let sum=0,sumSq=0,sat=0,count=0;
+        for(let i=0;i<data.length;i+=4){
+          const r=data[i]/255,g=data[i+1]/255,b=data[i+2]/255;
+          const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+          const lum=.2126*r+.7152*g+.0722*b;
+          sum+=lum;sumSq+=lum*lum;sat+=(mx===0?0:(mx-mn)/mx);count++;
+        }
+        const mean=sum/count, contrast=Math.sqrt(Math.max(0,sumSq/count-mean*mean));
+        imageMetrics={width:preview.naturalWidth,height:preview.naturalHeight,brightness:mean*100,contrast:contrast*100,saturation:sat/count*100};
+        stats.textContent=`影像尺寸：${imageMetrics.width} × ${imageMetrics.height}px｜平均亮度：${imageMetrics.brightness.toFixed(1)}%｜亮度離散程度：${imageMetrics.contrast.toFixed(1)}｜平均彩度指標：${imageMetrics.saturation.toFixed(1)}%（取樣估算，非專業色彩量測）`;
+      };
+    });
+    document.getElementById('reviewEvaluateBtn').addEventListener('click',()=>{
+      const items=[...document.querySelectorAll('.review-score')].map(el=>({name:el.dataset.dimension,score:Number(el.value)}));
+      const total=items.reduce((a,b)=>a+b.score,0), avg=total/items.length;
+      const weakest=items.filter(x=>x.score===Math.min(...items.map(y=>y.score))).map(x=>x.name).join('、');
+      const band=avg>=4.5?'表現成熟':avg>=3.7?'整體良好':avg>=2.8?'具備基礎，仍有改善空間':'建議優先調整基本架構';
+      let metricNote='尚未上傳作品影像，無法提供像素分析。';
+      if(imageMetrics){
+        const notes=[];
+        if(imageMetrics.brightness<28)notes.push('整體偏暗，請確認小字與暗部資訊是否清楚');
+        if(imageMetrics.brightness>82)notes.push('整體偏亮，請確認淺色文字或細節是否消失');
+        if(imageMetrics.contrast<13)notes.push('整體亮度變化較小，主次層級可能需要加強');
+        if(imageMetrics.saturation>68)notes.push('平均彩度偏高，請檢查是否有過多元素同時搶眼');
+        metricNote=notes.length?notes.join('；')+'。':'像素統計未見明顯極端值；仍需以實際閱讀與設計目的判斷。';
+      }
+      document.getElementById('reviewScoreResult').innerHTML=`<strong>作者自評合計：${total} / 25（${avg.toFixed(1)} / 5）｜自評參考：${band}</strong><br>優先檢視：${weakest}。<br>影像提示：${metricNote}<br><span style="color:var(--text-muted)">此分數是自我檢核，不是 AI 專業評分或印刷驗收結果。</span>`;
+    });
+    function buildReviewPrompt(){
+      const scores=[...document.querySelectorAll('.review-score')].map(el=>`${el.dataset.dimension}：${el.value}/5`).join('；');
+      const metrics=imageMetrics?`圖片尺寸 ${imageMetrics.width}×${imageMetrics.height}px；平均亮度 ${imageMetrics.brightness.toFixed(1)}%；亮度離散程度 ${imageMetrics.contrast.toFixed(1)}；平均彩度指標 ${imageMetrics.saturation.toFixed(1)}%。`:'尚未取得本機影像統計。';
+      return `請以資深平面設計總監身分，仔細檢視我附上的作品圖片。請先確認圖片是否成功收到、是否清晰可讀；不要只給籠統稱讚，請依下列面向逐項分析並提出可執行修改：
+1. 色彩配置與色彩心理（主色、輔色、點綴色、明度／彩度、對比）
+2. 資訊層級與視覺動線（第一眼焦點、主副標、閱讀順序）
+3. 字體與易讀性（字級、字重、行距、背景對比）
+4. 構圖、對齊、比例與視覺平衡
+5. 留白、節奏與整體一致性
+
+作品類型：${document.getElementById('reviewType').value}
+主要受眾：${document.getElementById('reviewAudience').value}
+設計目的：${document.getElementById('reviewGoal').value}
+作者自我檢核：${scores}
+本機影像統計（僅供參考）：${metrics}
+
+請先描述你在圖片中實際看見的內容，再給出五項各 20 分、總分 100 分的「依此評分規準之專業意見」，每項分數都必須附上可在圖片中指出的證據與扣分理由。評分面向為：色彩配置、資訊層級與視覺動線、字體易讀性、構圖與對齊、留白與整體一致性。另列出三個最優先修改處，依「目前問題／畫面位置／建議修改／預期效果」格式說明，並在可確認時提供色碼、字級層級、間距或版面調整建議。若圖片解析度、文字內容或情境不足以判斷，請標示「無法判斷」並降低信心，不得臆測。最後列出評審信心（高／中／低）及其限制，並區分審美建議、可量測規格與印刷技術要求。總分不得被描述為絕對客觀或唯一標準。
+
+請注意：這是設計評估參考，不是唯一標準；請尊重作品類型與設計目的，不要把不同用途的作品套用同一種風格偏好。`;
+    }
+    function downloadText(name, content){
+      const blob=new Blob([content],{type:'text/plain;charset=utf-8'}); const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+    function crc32(bytes){let c=-1;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0);}return (c^(-1))>>>0;}
+    function makeZip(files){
+      const enc=new TextEncoder(), local=[], central=[];let offset=0;
+      const u16=(v)=>new Uint8Array([v&255,(v>>>8)&255]),u32=(v)=>new Uint8Array([v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]);
+      const join=(parts)=>{const size=parts.reduce((n,x)=>n+x.length,0),out=new Uint8Array(size);let at=0;for(const part of parts){out.set(part,at);at+=part.length;}return out;};
+      for(const f of files){const name=enc.encode(f.name),data=f.data instanceof Uint8Array?f.data:enc.encode(f.data),crc=crc32(data);
+        const lh=join([u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),name,data]);local.push(lh);
+        const ch=join([u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset),name]);central.push(ch);offset+=lh.length;
+      }
+      const csize=central.reduce((n,x)=>n+x.length,0),count=files.length;
+      const end=join([u32(0x06054b50),u16(0),u16(0),u16(count),u16(count),u32(csize),u32(offset),u16(0)]);
+      return new Blob([...local,...central,end],{type:'application/zip'});
+    }
+    const packBtn=document.getElementById('reviewDownloadPackBtn'), promptBtn=document.getElementById('reviewDownloadPromptBtn');
+    packBtn.addEventListener('click',async()=>{
+      const file=input.files&&input.files[0];if(!file){showToast('請先選擇作品圖片。');return;}
+      const prompt=buildReviewPrompt();
+      const readme=`平面設計 AI 評審資料包\n\n請使用您慣用、熟悉且支援圖片理解的 AI 工具進行評審。本資料包不指定、不連線任何 AI 平台。\n\n使用步驟：\n1. 解壓縮本 ZIP。\n2. 開啟您平常使用的 AI 對話（需支援圖片／視覺理解）。\n3. 將「作品圖片」與「AI評審Prompt.txt」同時附加至同一則訊息。\n4. 送出後，請 AI 依 Prompt 中的五大面向、評分規準與證據要求進行分析。\n5. 若 AI 無法讀取圖片，請重新附加圖片，不要只貼 Prompt。\n\n提醒：AI 評分屬依規準形成的專業參考意見，不是客觀定論。不同 AI 的判斷可能不同。\n`;
+      const rubric=`評審項目與配分（總分 100 分）\n1. 色彩配置與協調：20 分\n2. 資訊層級與視覺動線：20 分\n3. 字體與文字易讀性：20 分\n4. 構圖、對齊與視覺平衡：20 分\n5. 留白、節奏與整體一致性：20 分\n\n每項均須附畫面證據、問題位置、扣分理由及修改方向；資訊不足須標示「無法判斷」。\n`;
+      try{const imageBytes=new Uint8Array(await file.arrayBuffer());const zip=makeZip([{name:file.name||'作品圖片',data:imageBytes},{name:'AI評審Prompt.txt',data:prompt},{name:'評審資料包使用說明.txt',data:readme},{name:'評審項目與配分.txt',data:rubric}]);const url=URL.createObjectURL(zip);const a=document.createElement('a');a.href=url;a.download='平面設計_AI評審資料包.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);showToast('評審資料包已下載，請交給您慣用的視覺 AI。');}
+      catch(e){showToast('打包失敗，請改用個別下載。');}
+    });
+    promptBtn.addEventListener('click',()=>downloadText('AI評審Prompt.txt',buildReviewPrompt()));
+    document.getElementById('reviewCopyPromptBtn').addEventListener('click',async()=>{
+      const prompt=buildReviewPrompt();
+      try{await navigator.clipboard.writeText(prompt);showToast('已複製 AI 設計評審指令；請附上作品圖片一起使用。');}
+      catch{const ta=document.createElement('textarea');ta.value=prompt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast('已複製 AI 設計評審指令；請附上作品圖片一起使用。');}
+    });
+    input.addEventListener('change',()=>{packBtn.disabled=!(input.files&&input.files[0]);document.getElementById('reviewPackStatus').textContent=packBtn.disabled?'請先選擇作品圖片，才能打包圖片、評審指令與使用說明。':'已選取作品；資料包將包含圖片、Prompt、評審配分及使用說明。';});
+
+  })();
+
   // ===== Course Units Modal & Main Menu Bar =====
   const unit1Modal = document.getElementById('unit1Modal');
   const closeUnit1Btn = document.getElementById('closeUnit1Btn');
@@ -3662,6 +3996,35 @@
   drawCurveEditor();
   createDemoImage();
 })();
+
+
+  // 封面目錄與回首頁：統一處理畫面狀態，避免從課程／實作區迷路
+  (() => {
+    const cover = document.getElementById('coverScreen');
+    const modal = document.getElementById('unit1Modal');
+    const enter = () => {
+      if (cover) cover.style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    const goHome = () => {
+      if (modal) modal.classList.remove('open');
+      document.body.style.overflow = '';
+      if (cover) cover.style.display = 'flex';
+      if (cover) cover.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('coverEnterBtn')?.addEventListener('click', enter);
+    document.getElementById('homeCoverBtn')?.addEventListener('click', goHome);
+    document.querySelectorAll('[data-cover-sec]').forEach(btn => btn.addEventListener('click', () => {
+      enter();
+      const target = btn.getAttribute('data-cover-sec');
+      document.querySelector(`[data-open-sec="${target}"]`)?.click();
+    }));
+    document.querySelectorAll('[data-cover-studio]').forEach(btn => btn.addEventListener('click', () => {
+      enter(); document.querySelector('#unit5MenuBtn')?.click();
+    }));
+  })();
+
 </script>
 <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 </body>
