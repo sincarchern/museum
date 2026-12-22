@@ -1494,7 +1494,7 @@
   @media(max-width:820px) { body.focus-mode .preview-column { flex-basis:62%; max-height:66%; } }
 
   @media(max-width:820px) {
-    body:not(.focus-mode) .preview-column { flex-basis:56%; max-height:62%; }
+    body:not(.focus-mode) .preview-column { flex-basis:60%; max-height:66%; }
     body.focus-mode .preview-column { flex-basis:64%; max-height:68%; }
     .preview-column .workspace { min-height:170px; padding:6px; }
     .workspace-toolbar { gap:4px; padding:5px 6px; }
@@ -1504,6 +1504,22 @@
     #splitRange { margin:2px 14px; }
     .app-footer { display:none; }
   }
+
+  .unit-toc { margin-bottom:14px; border:1px solid var(--border); border-radius:10px; padding:8px 12px; }
+  .unit-toc summary { cursor:pointer; font-weight:600; min-height:30px; line-height:30px; }
+  .unit-toc div { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .unit-toc button { white-space:normal; text-align:left; min-height:36px; }
+  .unit-modal-body h3 { scroll-margin-top:12px; }
+
+  .tap-hint { flex-shrink:0; background:var(--bg-panel); color:var(--text-main); font-size:12px; line-height:1.5; text-align:center; padding:3px 6px; }
+
+  .dot-quick { position:absolute; left:8px; right:8px; bottom:8px; z-index:18; background:var(--bg-panel); border:1px solid var(--border); border-radius:10px; padding:6px 10px; text-align:center; }
+  .dot-quick[hidden] { display:none; }
+  .dot-quick select { width:100%; max-width:420px; min-height:36px; background:var(--bg-card); color:var(--text-main); border:1px solid var(--border); border-radius:8px; padding:4px 8px; }
+  .dot-quick p { font-size:11px; color:var(--text-muted); margin-top:3px; }
+
+  #sp-before:empty { display:none; }
+  #sp-before { color:var(--text-main); }
 
 </style>
 </head>
@@ -1518,7 +1534,7 @@
       <p>從色彩科學、視覺傳達到影像修色與印前管理，<br>建立可理解、可操作、可檢核的設計工作流程。</p>
       <div class="cover-actions"><button class="cover-enter" id="coverEnterBtn">進入調色工作室　→</button></div>
     </div>
-    <h2 class="cover-index-title">課程目錄・七大單元</h2>
+    <h2 class="cover-index-title">課程目錄・七大單元＋專論</h2>
     <div class="cover-index">
       <button data-cover-sec="sec1"><strong>01｜色彩學</strong><small>認識色彩、色相與色彩關係</small></button>
       <button data-cover-sec="sec2"><strong>02｜設計色彩學</strong><small>配色原則、情緒與應用</small></button>
@@ -1564,11 +1580,13 @@
   <section class="workspace" id="workspace">
     <div id="modeBanner" class="mode-banner hidden">請點擊圖片設定基準點</div>
     <div id="samplePin" class="sample-pin hidden"></div>
+    <div class="dot-quick" id="dotQuick" hidden><select id="dotSelect" aria-label="網點擴大補償紙質"></select><p>教學示意值。若印刷廠的 ICC 描述檔已含網點擴大，請勿重複補償。</p></div>
     <button type="button" id="focusBtn" aria-pressed="false">⤢ 放大圖片</button>
     <canvas id="previewCanvas"></canvas>
     <canvas id="splitCanvas" hidden></canvas>
     <div class="canvas-hint">點擊圖片任意處顯示該點 C% M% Y% K% 與總墨量 ｜ 支援拖曳與 Ctrl+V 貼上圖片</div>
   </section>
+  <p class="tap-hint">👆 用手指點圖片任一點，即可顯示該點色彩資訊（CMYK／RGB／總墨量）</p>
   <div class="sample-readout-bar" aria-label="取樣點 CMYK 資訊列">
     <div id="sampleTooltip" class="sample-tooltip hidden">
       <div id="sampleSwatch" class="sample-swatch"></div>
@@ -1580,6 +1598,7 @@
           <span class="k-val" id="sp-k">K0%</span>
           <span class="sample-tac" id="sp-tac">總墨 0%</span>
         </div>
+        <div class="sample-rgb" id="sp-before"></div>
         <div class="sample-rgb" id="sp-rgb">RGB(0, 0, 0) ｜ 點擊圖片更新取樣</div>
       </div>
     </div>
@@ -1588,6 +1607,7 @@
     <button id="undoBtn" title="還原上一個動作 (Ctrl+Z)" disabled>↩ 還原</button>
     <button id="compareBtn" title="按住檢視原圖">👁 比對原圖</button>
     <button id="splitBtn" type="button" aria-pressed="false">◧ 分割比對</button>
+    <button id="dotBtn" type="button" aria-expanded="false">◍ 網點補償</button>
     <button id="resetAllBtn" class="danger">↺ 全部重設</button>
         <button id="exportBtn" class="primary">💾 原尺寸匯出</button>
   </div>
@@ -2133,9 +2153,9 @@
           </div>
           <div class="pro-warning"><strong>專業提醒：</strong>RGB、CMYK 數值不是跨裝置通用的絕對顏色。沒有明確 ICC Profile、紙張、油墨與印刷條件時，不宜宣稱某組 CMYK 數值就是唯一正確值。</div>
         </section>
-      <div class="unit-card more"><h3>加色法與減色法</h3><table class="unit-table"><tr><th>系統</th><th>原色</th><th>混合結果</th><th>用途</th></tr><tr><td>加色 RGB</td><td>紅、綠、藍</td><td>三色相加趨近白</td><td>螢幕、燈光</td></tr><tr><td>減色 CMY(K)</td><td>青、洋紅、黃</td><td>三色疊印趨近深褐黑，故另加 K</td><td>印刷、列印</td></tr></table></div>
+      
 <div class="unit-card more"><h3>同時對比：顏色會受鄰色影響</h3><ul><li><b>明度對比：</b>同一灰色放在黑底上顯得較亮，放在白底上較暗。</li><li><b>色相對比：</b>鄰色會把目標色推向自己的補色方向。</li><li><b>彩度對比：</b>灰濁背景能讓中等彩度的顏色顯得鮮明。</li><li><b>實務：</b>校色時用中性灰介面與穩定光源，避免鮮豔桌布干擾判斷。</li></ul></div>
-<div class="unit-card more"><h3>色溫與標準光源</h3><ul><li>色溫以 K 表示：數值低偏暖黃，數值高偏冷藍。</li><li>印刷看樣常用 <b>D50</b>；一般螢幕與 sRGB 以 <b>D65</b> 為白點。</li><li><b>同色異譜：</b>兩個色樣在某光源下相同，換光源後可能不同。</li><li><b>D50 約 5003K，D65 約 6504K</b>，常簡稱 5000K、6500K，但兩者不完全相等。</li><li>D50、D65 是 CIE 定義的標準日光光譜分布；K 值只描述光色冷暖。同樣標示 5000K 的燈，演色表現可能差很多。</li><li>印刷看樣請選符合 <b>ISO 3664</b> 的 D50 看樣燈。</li></ul></div>
+<div class="unit-card more"><h3>色溫與標準光源</h3><ul><li>色溫以 K 表示：數值低偏暖黃，數值高偏冷藍。</li><li>印刷看樣常用 <b>D50</b>；一般螢幕與 sRGB 以 <b>D65</b> 為白點。</li><li><b>D50 約 5003K，D65 約 6504K</b>，常簡稱 5000K、6500K，但兩者不完全相等。</li><li>D50、D65 是 CIE 定義的標準日光光譜分布；K 值只描述光色冷暖。同樣標示 5000K 的燈，演色表現可能差很多。</li><li>印刷看樣請選符合 <b>ISO 3664</b> 的 D50 看樣燈。</li></ul></div>
 <div class="unit-card more"><h3>圖解：色相環</h3><div class="dg-wheel" role="img" aria-label="HSL 色相環"></div><p class="dg-cap">HSL 色相環：上方紅 0°，順時針黃 60°、綠 120°、青 180°、藍 240°、洋紅 300°。相對位置即互補色。</p></div>
 <div class="unit-card more"><h3>圖解：明度與彩度</h3><div class="dg-bar"><span style="background:hsl(210,70%,15%)"></span><span style="background:hsl(210,70%,30%)"></span><span style="background:hsl(210,70%,45%)"></span><span style="background:hsl(210,70%,60%)"></span><span style="background:hsl(210,70%,75%)"></span><span style="background:hsl(210,70%,90%)"></span></div><p class="dg-cap">同一色相，明度由低到高</p><div class="dg-bar"><span style="background:hsl(210,0%,50%)"></span><span style="background:hsl(210,20%,50%)"></span><span style="background:hsl(210,40%,50%)"></span><span style="background:hsl(210,60%,50%)"></span><span style="background:hsl(210,80%,50%)"></span><span style="background:hsl(210,100%,50%)"></span></div><p class="dg-cap">同一色相，彩度由低到高（HSL 的明度值相同，看起來的亮度仍會略有差異）</p></div>
 <div class="unit-card more"><h3>圖解：同一個灰，看起來不同</h3><div class="dg-pair"><div style="background:#111"><i></i></div><div style="background:#eee"><i></i></div></div><p class="dg-cap">兩個小方塊都是 #808080。</p></div>
@@ -2153,15 +2173,8 @@
               <li><strong>30% 輔色（Secondary）：</strong>區分區塊層次，支撐主視覺。</li>
               <li><strong>10% 點綴色（Accent）：</strong>高對比強調重點、標題或行動按鈕。</li>
             </ul>
-          </div>
-          <div class="unit-card">
-            <h3>常見配色結構</h3>
-            <ul>
-              <li><strong>同類／鄰近色：</strong>柔和協調、耐看，適合品牌延展。</li>
-              <li><strong>互補／分裂互補色：</strong>張力強、焦點明確，需控制彩度與面積避免刺眼。</li>
-              <li><strong>冷暖對比：</strong>暖色前進、冷色後退，可用於營造空間景深。</li>
-            </ul>
-          </div>
+          <div class="dg-ratio"><span style="flex:6;background:#f3ede2">主色 60</span><span style="flex:3;background:#4a6b5d;color:#fff">輔色 30</span><span style="flex:1;background:#d9622b">10</span></div><p class="dg-cap">這是起步參考，可依內容調整。</p></div>
+          
           <div class="unit-card">
             <h3>明度對比與易讀性</h3>
             <p>文字與背景之間最重要的不是「色相不同」，而是<strong>明度差</strong>。檢查時可暫時套用工具的「經典黑白」濾鏡確認層次是否清晰。</p>
@@ -2249,10 +2262,10 @@
             <li><strong>四色黑禁忌：</strong>細小文字與線條切勿使用高濃度四色黑（C+M+Y+K），應改用單黑 <strong>K100%</strong> 並視情況設定疊印（Overprint）。</li>
           </ul>
         </div>
-      <div class="unit-card more"><h3>配色方法對照</h3><table class="unit-table"><tr><th>方法</th><th>色相關係</th><th>效果</th><th>常見用途</th></tr><tr><td>單色</td><td>同色相，變明度彩度</td><td>統一、沉穩</td><td>企業簡報</td></tr><tr><td>類似色</td><td>色相環相鄰</td><td>和諧、自然</td><td>生活品牌</td></tr><tr><td>互補色</td><td>相差約 180°</td><td>強烈、醒目</td><td>促銷、重點按鈕</td></tr><tr><td>分裂互補</td><td>一色＋對面兩鄰色</td><td>有對比而較柔和</td><td>海報</td></tr><tr><td>三角配色</td><td>相隔約 120°</td><td>活潑、均衡</td><td>兒童、活動</td></tr></table></div>
+      <div class="unit-card more"><h3>配色方法對照</h3><table class="unit-table"><tr><th>方法</th><th>色相關係</th><th>效果</th><th>常見用途</th></tr><tr><td>單色</td><td>同色相，變明度彩度</td><td>統一、沉穩</td><td>企業簡報</td></tr><tr><td>類似色</td><td>色相環相鄰</td><td>和諧、自然</td><td>生活品牌</td></tr><tr><td>互補色</td><td>相差約 180°</td><td>強烈、醒目</td><td>促銷、重點按鈕</td></tr><tr><td>分裂互補</td><td>一色＋對面兩鄰色</td><td>有對比而較柔和</td><td>海報</td></tr><tr><td>三角配色</td><td>相隔約 120°</td><td>活潑、均衡</td><td>兒童、活動</td></tr></table><p>冷暖對比：暖色有前進感，冷色有後退感，可營造空間景深。</p><p class="dg-cap">單色</p><div class="dg-bar"><span style="background:#0d3b66"></span><span style="background:#1d6fb8"></span><span style="background:#8cc4f0"></span></div><p class="dg-cap">類似色</p><div class="dg-bar"><span style="background:#1d6fb8"></span><span style="background:#1db8a6"></span><span style="background:#3fae4a"></span></div><p class="dg-cap">互補色</p><div class="dg-bar"><span style="background:#1d6fb8"></span><span style="background:#e8871e"></span></div><p class="dg-cap">分裂互補</p><div class="dg-bar"><span style="background:#1d6fb8"></span><span style="background:#e8531e"></span><span style="background:#e8b81e"></span></div><p class="dg-cap">三角配色</p><div class="dg-bar"><span style="background:#d93636"></span><span style="background:#e8c51e"></span><span style="background:#2f62c9"></span></div></div>
 <div class="unit-card more"><h3>色彩聯想要看情境</h3><ul><li>紅色可代表喜慶、警示或促銷；藍色常見於科技與金融；綠色多連到自然與健康。</li><li>聯想受文化、產業與搭配色影響，不是固定公式。</li><li>重要訊息不要只靠顏色區分，要加文字、圖示或形狀。</li></ul></div>
-<div class="unit-card more"><h3>圖解：配色方法</h3><p class="dg-cap">單色</p><div class="dg-bar"><span style="background:#0d3b66"></span><span style="background:#1d6fb8"></span><span style="background:#8cc4f0"></span></div><p class="dg-cap">類似色</p><div class="dg-bar"><span style="background:#1d6fb8"></span><span style="background:#1db8a6"></span><span style="background:#3fae4a"></span></div><p class="dg-cap">互補色</p><div class="dg-bar"><span style="background:#1d6fb8"></span><span style="background:#e8871e"></span></div><p class="dg-cap">分裂互補</p><div class="dg-bar"><span style="background:#1d6fb8"></span><span style="background:#e8531e"></span><span style="background:#e8b81e"></span></div><p class="dg-cap">三角配色</p><div class="dg-bar"><span style="background:#d93636"></span><span style="background:#e8c51e"></span><span style="background:#2f62c9"></span></div></div>
-<div class="unit-card more"><h3>圖解：60-30-10 配比</h3><div class="dg-ratio"><span style="flex:6;background:#f3ede2">主色 60</span><span style="flex:3;background:#4a6b5d;color:#fff">輔色 30</span><span style="flex:1;background:#d9622b">10</span></div><p class="dg-cap">這是起步參考，可依內容調整。</p></div>
+
+
 <div class="unit-card more"><h3>圖解：文字對比度</h3><div class="dg-contrast"><p style="color:#333">深灰 #333 配白底，約 12.6:1（通過）</p><p style="color:#777">中灰 #777 配白底，約 4.48:1（內文未達 4.5:1）</p><p style="color:#ffd54f">黃 #FFD54F 配白底，約 1.4:1（難以閱讀）</p></div></div>
 <div class="unit-card more"><h3>案例：咖啡店菜單改色</h3><p><b>原稿：</b>紅、綠、藍、黃同時使用，價格與品名搶眼度相同。</p><p><b>改法：</b>米白底、深棕文字，只用一個橘色標示招牌品項。</p><p><b>檢查：</b>轉灰階仍能分出標題、品名與價格。</p></div>
 <div class="unit-card more"><h3>小測驗</h3><div class="quiz" data-quiz="2"></div></div>
@@ -2261,23 +2274,8 @@
       <!-- 第三單元：平面設計概論 -->
       <div id="sec3" class="unit-sec" style="display:none;">
         <div class="unit-grid">
-          <div class="unit-card">
-            <h3>版面四大基本原則</h3>
-            <ul>
-              <li><strong>對比（Contrast）：</strong>放大主次差異，快速引導視線。</li>
-              <li><strong>重複（Repetition）：</strong>統一字體、色盤與元件，強化識別度。</li>
-              <li><strong>對齊（Alignment）：</strong>建立隱形格線，讓畫面整潔有序。</li>
-              <li><strong>接近（Proximity）：</strong>相關資訊群組化，減少閱讀負擔。</li>
-            </ul>
-          </div>
-          <div class="unit-card">
-            <h3>印刷完稿核心規格</h3>
-            <ul>
-              <li><strong>解析度：</strong>一般印刷圖檔建議 <strong>300 dpi</strong>（原尺寸）。</li>
-              <li><strong>色彩模式：</strong>轉為 <strong>CMYK</strong> 並檢查總墨量是否低於上限。</li>
-              <li><strong>出血（Bleed）：</strong>四邊外擴 <strong>3 mm</strong>，避免裁切露白邊。</li>
-            </ul>
-          </div>
+          
+          
           <div class="unit-card">
             <h3>視覺動線與留白</h3>
             <p>善用 <strong>F 型</strong>（文字為主）與 <strong>Z 型</strong>（海報／封面為主）視覺動線，並保留適當呼吸空間（留白），能讓主視覺更具質感與焦點。</p>
@@ -2332,9 +2330,9 @@
           </ol>
           <div class="pro-warning"><strong>不要把比例當公式：</strong>60-30-10、黃金比例、三分法與 F／Z 動線都是構思工具，不是必須遵守的定律。最終仍以內容、受眾與實際閱讀測試為準。</div>
         </section>
-      <div class="unit-card more"><h3>版面四原則（CRAP）</h3><table class="unit-table"><tr><th>原則</th><th>做法</th><th>常見錯誤</th></tr><tr><td>對比</td><td>字級、字重、明度拉開差距</td><td>大小只差一點</td></tr><tr><td>重複</td><td>色彩、字型、間距固定規則</td><td>每頁一種風格</td></tr><tr><td>對齊</td><td>元素沿共同基準線排列</td><td>目測置中</td></tr><tr><td>親密性</td><td>相關放近，無關拉開</td><td>間距全部一樣</td></tr></table></div>
+      <div class="unit-card more"><h3>版面四原則（CRAP）</h3><table class="unit-table"><tr><th>原則</th><th>做法</th><th>常見錯誤</th></tr><tr><td>對比</td><td>字級、字重、明度拉開差距</td><td>大小只差一點</td></tr><tr><td>重複</td><td>色彩、字型、間距固定規則</td><td>每頁一種風格</td></tr><tr><td>對齊</td><td>元素沿共同基準線排列</td><td>目測置中</td></tr><tr><td>親密性（接近）</td><td>相關放近，無關拉開</td><td>間距全部一樣</td></tr></table></div>
 <div class="unit-card more"><h3>中文字體排印</h3><ul><li>內文行高約 <b>1.6–1.8</b>，每行約 25–35 個中文字較易讀。</li><li>一件作品以 1–2 種字族為宜，靠字級與字重建立層次。</li><li>留意標點避頭尾、孤字成行，以及中英文混排的間距。</li></ul></div>
-<div class="unit-card more"><h3>設計流程</h3><ul><li>釐清目的與受眾 → 蒐集參考 → 草圖 → 數位稿 → 測試修改 → 完稿交付。</li><li>先用灰階確認層級，再上色，較容易看出結構問題。</li></ul></div>
+
 <div class="unit-card more"><h3>圖解：視覺層級</h3><div class="dg-poster"><b>週末手作市集</b><span>1/16（六）10:00–17:00</span><small>河濱廣場・免費入場</small></div><p class="dg-cap">先看主標，再看時間，最後看地點。三層的大小差距要明顯。</p></div>
 <div class="unit-card more"><h3>圖解：格線</h3><div class="dg-grid"><i style="grid-column:span 6">標題</i><i style="grid-column:span 4">主圖</i><i style="grid-column:span 2">說明</i><i style="grid-column:span 2">欄一</i><i style="grid-column:span 2">欄二</i><i style="grid-column:span 2">欄三</i></div><p class="dg-cap">6 欄格線：區塊寬度取整數欄，邊緣自然對齊。</p></div>
 <div class="unit-card more"><h3>案例：海報資訊很多，卻沒人看得懂</h3><p><b>狀況：</b>標題、日期、贊助單位都放大加粗。</p><p><b>原因：</b>沒有主從，視線不知從何開始。</p><p><b>處理：</b>只留一個主角，次要資訊縮小分組，四周留白。</p></div>
@@ -2424,7 +2422,7 @@
         </section>
       <div class="unit-card more"><h3>圖解：直方圖判讀</h3><div class="dg-cols"><div><div class="dg-hist"><i style="height:70%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:18%"></i><i style="height:8%"></i><i style="height:4%"></i><i style="height:2%"></i></div><p class="dg-cap">偏暗</p></div><div><div class="dg-hist"><i style="height:2%"></i><i style="height:4%"></i><i style="height:8%"></i><i style="height:18%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:70%"></i></div><p class="dg-cap">偏亮</p></div><div><div class="dg-hist"><i style="height:2%"></i><i style="height:6%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:6%"></i><i style="height:2%"></i></div><p class="dg-cap">低反差</p></div></div><p class="dg-cap">左端為暗部，右端為亮部。形狀沒有標準答案，要配合畫面內容判斷。</p></div>
 <div class="unit-card more"><h3>圖解：曲線</h3><div class="dg-cols"><div><svg viewBox="0 0 100 100" class="dg-curve" role="img" aria-label="提亮曲線"><path d="M0 100L100 0" stroke-dasharray="3 3" opacity=".4"/><path d="M0 100Q30 40 100 0"/></svg><p class="dg-cap">提亮</p></div><div><svg viewBox="0 0 100 100" class="dg-curve" role="img" aria-label="壓暗曲線"><path d="M0 100L100 0" stroke-dasharray="3 3" opacity=".4"/><path d="M0 100Q70 60 100 0"/></svg><p class="dg-cap">壓暗</p></div><div><svg viewBox="0 0 100 100" class="dg-curve" role="img" aria-label="S 形增反差曲線"><path d="M0 100L100 0" stroke-dasharray="3 3" opacity=".4"/><path d="M0 100C35 92 65 8 100 0"/></svg><p class="dg-cap">S 形增反差</p></div></div></div>
-<div class="unit-card more"><h3>修色順序</h3><ol><li>確認描述檔與觀看環境</li><li>設定黑白點</li><li>校正色偏（先看中性灰）</li><li>調整中間調與反差</li><li>局部修色、記憶色檢查</li><li>依尺寸銳利化，打樣確認</li></ol></div>
+
 <div class="unit-card more"><h3>案例：室內照片整體偏黃</h3><p><b>狀況：</b>暖色燈下拍攝，白桌面呈現米黃。</p><p><b>原因：</b>白平衡與現場光源不一致。</p><p><b>處理：</b>以應為中性的白或灰取樣校正；保留少許暖意，避免膚色發青。</p></div>
 <div class="unit-card more"><h3>小測驗</h3><div class="quiz" data-quiz="4"></div></div>
 <div class="unit-card more"><h3>印刷標準現況（2026 年 12 月）</h3><ul><li>歐規常用：塗佈紙 <b>FOGRA51</b>（PSO Coated v3，總墨量上限 300%）、非塗佈紙 <b>FOGRA52</b>。</li><li>看樣與量測採 D50；FOGRA51 使用 M1 量測條件，納入紙張螢光增白的影響。</li><li>實際交件以印刷廠指定的描述檔為準。</li></ul></div>
@@ -2463,7 +2461,8 @@
           </div>
         </section>
         <div class="unit-card practice-checklist"><h3>作品完成前的設計師自我檢核</h3><div class="practice-check-grid"><label><input type="checkbox"> 主訊息清楚，第一眼知道作品在說什麼</label><label><input type="checkbox"> 主標、副標、細節有明確字級層次</label><label><input type="checkbox"> 主色、輔色、點綴色比例有節制</label><label><input type="checkbox"> 文字與背景對比足夠，手機也容易閱讀</label><label><input type="checkbox"> 對齊、間距與留白具有一致性</label><label><input type="checkbox"> 縮小檢視仍能辨識重點，沒有資訊過載</label></div><p class="lab-note">練習提醒：本頁為版面與色彩概念練習，PNG 為示意作品輸出；正式印刷仍須依成品尺寸、解析度、出血、色彩設定及印刷廠規範完稿。</p></div>
-      </div>
+      <div class="unit-card more"><h3>小測驗</h3><div class="quiz" data-quiz="5"></div></div>
+</div>
 
       <!-- 第六單元：設計檢測與 AI 評審 -->
       <div id="sec6" class="unit-sec" style="display:none;">
@@ -2502,7 +2501,8 @@
           <p class="review-muted" id="reviewPackStatus">請先選擇作品圖片，才能打包圖片、評審指令與使用說明。</p>
           <p class="review-disclaimer">能力界線：本機數據是影像統計，不等於設計品質判定；自我檢核分數由使用者自行填寫。AI 評審指令只是提示文字，必須將圖片另行交給支援視覺理解的 AI，才會有圖像判讀。AI 評分仍屬依評分規準所做的專業意見，不是客觀定論。</p>
         </section>
-      </div>
+      <div class="unit-card more"><h3>小測驗</h3><div class="quiz" data-quiz="6"></div></div>
+</div>
 <div id="secAI" class="unit-sec" style="display:none;">
 <div class="unit-card more"><h3>專論：AI 圖片生成時代的設計工作</h3><p>AI 能很快產出圖像，設計者的價值更落在提出問題、判斷取捨、查證與負責。（資料整理至 2026 年 12 月，非法律意見。）</p></div>
 <div class="unit-card more"><h3>建議工作流程</h3><ul><li><b>定義：</b>用途、受眾、禁用內容，以及客戶是否同意使用 AI。</li><li><b>生成：</b>提示詞寫清主體、構圖、光線、色彩、比例、用途。</li><li><b>人工創作：</b>構圖重組、手繪、合成、修色與排版。</li><li><b>查核：</b>手指、文字、透視、光影、商標、相似作品。</li><li><b>交付：</b>附使用工具、素材來源與標示方式。</li></ul></div>
@@ -2515,6 +2515,7 @@
 <div class="unit-card more"><h3>系列圖片的色調統一</h3><ul><li>先選一張基準圖，記下主色、膚色、黑白點。</li><li>取樣比較各圖相同材質的 CMYK 讀值。</li><li>提示詞固定光源與色調，但仍要逐張人工校色。</li></ul></div>
 <div class="unit-card more"><h3>送印前色彩流程</h3><ol><li>確認圖檔色域與描述檔（AI 圖多為螢幕用 RGB）。</li><li>依印刷廠 ICC 描述檔做軟打樣。</li><li>處理超出色域的鮮藍、鮮綠、螢光色。</li><li>轉 CMYK、檢查總墨量，重要案件打實體樣。</li></ol><p class="dg-cap">描述檔轉換需用 Photoshop 等支援 ICC 的軟體完成。</p></div>
 <div class="unit-card more"><h3>實作練習</h3><p>取一張自己生成的圖，完成「修正前、修正後、修改紀錄」三項，說明每一步解決了什麼問題。</p></div>
+<div class="unit-card more"><h3>小測驗</h3><div class="quiz" data-quiz="A"></div></div>
 </div>
 
     </div>
@@ -3406,6 +3407,20 @@
     spRGB.textContent = `RGB(${r}, ${g}, ${b}) ｜ 座標 (${px}, ${py})`;
     sampleTooltip.classList.remove('hidden');
 
+    // 補償中時，另算「未補償」讀值供對照
+    const before = document.getElementById('sp-before');
+    before.textContent = '';
+    if (state.paperStock !== 'none' && !state.comparing) {
+      const keep = [state.curves.cmyk, state.ucr, state.gcr, state.ps_gamma];
+      state.curves.cmyk = [{ x: 0, y: 0 }, { x: 255, y: 255 }];
+      state.ucr = 0; state.gcr = 0; state.ps_gamma = 100;
+      const tmp = new ImageData(w, h);
+      applyAdjustmentsToImageData(origPreviewData, tmp);
+      [state.curves.cmyk, state.ucr, state.gcr, state.ps_gamma] = keep;
+      const v = rgbToCmyk(tmp.data[idx], tmp.data[idx + 1], tmp.data[idx + 2]).map(x => Math.round(x * 100));
+      before.textContent = `未補償：C${v[0]} M${v[1]} Y${v[2]} K${v[3]}｜總墨 ${v[0] + v[1] + v[2] + v[3]}%（上行為補償後）`;
+    }
+
     const cRect = previewCanvas.getBoundingClientRect();
     const wRect = workspace.getBoundingClientRect();
     samplePin.style.left = `${(cRect.left - wRect.left) + nx * cRect.width}px`;
@@ -3492,6 +3507,7 @@
         state.tacLimitEnable = true;
         showToast(`已套用「${spec.name}」教學示意曲線（${spec.dotGain}%）`);
       }
+      if (!state.samplePos) state.samplePos = { nx: 0.5, ny: 0.5 };
       updatePaperStockInfo();
       syncSlidersUI();
       drawCurveEditor();
@@ -4310,7 +4326,7 @@
 </script>
 <script>
 (() => {
-  const Q = {"1": [["紅光加綠光會得到？", ["黃", "青", "洋紅"], 0, "加色混合：R＋G＝黃。"], ["印刷四色中的 K 是？", ["藍", "黑", "灰"], 1, "K 是黑版（Key）。"], ["藍色的印刷互補色是？", ["青", "洋紅", "黃"], 2, "藍與黃互補。"], ["印刷看樣常用的標準光源？", ["D50", "D65", "燭光"], 0, "印刷看樣常用 D50。"]], "2": [["互補色在色相環上約相差？", ["60°", "180°", "120°"], 1, "互補色位置相對。"], ["一般內文的 WCAG AA 對比至少？", ["3:1", "7:1", "4.5:1"], 2, "大字為 3:1，AAA 內文為 7:1。"], ["想要沉穩統一，優先選？", ["單色配色", "三角配色", "互補色"], 0, "同色相只變明度彩度，最統一。"], ["傳達警示訊息時應該？", ["只用紅色", "紅色再加文字或圖示", "用淺黃小字"], 1, "不能只靠顏色傳達資訊。"]], "3": [["建立視覺層級最直接的方法？", ["全部加粗", "拉開大小與明度差距", "多用幾種字型"], 1, "差距清楚，視線才有順序。"], ["相關資訊放得近，是哪個原則？", ["親密性", "重複", "對比"], 0, "距離代表關係。"], ["格線的主要作用？", ["裝飾版面", "增加色彩", "協助對齊與分配空間"], 2, "格線是結構工具。"]], "4": [["直方圖集中在左側，通常表示？", ["畫面偏暗", "畫面偏亮", "解析度低"], 0, "左端代表暗部。"], ["S 形曲線的效果？", ["降低反差", "增加中間調反差", "轉為灰階"], 1, "暗部壓低、亮部提高。"], ["校正色偏時優先檢查？", ["最鮮豔的顏色", "圖片檔名", "應為中性灰的區域"], 2, "中性區最容易看出偏色。"]]};
+  const Q = {"1": [["紅光加綠光會得到？", ["黃", "青", "洋紅"], 0, "加色混合：R＋G＝黃。"], ["印刷四色中的 K 是？", ["藍", "黑", "灰"], 1, "K 是黑版（Key）。"], ["藍色的印刷互補色是？", ["青", "洋紅", "黃"], 2, "藍與黃互補。"], ["印刷看樣常用的標準光源？", ["D50", "D65", "燭光"], 0, "印刷看樣常用 D50。"]], "2": [["互補色在色相環上約相差？", ["60°", "180°", "120°"], 1, "互補色位置相對。"], ["一般內文的 WCAG AA 對比至少？", ["3:1", "7:1", "4.5:1"], 2, "大字為 3:1，AAA 內文為 7:1。"], ["想要沉穩統一，優先選？", ["單色配色", "三角配色", "互補色"], 0, "同色相只變明度彩度，最統一。"], ["傳達警示訊息時應該？", ["只用紅色", "紅色再加文字或圖示", "用淺黃小字"], 1, "不能只靠顏色傳達資訊。"]], "3": [["建立視覺層級最直接的方法？", ["全部加粗", "拉開大小與明度差距", "多用幾種字型"], 1, "差距清楚，視線才有順序。"], ["相關資訊放得近，是哪個原則？", ["親密性", "重複", "對比"], 0, "距離代表關係。"], ["格線的主要作用？", ["裝飾版面", "增加色彩", "協助對齊與分配空間"], 2, "格線是結構工具。"]], "4": [["直方圖集中在左側，通常表示？", ["畫面偏暗", "畫面偏亮", "解析度低"], 0, "左端代表暗部。"], ["S 形曲線的效果？", ["降低反差", "增加中間調反差", "轉為灰階"], 1, "暗部壓低、亮部提高。"], ["校正色偏時優先檢查？", ["最鮮豔的顏色", "圖片檔名", "應為中性灰的區域"], 2, "中性區最容易看出偏色。"]], "5": [["設計海報時應先決定？", ["主要訊息", "裝飾花邊", "特效濾鏡"], 0, "先定訊息，再安排視覺。"], ["手機縮圖檢查的目的？", ["減少檔案大小", "確認主標仍可辨識", "改變色彩模式"], 1, "小尺寸最能看出層級問題。"], ["品牌視覺保持一致的方法？", ["每次換新字型", "顏色越多越好", "固定主色、輔色與字體"], 2, "固定規則才能累積識別。"]], "6": [["本機客觀檢測能做到？", ["量測亮度與彩度等數據", "判斷作品好壞", "理解設計意圖"], 0, "數據不等於品質判定。"], ["自我檢核分數由誰填寫？", ["程式自動", "使用者本人", "印刷廠"], 1, "分數由作者自行填寫。"], ["看待 AI 評審意見應該？", ["全部照改", "完全忽略", "要求依據，再自行判斷"], 2, "AI 意見是參考，決定權在設計者。"]], "A": [["完全由 AI 獨立完成的圖片，依智財局見解？", ["無法享有著作權", "著作權歸下指令者", "著作權歸 AI"], 0, "須有人類實際創意投入。"], ["AI 圖片中的中文字建議？", ["直接使用", "用字型重新排版", "放大就好"], 1, "生成文字常有錯字或變形。"], ["AI 圖片送印前要？", ["只看螢幕", "提高彩度", "依 ICC 描述檔軟打樣"], 2, "螢幕色不一定印得出來。"]]};
   document.querySelectorAll('.quiz').forEach(box => Q[box.dataset.quiz].forEach(([q, opts, ans, why], n) => {
     const p = document.createElement('p'); p.textContent = `${n + 1}. ${q}`;
     const row = document.createElement('div'); row.className = 'quiz-opts';
@@ -4338,6 +4354,38 @@
   };
   btn.addEventListener('click', e => { e.stopPropagation(); set(!document.body.classList.contains('focus-mode')); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+document.querySelectorAll('.unit-sec').forEach(sec => {
+  const toc = document.createElement('details');
+  toc.className = 'unit-toc';
+  toc.innerHTML = '<summary>本單元目錄</summary><div></div>';
+  sec.querySelectorAll('h3').forEach(h => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = h.textContent.trim();
+    b.addEventListener('click', () => { toc.open = false; requestAnimationFrame(() => h.scrollIntoView({ block: 'start' })); });
+    toc.lastChild.appendChild(b);
+  });
+  sec.prepend(toc);
+});
+</script>
+<script>
+(() => {
+  const btn = document.getElementById('dotBtn'), box = document.getElementById('dotQuick'),
+    mine = document.getElementById('dotSelect'), main = document.getElementById('paperStockSelect');
+  mine.innerHTML = main.innerHTML;
+  btn.addEventListener('click', () => {
+    box.hidden = !box.hidden;
+    mine.value = main.value;
+    btn.setAttribute('aria-expanded', !box.hidden);
+  });
+  mine.addEventListener('change', () => {
+    main.value = mine.value;
+    document.getElementById('autoPaperAdjustBtn').click();
+    box.hidden = true;
+    btn.setAttribute('aria-expanded', false);
+  });
 })();
 </script>
 </body>
