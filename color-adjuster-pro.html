@@ -1165,6 +1165,84 @@
   @media (max-width: 820px) {
     .canvas-hint { display: none; }
   }
+
+
+
+  /* ===== Design Practice Studio ===== */
+  .practice-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(120deg,rgba(78,154,241,.16),rgba(217,120,77,.08)),var(--bg-card);margin-bottom:14px}
+  .practice-intro h3{font-size:22px;margin:4px 0 6px;color:var(--text-main)}.practice-intro p{font-size:13px;color:var(--text-muted);line-height:1.7}.practice-kicker{font-size:10px;letter-spacing:2px;color:var(--accent-hover);font-weight:800}.practice-pill{white-space:nowrap;border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-size:11px;color:var(--text-muted)}
+  .practice-lessons{margin-bottom:14px}.practice-studio{display:grid;grid-template-columns:minmax(250px,.82fr) minmax(300px,1.18fr);gap:14px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card)}
+  .practice-controls{display:flex;flex-direction:column;gap:12px;min-width:0}.practice-heading h3{font-size:17px;margin:3px 0}.practice-heading p{font-size:12px;color:var(--text-muted);line-height:1.65}.practice-controls input:not([type=color]){width:100%;min-height:40px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg-panel);color:var(--text-main);font:inherit}.practice-color-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.practice-color-row input{width:100%;height:40px;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);padding:3px}.practice-actions{display:flex;gap:8px;flex-wrap:wrap}.practice-actions button{flex:1;justify-content:center;min-height:40px}.practice-preview-wrap{min-width:0;display:flex;flex-direction:column;gap:8px}.practice-preview-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)}.practice-canvas{--p:#244B50;--s:#E8DCC5;--a:#D9784D;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;width:min(100%,470px);margin:auto;background:var(--p);color:var(--s);border-radius:5px;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 34px rgba(0,0,0,.25)}.practice-topline{font-size:clamp(8px,1.2vw,11px);letter-spacing:2px;opacity:.8;border-bottom:1px solid currentColor;padding-bottom:10px}.practice-artmark{position:absolute;z-index:-1;right:-8%;top:20%;width:64%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--s) 35%,transparent);border-radius:50%;display:grid;place-items:center}.practice-artmark span{position:absolute;width:76%;height:76%;border:1px solid color-mix(in srgb,var(--a) 70%,transparent);border-radius:50%;transform:rotate(35deg)}.practice-artmark span:nth-child(2){transform:rotate(95deg) scaleX(.65)}.practice-artmark span:nth-child(3){width:18%;height:18%;background:var(--a);border:0}.practice-copy{margin-top:auto;margin-bottom:12%}.practice-eyebrow{font-size:clamp(8px,1.2vw,11px);letter-spacing:2px;color:var(--a);font-weight:800;margin-bottom:12px}.practice-copy h2{font-size:clamp(26px,5vw,54px);line-height:1.2;letter-spacing:.03em;overflow-wrap:anywhere}.practice-copy p{font-size:clamp(10px,1.6vw,15px);margin-top:14px;line-height:1.7;max-width:85%}.practice-rule{height:3px;width:34%;background:var(--a);margin:22px 0 12px}.practice-copy small{font-size:clamp(9px,1.3vw,12px);letter-spacing:.04em}.practice-number{font-size:11px;letter-spacing:2px;align-self:flex-end}.practice-number i{font-style:normal;opacity:.55}.practice-canvas.layout-minimal{background:var(--s);color:var(--p);border:1px solid var(--p)}.practice-canvas.layout-minimal .practice-artmark{right:-15%;top:13%;width:76%;opacity:.6}.practice-canvas.layout-minimal .practice-copy{margin-bottom:5%}.practice-canvas.layout-minimal .practice-copy h2{font-weight:500}.practice-canvas.layout-editorial{background:var(--s);color:#252525;border-radius:0}.practice-canvas.layout-editorial .practice-topline{border-color:var(--p);color:var(--p)}.practice-canvas.layout-editorial .practice-copy h2{font-family:Georgia,"Noto Serif TC",serif;font-weight:700}.practice-canvas.layout-editorial .practice-artmark{border-color:var(--p);right:-12%;top:12%}.practice-hint{font-size:11px;line-height:1.65;color:var(--text-muted);max-width:470px;margin:0 auto}.practice-checklist{margin-top:14px}.practice-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.practice-check-grid label{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-main);line-height:1.6}.practice-check-grid input{accent-color:var(--accent);margin-top:3px;flex-shrink:0}
+  @media(max-width:760px){.practice-studio{grid-template-columns:1fr}.practice-intro{align-items:flex-start;flex-direction:column}.practice-pill{white-space:normal}.practice-canvas{width:min(100%,420px)}.practice-check-grid{grid-template-columns:1fr}}
+
+  /* ===== 色彩學 / 平面設計 / UX 強化 ===== */
+  :root { --accent-soft: rgba(78,154,241,.13); }
+  button, .btn, select, input { touch-action: manipulation; }
+  button { min-height: 34px; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 3px;
+  }
+  .unit-modal { width:min(1080px,96vw); max-height:min(92dvh,960px); }
+  .unit-modal-header { position:sticky; top:0; z-index:5; }
+  .unit-modal-body { scroll-behavior:smooth; }
+  .unit-nav { position:sticky; top:-18px; z-index:4; padding:8px 0 12px; background:var(--bg-panel); border-bottom:1px solid var(--border); }
+  .unit-nav-btn { min-height:38px; }
+  .unit-card { line-height:1.75; }
+  .unit-card h3 { font-size:15px; letter-spacing:.2px; }
+  .unit-card p, .unit-card li { font-size:13.5px; line-height:1.8; }
+  .unit-card li + li { margin-top:4px; }
+  .unit-table th, .unit-table td { line-height:1.65; }
+  .course-menubar { scrollbar-width:thin; }
+  .course-menu-btn { min-height:36px; }
+  .design-lab { margin-top:14px; padding:16px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(145deg,rgba(78,154,241,.09),transparent 55%),var(--bg-card); }
+  .design-lab-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .design-lab-head h3 { color:var(--text-main); font-size:17px; }
+  .design-lab-head p { color:var(--text-muted); font-size:12.5px; margin-top:3px; }
+  .lab-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0; }
+  .lab-field { min-width:0; display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-muted); }
+  .lab-field select, .lab-field input[type=color] { width:100%; min-height:40px; border:1px solid var(--border); border-radius:8px; padding:6px 9px; background:var(--bg-panel); color:var(--text-main); }
+  .lab-field input[type=range] { margin-top:8px; }
+  .palette-strip { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin:12px 0; }
+  .palette-chip { min-width:0; border:1px solid rgba(255,255,255,.16); border-radius:9px; overflow:hidden; background:var(--bg-panel); }
+  .palette-color { height:76px; cursor:pointer; }
+  .palette-meta { padding:7px 5px; text-align:center; font:11px ui-monospace,monospace; color:var(--text-main); }
+  .palette-meta button { min-height:26px; margin-top:4px; padding:3px 7px; font-size:10px; }
+  .lab-preview { display:grid; grid-template-columns:1.2fr .8fr; gap:10px; margin-top:12px; }
+  .poster-preview { min-height:170px; border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+  .poster-preview small { font-size:10px; letter-spacing:2px; opacity:.8; }
+  .poster-preview strong { font-size:clamp(20px,4vw,34px); line-height:1.15; max-width:12em; }
+  .poster-preview span { font-size:12px; }
+  .contrast-panel { border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; justify-content:center; gap:8px; background:var(--bg-panel); }
+  .contrast-number { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .contrast-status { font-size:12px; color:var(--text-muted); line-height:1.6; }
+  .lab-note { font-size:11.5px; color:var(--text-muted); line-height:1.65; margin-top:10px; }
+  .principle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:12px; }
+  .principle-card { padding:12px; border-radius:10px; background:var(--bg-panel); border:1px solid var(--border); }
+  .principle-card b { display:block; color:var(--accent-hover); margin-bottom:4px; font-size:13px; }
+  .principle-card p { font-size:12px; color:var(--text-muted); line-height:1.65; }
+  .ux-callout { border-left:3px solid var(--warn); background:rgba(245,158,11,.08); padding:10px 12px; border-radius:0 8px 8px 0; margin-top:12px; font-size:12.5px; line-height:1.7; }
+  @media(max-width:720px) {
+    .unit-modal-backdrop { padding:0; align-items:stretch; }
+    .unit-modal { width:100%; max-height:100dvh; height:100dvh; border-radius:0; border-left:0; border-right:0; }
+    .unit-modal-header { padding:12px 14px; }
+    .unit-modal-header h2 { font-size:14px; }
+    .unit-modal-body { padding:12px 13px 28px; }
+    .unit-nav { top:-12px; flex-wrap:nowrap; overflow-x:auto; padding:8px 0 10px; }
+    .unit-nav-btn { white-space:nowrap; flex:0 0 auto; }
+    .lab-controls { grid-template-columns:1fr 1fr; }
+    .lab-preview { grid-template-columns:1fr; }
+    .palette-color { height:58px; }
+    .design-lab { padding:12px; }
+    .unit-grid { grid-template-columns:1fr; }
+  }
+  @media(max-width:390px) {
+    .lab-controls { grid-template-columns:1fr; }
+    .palette-strip { gap:4px; }
+    .palette-meta { font-size:9px; padding:5px 2px; }
+    .palette-meta button { font-size:9px; }
+  }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+
 </style>
 </head>
 <body>
@@ -1188,7 +1266,8 @@
   <button class="course-menu-btn" data-open-sec="sec2">第二單元：設計色彩學</button>
   <button class="course-menu-btn" data-open-sec="sec3">第三單元：平面設計概論</button>
   <button class="course-menu-btn" data-open-sec="sec4">第四單元：修色</button>
-  <button class="course-menu-btn active" id="unit5MenuBtn" data-action="studio">第五單元：調色實作</button>
+  <button class="course-menu-btn" data-open-sec="sec5">第五單元：設計實戰教室</button>
+  <button class="course-menu-btn active" id="unit5MenuBtn" data-action="studio">第六單元：調色實作</button>
 </nav>
 
 <main>
@@ -1604,7 +1683,8 @@
         <button class="unit-nav-btn" data-sec="sec2">第二單元：設計色彩學</button>
         <button class="unit-nav-btn" data-sec="sec3">第三單元：平面設計概論</button>
         <button class="unit-nav-btn" data-sec="sec4">第四單元：修色</button>
-        <button class="unit-nav-btn" id="unit5ModalBtn" data-action="studio">第五單元：調色實作（進入畫布）</button>
+        <button class="unit-nav-btn" data-sec="sec5">第五單元：設計實戰教室</button>
+        <button class="unit-nav-btn" id="unit5ModalBtn" data-action="studio">第六單元：調色實作（進入畫布）</button>
       </div>
 
       <!-- 第一單元：色彩學 -->
@@ -1790,6 +1870,44 @@
           </div>
         </div>
 
+        <section class="design-lab" aria-labelledby="paletteLabTitle">
+          <div class="design-lab-head">
+            <div><h3 id="paletteLabTitle">🎨 互動配色實驗室</h3><p>選擇基準色與配色邏輯，即時建立色票，並檢查文字對比是否容易閱讀。</p></div>
+            <button type="button" id="paletteShuffleBtn">↻ 隨機靈感</button>
+          </div>
+          <div class="lab-controls">
+            <label class="lab-field">基準色<input type="color" id="paletteBase" value="#356B73"></label>
+            <label class="lab-field">配色方式<select id="paletteMode"><option value="analogous">鄰近色</option><option value="complement">互補色</option><option value="split">分裂互補</option><option value="triad">三角色</option><option value="mono">單色階</option></select></label>
+            <label class="lab-field">彩度調整 <span id="paletteSatValue">72%</span><input type="range" id="paletteSat" min="15" max="100" value="72"></label>
+          </div>
+          <div class="palette-strip" id="paletteStrip" aria-label="配色色票"></div>
+          <div class="lab-preview">
+            <div class="poster-preview" id="posterPreview" style="background:#356B73;color:#fff">
+              <small>VISUAL IDENTITY / DESIGN STUDY</small><strong>讓色彩<br>說出重點</strong><span>主視覺・資訊層級・留白</span>
+            </div>
+            <div class="contrast-panel">
+              <label class="lab-field">文字顏色<select id="contrastText"><option value="#FFFFFF">白色文字</option><option value="#111827">深色文字</option></select></label>
+              <label class="lab-field">背景取樣<select id="contrastBg"><option value="0">主色</option><option value="1">輔色一</option><option value="2">輔色二</option><option value="3">輔色三</option><option value="4">點綴色</option></select></label>
+              <div class="contrast-number" id="contrastRatio">— : 1</div>
+              <div class="contrast-status" id="contrastStatus">對比檢查結果</div>
+            </div>
+          </div>
+          <p class="lab-note">操作提示：點擊任一色票可套用為預覽主色；點擊 HEX 可複製色碼。對比度依 WCAG 相對亮度公式計算，4.5:1 為一般文字 AA 參考門檻、3:1 為大字 AA 參考門檻。此檢查針對螢幕數位內容，印刷仍須實際打樣與紙材評估。</p>
+        </section>
+
+        <div class="unit-card" style="margin-top:12px;">
+          <h3>平面設計進階：資訊層級、字體與版面節奏</h3>
+          <div class="principle-grid">
+            <div class="principle-card"><b>01｜資訊層級</b><p>先決定唯一主訊息，再安排副標、說明與註記。不要讓所有元素同時搶第一眼。</p></div>
+            <div class="principle-card"><b>02｜字體角色</b><p>標題字負責性格，內文字負責閱讀。全版通常控制在 1–2 種字體家族，以字重與字級建立變化。</p></div>
+            <div class="principle-card"><b>03｜格線與間距</b><p>先建立欄位、邊界與間距尺度，再放入內容；同類資訊使用一致間距，讓版面有秩序。</p></div>
+            <div class="principle-card"><b>04｜留白與節奏</b><p>留白不是浪費空間，而是讓重點呼吸。重要資訊周圍保留空間，閱讀會更清楚。</p></div>
+            <div class="principle-card"><b>05｜一致性</b><p>按鈕、標籤、色彩、圓角與圖示應有共同規則，避免每個區塊各自為政。</p></div>
+            <div class="principle-card"><b>06｜行動引導</b><p>海報或網頁要讓讀者知道下一步：看哪裡、讀什麼、點哪裡。重要行動只保留一個主要焦點。</p></div>
+          </div>
+          <div class="ux-callout"><strong>設計檢查：</strong>縮小到手機畫面仍看得懂主標嗎？灰階檢視時主次是否清楚？色彩移除後，資訊是否仍能靠字級、位置與形狀辨識？</div>
+        </div>
+
         <div class="unit-card" style="margin-top:12px;">
           <h3>約瑟夫・亞伯斯（Josef Albers）色彩互動與伊登七大對比</h3>
           <ul>
@@ -1809,7 +1927,7 @@
         <div class="unit-card" style="margin-top:12px;">
           <h3>專業配色檢核：對比度、印刷網點與記憶色</h3>
           <ul>
-            <li><strong>WCAG 無障礙對比：</strong>內文與背景建議明度對比度達 <strong>4.5:1</strong> 以上（大標題 3:1 以上），確保螢幕與印刷皆清晰易讀。</li>
+            <li><strong>WCAG 無障礙對比：</strong>內文與背景建議明度對比度達 <strong>4.5:1</strong> 以上（大標題 3:1 以上），提升螢幕數位內容的可讀性；印刷仍須依紙材、網點與實際打樣確認。</li>
             <li><strong>記憶色（Memory Color）：</strong>人眼對<strong>膚色、藍天、綠葉</strong>極為敏感；修色時寧可略暖且乾淨，避免膚色偏青灰或死黃。</li>
             <li><strong>四色黑禁忌：</strong>細小文字與線條切勿使用高濃度四色黑（C+M+Y+K），應改用單黑 <strong>K100%</strong> 並視情況設定疊印（Overprint）。</li>
           </ul>
@@ -1938,6 +2056,37 @@
             <li><strong>原尺寸匯出與比對：</strong>利用「👁 比對原圖」確認修改無過度失真，再匯出成品。</li>
           </ol>
         </div>
+      </div>
+
+      <!-- 第五單元：設計實戰教室 -->
+      <div id="sec5" class="unit-sec" style="display:none;">
+        <div class="practice-intro">
+          <div><span class="practice-kicker">FROM THEORY TO DESIGN</span><h3>把色彩學，真正用在作品上</h3><p>選擇作品類型、調整配色與文字，立即預覽版面。這是一個可操作的設計練習，不只是閱讀教材。</p></div>
+          <div class="practice-pill">實作練習｜可下載 PNG</div>
+        </div>
+        <div class="unit-grid practice-lessons">
+          <article class="unit-card"><h3>01｜活動海報</h3><p>建立一眼可讀的主標題、活動資訊與視覺焦點。先決定主訊息，再安排細節。</p></article>
+          <article class="unit-card"><h3>02｜店家菜單／促銷 DM</h3><p>用色彩區分品項與價格，重要優惠要突出，但避免所有文字都搶焦點。</p></article>
+          <article class="unit-card"><h3>03｜社群貼文</h3><p>縮小到手機仍能辨識主標；文字精簡、對比清楚，並保留品牌一致性。</p></article>
+          <article class="unit-card"><h3>04｜品牌識別小卡</h3><p>建立主色、輔色與點綴色，讓名片、貼文與宣傳物維持同一套視覺語言。</p></article>
+        </div>
+        <section class="practice-studio" aria-label="平面設計實作編輯器">
+          <div class="practice-controls">
+            <div class="practice-heading"><span class="practice-kicker">DESIGN WORKSHOP</span><h3>平面設計即時練習</h3><p>修改左側設定，右側同步呈現。可先使用範例，再替換成自己的內容。</p></div>
+            <label class="lab-field">作品類型<select id="practiceType"><option value="poster">活動海報</option><option value="promo">促銷 DM</option><option value="social">社群貼文</option><option value="brand">品牌識別卡</option></select></label>
+            <label class="lab-field">主標題<input id="practiceTitle" maxlength="28" value="把美好，分享出去"></label>
+            <label class="lab-field">副標／說明<input id="practiceSubtitle" maxlength="48" value="一場關於生活與色彩的美好相遇"></label>
+            <label class="lab-field">補充資訊<input id="practiceInfo" maxlength="48" value="本週六・上午 10:00｜免費入場"></label>
+            <div class="practice-color-row"><label class="lab-field">主色<input type="color" id="practicePrimary" value="#244B50"></label><label class="lab-field">輔色<input type="color" id="practiceSecondary" value="#E8DCC5"></label><label class="lab-field">點綴色<input type="color" id="practiceAccent" value="#D9784D"></label></div>
+            <label class="lab-field">版面風格<select id="practiceLayout"><option value="bold">強烈對比</option><option value="minimal">簡約留白</option><option value="editorial">編輯雜誌</option></select></label>
+            <div class="practice-actions"><button type="button" id="practiceReset">↺ 還原範例</button><button type="button" class="primary" id="practiceDownload">下載設計 PNG</button></div>
+          </div>
+          <div class="practice-preview-wrap"><div class="practice-preview-label"><span>即時作品預覽</span><span>直式 4:5 示意版</span></div>
+            <div id="practiceCanvas" class="practice-canvas layout-bold"><div class="practice-topline">DESIGN / EVERYDAY MOMENTS</div><div class="practice-artmark"><span></span><span></span><span></span></div><div class="practice-copy"><div class="practice-eyebrow">A LITTLE INSPIRATION</div><h2 id="practicePreviewTitle">把美好，<br>分享出去</h2><p id="practicePreviewSubtitle">一場關於生活與色彩的美好相遇</p><div class="practice-rule"></div><small id="practicePreviewInfo">本週六・上午 10:00｜免費入場</small></div><div class="practice-number">01 <i>— 04</i></div></div>
+            <div class="practice-hint">觀察重點：主標是否第一眼被看見？文字與背景是否有足夠對比？點綴色是否只用在需要強調的地方？</div>
+          </div>
+        </section>
+        <div class="unit-card practice-checklist"><h3>作品完成前的設計師自我檢核</h3><div class="practice-check-grid"><label><input type="checkbox"> 主訊息清楚，第一眼知道作品在說什麼</label><label><input type="checkbox"> 主標、副標、細節有明確字級層次</label><label><input type="checkbox"> 主色、輔色、點綴色比例有節制</label><label><input type="checkbox"> 文字與背景對比足夠，手機也容易閱讀</label><label><input type="checkbox"> 對齊、間距與留白具有一致性</label><label><input type="checkbox"> 縮小檢視仍能辨識重點，沒有資訊過載</label></div><p class="lab-note">練習提醒：本頁為版面與色彩概念練習，PNG 為示意作品輸出；正式印刷仍須依成品尺寸、解析度、出血、色彩設定及印刷廠規範完稿。</p></div>
       </div>
     </div>
   </div>
@@ -3327,6 +3476,71 @@
   });
 
 
+  // ===== Interactive Palette Lab =====
+  (() => {
+    const baseEl=document.getElementById('paletteBase');
+    const modeEl=document.getElementById('paletteMode');
+    const satEl=document.getElementById('paletteSat');
+    const satValue=document.getElementById('paletteSatValue');
+    const strip=document.getElementById('paletteStrip');
+    const preview=document.getElementById('posterPreview');
+    const textEl=document.getElementById('contrastText');
+    const bgEl=document.getElementById('contrastBg');
+    const ratioEl=document.getElementById('contrastRatio');
+    const statusEl=document.getElementById('contrastStatus');
+    if(!baseEl||!strip)return;
+    const hexToHsl=hex=>{let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;let max=Math.max(r,g,b),min=Math.min(r,g,b),h=0,s=0,l=(max+min)/2,d=max-min;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h*=60;if(h<0)h+=360;}return [h,s*100,l*100];};
+    const hslToHex=(h,s,l)=>{h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;let c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else [r,g,b]=[c,0,x];return '#'+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('').toUpperCase();};
+    let colors=[];
+    const makePalette=()=>{let [h,s,l]=hexToHsl(baseEl.value);s=Number(satEl.value);let hs;switch(modeEl.value){case 'complement':hs=[h,h+180,h+180,h+30,h+210];break;case 'split':hs=[h,h+150,h+210,h+25,h+335];break;case 'triad':hs=[h,h+120,h+240,h+18,h+198];break;case 'mono':hs=[h,h,h,h,h];break;default:hs=[h,h+25,h-25,h+48,h-48];}colors=hs.map((v,i)=>hslToHex(v,s*(modeEl.value==='mono'?1:[1,.88,.78,.95,.82][i]),modeEl.value==='mono'?[Math.max(18,l-24),Math.min(88,l+16),l,Math.max(12,l-38),Math.min(94,l+30)][i]:[l,Math.min(88,l+15),Math.max(18,l-17),Math.min(92,l+28),Math.max(14,l-30)][i]));render();};
+    const lum=hex=>{let vals=[1,3,5].map((_,i)=>parseInt(hex.slice(1+i*2,3+i*2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*vals[0]+.7152*vals[1]+.0722*vals[2];};
+    const render=()=>{strip.innerHTML='';colors.forEach((c,i)=>{let chip=document.createElement('div');chip.className='palette-chip';let sw=document.createElement('div');sw.className='palette-color';sw.style.background=c;sw.title='套用此色為預覽主色';sw.addEventListener('click',()=>{preview.style.background=c;bgEl.value=String(i);updateContrast();});let meta=document.createElement('div');meta.className='palette-meta';meta.textContent=c;let copy=document.createElement('button');copy.type='button';copy.textContent='複製色碼';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(c);showToast('已複製 '+c);}catch{let t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();showToast('已複製 '+c);}});meta.appendChild(copy);chip.append(sw,meta);strip.appendChild(chip);});satValue.textContent=satEl.value+'%';updateContrast();};
+    const updateContrast=()=>{let idx=Number(bgEl.value)||0,bg=colors[idx]||colors[0]||baseEl.value,fg=textEl.value;preview.style.background=bg;preview.style.color=fg;let a=lum(bg),b=lum(fg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);ratioEl.textContent=ratio.toFixed(2)+' : 1';let aa=ratio>=4.5,large=ratio>=3;statusEl.textContent=(aa?'✓ 一般文字達 AA':large?'△ 僅大字達 AA':'✕ 未達大字 AA')+'。建議一般文字至少 4.5:1；大字至少 3:1。';statusEl.style.color=aa?'#22c55e':large?'#d97706':'#ef4444';};
+    [baseEl,modeEl,satEl].forEach(el=>el.addEventListener('input',makePalette));[textEl,bgEl].forEach(el=>el.addEventListener('change',updateContrast));
+    document.getElementById('paletteShuffleBtn')?.addEventListener('click',()=>{baseEl.value=hslToHex(Math.random()*360,55+Math.random()*40,35+Math.random()*35);makePalette();});
+    makePalette();
+  })();
+
+
+  // ===== Design Practice Studio: live layout editor and PNG export =====
+  (() => {
+    const $ = id => document.getElementById(id);
+    const ids=['practiceType','practiceTitle','practiceSubtitle','practiceInfo','practicePrimary','practiceSecondary','practiceAccent','practiceLayout'];
+    if(!$(ids[0])) return;
+    const canvas=$('practiceCanvas');
+    const update=()=>{
+      const title=$('practiceTitle').value.trim()||'設計你的主題';
+      $('practicePreviewTitle').innerHTML=title.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])).replace(/\n/g,'<br>');
+      $('practicePreviewSubtitle').textContent=$('practiceSubtitle').value;
+      $('practicePreviewInfo').textContent=$('practiceInfo').value;
+      canvas.style.setProperty('--p',$('practicePrimary').value);
+      canvas.style.setProperty('--s',$('practiceSecondary').value);
+      canvas.style.setProperty('--a',$('practiceAccent').value);
+      canvas.className='practice-canvas layout-'+$('practiceLayout').value;
+      const type=$('practiceType').value;
+      $('practicePreviewTitle').style.fontSize=type==='social'?'clamp(30px,5.8vw,60px)':'';
+      $('practicePreviewSubtitle').style.maxWidth=type==='brand'?'65%':'';
+      $('practicePreviewInfo').style.fontWeight=type==='promo'?'800':'';
+    };
+    ids.forEach(id=>$(id).addEventListener('input',update));
+    $('practiceReset').addEventListener('click',()=>{
+      const values={practiceType:'poster',practiceTitle:'把美好，分享出去',practiceSubtitle:'一場關於生活與色彩的美好相遇',practiceInfo:'本週六・上午 10:00｜免費入場',practicePrimary:'#244B50',practiceSecondary:'#E8DCC5',practiceAccent:'#D9784D',practiceLayout:'bold'};
+      Object.entries(values).forEach(([id,v])=>$(id).value=v);update();showToast('已還原設計範例');
+    });
+    $('practiceDownload').addEventListener('click',()=>{
+      const w=1200,h=1500,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+      const p=$('practicePrimary').value,s=$('practiceSecondary').value,a=$('practiceAccent').value,layout=$('practiceLayout').value;
+      const bg=layout==='minimal'||layout==='editorial'?s:p,fg=layout==='minimal'||layout==='editorial'?p:s;
+      x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle=fg+'55';x.lineWidth=3;x.beginPath();x.arc(1000,470,350,0,Math.PI*2);x.stroke();x.beginPath();x.arc(1000,470,270,0,Math.PI*2);x.stroke();x.fillStyle=a;x.beginPath();x.arc(1000,470,55,0,Math.PI*2);x.fill();
+      const pad=105;x.fillStyle=fg;x.font='500 30px sans-serif';x.fillText('DESIGN / EVERYDAY MOMENTS',pad,125);x.strokeStyle=fg+'88';x.beginPath();x.moveTo(pad,155);x.lineTo(w-pad,155);x.stroke();
+      const title=$('practiceTitle').value||'設計你的主題';const lines=title.match(/.{1,8}/gu)||[title];x.fillStyle=fg;x.font='bold 112px sans-serif';let y=790;lines.slice(0,3).forEach(line=>{x.fillText(line,pad,y);y+=135;});
+      x.fillStyle=a;x.fillRect(pad,y+15,300,9);x.fillStyle=fg;x.font='42px sans-serif';x.fillText(($('practiceSubtitle').value||'').slice(0,24),pad,y+100);x.font='30px sans-serif';x.fillText(($('practiceInfo').value||'').slice(0,30),pad,y+185);
+      x.font='24px sans-serif';x.globalAlpha=.7;x.fillText('01  —  04',w-pad-125,h-75);
+      const link=document.createElement('a');link.download='小路工作室_平面設計練習.png';link.href=c.toDataURL('image/png');link.click();showToast('已產生 PNG 練習作品');
+    });
+    update();
+  })();
+
   // ===== Course Units Modal & Main Menu Bar =====
   const unit1Modal = document.getElementById('unit1Modal');
   const closeUnit1Btn = document.getElementById('closeUnit1Btn');
@@ -3348,10 +3562,12 @@
   function openUnitSection(target) {
     switchUnitSection(target);
     unit1Modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
 
   function activateUnit5Studio() {
     unit1Modal.classList.remove('open');
+    document.body.style.overflow = '';
     document.querySelectorAll('.course-menu-btn').forEach(b => {
       b.classList.toggle('active', b.id === 'unit5MenuBtn');
     });
