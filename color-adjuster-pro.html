@@ -1530,6 +1530,11 @@
   .unit-toc .toc-group summary { font-weight:500; min-height:40px; line-height:40px; color:var(--accent-hover); }
   .unit-toc .toc-group div { margin:0 0 10px; }
 
+  @media(max-width:720px) {
+    #unit1Nav, .course-menubar { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding-left:5px; padding-right:5px; }
+    body:not(.font-lg):not(.font-xl) #unit1Nav .unit-nav-btn, body:not(.font-lg):not(.font-xl) .course-menubar .course-menu-btn { font-size:10.5px; padding:4px 2px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1549,14 +1554,17 @@
       <button data-cover-sec="sec2"><strong>設計色彩學</strong><small>配色原則、情緒與應用</small></button>
       <button data-cover-sec="sec3"><strong>平面設計概論</strong><small>版面、層級與視覺溝通</small></button>
       <button data-cover-sec="sec4"><strong>修色與印前</strong><small>影像校正、網點與印刷觀念</small></button>
+      <button data-cover-sec="secPrint"><strong>印刷實務</strong><small>紙張、拼版、估價、加工與輸出</small></button>
       <button data-cover-sec="sec5"><strong>設計實戰</strong><small>配色練習與設計實務</small></button>
       <button data-cover-sec="sec6"><strong>設計檢測與 AI 評審</strong><small>檢查作品並整理評審資料</small></button>
       <button data-cover-sec="secAI"><strong>專論｜AI 圖片生成</strong><small>工作流程、著作權與標示</small></button>
+      <button data-cover-sec="secIdx"><strong>名詞索引</strong><small>常用術語中英對照</small></button>
       <button data-cover-studio="1"><strong>調色實作</strong><small>上傳圖片、曲線、濾鏡與精修</small></button>
     </div>
     <div class="cover-foot">支援桌面與手機操作｜影像調整於本機瀏覽器中進行</div>
     <div class="cover-foot">本調整器修色調整／儲存的圖片，僅適合一般要求的印件；若要求高品質或複製畫等印件，請選用專業軟體，如 Photoshop。</div>
     <div class="cover-foot">本內容僅供參考。設計沒有標準答案，歡迎依實際需求與個人判斷取捨。</div>
+    <div class="cover-foot">資料整理至 2026 年 12 月；標準與法規可能更新。</div>
     <div class="cover-foot"><strong>小路(Joseph)工作室 企劃設計</strong></div>
   </div>
 </section>
@@ -1581,9 +1589,11 @@
   <button class="course-menu-btn" data-open-sec="sec2">設計色彩學</button>
   <button class="course-menu-btn" data-open-sec="sec3">平面設計概論</button>
   <button class="course-menu-btn" data-open-sec="sec4">修色</button>
+  <button class="course-menu-btn" data-open-sec="secPrint">印刷實務</button>
   <button class="course-menu-btn" data-open-sec="sec5">設計實戰</button>
   <button class="course-menu-btn" data-open-sec="sec6">設計檢測與 AI 評審</button>
   <button class="course-menu-btn" data-open-sec="secAI">專論：AI 圖片生成</button>
+  <button class="course-menu-btn" data-open-sec="secIdx">名詞索引</button>
   <button class="course-menu-btn active" id="unit5MenuBtn" data-action="studio">調色實作</button>
 </nav>
 
@@ -2009,9 +2019,11 @@
         <button class="unit-nav-btn" data-sec="sec2">設計色彩學</button>
         <button class="unit-nav-btn" data-sec="sec3">平面設計概論</button>
         <button class="unit-nav-btn" data-sec="sec4">修色</button>
+        <button class="unit-nav-btn" data-sec="secPrint">印刷實務</button>
         <button class="unit-nav-btn" data-sec="sec5">設計實戰</button>
         <button class="unit-nav-btn" data-sec="sec6">設計檢測與 AI 評審</button>
         <button class="unit-nav-btn" data-sec="secAI">專論：AI 圖片生成</button>
+        <button class="unit-nav-btn" data-sec="secIdx">名詞索引</button>
         <button class="unit-nav-btn" id="unit5ModalBtn" data-action="studio">調色實作（進入畫布）</button>
       </div>
     <div class="unit-modal-body">
@@ -2347,13 +2359,13 @@
 <div class="unit-card more"><h3>圖解：格線</h3><div class="dg-grid"><i style="grid-column:span 6">標題</i><i style="grid-column:span 4">主圖</i><i style="grid-column:span 2">說明</i><i style="grid-column:span 2">欄一</i><i style="grid-column:span 2">欄二</i><i style="grid-column:span 2">欄三</i></div><p class="dg-cap">6 欄格線：區塊寬度取整數欄，邊緣自然對齊。</p></div>
 <div class="unit-card more"><h3>案例：海報資訊很多，卻沒人看得懂</h3><p><b>狀況：</b>標題、日期、贊助單位都放大加粗。</p><p><b>原因：</b>沒有主從，視線不知從何開始。</p><p><b>處理：</b>只留一個主角，次要資訊縮小分組，四周留白。</p></div>
 <div class="unit-card more"><h3>觀念自測</h3><div class="quiz" data-quiz="3"></div></div>
-<div class="unit-card more"><h3>紙張：開數、磅數與絲向</h3><table class="unit-table"><tr><th>全開規格</th><th>約略尺寸</th><th>常見成品</th></tr><tr><td>菊版全開</td><td>25 × 35 吋</td><td>菊 8 開（約 A4）</td></tr><tr><td>四六版全開</td><td>31 × 43 吋</td><td>16 開（約 B5 大小）</td></tr></table><ul><li>實際可用尺寸需扣除咬口、裁切與出血，落版前向印刷廠確認。</li><li><b>磅數：</b>「磅」多指一令（500 張全開）的重量，不同全開尺寸不可直接比較；g/m² 較一致。</li><li><b>絲向：</b>順絲摺較平順；書冊絲向宜與裝訂邊平行。</li></ul><p><b>不加瓦楞的紙盒也要考慮絲向：</b></p><ul><li>一般折疊紙盒讓絲向水平環繞盒身，與直立主折線、糊邊垂直。</li><li><b>挺度：</b>盒面較不易鼓出，裝粉粒、顆粒內容物時尤其有感。</li><li><b>折線與糊盒：</b>橫絲折線回彈較大，壓線不良可能爆線或影響自動糊盒。</li><li><b>尺寸穩定：</b>紙張受潮時橫絲方向伸縮較大，可能影響套準與翹曲。</li><li>天地盒、抽屜盒等依受力與開合方向決定；勿為省紙任意旋轉刀模，重要案件先打白樣。</li></ul></div>
-<div class="unit-card more"><h3>印後加工與裝訂</h3><table class="unit-table"><tr><th>項目</th><th>效果／特性</th><th>稿件注意</th></tr><tr><td>燙金</td><td>金屬箔光澤</td><td>另做單色版，避免過細線條</td></tr><tr><td>局部上光</td><td>亮面對比</td><td>另做上光版，預留套準誤差</td></tr><tr><td>打凸</td><td>立體觸感</td><td>選較厚、延展好的紙</td></tr><tr><td>模切（刀模）</td><td>特殊外形</td><td>刀模線獨立圖層並設疊印</td></tr><tr><td>騎馬釘</td><td>適合薄冊</td><td>總頁數為 4 的倍數，注意內頁外推</td></tr><tr><td>膠裝</td><td>適合厚冊</td><td>計算書背厚度，內側多留白</td></tr></table></div>
-<div class="unit-card more"><h3>紙張厚度與條數</h3><p><b>1 條 = 0.01 mm（10 μm）</b>。同磅數的紙，鬆厚度不同，厚度也不同。</p><table class="unit-table"><tr><th>紙張</th><th>約略厚度</th></tr><tr><td>模造紙 80 g/m²</td><td>約 10 條</td></tr><tr><td>雪銅紙 150 g/m²</td><td>約 13–14 條</td></tr><tr><td>銅版紙 150 g/m²</td><td>約 11–12 條</td></tr><tr><td>銅西卡 300 g/m²</td><td>約 35–40 條</td></tr></table><ul><li>厚度（條）≈ g/m² × 鬆厚度（cm³/g）÷ 10。</li><li>內頁厚度（mm）＝張數 × 單張條數 × 0.01；2 頁為 1 張，書背另加封面。</li><li>紙盒的刀模尺寸、摺位扣減受厚度影響，以實際紙樣量測為準。</li></ul></div>
-<div class="unit-card more"><h3>成品尺寸：A 版與 B 版（mm）</h3><table class="unit-table"><tr><th>編號</th><th>A 版</th><th>B 版（JIS，台灣常用）</th></tr><tr><td>0</td><td>841 × 1189</td><td>1030 × 1456</td></tr><tr><td>1</td><td>594 × 841</td><td>728 × 1030</td></tr><tr><td>2</td><td>420 × 594</td><td>515 × 728</td></tr><tr><td>3</td><td>297 × 420</td><td>364 × 515</td></tr><tr><td>4</td><td>210 × 297</td><td>257 × 364</td></tr><tr><td>5</td><td>148 × 210</td><td>182 × 257</td></tr><tr><td>6</td><td>105 × 148</td><td>128 × 182</td></tr></table><ul><li>長寬比約 1:√2，長邊對折即得下一號尺寸。</li><li>ISO 的 B 版較小（B5 為 176 × 250），接稿要確認是哪一種。</li><li>A 版常配菊版紙，B 版常配四六版紙。</li></ul></div>
-<div class="unit-card more"><h3>辦公室影印紙（A4、B4 等）</h3><table class="unit-table"><tr><th>尺寸</th><th>mm</th><th>常見用途</th></tr><tr><td>A3</td><td>297 × 420</td><td>大表格、圖面</td></tr><tr><td>B4</td><td>257 × 364</td><td>考卷、報表</td></tr><tr><td>A4</td><td>210 × 297</td><td>一般文件</td></tr><tr><td>B5</td><td>182 × 257</td><td>講義、筆記</td></tr><tr><td>A5</td><td>148 × 210</td><td>小冊、單據</td></tr></table><ul><li>多用 70 或 80 g/m²，約 9–11 條；80 g 一包 500 張約厚 5 公分。</li><li>A4→A3 放大 141%，A3→A4 縮 70%；B4→A4 約 81%，A4→B4 約 122%。</li><li>一般事務機四邊會留白；要滿版可印大一號紙再裁切。</li></ul></div>
-<div class="unit-card more"><h3>拼版與落版</h3><ul><li><b>套版（正反版）：</b>正面與背面各用一套版。</li><li><b>自翻版：</b>正背面拼在同一套版，印後左右或天地翻面再印。</li><li><b>輪轉印刷：</b>使用捲筒紙，裁切尺寸受機器周長限制。</li><li>預留咬口（常見約 10 mm，依機型）、出血、裁切線與色標。</li><li>書冊落版先做摺樣，確認頁序。</li></ul></div>
-<div class="unit-card more"><h3>估價基礎</h3><ul><li>費用通常包括紙張、製版、印工、後加工、稅與運費。</li><li><b>用紙令數</b>＝（印量 ÷ 每全開可出張數＋放損張數）÷ 500。</li><li>例：雙面 A4 傳單 10,000 張，菊全開出 8 張，需 1,250 張全開；放損假設 150 張，合計 1,400 張＝2.8 令。</li></ul></div>
+
+
+
+
+
+
+
 <div class="unit-card more"><h3>字體分類與選用</h3><table class="unit-table"><tr><th>類別</th><th>特徵</th><th>適合</th></tr><tr><td>明體／襯線</td><td>筆畫有粗細與裝飾角</td><td>長文、典雅、人文</td></tr><tr><td>黑體／無襯線</td><td>筆畫均勻</td><td>標題、介面、指標</td></tr><tr><td>楷體／手寫</td><td>有書寫痕跡</td><td>傳統、親切、題字</td></tr><tr><td>展示字體</td><td>個性強</td><td>短標題，避免長文</td></tr></table></div>
 <div class="unit-card more"><h3>中文排版細節</h3><ul><li>行首避免句號、逗號、下引號；行尾避免上引號。</li><li>段末避免只剩一個字。</li><li>大標題字距略收，小字略放，並以目視微調。</li><li>直排注意標點方向與數字的直排內橫排。</li></ul></div>
 <div class="unit-card more"><h3>網格、構圖與視覺動線</h3><ul><li><b>欄式網格：</b>雜誌、網頁；<b>模組網格：</b>型錄、儀表板；<b>基線網格：</b>對齊多欄文字。</li><li><b>構圖：</b>三分法、中心構圖、對稱與不對稱平衡、留白。</li><li><b>動線：</b>Z 型常見於圖文簡潔版面，F 型常見於文字密集網頁；大小與對比可改變順序。</li></ul></div>
@@ -2447,18 +2459,18 @@
 
 <div class="unit-card more"><h3>案例：室內照片整體偏黃</h3><p><b>狀況：</b>暖色燈下拍攝，白桌面呈現米黃。</p><p><b>原因：</b>白平衡與現場光源不一致。</p><p><b>處理：</b>以應為中性的白或灰取樣校正；保留少許暖意，避免膚色發青。</p></div>
 <div class="unit-card more"><h3>觀念自測</h3><div class="quiz" data-quiz="4"></div></div>
-<div class="unit-card more"><h3>印刷標準現況（2026 年 12 月）</h3><ul><li>歐規常用：塗佈紙 <b>FOGRA51</b>（PSO Coated v3，總墨量上限 300%）、非塗佈紙 <b>FOGRA52</b>。</li><li>看樣與量測採 D50；FOGRA51 使用 M1 量測條件，納入紙張螢光增白的影響。</li><li>實際交件以印刷廠指定的描述檔為準。</li></ul></div>
-<div class="unit-card more"><h3>ISO 12647-2 改版重點（尚未正式發布）</h3><ul><li>草案（DIS）預定 2026 年底公布，2027 年初投票。</li><li>印刷條件分為原生、註冊、相對三類；紙白不符時需換算目標值。</li><li>製程校正除網點擴大外，增加 ΔCTV 與近中性灰（NNC，G7 的基礎）方法，交件前要講明採用哪一種。</li><li>目標色值以白色襯底定義；原色實地容差為 ΔE*ab 5。</li></ul><p class="dg-cap">資料來源：Fogra 新聞稿（WhatTheyThink，2026/11/9）。</p></div>
-<div class="unit-card more"><h3>大圖輸出墨水與製程</h3><table class="unit-table"><tr><th>技術</th><th>特點</th><th>常見用途</th></tr><tr><td>弱溶劑</td><td>附著佳、耐候</td><td>車貼、戶外帆布</td></tr><tr><td>乳膠／樹脂</td><td>水性、低氣味</td><td>室內海報、壁貼</td></tr><tr><td>UV 固化</td><td>即時乾燥，可印硬材</td><td>壓克力、木板、金屬</td></tr><tr><td>熱昇華</td><td>染料轉入聚酯纖維</td><td>旗幟、布幕、運動衣</td></tr><tr><td>DTF／UV DTF</td><td>先印在膜上再轉貼</td><td>服飾／硬質小物</td></tr></table></div>
-<div class="unit-card more"><h3>值得注意的新技術</h3><ul><li><b>水性 UV：</b>結合水性墨與 UV 固化。</li><li><b>免粉 DTF：</b>以噴印膠取代熱熔粉，仍屬起步階段。</li><li><b>Single-pass 噴墨：</b>紙材一次通過即印完，用於標籤、包裝與工業印刷。</li><li><b>AI 輔助流程：</b>RIP／前端軟體開始協助檔案處理與排程。</li></ul></div>
-<div class="unit-card more"><h3>大圖交件檢查</h3><table class="unit-table"><tr><th>觀看距離</th><th>建議原尺寸解析度</th></tr><tr><td>1 公尺內</td><td>150–300 ppi</td></tr><tr><td>1–3 公尺</td><td>100–150 ppi</td></tr><tr><td>3 公尺以上</td><td>35–100 ppi</td></tr></table><ul><li>以上為常見參考值，依輸出機、材質與店家規格調整。</li><li>確認比例（1:1 或 1:10）、出血、車縫／打孔安全區。</li><li>指定專色與刀模圖層；重要顏色先在同材質打小樣。</li></ul></div>
+
+
+
+
+
 <div class="unit-card more"><h3>色彩管理</h3><ul><li><b>螢幕校正：</b>用校色器設定白點、亮度與 gamma，定期重做。</li><li><b>ICC 描述檔：</b>描述裝置能呈現的色彩；「指定」是改解讀方式，「轉換」是改色值。</li><li><b>ΔE：</b>色差指標，數值越小越接近；常用 ΔE00，比較時須用同一公式與條件。</li></ul></div>
 <div class="unit-card more"><h3>轉換意圖</h3><table class="unit-table"><tr><th>意圖</th><th>做法</th><th>適合</th></tr><tr><td>感知式</td><td>整體壓縮色域，保留色彩關係</td><td>超色域多的照片</td></tr><tr><td>相對色度</td><td>白點對應，色域內盡量不變</td><td>多數印刷轉換，可配合黑點補償</td></tr><tr><td>絕對色度</td><td>保留來源紙白</td><td>打樣模擬</td></tr><tr><td>飽和度</td><td>維持鮮豔感</td><td>簡報圖表</td></tr></table></div>
 <div class="unit-card more"><h3>黑版與疊印</h3><ul><li><b>單色黑 K100：</b>適合內文與細線，避免套印不準。</li><li><b>複色黑：</b>大面積可用如 C40 M30 Y30 K100（總墨 200%），配方依印刷廠建議。</li><li><b>疊印：</b>黑色小字通常疊印；白色物件不可設疊印，否則會消失。</li><li><b>補漏白：</b>相鄰色塊略微重疊，寬度由印刷廠依製程決定。</li></ul></div>
-<div class="unit-card more"><h3>交件格式與送印檢查</h3><ul><li>優先詢問可否用 <b>PDF/X-4</b>：保留透明度並支援色彩管理。</li><li>嵌入字型；無法嵌入時再轉外框，並保留可編輯原檔。</li><li>確認出血（常見 3 mm）、安全距、圖片有效解析度。</li><li>用輸出預覽檢查分色、疊印、專色與總墨量。</li></ul></div>
-<div class="unit-card more"><h3>網線數與解析度</h3><table class="unit-table"><tr><th>紙張</th><th>常見 lpi</th><th>圖檔 ppi（約 1.5–2 倍）</th></tr><tr><td>新聞紙</td><td>85–100</td><td>150–200</td></tr><tr><td>道林／模造</td><td>120–133</td><td>200–266</td></tr><tr><td>銅版／雪銅</td><td>150–175</td><td>250–350</td></tr></table><p>實際線數依印刷機與製版方式而定；線條稿另用 1200 ppi 左右。</p></div>
-<div class="unit-card more"><h3>專色</h3><ul><li>Pantone 色號後的 C、U 代表塗佈與非塗佈紙，同號外觀不同。</li><li>許多專色超出 CMYK 色域，轉四色前要比對色票並告知客戶色差。</li><li>專色名稱須一致，避免多出色版。</li></ul></div>
-<div class="unit-card more"><h3>條碼與 QR Code</h3><ul><li>EAN-13 標準尺寸（含留白）約 37.29 × 25.93 mm，常見允許 80–200%。</li><li>深色條配淺色底；紅色條掃描器常讀不到。</li><li>QR Code 四周至少留 4 個模組寬；手持掃描建議約 2 cm 以上。</li><li>正式印製前用實體打樣掃描測試。</li></ul></div>
+
+
+
+
 <div class="unit-card more"><h3>附註：Photoshop 網點擴大設定</h3><p><b>路徑：</b>編輯 → 顏色設定 → 使用中色域 → CMYK → 自訂 CMYK… → 網點擴大</p><ul><li><b>標準：</b>輸入單一百分比，指 50% 網點的擴大值。</li><li><b>曲線：</b>依 C、M、Y、K 分版輸入實測值。</li><li>灰階與特別色在「使用中色域」另有網點擴大選項。</li><li>CMYK 選用 ICC 描述檔（如 PSO Coated v3）時，網點擴大已包含在內，不用再設。</li><li>要先設定，再把 RGB 轉 CMYK。已是 CMYK 的圖，改設定不會重做補償。</li><li>優先使用印刷廠的 ICC 描述檔；沒有時，再依實測網點值建立自訂 CMYK。</li></ul></div>
 <div class="unit-card more"><h3>記憶色 CMYK 參考範圍</h3><table class="unit-table"><tr><th>對象</th><th>C</th><th>M</th><th>Y</th><th>K</th></tr><tr><td>亞洲膚色</td><td>5–15</td><td>30–45</td><td>40–55</td><td>0–5</td></tr><tr><td>藍天</td><td>50–70</td><td>15–30</td><td>0–5</td><td>0</td></tr><tr><td>植物綠</td><td>60–80</td><td>20–40</td><td>80–100</td><td>0–15</td></tr><tr><td>鮮紅</td><td>0–10</td><td>90–100</td><td>80–100</td><td>0</td></tr></table><p>僅為起點，會隨紙張、描述檔、光線與主體而不同。</p></div>
 <div class="unit-card more"><h3>中性灰平衡</h3><table class="unit-table"><tr><th>階調</th><th>C</th><th>M</th><th>Y</th></tr><tr><td>亮部灰</td><td>25</td><td>18</td><td>18</td></tr><tr><td>中間灰</td><td>50</td><td>40</td><td>40</td></tr><tr><td>暗部灰</td><td>75</td><td>64</td><td>64</td></tr></table><p>青版通常高於洋紅與黃；實際以印刷條件的灰平衡數據為準。</p></div>
@@ -2540,6 +2552,13 @@
           <p class="review-disclaimer">能力界線：本機數據是影像統計，不等於設計品質判定；自我檢核分數由使用者自行填寫。AI 評審指令只是提示文字，必須將圖片另行交給支援視覺理解的 AI，才會有圖像判讀。AI 評分仍屬依評分規準所做的專業意見，不是客觀定論。</p>
         </section>
       <div class="unit-card more"><h3>觀念自測</h3><div class="quiz" data-quiz="6"></div></div>
+</div>
+<div id="secPrint" class="unit-sec" style="display:none;">
+<div class="unit-card more"><h3>紙張：開數、磅數與絲向</h3><table class="unit-table"><tr><th>全開規格</th><th>約略尺寸</th><th>常見成品</th></tr><tr><td>菊版全開</td><td>25 × 35 吋</td><td>菊 8 開（約 A4）</td></tr><tr><td>四六版全開</td><td>31 × 43 吋</td><td>16 開（約 B5 大小）</td></tr></table><ul><li>實際可用尺寸需扣除咬口、裁切與出血，落版前向印刷廠確認。</li><li><b>磅數：</b>「磅」多指一令（500 張全開）的重量，不同全開尺寸不可直接比較；g/m² 較一致。</li><li><b>絲向：</b>順絲摺較平順；書冊絲向宜與裝訂邊平行。</li></ul><p><b>不加瓦楞的紙盒也要考慮絲向：</b></p><ul><li>一般折疊紙盒讓絲向水平環繞盒身，與直立主折線、糊邊垂直。</li><li><b>挺度：</b>盒面較不易鼓出，裝粉粒、顆粒內容物時尤其有感。</li><li><b>折線與糊盒：</b>橫絲折線回彈較大，壓線不良可能爆線或影響自動糊盒。</li><li><b>尺寸穩定：</b>紙張受潮時橫絲方向伸縮較大，可能影響套準與翹曲。</li><li>天地盒、抽屜盒等依受力與開合方向決定；勿為省紙任意旋轉刀模，重要案件先打白樣。</li></ul></div><div class="unit-card more"><h3>紙張厚度與條數</h3><p><b>1 條 = 0.01 mm（10 μm）</b>。同磅數的紙，鬆厚度不同，厚度也不同。</p><table class="unit-table"><tr><th>紙張</th><th>約略厚度</th></tr><tr><td>模造紙 80 g/m²</td><td>約 10 條</td></tr><tr><td>雪銅紙 150 g/m²</td><td>約 13–14 條</td></tr><tr><td>銅版紙 150 g/m²</td><td>約 11–12 條</td></tr><tr><td>銅西卡 300 g/m²</td><td>約 35–40 條</td></tr></table><ul><li>厚度（條）≈ g/m² × 鬆厚度（cm³/g）÷ 10。</li><li>內頁厚度（mm）＝張數 × 單張條數 × 0.01；2 頁為 1 張，書背另加封面。</li><li>紙盒的刀模尺寸、摺位扣減受厚度影響，以實際紙樣量測為準。</li></ul></div><div class="unit-card more"><h3>成品尺寸：A 版與 B 版（mm）</h3><table class="unit-table"><tr><th>編號</th><th>A 版</th><th>B 版（JIS，台灣常用）</th></tr><tr><td>0</td><td>841 × 1189</td><td>1030 × 1456</td></tr><tr><td>1</td><td>594 × 841</td><td>728 × 1030</td></tr><tr><td>2</td><td>420 × 594</td><td>515 × 728</td></tr><tr><td>3</td><td>297 × 420</td><td>364 × 515</td></tr><tr><td>4</td><td>210 × 297</td><td>257 × 364</td></tr><tr><td>5</td><td>148 × 210</td><td>182 × 257</td></tr><tr><td>6</td><td>105 × 148</td><td>128 × 182</td></tr></table><ul><li>長寬比約 1:√2，長邊對折即得下一號尺寸。</li><li>ISO 的 B 版較小（B5 為 176 × 250），接稿要確認是哪一種。</li><li>A 版常配菊版紙，B 版常配四六版紙。</li></ul></div><div class="unit-card more"><h3>辦公室影印紙（A4、B4 等）</h3><table class="unit-table"><tr><th>尺寸</th><th>mm</th><th>常見用途</th></tr><tr><td>A3</td><td>297 × 420</td><td>大表格、圖面</td></tr><tr><td>B4</td><td>257 × 364</td><td>考卷、報表</td></tr><tr><td>A4</td><td>210 × 297</td><td>一般文件</td></tr><tr><td>B5</td><td>182 × 257</td><td>講義、筆記</td></tr><tr><td>A5</td><td>148 × 210</td><td>小冊、單據</td></tr></table><ul><li>多用 70 或 80 g/m²，約 9–11 條；80 g 一包 500 張約厚 5 公分。</li><li>A4→A3 放大 141%，A3→A4 縮 70%；B4→A4 約 81%，A4→B4 約 122%。</li><li>一般事務機四邊會留白；要滿版可印大一號紙再裁切。</li></ul></div><div class="unit-card more"><h3>拼版與落版</h3><ul><li><b>套版（正反版）：</b>正面與背面各用一套版。</li><li><b>自翻版：</b>正背面拼在同一套版，印後左右或天地翻面再印。</li><li><b>輪轉印刷：</b>使用捲筒紙，裁切尺寸受機器周長限制。</li><li>預留咬口（常見約 10 mm，依機型）、出血、裁切線與色標。</li><li>書冊落版先做摺樣，確認頁序。</li></ul></div><div class="unit-card more"><h3>估價基礎</h3><ul><li>費用通常包括紙張、製版、印工、後加工、稅與運費。</li><li><b>用紙令數</b>＝（印量 ÷ 每全開可出張數＋放損張數）÷ 500。</li><li>例：雙面 A4 傳單 10,000 張，菊全開出 8 張，需 1,250 張全開；放損假設 150 張，合計 1,400 張＝2.8 令。</li></ul></div><div class="unit-card more"><h3>印後加工與裝訂</h3><table class="unit-table"><tr><th>項目</th><th>效果／特性</th><th>稿件注意</th></tr><tr><td>燙金</td><td>金屬箔光澤</td><td>另做單色版，避免過細線條</td></tr><tr><td>局部上光</td><td>亮面對比</td><td>另做上光版，預留套準誤差</td></tr><tr><td>打凸</td><td>立體觸感</td><td>選較厚、延展好的紙</td></tr><tr><td>模切（刀模）</td><td>特殊外形</td><td>刀模線獨立圖層並設疊印</td></tr><tr><td>騎馬釘</td><td>適合薄冊</td><td>總頁數為 4 的倍數，注意內頁外推</td></tr><tr><td>膠裝</td><td>適合厚冊</td><td>計算書背厚度，內側多留白</td></tr></table></div><div class="unit-card more"><h3>網線數與解析度</h3><table class="unit-table"><tr><th>紙張</th><th>常見 lpi</th><th>圖檔 ppi（約 1.5–2 倍）</th></tr><tr><td>新聞紙</td><td>85–100</td><td>150–200</td></tr><tr><td>道林／模造</td><td>120–133</td><td>200–266</td></tr><tr><td>銅版／雪銅</td><td>150–175</td><td>250–350</td></tr></table><p>實際線數依印刷機與製版方式而定；線條稿另用 1200 ppi 左右。</p></div><div class="unit-card more"><h3>專色</h3><ul><li>Pantone 色號後的 C、U 代表塗佈與非塗佈紙，同號外觀不同。</li><li>許多專色超出 CMYK 色域，轉四色前要比對色票並告知客戶色差。</li><li>專色名稱須一致，避免多出色版。</li></ul></div><div class="unit-card more"><h3>條碼與 QR Code</h3><ul><li>EAN-13 標準尺寸（含留白）約 37.29 × 25.93 mm，常見允許 80–200%。</li><li>深色條配淺色底；紅色條掃描器常讀不到。</li><li>QR Code 四周至少留 4 個模組寬；手持掃描建議約 2 cm 以上。</li><li>正式印製前用實體打樣掃描測試。</li></ul></div><div class="unit-card more"><h3>交件格式與送印檢查</h3><ul><li>優先詢問可否用 <b>PDF/X-4</b>：保留透明度並支援色彩管理。</li><li>嵌入字型；無法嵌入時再轉外框，並保留可編輯原檔。</li><li>確認出血（常見 3 mm）、安全距、圖片有效解析度。</li><li>用輸出預覽檢查分色、疊印、專色與總墨量。</li></ul></div><div class="unit-card more"><h3>印刷標準現況（2026 年 12 月）</h3><ul><li>歐規常用：塗佈紙 <b>FOGRA51</b>（PSO Coated v3，總墨量上限 300%）、非塗佈紙 <b>FOGRA52</b>。</li><li>看樣與量測採 D50；FOGRA51 使用 M1 量測條件，納入紙張螢光增白的影響。</li><li>實際交件以印刷廠指定的描述檔為準。</li></ul></div><div class="unit-card more"><h3>ISO 12647-2 改版重點（尚未正式發布）</h3><ul><li>草案（DIS）預定 2026 年底公布，2027 年初投票。</li><li>印刷條件分為原生、註冊、相對三類；紙白不符時需換算目標值。</li><li>製程校正除網點擴大外，增加 ΔCTV 與近中性灰（NNC，G7 的基礎）方法，交件前要講明採用哪一種。</li><li>目標色值以白色襯底定義；原色實地容差為 ΔE*ab 5。</li></ul><p class="dg-cap">資料來源：Fogra 新聞稿（WhatTheyThink，2026/11/9）。</p></div><div class="unit-card more"><h3>大圖輸出墨水與製程</h3><table class="unit-table"><tr><th>技術</th><th>特點</th><th>常見用途</th></tr><tr><td>弱溶劑</td><td>附著佳、耐候</td><td>車貼、戶外帆布</td></tr><tr><td>乳膠／樹脂</td><td>水性、低氣味</td><td>室內海報、壁貼</td></tr><tr><td>UV 固化</td><td>即時乾燥，可印硬材</td><td>壓克力、木板、金屬</td></tr><tr><td>熱昇華</td><td>染料轉入聚酯纖維</td><td>旗幟、布幕、運動衣</td></tr><tr><td>DTF／UV DTF</td><td>先印在膜上再轉貼</td><td>服飾／硬質小物</td></tr></table></div><div class="unit-card more"><h3>值得注意的新技術</h3><ul><li><b>水性 UV：</b>結合水性墨與 UV 固化。</li><li><b>免粉 DTF：</b>以噴印膠取代熱熔粉，仍屬起步階段。</li><li><b>Single-pass 噴墨：</b>紙材一次通過即印完，用於標籤、包裝與工業印刷。</li><li><b>AI 輔助流程：</b>RIP／前端軟體開始協助檔案處理與排程。</li></ul></div><div class="unit-card more"><h3>大圖交件檢查</h3><table class="unit-table"><tr><th>觀看距離</th><th>建議原尺寸解析度</th></tr><tr><td>1 公尺內</td><td>150–300 ppi</td></tr><tr><td>1–3 公尺</td><td>100–150 ppi</td></tr><tr><td>3 公尺以上</td><td>35–100 ppi</td></tr></table><ul><li>以上為常見參考值，依輸出機、材質與店家規格調整。</li><li>確認比例（1:1 或 1:10）、出血、車縫／打孔安全區。</li><li>指定專色與刀模圖層；重要顏色先在同材質打小樣。</li></ul></div></div>
+<div id="secIdx" class="unit-sec" style="display:none;">
+<div class="unit-card more"><h3>色彩與量測</h3><table class="unit-table"><tr><th>名詞</th><th>說明</th></tr><tr><td>CIELAB（色彩空間）</td><td>以 L*、a*、b* 表示顏色</td></tr><tr><td>ΔE（色差）</td><td>兩色差異的數值</td></tr><tr><td>D50／D65（標準光源）</td><td>印刷看樣／螢幕常用白點</td></tr><tr><td>Gamut（色域）</td><td>裝置能呈現的顏色範圍</td></tr><tr><td>ICC Profile（描述檔）</td><td>描述裝置或印刷條件的色彩特性</td></tr><tr><td>Metamerism（同色異譜）</td><td>某光源下相同，換光源後不同</td></tr></table></div>
+<div class="unit-card more"><h3>印刷與分色</h3><table class="unit-table"><tr><th>名詞</th><th>說明</th></tr><tr><td>CMYK</td><td>青、洋紅、黃、黑四色</td></tr><tr><td>TAC（總墨量）</td><td>四色網點百分比總和上限</td></tr><tr><td>TVI（網點擴大）</td><td>印出網點大於版上網點</td></tr><tr><td>GCR／UCR</td><td>以黑墨取代部分三色的方法</td></tr><tr><td>lpi／ppi／dpi</td><td>網線數／影像像素密度／輸出點密度</td></tr><tr><td>Overprint（疊印）</td><td>上層油墨直接印在下層上</td></tr><tr><td>Trapping（補漏白）</td><td>色塊略重疊以防露白</td></tr><tr><td>Spot color（專色）</td><td>單獨調配的油墨</td></tr></table></div>
+<div class="unit-card more"><h3>稿件與設計</h3><table class="unit-table"><tr><th>名詞</th><th>說明</th></tr><tr><td>Bleed（出血）</td><td>裁切線外延伸的部分</td></tr><tr><td>PDF/X-4</td><td>供印刷交換的 PDF 規格</td></tr><tr><td>CIS／VI</td><td>企業識別／視覺識別</td></tr><tr><td>CTA</td><td>行動呼籲，如按鈕</td></tr><tr><td>C2PA</td><td>內容來源與修改紀錄的技術標準</td></tr></table></div>
 </div>
 <div id="secAI" class="unit-sec" style="display:none;">
 <div class="unit-card more"><h3>專論：AI 圖片生成時代的設計工作</h3><p>AI 能很快產出圖像，設計者的價值更落在提出問題、判斷取捨、查證與負責。（資料整理至 2026 年 12 月，非法律意見。）</p></div>
