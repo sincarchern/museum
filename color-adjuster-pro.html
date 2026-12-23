@@ -1521,6 +1521,11 @@
   #sp-before:empty { display:none; }
   #sp-before { color:var(--text-main); }
 
+  @media(max-width:820px) {
+    body:not(.focus-mode) .preview-column { flex-basis:64%; max-height:70%; }
+    .export-note { font-size:10px; line-height:1.4; }
+  }
+
 </style>
 </head>
 <body>
@@ -1546,6 +1551,7 @@
       <button data-cover-studio="1"><strong>07｜調色實作</strong><small>上傳圖片、曲線、濾鏡與精修</small></button>
     </div>
     <div class="cover-foot">支援桌面與手機操作｜影像調整於本機瀏覽器中進行</div>
+    <div class="cover-foot">本調整器修色調整／儲存的圖片，僅適合一般要求的印件；若要求高品質或複製畫等印件，請選用專業軟體，如 Photoshop。</div>
     <div class="cover-foot"><strong>小路(Joseph)工作室 企劃設計</strong></div>
   </div>
 </section>
@@ -1613,7 +1619,7 @@
         <button id="exportBtn" class="primary">💾 原尺寸匯出</button>
   </div>
   <input type="range" id="splitRange" min="0" max="100" value="50" aria-label="原圖與修圖分割位置" hidden>
-  <p class="export-note">匯出為 RGB 影像。送印前請依印刷廠指定的 ICC 描述檔轉 CMYK，並檢查總墨量。</p>
+  <p class="export-note">本調整器修色調整／儲存的圖片，僅適合一般要求的印件；若要求高品質或複製畫等印件，請選用專業軟體，如 Photoshop。<br>送印前依印刷廠 ICC 描述檔轉 CMYK，並檢查總墨量。</p>
   </div>
 
   <aside>
@@ -1975,7 +1981,7 @@
         <select id="exportFormat">
           <option value="image/png">PNG (無損)</option>
           <option value="image/jpeg">JPEG (高畫質)</option>
-        </select>
+        <option value="tiff46">CMYK TIFF 4×6 吋（300 dpi，教學用）</option></select>
       </div>
     </div>
   </aside>
@@ -2445,6 +2451,7 @@
 <div class="unit-card more"><h3>網線數與解析度</h3><table class="unit-table"><tr><th>紙張</th><th>常見 lpi</th><th>圖檔 ppi（約 1.5–2 倍）</th></tr><tr><td>新聞紙</td><td>85–100</td><td>150–200</td></tr><tr><td>道林／模造</td><td>120–133</td><td>200–266</td></tr><tr><td>銅版／雪銅</td><td>150–175</td><td>250–350</td></tr></table><p>實際線數依印刷機與製版方式而定；線條稿另用 1200 ppi 左右。</p></div>
 <div class="unit-card more"><h3>專色</h3><ul><li>Pantone 色號後的 C、U 代表塗佈與非塗佈紙，同號外觀不同。</li><li>許多專色超出 CMYK 色域，轉四色前要比對色票並告知客戶色差。</li><li>專色名稱須一致，避免多出色版。</li></ul></div>
 <div class="unit-card more"><h3>條碼與 QR Code</h3><ul><li>EAN-13 標準尺寸（含留白）約 37.29 × 25.93 mm，常見允許 80–200%。</li><li>深色條配淺色底；紅色條掃描器常讀不到。</li><li>QR Code 四周至少留 4 個模組寬；手持掃描建議約 2 cm 以上。</li><li>正式印製前用實體打樣掃描測試。</li></ul></div>
+<div class="unit-card more"><h3>附註：Photoshop 網點擴大設定</h3><p><b>路徑：</b>編輯 → 顏色設定 → 使用中色域 → CMYK → 自訂 CMYK… → 網點擴大</p><ul><li><b>標準：</b>輸入單一百分比，指 50% 網點的擴大值。</li><li><b>曲線：</b>依 C、M、Y、K 分版輸入實測值。</li><li>灰階與特別色在「使用中色域」另有網點擴大選項。</li><li>CMYK 選用 ICC 描述檔（如 PSO Coated v3）時，網點擴大已包含在內，不用再設。</li><li>要先設定，再把 RGB 轉 CMYK。已是 CMYK 的圖，改設定不會重做補償。</li><li>優先使用印刷廠的 ICC 描述檔；沒有時，再依實測網點值建立自訂 CMYK。</li></ul></div>
 </div>
 
       <!-- 第五單元：設計實戰教室 -->
@@ -2566,6 +2573,28 @@
   new ResizeObserver(place).observe(main);
   new ResizeObserver(place).observe(main.parentElement);
 })();
+</script>
+<script>
+// 寫入 300 dpi 資訊（不改變像素）
+async function set300dpi(blob, type) {
+  const d = new Uint8Array(await blob.arrayBuffer());
+  if (type === 'image/png') {
+    const c = new Uint8Array([0,0,0,9, 112,72,89,115, 0,0,46,35, 0,0,46,35, 1, 0,0,0,0]); // pHYs 11811 px/m
+    let crc = 0xFFFFFFFF;
+    for (let i = 4; i < 17; i++) {
+      crc ^= c[i];
+      for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+    }
+    new DataView(c.buffer).setUint32(17, (crc ^ 0xFFFFFFFF) >>> 0);
+    return new Blob([d.subarray(0, 33), c, d.subarray(33)], { type });
+  }
+  if (d[2] === 0xFF && d[3] === 0xE0) {            // 既有 JFIF 標頭
+    d.set([1, 1, 44, 1, 44], 13);
+    return new Blob([d], { type });
+  }
+  const app0 = new Uint8Array([255,224,0,16,74,70,73,70,0,1,1,1,1,44,1,44,0,0]);
+  return new Blob([d.subarray(0, 2), app0, d.subarray(2)], { type });
+}
 </script>
 <script>
 (() => {
@@ -3904,11 +3933,50 @@
     showToast('已全部重設為預設值');
   });
 
+  function export4x6Tiff() {
+    try {
+      const sw = fullImage.naturalWidth || fullImage.width, sh = fullImage.naturalHeight || fullImage.height;
+      const [w, h] = sw > sh ? [1800, 1200] : [1200, 1800];
+      const k = Math.max(w / sw, h / sh);            // 置中裁切填滿
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(fullImage, (w - sw * k) / 2, (h - sh * k) / 2, sw * k, sh * k);
+      const src = x.getImageData(0, 0, w, h), dst = x.createImageData(w, h);
+      applyAdjustmentsToImageData(src, dst);
+      const n = 12, extra = 8 + 2 + n * 12 + 4, dataAt = extra + 24;
+      const buf = new ArrayBuffer(dataAt + w * h * 4), v = new DataView(buf), out = new Uint8Array(buf, dataAt);
+      v.setUint16(0, 0x4949, true); v.setUint16(2, 42, true); v.setUint32(4, 8, true); v.setUint16(8, n, true);
+      [[256,4,1,w], [257,4,1,h], [258,3,4,extra], [259,3,1,1], [262,3,1,5], [273,4,1,dataAt],
+       [277,3,1,4], [278,4,1,h], [279,4,1,w*h*4], [282,5,1,extra+8], [283,5,1,extra+16], [296,3,1,2]]
+      .forEach(([tag, type, count, val], i) => {
+        const p = 10 + i * 12;
+        v.setUint16(p, tag, true); v.setUint16(p + 2, type, true); v.setUint32(p + 4, count, true); v.setUint32(p + 8, val, true);
+      });
+      for (let i = 0; i < 4; i++) v.setUint16(extra + i * 2, 8, true);
+      [8, 16].forEach(o => { v.setUint32(extra + o, 300, true); v.setUint32(extra + o + 4, 1, true); });
+      const d = dst.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = d[i + 3] / 255;                    // 透明處併入白底
+        const ink = rgbToCmyk(...[0, 1, 2].map(j => d[i + j] * a + 255 * (1 - a)));
+        for (let j = 0; j < 4; j++) out[i + j] = Math.round(ink[j] * 255);
+      }
+      const url = URL.createObjectURL(new Blob([buf], { type: 'image/tiff' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = `color-adjusted-4x6-cmyk-${Date.now()}.tif`;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(k > 1 ? '已匯出 4×6 TIFF（原圖像素不足，已放大）' : '已匯出 4×6 TIFF（置中裁切）');
+    } catch (err) { alert('匯出失敗：' + err.message); }
+  }
+
   document.getElementById('exportBtn').addEventListener('click', () => {
     if (!fullImage) {
       alert('請先上傳圖片再匯出');
       return;
     }
+    if (document.getElementById('exportFormat').value === 'tiff46') { export4x6Tiff(); return; }
     const exportBtn = document.getElementById('exportBtn');
     const originalText = exportBtn.textContent;
     exportBtn.disabled = true;
@@ -3927,7 +3995,7 @@
           w = Math.floor(w * k); h = Math.floor(h * k);
           alert(`照片超過此裝置的處理上限，將縮為 ${w} × ${h} 匯出`);
         }
-        const filename = `color-adjusted-v15-pro-${Date.now()}.${ext}`;
+        const filename = `color-adjusted-300dpi-${Date.now()}.${ext}`;
 
         const expCanvas = document.createElement('canvas');
         expCanvas.width = w; expCanvas.height = h;
@@ -3947,11 +4015,12 @@
           link.click();
           document.body.removeChild(link);
           if (revokeLater) setTimeout(() => URL.revokeObjectURL(href), 2000);
-          showToast(`已匯出 ${filename}`);
+          showToast(`已匯出 ${w} × ${h} px，300 dpi 可印約 ${(w / 300 * 2.54).toFixed(1)} × ${(h / 300 * 2.54).toFixed(1)} cm`);
         };
 
         if (expCanvas.toBlob) {
-          expCanvas.toBlob(blob => {
+          expCanvas.toBlob(async raw => {
+            const blob = raw && await set300dpi(raw, format);
             if (blob) {
               const url = URL.createObjectURL(blob);
               triggerDownload(url, true);
