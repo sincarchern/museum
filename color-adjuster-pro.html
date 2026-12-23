@@ -1535,6 +1535,11 @@
     body:not(.font-lg):not(.font-xl) #unit1Nav .unit-nav-btn, body:not(.font-lg):not(.font-xl) .course-menubar .course-menu-btn { font-size:10.5px; padding:4px 2px; }
   }
 
+  .cover-intro { width:100%; margin:0 0 14px; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); color:var(--text-main); text-align:left; padding:4px 14px; }
+  .cover-intro summary { cursor:pointer; font-weight:700; line-height:40px; text-align:center; }
+  .cover-intro p { font-size:14px; line-height:1.8; margin-bottom:10px; }
+  .cover-intro button { display:block; margin:4px auto 10px; min-height:40px; padding:6px 18px; }
+
 </style>
 </head>
 <body>
@@ -1549,6 +1554,13 @@
       <div class="cover-actions"><button class="cover-enter" id="coverEnterBtn">進入調色工作室　→</button></div>
     </div>
     <h2 class="cover-index-title">參考目錄</h2>
+    <details class="cover-intro" id="coverIntro">
+      <summary>📖 簡介說明</summary>
+      <p>這是一套結合線上調色工具與設計印刷知識的單一網頁。上傳圖片即可調整曲線、色階與選色，點選畫面查看 CMYK、RGB 與總墨量，比對修圖前後、模擬網點補償，並匯出 300 dpi 的 JPG、PNG，以及參考用的 4×6 CMYK TIFF。圖片處理在本機瀏覽器中進行。</p>
+      <p>參考內容涵蓋色彩學、設計色彩學、平面設計、修色、印刷實務、設計實戰與 AI 圖片生成專論，並附名詞索引，適合設計學習者、印前人員和想了解印刷的人。</p>
+      <p>本內容僅供參考，設計沒有標準答案。匯出的圖片僅適合一般要求的印件；高品質印件或複製畫，請使用 Photoshop 等專業軟體。</p>
+      <button type="button" onclick="const d=this.closest('details'); d.open=false; d.querySelector('summary').focus();">✕ 關閉簡介</button>
+    </details>
     <div class="cover-index">
       <button data-cover-sec="sec1"><strong>色彩學</strong><small>認識色彩、色相與色彩關係</small></button>
       <button data-cover-sec="sec2"><strong>設計色彩學</strong><small>配色原則、情緒與應用</small></button>
