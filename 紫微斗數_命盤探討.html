@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="紫微斗數命盤排盤工具：五派別、立太極、疊宮、飛星、格局偵測、大限流年，圖片與命例僅存本機瀏覽器。">
+<meta property="og:title" content="紫微斗數命盤（含立太極・疊宮）">
+<meta property="og:description" content="傳統十二宮排盤：五派別、閏月與晚子時規則、真太陽時校正、飛星與格局偵測。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7e302b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%237e302b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f7f2e8' font-family='serif'%3E紫%3C/text%3E%3C/svg%3E">
+<script>
+// v2 共用校正函數（calc 與回歸測試共用，避免公式漂移）
+window.__zwSolarMinutes=function(sy,sm,sd,H,Mi,lon){const N=Math.round((Date.UTC(sy,sm-1,sd)-Date.UTC(sy,0,0))/864e5),B=2*Math.PI*(N-81)/365;return H*60+Mi+(lon-120)*4+9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)};
+window.__zwLeapMonth=function(l,split){return l.l&&split&&l.d>15?(l.m%12)+1:l.m};
+</script>
 <title>紫微斗數｜命盤（含立太極・疊宮）</title>
 <style>
 :root{--ink:#29251f;--muted:#766d60;--paper:#f7f2e8;--panel:#fffdf8;--line:#b9aa91;--red:#9e3d32;--gold:#a47b3e;--soft:#e2d6c4;--name:#7e302b;--btn:#7e302b;--btn2:#694e2d;--field:#fffefa;--fline:#d2c5b1;--chart:#e9dfce;--center:#f4ecdd;--focus:#fff8e9;--sub:#5f574b;--lu:#2f7d4f;--qu:#2f68a8;--ke:#a47b3e;--ji:#9e3d32;--onhua:#fff}
@@ -272,6 +284,33 @@ html[data-theme=dark] .rm-tag{background:#342c21;color:#f0c987;border-color:#6b5
 @media print{.research-box{display:none!important}}
 
 </style>
+
+<style>
+/* v2 additions */
+.zw-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13px}
+.zw-bar .seg button{padding:5px 14px}
+.zw-note{font-size:12px;color:var(--muted);line-height:1.7}
+.zw-warn{font-size:12px;color:var(--red);line-height:1.7}
+.zw-panel{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.8;color:var(--sub)}
+.zw-panel h3{margin:0 0 6px;color:var(--name);font-size:15px;letter-spacing:.06em}
+.zw-panel ol,.zw-panel ul{margin:6px 0;padding-left:1.4em}
+.zw-panel table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.zw-panel th,.zw-panel td{border:1px solid var(--soft);padding:5px 7px;text-align:left;vertical-align:top}
+.zw-panel th{background:var(--center);color:var(--name)}
+.zw-pass{color:var(--lu);font-weight:700}.zw-fail{color:var(--ji);font-weight:700}
+body.zw-beginner #proBar,body.zw-beginner #flowbar,body.zw-beginner #tjbar,body.zw-beginner #tjpanel,body.zw-beginner #researchBox,body.zw-beginner #openMatrix,body.zw-beginner #openCompare,body.zw-beginner #lseg,body.zw-beginner #tjseg{display:none!important}
+.palace:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.hua.h0{border-radius:50%}.hua.h1{border-radius:2px}.hua.h2{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);padding:1px 4px 0}.hua.h3{border-radius:0;transform:rotate(0)}
+.zw-disclaimer{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.8;border-top:1px dashed var(--soft);padding-top:10px}
+@media print{
+ @page{size:A4 portrait;margin:8mm}
+ .zw-bar,.zw-panel,#presetBar,.nav,.pro-bar,header .header-controls,.top-subtitle,#backTop{display:none!important}
+ body{background:#fff}main{max-width:none;padding:0}
+ .chart-wrap{box-shadow:none;border:0;padding:0}
+ .chart{gap:2px}.palace{padding:4px;break-inside:avoid}
+ .stars{font-size:11px}.meta,.trans{font-size:9px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -332,7 +371,11 @@ html[data-theme=dark] .rm-tag{background:#342c21;color:#f0c987;border-color:#6b5
     <button type="button" class="reading-btn" id="openReading">✦ 命盤概論</button>
     <button type="button" class="secondary" id="saveChartImg" title="存成圖片（PNG）">儲存命盤 PNG</button>
     <button type="button" class="secondary" id="saveChartPdf" title="列印或存成 PDF">PDF</button>
-    <span style="color:var(--red);font-weight:700;font-size:13px">AI詳批：將PNG圖片加至慣用的AI詳解命盤</span>
+    <span style="color:var(--red);font-weight:700;font-size:13px">AI詳批（免 API）：複製指令包，貼到你慣用的 AI 即可解盤</span>
+    <button type="button" class="reading-btn" id="zwCopyAiPack" title="複製結構化命盤資料＋解盤指令，不含姓名與出生日期">📋 複製 AI 解盤指令包</button>
+    <button type="button" class="secondary" id="zwOpenChatGPT" title="複製指令包並開啟 ChatGPT">ChatGPT 解盤</button>
+    <button type="button" class="secondary" id="zwOpenGemini" title="複製指令包並開啟 Gemini">Gemini 解盤</button>
+    <button type="button" class="secondary" id="zwOpenClaude" title="複製指令包並開啟 Claude">Claude 解盤</button>
   </section>
 
   <p id="msg" class="msg" role="status">請選擇出生日期與時辰，系統會自動排盤。</p>
@@ -611,14 +654,14 @@ function calc(){
  const sh1=(a,b,c,k)=>{const D=new Date(Date.UTC(a,b-1,c+k));return[D.getUTCFullYear(),D.getUTCMonth()+1,D.getUTCDate()]};
  let hi=+$('time').value,T=[sy,sm,sd];
  if(tm!==''){const[H,Mi]=tm.split(':').map(Number),N=Math.round((Date.UTC(sy,sm-1,sd)-Date.UTC(sy,0,0))/DAY),B=2*Math.PI*(N-81)/365;
-  let t=H*60+Mi+(isNaN(lon)?0:(lon-120)*4+9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)),dd=0;
+  let t=isNaN(lon)?H*60+Mi:window.__zwSolarMinutes(sy,sm,sd,H,Mi,lon),dd=0;
   if(t<0){t+=1440;dd=-1}else if(t>=1440){t-=1440;dd=1}
   if(dd)T=sh1(sy,sm,sd,dd);
   hi=t>=1380?12:t<60?0:Math.floor((t+60)/120);$('time').value=hi;
   if(!isNaN(lon))note=`真太陽時 ${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}${dd>0?'（次日）':dd<0?'（前一日）':''}，`}
  if(hi==12&&$('zi').value=='next'){T=sh1(...T,1);note+='晚子時換日，'}
  const l=s2l(...T);if(!l)return hint('日期超出支援範圍。');
- const h=hi==12?0:hi,sp=$('leap').value=='split',lm0=l.l&&sp&&l.d>15?(l.m%12)+1:l.m,lnote=l.l?(sp?(l.d>15?'閏月十五日後，月份以下月論。':'閏月十五日前，月份以本月論。'):'閏月整月以本月論。'):'';
+ const h=hi==12?0:hi,sp=$('leap').value=='split',lm0=window.__zwLeapMonth(l,sp),lnote=l.l?(sp?(l.d>15?'閏月十五日後，月份以下月論。':'閏月十五日前，月份以本月論。'):'閏月整月以本月論。'):'';
  hint(note+(l.y!=lo.y||l.m!=lo.m||l.d!=lo.d||l.l!=lo.l?`以${lname(l)}排盤。`:note?'時辰已依此校正。':'')+lnote);
  const c=chart({y:l.y,m:lm0,d:l.d,l:l.l},h,$('gender').value=='男',$('school').value);
  $('bureau').value=c.BT;$('ming').value=`命宮${DZ[c.M]}／身宮${DZ[c.S]}`;$('si').value=c.sh.map((n,i)=>n+'祿權科忌'[i]).join(' ');$('decade').value=`${c.BN}–${c.BN+9}歲（${c.fw?'順':'逆'}行）`;
@@ -628,7 +671,7 @@ function calc(){
  const tbSum=$('tbSum');if(tbSum){const nm=($('name').value||'未命名').trim(),tTxt=$('time').selectedOptions[0]?$('time').selectedOptions[0].text.split('（')[0]:'';tbSum.textContent=`${nm}｜${$('gender').value}｜${sy}-${pad(sm)}-${pad(sd)} ${tTxt}`;}
  const pats=detectPatterns(c);
  $('patternsBox').innerHTML=pats.map(p=>`<span class="pat-tag" title="${esc(PAT_NOTES[p]||'')}" data-pat="${esc(p)}">${p}</span>`).join('');
- G={c,ly:l.y,lm:lm0,h,male:$('gender').value=='男'};draw();
+ window.__zwInfo={sy,sm,sd,lo,l,lm0,hi,h,note,tm,lon,school:$('school').value,leap:$('leap').value,zi:$('zi').value};G={c,ly:l.y,lm:lm0,h,male:$('gender').value=='男'};draw();
 }
 ['name','gender','bureau','ming','si','decade'].forEach(i=>{const el=$(i),o=$('show'+(i=='ming'?'Ming':i[0].toUpperCase()+i.slice(1)));
  const f=()=>o.textContent=el.value||'未填寫';el.addEventListener('input',f);el.addEventListener('change',f)});
@@ -711,7 +754,7 @@ function lines(){const s=$('lines');s.innerHTML='';PAL.forEach(a=>a.classList.re
  s.innerHTML=h}
 function detail(b){const c=G.c,H=c.H,i=w(c.M-b),p=c.P[b],all=q=>G.o&&G.o.s?[...q.a,...q.b.filter(n=>K18.has(n))]:[...q.a,...q.b,...q.c,...(G.o&&G.o.q?[]:q.d)],o=w(b+6),r=G.sg>0?w(b-G.sl0):w(G.sl0-b),
  hu=n=>BD(n,c,G.o)+ZH(n,b,c,G.o)+XI(n,b,c,G.o),
- li=n=>`<li><b>${n}</b>${hu(n)}${LVT[n]?`<small>（${FULL[LVT[n][b]]}）</small>`:''}：<span class="ed" contenteditable data-n="${n}">${SD[n]||''}</span>${(()=>{const k=sihua(c.st(b),G.o.sc).indexOf(n);return k<0?'':`<br><small>宮干離心自化${LV[k]}：此星受本宮天干所化，傳統稱「自化」，須配合飛星理論判讀。</small>`})()}${(()=>{const k=sihua(c.st(o),G.o.sc).indexOf(n);return k<0?'':`<br><small>對宮向心自化${LV[k]}：受對宮（${PN[w(c.M-o)]}）天干所化，氣數由外向內匯入。</small>`})()}${[[H,'生年'],[G.o.H2,'大限'],[G.o.H3,'流年'],[G.o.H4,'流月'],[G.o.H5,'流日'],[G.o.H6,'流時']].map(([m,t])=>m&&m[n]?`<br><small>${t}化${m[n]}：${HD[m[n]]}</small>`:'').join('')}</li>`;
+ li=n=>`<li><b>${n}</b>${hu(n)}${LVT[n]?`<small>（${FULL[LVT[n][b]]}）</small>`:''}：<span class="ed" contenteditable data-n="${n}">${esc(SD[n]||'')}</span>${(()=>{const k=sihua(c.st(b),G.o.sc).indexOf(n);return k<0?'':`<br><small>宮干離心自化${LV[k]}：此星受本宮天干所化，傳統稱「自化」，須配合飛星理論判讀。</small>`})()}${(()=>{const k=sihua(c.st(o),G.o.sc).indexOf(n);return k<0?'':`<br><small>對宮向心自化${LV[k]}：受對宮（${PN[w(c.M-o)]}）天干所化，氣數由外向內匯入。</small>`})()}${[[H,'生年'],[G.o.H2,'大限'],[G.o.H3,'流年'],[G.o.H4,'流月'],[G.o.H5,'流日'],[G.o.H6,'流時']].map(([m,t])=>m&&m[n]?`<br><small>${t}化${m[n]}：${HD[m[n]]}</small>`:'').join('')}</li>`;
  const clamps=checkClamp(c,b),ah=ANHE[b];
  $('detail').innerHTML=`<h3>${PN[w(c.M-b)]}・${TG[c.st(b)]}${DZ[b]}${b==c.S?'（身宮）':''}${b==c.laiyin?'（來因宮）':''}</h3><div>${PD[w(c.M-b)]}</div>`+tjPre(b)+
  (p.a.length?'':`<small>此宮無主星，傳統借對宮（${PN[w(c.M-o)]}）主星參看：${c.P[o].a.join(' ')||'無'}</small>`)+
@@ -785,7 +828,7 @@ function buildReading(){
  const mStar=c.P[c.M].a, oppM=c.P[w(c.M+6)].a;
  const mDesc=(mStar.length?mStar:oppM).map(n=>`<b>${n}</b>：${SD[n]||''}`).join('<br>')||'命無主星，宜借對宮星曜與大限綜合參看。';
  out+=sec('一、命身總論與格局',`命宮${TG[c.st(c.M)]}${DZ[c.M]}／身宮${DZ[c.S]}`,
-  `<p><b>${nm}</b>（${$('gender').value}，${c.BT}，${c.fw?'順':'逆'}行大限）命宮主星為 <b>${mainStars(c.M)}</b>，身宮落於 <b>${PN[w(c.M-c.S)]}（${DZ[c.S]}）</b>，顯示後天重心與個人執著多圍繞該宮位主題展開。</p>`+
+  `<p><b>${esc(nm)}</b>（${$('gender').value}，${c.BT}，${c.fw?'順':'逆'}行大限）命宮主星為 <b>${mainStars(c.M)}</b>，身宮落於 <b>${PN[w(c.M-c.S)]}（${DZ[c.S]}）</b>，顯示後天重心與個人執著多圍繞該宮位主題展開。</p>`+
   `<p>${mDesc}</p>`+
   `<p><b>格局偵測：</b>${pats.length?pats.map(p=>`<span class="pat-tag" title="${esc(PAT_NOTES[p]||'')}">${p}</span>`).join(' '):'無特殊古籍命名雙星大格，宜從三方四正與四化氣勢綜合判讀。'}</p>`+(pats.length?`<div class="pat-list">${pats.map(p=>`<div class="pat-item"><b>【${p}】</b>${PAT_NOTES[p]||''}</div>`).join('')}</div>`:'')+
   (c.laiyin>=0?(()=>{const lyStars=allStars(c.laiyin),lyZi=sihua(c.st(c.laiyin),sc).map((n,k)=>lyStars.includes(n)?`離心自化${LV[k]}(${n})`:'').filter(Boolean);const lyXi=sihua(c.st(w(c.laiyin+6)),sc).map((n,k)=>lyStars.includes(n)?`向心${LV[k]}(${n})`:'').filter(Boolean);const zNote=lyZi.concat(lyXi);return `<p><b>來因宮：</b>落於 <b>${PN[w(c.M-c.laiyin)]}（${TG[c.st(c.laiyin)]}${DZ[c.laiyin]}）</b>${zNote.length?`（帶 <b>${zNote.join('、')}</b>）`:'（無本宮自化）'}，此宮為生年天干所在，代表今生因果資源與努力的重心起點。</p>`;})():''));
@@ -975,14 +1018,14 @@ function tjRender(){if(tjm!='taiji'||!G)return;const c=G.c,tb=w(c.M-tj.off),stem
  cards=list.map(it=>{const t=w(tb-it.rel);return `<div class="dcard" data-j="${t}"><b>${it.title}</b><span class="dloc">${DZ[t]}宮・本命${PN[w(c.M-t)]}</span><div class="dtx">${it.note}</div><div class="dst">星曜：${stars(t)}</div></div>`}).join(''),
  land=sihua(stem,sc).map((n,k)=>`<i class="hua h${k}">${LV[k]}</i>${n}→${pre}${PN[w(tb-c.loc[n])]}`).join('　');
  $('tjpanel').innerHTML=`<h3>太極點：${baseName}　${TG[stem]}${DZ[tb]}宮</h3><div>${desc}</div><div class="tjf"><b>【${TG[stem]}干】飛星</b>　${land}</div><div class="dgrid">${cards}</div>`+
- `<div class="custom-tj-note"><label style="white-space:nowrap">自訂對象稱謂：</label><input id="tjCustomPrefix" value="${tj.prefix||''}" placeholder="例：某位同事、大清早餐店"><button type="button" class="secondary" id="tjApplyPrefix">套用稱謂</button><textarea id="tjCustomNote" placeholder="可在此記錄對此太極點的觀察筆記（儲存命例時會一併保留）…">${tj.note||''}</textarea></div>`;
+ `<div class="custom-tj-note"><label style="white-space:nowrap">自訂對象稱謂：</label><input id="tjCustomPrefix" value="${esc(tj.prefix||'')}" placeholder="例：某位同事、大清早餐店"><button type="button" class="secondary" id="tjApplyPrefix">套用稱謂</button><textarea id="tjCustomNote" placeholder="可在此記錄對此太極點的觀察筆記（儲存命例時會一併保留）…">${esc(tj.note||'')}</textarea></div>`;
  $('tjpanel').querySelectorAll('.dcard').forEach(d=>d.onclick=()=>{const a=PAL.find(x=>+x.dataset.b==+d.dataset.j);a.classList.remove('pulse');void a.offsetWidth;a.classList.add('pulse');a.scrollIntoView({block:'center',behavior:'smooth'})});
  $('tjApplyPrefix').onclick=()=>{const v=$('tjCustomPrefix').value.trim();if(v){tj.prefix=v;if(tj.id=='self')tj.id='custom';draw()}};
  $('tjCustomNote').oninput=()=>{tj.note=$('tjCustomNote').value};
 }
 function tjPre(b){if(tjm=='off'||!G)return'';const c=G.c,i=w(c.M-b),stem=c.st(b),sc=$('school').value,PALACES=PN,bo=i,
  fly=sihua(stem,sc).map((n,k)=>`<i class="hua h${k}">${LV[k]}</i>${n}→${PN[w(c.M-c.loc[n])]}`).join(' ');
- if(tjm=='taiji'){const to=w(w(c.M-tj.off)-b),baseName='本命'+PN[bo],newName=tj.id=='self'?'本命'+PN[to]:`${tj.prefix}的${PN[to]}`;
+ if(tjm=='taiji'){const to=w(w(c.M-tj.off)-b),baseName='本命'+PN[bo],newName=tj.id=='self'?'本命'+PN[to]:`${esc(tj.prefix)}的${PN[to]}`;
   const O2=G.o||{dxb:c.M,lnb:c.M};
   const dxRel=PN[w(O2.dxb-b)],lnRel=PN[w(O2.lnb-b)];
   return `<div class="dual"><span>第一層：原盤宮職（體）<b>${baseName}</b></span><span>第二層：立太極宮職（用）<b class="r">${newName}</b></span></div><div class="mini"><strong>✦ 宮位角色定義：</strong>${REL_EXPLAIN[to]}</div>`+`<div style="margin-top:6px;color:var(--sub)"><strong>✦ 疊宮實戰斷訣：</strong>此宮同時承載「${baseName}」與「${newName}」的雙重資訊。若此宮星曜吉美或得祿，代表你在<strong>${PALACES[bo]}</strong>的表現能直接助旺<strong>${newName}</strong>；若逢化忌沖破，則兩者容易產生連動牽制。</div>`+`<div class="mini"><strong>✦ 限年連動：</strong>此宮在目前大限為<b>${dxRel}</b>、流年為<b>${lnRel}</b>。</div>`+`<div class="mini">【${TG[stem]}干】飛出四化：${fly}</div>`}
@@ -1289,6 +1332,345 @@ const RESEARCH_CONTENT = {
   });
 })();
 
+</script>
+
+<script>
+/* ===== v2: 驗證 / 派別透明 / 隱私 / 分層 / 責任 / 真太陽時 / 可攜 / 無障礙 ===== */
+(function(){
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>\"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const hint=m=>{const el=$('msg');if(el)el.textContent=m};
+const GOLDEN=[{"name":"欽天／全集・庚年","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳"]}},{"name":"全書／閩派・庚年忌太陰","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"quan","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","天同","太陰"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳"]}},{"name":"中州派・戊年科太陽","l":{"y":1988,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"zhong","expect":{"M":2,"S":2,"BT":"水二局","BN":2,"z":1,"sh":["貪狼","太陰","太陽","天機"],"laiyin":6,"ming":[],"patterns":[]}},{"name":"中州派・庚年科天府","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"zhong","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","天府","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳"]}},{"name":"北派・庚年忌天相","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"bei","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","天同","天相"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳"]}},{"name":"飛星派・庚年（四化同通行表）","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"fei","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳"]}},{"name":"閏月十五日前算本月","l":{"y":2023,"m":2,"d":15,"l":1},"h":6,"male":false,"school":"san","expect":{"M":9,"S":9,"BT":"木三局","BN":3,"z":6,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":[],"patterns":["六吉嘉會"]}},{"name":"閏月十六日算下月","l":{"y":2023,"m":3,"d":16,"l":1},"h":6,"male":false,"school":"san","expect":{"M":10,"S":10,"BT":"水二局","BN":2,"z":9,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":["巨門"],"patterns":[]}},{"name":"晚子時算當日（農曆正月初一子時）","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳"]}},{"name":"晚子時換日（農曆正月初二子時）","l":{"y":1990,"m":1,"d":2,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":11,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":[],"patterns":["機月同梁","祿馬交馳","雙祿交流","陽梁昌祿","日月並明"]}},{"name":"五行局邊界・2局","l":{"y":1980,"m":1,"d":15,"l":0},"h":5,"male":true,"school":"san","expect":{"M":9,"S":7,"BT":"水二局","BN":2,"z":8,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["太陰"],"patterns":[]}},{"name":"五行局邊界・3局","l":{"y":1980,"m":1,"d":15,"l":0},"h":7,"male":true,"school":"san","expect":{"M":7,"S":9,"BT":"木三局","BN":3,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":[],"patterns":["六吉嘉會","日月並明"]}},{"name":"五行局邊界・4局","l":{"y":1980,"m":1,"d":15,"l":0},"h":9,"male":true,"school":"san","expect":{"M":5,"S":11,"BT":"金四局","BN":4,"z":4,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["天梁"],"patterns":["日月並明"]}},{"name":"五行局邊界・5局","l":{"y":1980,"m":1,"d":15,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":4,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["貪狼"],"patterns":["殺破狼","火鈴貪格","祿馬交馳"]}},{"name":"五行局邊界・6局","l":{"y":1980,"m":1,"d":15,"l":0},"h":1,"male":true,"school":"san","expect":{"M":1,"S":3,"BT":"火六局","BN":6,"z":1,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["紫微","破軍"],"patterns":["殺破狼","六吉嘉會"]}}];
+
+/* --- 4. 新手 / 進階分層 --- */
+const nav=document.querySelector('.nav');
+const bar=document.createElement('div');bar.className='zw-bar';bar.id='zwViewBar';
+bar.innerHTML='<span class="seg" id="zwViewSeg"><button type="button" data-v="beginner">新手看盤</button><button type="button" data-v="advanced">進階分析</button></span><span class="zw-note">新手模式只顯示本命盤與命盤概論；飛星、疊宮、暗合、流月流日流時與研究區在進階模式展開。切換不會遺失目前命盤狀態。</span>';
+nav.parentNode.insertBefore(bar,nav);
+function setViewMode(v){document.body.classList.toggle('zw-beginner',v==='beginner');
+ document.querySelectorAll('#zwViewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ try{localStorage.setItem('zw-view-mode',v)}catch(e){}}
+$('zwViewSeg').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v)setViewMode(v)};
+let savedView='beginner';try{savedView=localStorage.getItem('zw-view-mode')||'beginner'}catch(e){}
+setViewMode(savedView==='advanced'?'advanced':'beginner');
+
+/* --- 6. 真太陽時：縣市經度 + 校正說明 --- */
+const CITIES=[['（自選縣市帶入經度）',''],['台北',121.56],['新北（板橋）',121.46],['基隆',121.74],['桃園',121.30],['新竹',120.97],['苗栗',120.82],['台中',120.68],['彰化',120.54],['南投',120.68],['雲林（斗六）',120.54],['嘉義',120.45],['台南',120.20],['高雄',120.31],['屏東',120.49],['宜蘭',121.75],['花蓮',121.60],['台東',121.15],['澎湖（馬公）',119.57],['金門',118.32],['馬祖（南竿）',119.95]];
+const lonField=$('lon_').closest('.field');
+const citySel=document.createElement('select');citySel.id='zwCity';citySel.setAttribute('aria-label','出生地縣市（帶入經度）');
+citySel.innerHTML=CITIES.map(([n,v])=>`<option value="${v}">${n}${v?'（'+v+'°E）':''}</option>`).join('');
+lonField.appendChild(citySel);
+citySel.onchange=()=>{if(citySel.value){$('lon_').value=citySel.value;$('lon_').dispatchEvent(new Event('change'))}};
+const solarInfo=document.createElement('p');solarInfo.id='zwSolarInfo';solarInfo.className='zw-note';
+$('msg').after(solarInfo);
+const DZs='子丑寅卯辰巳午未申酉戌亥';
+const shichenOf=t=>t>=1380?'晚子':t<60?'早子':DZs[Math.floor((t+60)/120)];
+let _solarCache='';
+function setSolar(html){if(html!==_solarCache){_solarCache=html;solarInfo.innerHTML=html}}
+function updateSolarInfo(){
+ const tm=$('clock').value,lon=parseFloat($('lon_').value);
+ if(!tm){setSolar('真太陽時：填入出生時刻與出生地經度後，系統會顯示校正前後時刻。算法：以 120°E 為標準經線，經度差每度 4 分鐘，另加均時差近似式；不含歷史時區與日光節約調整，出生時刻假設為台灣標準時間（UTC+8）。');return}
+ const [H,Mi]=tm.split(':').map(Number),before=H*60+Mi;
+ if(isNaN(lon)){setSolar(`真太陽時：未填經度，不做校正，以 ${tm}（${shichenOf(before)}時）排盤。`);return}
+ const birth=$('birth').value;let sy=2000,sm=1,sd=1;
+ if($('cal').value==='s'&&birth){[sy,sm,sd]=birth.split('-').map(Number)}
+ else{const D=l2s(+$('ly').value,parseInt(($('lm').value||'1').replace('L','')),+$('ld').value,($('lm').value||'')[0]==='L');sy=D.getUTCFullYear();sm=D.getUTCMonth()+1;sd=D.getUTCDate()}
+ let t=window.__zwSolarMinutes(sy,sm,sd,H,Mi,lon),dayNote='';
+ if(t<0){t+=1440;dayNote='（前一日）'}else if(t>=1440){t-=1440;dayNote='（次日）'}
+ const fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x%60)).padStart(2,'0');
+ const changed=shichenOf(before)!==shichenOf(t)||dayNote;
+ setSolar(`真太陽時校正：${tm}（${shichenOf(before)}時）→ <b>${fmt(t)}${dayNote}（${shichenOf(t)}時）</b>，校正 ${Math.round(window.__zwSolarMinutes(sy,sm,sd,H,Mi,lon)-before)} 分鐘${changed?'，<b>時辰／日期已改變</b>':''}。算法：120°E 標準經線、每度 4 分鐘＋均時差近似；不含歷史時區與日光節約，時刻假設為台灣標準時間。`);
+}
+
+/* --- 1+2+5+9. 面板區 --- */
+const panels=document.createElement('div');panels.id='zwPanels';
+panels.innerHTML=`
+<section class="zw-panel" id="zwProcessPanel"><h3>排盤過程（可核對）</h3><div id="zwProcess">排盤後這裡會依實際計算值列出：曆法換算、命宮／身宮定位、五行局、紫微星位置、起大限。</div></section>
+<section class="zw-panel" id="zwSchoolPanel"><h3>派別採用規則（依本程式實際實作）</h3><div id="zwSchoolRules"></div><div id="zwSchoolDiff" class="zw-note"></div></section>
+<section class="zw-panel" id="zwGoldenPanel"><h3>黃金測試命例（回歸測試）</h3>
+<p class="zw-note">以下期望值由現行演算法產生，目的在防止改版時排盤結果跑掉；<b>不是外部權威命例認證</b>，不能證明各派別學理正確。另含農曆換算已知日期抽查。</p>
+<button type="button" id="zwRunGolden">一鍵執行回歸測試</button> <span id="zwGoldenSummary"></span>
+<div id="zwGoldenResult"></div></section>
+<section class="zw-panel" id="zwVersionPanel"><h3>版本與更新紀錄</h3>
+<p>v2.1（2026-12-25）：新增免 API 的 AI 解盤指令包（複製結構化命盤資料＋解盤指令，不含姓名與出生日期）與 ChatGPT／Gemini／Claude 捷徑按鈕。<br>v2.0（2026-12-25）：新增回歸測試與排盤過程、派別規則透明化與切換差異提示、分享隱私提醒與匿名分享、清除命例、新手／進階分層、論命依據與免責、縣市經度與真太陽時說明、備份驗證與命例搜尋排序、命盤 JSON／CSV 匯出、十二宮鍵盤操作、列印 A4 與 PNG 解析度選項、分享 meta。</p>
+<p class="zw-disclaimer">免責聲明：本工具之排盤、格局與論命文字僅供學習與參考，不構成醫療、財務、法律或人生決策建議。重要決定請綜合現實條件並諮詢相關專業人士。</p></section>`;
+$('detail').after(panels);
+
+const SCHOOL_RULES={
+ san:['四化：通行表（全書通行四化表）','安星、星曜亮度、流月／流日／流時算法與其他派別相同（本程式未做派別差異）'],
+ quan:['四化：僅庚干化忌改為太陰（通行表為天同），其餘同通行表','安星、亮度、流月／流日／流時與通行表相同（部分實作：未含閩派其他安星差異）'],
+ zhong:['四化：戊干化科太陽（通行表右弼）、庚干化科天府（通行表太陰）、壬干化科天府（通行表左輔），其餘同通行表','安星、亮度、流月／流日／流時與通行表相同（部分實作：未含中州派其他安星／亮度差異）'],
+ bei:['四化：僅庚干化忌改為天相（通行表為天同），其餘同通行表','安星、亮度、流月／流日／流時與通行表相同（部分實作：未含北派其他飛化規則差異）'],
+ fei:['四化：同通行表','顯示差異：各宮顯示飛星落點（飛祿／權／科／忌去向）','安星、亮度、流月／流日／流時與通行表相同']
+};
+function renderSchoolRules(){
+ const sc=$('school').value,name=$('school').selectedOptions[0].text;
+ $('zwSchoolRules').innerHTML=`<b>目前派別：${esc(name)}</b><ul>`+(SCHOOL_RULES[sc]||[]).map(r=>`<li>${esc(r)}</li>`).join('')+'</ul>';
+}
+let prevSchoolSnap=null;
+function chartSnap(){if(!G)return null;const c=G.c;return {school:$('school').value,sh:[...c.sh],pal:c.sh.map(n=>PN[w(c.M-c.loc[n])])}}
+$('school').addEventListener('focus',()=>{prevSchoolSnap=chartSnap()});
+$('school').addEventListener('pointerdown',()=>{prevSchoolSnap=chartSnap()});
+$('school').addEventListener('change',()=>{
+ renderSchoolRules();
+ const now=chartSnap(),box=$('zwSchoolDiff');
+ if(prevSchoolSnap&&now&&prevSchoolSnap.school!==now.school){
+  const diffs=[];
+  ['祿','權','科','忌'].forEach((lv,i)=>{if(prevSchoolSnap.sh[i]!==now.sh[i])diffs.push(`化${lv}：${prevSchoolSnap.sh[i]}（${prevSchoolSnap.pal[i]}）→ ${now.sh[i]}（${now.pal[i]}）`)});
+  box.innerHTML='派別切換差異：'+(diffs.length?esc(diffs.join('；')):'生年四化星曜未變（星曜位置、命宮、五行局本就不隨派別改變）')+($('school').value==='fei'?'；已開啟各宮飛星落點顯示。':'');
+ } else box.textContent='';
+ prevSchoolSnap=now;
+});
+renderSchoolRules();
+
+function renderProcess(){
+ const info=window.__zwInfo;if(!info||!G)return;
+ const c=G.c;
+ const steps=[
+  `曆法換算：國曆 ${info.sy}-${info.sm}-${info.sd} → 農曆 ${lname(info.lo)}${(info.l.y!==info.lo.y||info.l.m!==info.lo.m||info.l.d!==info.lo.d)?'；經真太陽時／晚子時調整後以農曆 '+lname(info.l)+' 排盤':''}`,
+  `閏月處理：${info.l.l?('閏'+MN[info.l.m-1]+'月'+info.l.d+'日，規則「'+(info.leap==='split'?'十五日前算本月、後算下月':'整月算本月')+'」，排盤月份以'+MN[info.lm0-1]+'月論'):'非閏月，排盤月份為'+MN[info.lm0-1]+'月'}`,
+  `命宮／身宮定位：農曆${info.lm0}月、${DZs[info.h]}時 → 命宮在${DZs[c.M]}、身宮在${DZs[c.S]}`,
+  `五行局：命宮干支 ${TG[c.st(c.M)]}${DZs[c.M]} 納音定局 → ${c.BT}（${c.BN}局）`,
+  `紫微星位置：農曆${info.l.d}日、${c.BT} 起紫微 → 紫微在${DZs[c.z]}宮，天府在${DZs[c.loc['天府']]}宮`,
+  `生年四化：${TG[c.ys]}年干 → ${c.sh.map((n,i)=>n+'化'+'祿權科忌'[i]+'落'+PN[w(c.M-c.loc[n])]).join('、')}`,
+  `來因宮：生年天干所在 → ${c.laiyin>=0?PN[w(c.M-c.laiyin)]+'（'+TG[c.st(c.laiyin)]+DZs[c.laiyin]+'）':'無'}`,
+  `起大限：${c.BN}–${c.BN+9}歲起，${c.fw?'順':'逆'}行（依年干陰陽與性別）`
+ ];
+ $('zwProcess').innerHTML='<ol>'+steps.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>';
+}
+
+/* --- 1. 黃金回歸測試 --- */
+$('zwRunGolden').onclick=()=>{
+ const rows=[];let pass=0,total=0;
+ const lunarKnown=[[2024,2,10,2024,1,1],[2025,1,29,2025,1,1],[2026,2,17,2026,1,1],[2023,3,22,2023,2,1]];
+ lunarKnown.forEach(([y,m,d,ey,em,ed])=>{total++;const l=s2l(y,m,d);const ok=l&&l.y===ey&&l.m===em&&l.d===ed&&(y!==2023||l.l===1);
+  if(ok)pass++;rows.push([`農曆換算 ${y}-${m}-${d}`,ok,l?lname(l):'無結果',y===2023?'癸卯年閏二月初一':'農曆正月初一'])});
+ // 經度跨時辰：1990-06-15 22:55 東經122.5 → 真太陽時跨入晚子時
+ total++;const t=window.__zwSolarMinutes(1990,6,15,22,55,122.5);const okT=t>=1380;
+ if(okT)pass++;rows.push(['經度校正跨時辰 22:55／122.5°E',okT,'真太陽時 '+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),'應跨入晚子時（≥23:00）']);
+ GOLDEN.forEach(cs=>{total++;const c=chart(cs.l,cs.h,cs.male,cs.school);
+  const got={M:c.M,S:c.S,BT:c.BT,BN:c.BN,z:c.z,sh:c.sh,laiyin:c.laiyin,ming:c.P[c.M].a,patterns:detectPatterns(c)};
+  const ok=JSON.stringify(got)===JSON.stringify(cs.expect);
+  if(ok)pass++;rows.push([cs.name,ok,`命${DZs[got.M]}／${got.BT}／紫微${DZs[got.z]}／四化${got.sh.join('、')}`,ok?'與期望一致':'期望 '+JSON.stringify(cs.expect)])});
+ $('zwGoldenSummary').innerHTML=`通過 <b>${pass} / ${total}</b>`;
+ $('zwGoldenResult').innerHTML='<table><tr><th>測試</th><th>結果</th><th>實際</th><th>期望</th></tr>'+
+  rows.map(([n,ok,a,e])=>`<tr><td>${esc(n)}</td><td class="${ok?'zw-pass':'zw-fail'}">${ok?'✓ 通過':'✗ 失敗'}</td><td>${esc(a)}</td><td>${esc(e)}</td></tr>`).join('')+'</table>';
+};
+
+/* --- 3+7. 命例：隱私 / 搜尋排序 / 清除 / 備份驗證 / 結構化匯出 --- */
+const presetBar=$('presetBar');
+const extra=document.createElement('span');extra.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%';
+extra.innerHTML=`
+ <input id="zwCaseSearch" type="search" placeholder="搜尋命例名稱" aria-label="搜尋命例" style="width:auto;flex:1 1 140px">
+ <select id="zwCaseSort" aria-label="命例排序" style="width:auto"><option value="name">依名稱排序</option><option value="date">依出生日期排序</option></select>
+ <button type="button" class="secondary" id="zwAnonLink">匿名分享連結</button>
+ <button type="button" class="secondary" id="zwClearCases">清除全部命例資料</button>
+ <button type="button" class="secondary" id="zwExportChartJson">命盤 JSON</button>
+ <button type="button" class="secondary" id="zwExportChartCsv">命盤 CSV</button>
+ <label class="zw-note">PNG 解析度 <select id="zwPngScale" style="width:auto"><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x</option></select></label>
+ <span class="zw-note">命例與自訂釋義僅存在這台裝置的瀏覽器（localStorage，未加密）；分享連結會把姓名與出生資料放在網址中，傳出後無法收回。AI 詳批需把命盤圖上傳外部 AI，資料即離開本機，請自行評估。</span>`;
+presetBar.appendChild(extra);
+
+window.refreshCases=function(sel){
+ const cs=loadCases(),sl=$('savedList');if(!sl)return;
+ const q=($('zwCaseSearch')?.value||'').trim();
+ const sort=$('zwCaseSort')?.value||'name';
+ let keys=Object.keys(cs).filter(k=>!q||k.includes(q));
+ keys.sort((a,b)=>sort==='date'?String(cs[a].birth||cs[a].ly||'').localeCompare(String(cs[b].birth||cs[b].ly||'')):a.localeCompare(b,'zh-Hant'));
+ sl.innerHTML='<option value="">— 選擇已存命例 —</option>';
+ keys.forEach(k=>{const opt=document.createElement('option');opt.value=k;opt.textContent=k;sl.appendChild(opt)});
+ if(sel&&cs[sel])sl.value=sel;
+};
+$('zwCaseSearch').addEventListener('input',()=>refreshCases($('savedList').value));
+$('zwCaseSort').addEventListener('change',()=>refreshCases($('savedList').value));
+refreshCases();
+
+function copyText(url,msg){
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>hint(msg)).catch(()=>prompt('請複製以下連結：',url));
+ else prompt('請複製以下連結：',url);
+}
+$('copyLink').onclick=()=>{
+ if(!confirm('提醒：分享連結的網址中包含命主姓名與出生資料，任何取得連結的人都能看到，且傳出後無法收回。確定要複製嗎？（可用「匿名分享連結」移除姓名）'))return;
+ const st={...getState(),tjm,tj:{...tj}};
+ copyText(location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify(st)),'已複製分享連結（內含姓名與出生資料，請謹慎傳送）。');
+};
+$('zwAnonLink').onclick=()=>{
+ const st={...getState(),tjm,tj:{...tj,note:''}};delete st.name;
+ copyText(location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify(st)),'已複製匿名分享連結（已移除姓名與筆記，仍含出生日期與時辰）。');
+};
+$('zwClearCases').onclick=()=>{
+ const n=Object.keys(loadCases()).length;
+ if(!confirm(`確定要清除這台裝置上的全部 ${n} 筆命例資料嗎？此動作無法復原（自訂星曜釋義不受影響）。`))return;
+ saveCases({});refreshCases();hint('已清除全部命例資料。');
+};
+
+function chartData(){
+ if(!G)return null;const c=G.c;
+ return {version:'zw-chart-v2',exportedAt:new Date().toISOString(),
+  input:{...getState(),name:undefined},lunar:window.__zwInfo?{y:G.ly,m:G.lm}:null,
+  bureau:c.BT,ming:DZs[c.M],shen:DZs[c.S],laiyin:c.laiyin>=0?PN[w(c.M-c.laiyin)]:null,
+  sihua:c.sh.map((n,i)=>({star:n,hua:'祿權科忌'[i],palace:PN[w(c.M-c.loc[n])]})),
+  patterns:detectPatterns(c),
+  palaces:Array.from({length:12},(_,i)=>{const b=w(c.M-i),p=c.P[b];return {palace:PN[i],branch:DZs[b],stem:TG[c.st(b)],main:p.a,aux:p.b,sha:p.c,za:p.d}}) };
+}
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('zwExportChartJson').onclick=()=>{const d=chartData();if(!d)return hint('請先排出命盤。');download('紫微命盤資料.json',JSON.stringify(d,null,2),'application/json');hint('已匯出命盤 JSON（不含姓名）。')};
+$('zwExportChartCsv').onclick=()=>{const d=chartData();if(!d)return hint('請先排出命盤。');
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[['宮位','干支','主星','輔星','煞星','雜曜'],...d.palaces.map(p=>[p.palace,p.stem+p.branch,p.main.join(' '),p.aux.join(' '),p.sha.join(' '),p.za.join(' ')])];
+ download('紫微命盤資料.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv;charset=utf-8');hint('已匯出命盤 CSV（不含姓名）。')};
+
+$('exportJson').onclick=()=>{
+ const data={version:'zw-backup-v2',exportedAt:new Date().toISOString(),cases:loadCases(),customSD:SD};
+ download('紫微斗數_備份.json',JSON.stringify(data,null,2),'application/json');
+ hint('已匯出備份（格式 zw-backup-v2，含命例與自訂釋義）。');
+};
+$('importJsonFile').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const rd=new FileReader();
+ rd.onload=()=>{
+  try{
+   const data=JSON.parse(rd.result);
+   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('備份內容不是物件');
+   if(data.version&&!['zw-backup-v2','v7'].includes(data.version))throw new Error('不支援的備份版本：'+data.version);
+   if(data.cases!==undefined&&(typeof data.cases!=='object'||Array.isArray(data.cases)))throw new Error('cases 欄位格式錯誤');
+   if(data.customSD!==undefined&&(typeof data.customSD!=='object'||Array.isArray(data.customSD)))throw new Error('customSD 欄位格式錯誤');
+   let n=0;
+   if(data.cases){const clean={};Object.entries(data.cases).forEach(([k,v])=>{if(v&&typeof v==='object'&&!Array.isArray(v)){clean[k]=v;n++}});
+    saveCases({...loadCases(),...clean});refreshCases();}
+   if(data.customSD){Object.entries(data.customSD).forEach(([k,v])=>{if(typeof v==='string')SD[k]=v});
+    try{localStorage.setItem('zw-sd',JSON.stringify(SD))}catch(x){}}
+   hint(`已成功匯入備份（${n} 筆命例${data.version?'，版本 '+data.version:'，舊版無版本標記'}）。`);
+   if(G&&foc!=null)detail(foc);
+  }catch(err){alert('匯入失敗：'+err.message);}
+ };
+ rd.readAsText(file);e.target.value='';
+};
+
+/* --- 5. 論命依據 + 免責（注入概論視窗） --- */
+const rmBody=$('rmBody');
+new MutationObserver(()=>{
+ if(!G||rmBody.querySelector('#zwBasis'))return;
+ const c=G.c,pats=detectPatterns(c);
+ const div=document.createElement('div');div.id='zwBasis';div.className='rm-sec';
+ div.innerHTML='<h4>判讀依據（對照星曜與四化）</h4>'+
+  `<p>命宮主星：${esc(c.P[c.M].a.join('、')||'空宮，借對宮'+(c.P[w(c.M+6)].a.join('、')||'無'))}；生年四化：${c.sh.map((n,i)=>esc(n+'化'+'祿權科忌'[i]+'落'+PN[w(c.M-c.loc[n])])).join('、')}。</p>`+
+  (pats.length?'<p>格局成立理由與破格檢查：</p><ul>'+pats.map(p=>`<li><b>${esc(p)}</b>：${esc(PAT_NOTES[p]||'')}</li>`).join('')+'</ul>'+getPatternAudit(c).join('<br>'):'<p>未偵測到命名格局，論述以三方四正與四化落點為據。</p>')+
+  '<p class="zw-note">免責：以上為傳統釋義自動整理，僅供學習參考，不構成醫療、財務或人生決策建議；格局成立與否各派認定不同，請對照「派別採用規則」。</p>';
+ rmBody.appendChild(div);
+}).observe(rmBody,{childList:true});
+
+/* --- 8. 無障礙：宮格鍵盤 + 四化標籤說明 --- */
+PAL.forEach(a=>{
+ a.tabIndex=0;a.setAttribute('role','button');
+ const upd=()=>a.setAttribute('aria-label',(a.querySelector('.palace-name')?.textContent||'宮位')+'，按 Enter 查看詳解');
+ upd();new MutationObserver(upd).observe(a.querySelector('.palace-name'),{childList:true,subtree:true,characterData:true});
+ a.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){if(e.target.closest('[contenteditable]'))return;e.preventDefault();a.click()}
+ });
+});
+new MutationObserver(()=>{
+ document.querySelectorAll('.hua:not([title])').forEach(el=>{
+  const t=el.textContent.trim();el.title='四化：'+t;el.setAttribute('aria-label','四化'+t);
+ });
+}).observe($('chart'),{childList:true,subtree:true});
+
+/* --- 8. PNG 解析度 --- */
+$('exportPng').onclick=()=>{
+ if(!G)return hint('請先排出命盤再匯出圖片。');
+ const scale=parseInt($('zwPngScale')?.value||'2',10);
+ const wrap=$('chartWrap'),w_=wrap.offsetWidth,h_=wrap.offsetHeight;
+ const clone=wrap.cloneNode(true);
+ const styleText=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+ const isDark=root.dataset.theme==='dark';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w_}" height="${h_}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" data-theme="${isDark?'dark':'light'}" style="background:${isDark?'#15120e':'#f7f2e8'};color:${isDark?'#ece3d2':'#29251f'};font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;"><style>${styleText}</style>${clone.outerHTML}</div></foreignObject></svg>`;
+ const img=new Image();
+ img.onload=()=>{
+  const cv=document.createElement('canvas');cv.width=w_*scale;cv.height=h_*scale;
+  const ctx=cv.getContext('2d');ctx.scale(scale,scale);ctx.drawImage(img,0,0);
+  try{const a=document.createElement('a');a.download=`紫微命盤_${($('name').value||'未命名')}_${scale}x.png`;a.href=cv.toDataURL('image/png');a.click();hint(`已匯出命盤圖片（PNG ${scale}x）。`);}
+  catch(e){hint('瀏覽器安全限制無法直接轉存圖片，建議使用「列印／PDF」。');}
+ };
+ img.onerror=()=>hint('此瀏覽器不支援直接將網頁轉存為圖片（手機瀏覽器常見限制），建議改用「列印／PDF」或系統截圖。');
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+};
+
+/* --- 定期同步：排盤過程 / 真太陽時 --- */
+let lastSig='';
+setInterval(()=>{
+ updateSolarInfo();
+ const sig=window.__zwInfo?JSON.stringify([window.__zwInfo.sy,window.__zwInfo.sm,window.__zwInfo.sd,window.__zwInfo.hi,window.__zwInfo.school,$('name').value]):'';
+ if(sig&&sig!==lastSig){lastSig=sig;renderProcess()}
+},700);
+updateSolarInfo();
+})();
+</script>
+
+
+<script>
+/* --- v2.1 AI 解盤指令包（免 API） --- */
+(function(){
+  function buildAiPack(){
+    if(!G||(($('cal')||{}).value!=='l'&&!($('birth')||{}).value)){hint('請先輸入出生日期排出命盤，再複製 AI 解盤指令包。');return null;}
+    const d=chartData(); if(!d)return null;
+    const schoolEl=$('school');
+    const school=schoolEl&&schoolEl.selectedOptions&&schoolEl.selectedOptions[0]?schoolEl.selectedOptions[0].textContent.trim():'';
+    const genderEl=$('gender');
+    const gender=genderEl&&genderEl.selectedOptions&&genderEl.selectedOptions[0]?genderEl.selectedOptions[0].textContent.trim():'';
+    const dxEl=$('dsel'); const dx=dxEl&&dxEl.selectedOptions&&dxEl.selectedOptions[0]?dxEl.selectedOptions[0].textContent.trim():'';
+    const ln=($('ylab')||{}).textContent||'';
+    const lines=[];
+    lines.push('請依以下紫微斗數命盤資料解盤。這是排盤工具產生的結構化資料，請直接依此判讀，不要自行增減或移動星曜，也不要要求我再提供出生資料。');
+    lines.push('');
+    lines.push('【基本資料】');
+    if(gender)lines.push('性別：'+gender);
+    if(school)lines.push('派別：'+school);
+    lines.push('五行局：'+d.bureau+'｜命宮：'+d.ming+'｜身宮：'+d.shen+(d.laiyin?'｜來因宮：'+d.laiyin:''));
+    lines.push('生年四化：'+d.sihua.map(x=>x.star+'化'+x.hua+'落'+x.palace).join('、'));
+    if(d.patterns&&d.patterns.length)lines.push('偵測格局：'+d.patterns.join('、')+'（請同時檢查破格條件，不要只憑名稱下結論）');
+    if(dx)lines.push('目前查看大限：'+dx);
+    if(ln&&ln.trim()&&ln.trim()!=='—')lines.push('目前查看流年：'+ln.trim());
+    lines.push('');
+    lines.push('【十二宮星曜】');
+    d.palaces.forEach(p=>{
+      const parts=[];
+      if(p.main&&p.main.length)parts.push('主星 '+p.main.join('、'));
+      if(p.aux&&p.aux.length)parts.push('輔星 '+p.aux.join('、'));
+      if(p.sha&&p.sha.length)parts.push('煞星 '+p.sha.join('、'));
+      if(p.za&&p.za.length)parts.push('雜曜 '+p.za.join('、'));
+      lines.push(p.palace+'（'+p.stem+p.branch+'）：'+(parts.join('；')||'空宮'));
+    });
+    lines.push('');
+    lines.push('【解盤要求】');
+    lines.push('1. 先用三句話總結命盤主軸（命宮、身宮、生年四化）。');
+    lines.push('2. 依序分析：性格與天賦、事業、財運、感情與家庭、健康傾向、目前大限與流年重點。');
+    lines.push('3. 每段結論標明依據：哪一宮、哪顆星、哪個四化；三方四正與對宮關係請一併考慮。');
+    lines.push('4. 不確定的地方明說，不要用絕對斷言；健康與財務只談傾向，不給醫療或投資建議。');
+    lines.push('5. 最後給三個可執行的建議，以及今年最值得注意的一件事。');
+    lines.push('');
+    lines.push('【我想特別問】（可自行改寫，留空則做全面解盤）');
+    lines.push('');
+    return lines.join('\n');
+  }
+  function copyPack(msg){
+    const txt=buildAiPack(); if(!txt)return null;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(()=>hint(msg)).catch(()=>prompt('請複製以下 AI 解盤指令包：',txt));
+    }else prompt('請複製以下 AI 解盤指令包：',txt);
+    return txt;
+  }
+  const copyBtn=$('zwCopyAiPack');
+  if(copyBtn)copyBtn.onclick=()=>copyPack('已複製 AI 解盤指令包（不含姓名與出生日期），貼到 ChatGPT／Gemini／Claude 即可解盤。');
+  function openAi(url,name,prefill){
+    const txt=copyPack('已複製指令包，正在開啟 '+name+'；若輸入框沒有自動帶入，請直接貼上。');
+    if(!txt)return;
+    const target=prefill?url+encodeURIComponent(txt):url;
+    window.open(target,'_blank','noopener');
+  }
+  const cg=$('zwOpenChatGPT'); if(cg)cg.onclick=()=>openAi('https://chatgpt.com/?q=','ChatGPT',true);
+  const gm=$('zwOpenGemini'); if(gm)gm.onclick=()=>openAi('https://gemini.google.com/app','Gemini',false);
+  const cl=$('zwOpenClaude'); if(cl)cl.onclick=()=>openAi('https://claude.ai/new?q=','Claude',true);
+})();
 </script>
 </body>
 </html>
