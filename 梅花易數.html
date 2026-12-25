@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="梅花易數起卦工具：時間、數字、字劃、外應四種起卦法，排出本卦、互卦、變卦，判讀體用生剋與旺衰。本機運算，免安裝。" />
+<meta property="og:title" content="梅花易數起卦工具" />
+<meta property="og:description" content="時間、數字、字劃、外應四法起卦，本卦・互卦・變卦與體用生剋判讀，單檔自足、本機運算。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:," />
+<title>梅花易數起卦工具</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#f7f1e3; --paper2:#efe4cd; --card:rgba(255,252,244,.88); --card-solid:#fffcf4;
+    --ink:#2b2620; --ink-soft:#5c5344; --ink-faint:#8a7d64;
+    --plum:#a62b3a; --plum-deep:#7e1f2c; --plum-soft:rgba(166,43,58,.09);
+    --gold:#a8842c; --gold-soft:rgba(168,132,44,.35); --line:#ddd0b2;
+    --good:#3d7a4e; --bad:#a62b3a; --input-bg:#fffdf7;
+    --shadow:0 10px 34px rgba(84,64,28,.13);
+    --serif:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;
+    --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#171512; --paper2:#100e0c; --card:rgba(34,30,25,.92); --card-solid:#221e19;
+      --ink:#ece2cd; --ink-soft:#c9bb9c; --ink-faint:#97876a;
+      --plum:#e0657a; --plum-deep:#c94a5f; --plum-soft:rgba(224,101,122,.13);
+      --gold:#d3ab55; --gold-soft:rgba(211,171,85,.4); --line:#453b2b;
+      --good:#7fc493; --bad:#e0657a; --input-bg:#1b1813;
+      --shadow:0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; color:var(--ink); font-family:var(--serif); font-size:16px; line-height:1.75;
+    background:
+      radial-gradient(1100px 520px at 85% -8%, var(--plum-soft), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(168,132,44,.10), transparent 55%),
+      linear-gradient(180deg, var(--paper), var(--paper2));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,select,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:2.5rem}
+  :focus-visible{outline:2px solid var(--plum);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 20px 110px;position:relative}
+  .branch{position:absolute;top:-6px;right:2px;width:min(300px,44vw);opacity:.5;pointer-events:none}
+  .intro{max-width:640px;margin:14px 0 26px;position:relative}
+  .intro .seal{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--plum);color:#fff8ec;
+    border-radius:8px;font-size:24px;line-height:1;box-shadow:var(--shadow);margin-bottom:14px}
+  .intro h1{font-size:clamp(26px,4.6vw,38px);line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:.04em}
+  .intro p{margin:0;color:var(--ink-soft);font-size:15.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:24px;margin-bottom:22px;backdrop-filter:blur(4px)}
+  .card h2{font-size:19px;margin:0 0 4px;letter-spacing:.06em}
+  .card .sub{color:var(--ink-faint);font-size:13.5px;margin:0 0 16px;font-family:var(--sans)}
+  label{display:block;font-size:14px;color:var(--ink-soft);margin:0 0 6px;font-family:var(--sans);letter-spacing:.03em}
+  input[type="text"],input[type="number"],input[type="datetime-local"],select,textarea{
+    width:100%;background:var(--input-bg);border:1px solid var(--line);border-radius:10px;
+    padding:11px 13px;min-height:2.75rem;font-family:var(--sans);font-size:16px}
+  textarea{resize:vertical;min-height:3.2rem;line-height:1.6}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid var(--gold-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 220px;gap:16px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .grid2eq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .hint{font-size:13px;color:var(--ink-faint);font-family:var(--sans);line-height:1.65;margin-top:8px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 18px}
+  .tab{background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 6px;
+    font-size:16px;letter-spacing:.08em;color:var(--ink-soft);transition:all .18s}
+  .tab small{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--ink-faint);font-family:var(--sans);margin-top:2px}
+  .tab[aria-selected="true"]{background:var(--plum-soft);border-color:var(--plum);color:var(--plum-deep);font-weight:700}
+  .tab[aria-selected="true"] small{color:var(--plum)}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .cast-row{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+  .btn-cast{background:linear-gradient(160deg,var(--plum),var(--plum-deep));color:#fff8ec;border:none;
+    border-radius:999px;padding:13px 44px;font-size:18px;letter-spacing:.35em;text-indent:.35em;
+    box-shadow:0 8px 22px rgba(166,43,58,.32);transition:transform .15s, box-shadow .15s}
+  .btn-cast:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(166,43,58,.38)}
+  .btn-cast:active{transform:none}
+  .btn{background:transparent;border:1px solid var(--gold-soft);color:var(--ink);border-radius:999px;
+    padding:9px 20px;font-size:14.5px;font-family:var(--sans);transition:all .15s}
+  .btn:hover{border-color:var(--gold);background:rgba(168,132,44,.08)}
+  .btn.plum{border-color:var(--plum);color:var(--plum-deep)}
+  .btn.plum:hover{background:var(--plum-soft)}
+  .btn.danger{border-color:var(--plum-soft);color:var(--plum)}
+  .error{display:none;color:var(--plum-deep);background:var(--plum-soft);border:1px solid var(--plum);
+    border-radius:10px;padding:10px 14px;font-family:var(--sans);font-size:14px;margin-top:16px}
+  .error.show{display:block}
+  /* 結果 */
+  #result{display:none}
+  #result.show{display:block;animation:fade .35s ease}
+  .q-line{font-size:17px;margin:0 0 2px}
+  .q-line .cat{display:inline-block;font-family:var(--sans);font-size:12px;color:var(--gold);
+    border:1px solid var(--gold-soft);border-radius:999px;padding:1px 10px;margin-left:10px;vertical-align:2px;letter-spacing:.1em}
+  .meta-line{color:var(--ink-faint);font-size:13.5px;font-family:var(--sans);margin:0 0 14px}
+  .calc{background:var(--input-bg);border:1px dashed var(--gold-soft);border-radius:12px;
+    padding:14px 18px;font-family:var(--sans);font-size:14px;line-height:1.9;margin-bottom:22px}
+  .calc b{color:var(--plum-deep)}
+  .hex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:8px}
+  .hex{border:1px solid var(--line);border-radius:16px;padding:20px 18px 16px;background:var(--input-bg);text-align:center;position:relative}
+  .hex .role{font-family:var(--sans);font-size:12px;letter-spacing:.4em;text-indent:.4em;color:var(--gold);margin-bottom:2px}
+  .hex .role-note{font-size:12px;color:var(--ink-faint);font-family:var(--sans);margin-bottom:14px}
+  .hex.main{border-color:var(--plum);box-shadow:0 6px 20px rgba(166,43,58,.14)}
+  .yao{display:flex;flex-direction:column;gap:9px;align-items:center;margin:4px auto 16px;width:min(168px,72%)}
+  .yao-row{display:flex;align-items:center;gap:10px;width:100%}
+  .yao-pos{font-family:var(--sans);font-size:10.5px;color:var(--ink-faint);width:26px;text-align:right;flex:none}
+  .yao-line{flex:1;display:flex;gap:14%}
+  .yao-line i{display:block;height:9px;background:var(--ink);border-radius:2px;flex:1}
+  .yao-row.moving .yao-line i{background:var(--plum)}
+  .yao-row.moving .yao-pos{color:var(--plum);font-weight:700}
+  .yao-mark{width:26px;flex:none;font-family:var(--sans);font-size:11px;color:var(--plum);text-align:left}
+  .hex-name{font-size:24px;font-weight:700;letter-spacing:.1em;margin:0}
+  .hex-seq{font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);margin:2px 0 10px}
+  .hex-tri{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+  .hex-tri .wx{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;margin-left:4px;font-size:12px}
+  .hex-gist{font-size:14.5px;color:var(--ink-soft);margin:12px 0 8px;line-height:1.75;text-align:left}
+  .hex-kw{font-family:var(--sans);font-size:12px;color:var(--gold);letter-spacing:.06em}
+  .judge{margin-top:26px}
+  .judge h3{font-size:17px;letter-spacing:.12em;margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .judge h3:first-child{margin-top:6px}
+  .judge p{margin:0 0 10px;color:var(--ink-soft)}
+  .judge p b,.judge li b{color:var(--ink)}
+  .judge ul{margin:0 0 10px;padding-left:1.3em;color:var(--ink-soft)}
+  .tiyong{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:12px 0}
+  .ty-box{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:var(--input-bg)}
+  .ty-box .t{font-family:var(--sans);font-size:12px;letter-spacing:.35em;text-indent:.35em;color:var(--gold)}
+  .ty-box .n{font-size:26px;font-weight:700;margin:2px 0}
+  .ty-box .d{font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
+  .ty-mid{display:grid;place-items:center;text-align:center;padding:0 2px}
+  .ty-mid .rel{font-size:19px;font-weight:700;color:var(--plum-deep);letter-spacing:.06em;white-space:nowrap}
+  .ty-mid .arrow{color:var(--gold);font-size:18px;line-height:1.2}
+  .score-wrap{margin:14px 0 6px}
+  .score-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:13.5px;color:var(--ink-soft)}
+  .score-head .num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--plum-deep)}
+  .score-bar{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--plum),#d9a441 55%,var(--good));position:relative;margin-top:6px}
+  .score-dot{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card-solid);
+    border:3px solid var(--ink);transform:translate(-50%,-50%);transition:left .5s ease}
+  .score-scale{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11.5px;color:var(--ink-faint);margin-top:5px}
+  .breakdown{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;padding:0;list-style:none}
+  .breakdown li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:4px 2px}
+  .breakdown .plus{color:var(--good);font-weight:700}
+  .breakdown .minus{color:var(--bad);font-weight:700}
+  .note{font-size:13px;color:var(--ink-faint);font-family:var(--sans);line-height:1.7}
+  .result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .empty{text-align:center;padding:44px 20px;color:var(--ink-faint)}
+  .empty .glyph{font-size:52px;letter-spacing:.3em;text-indent:.3em;color:var(--gold-soft);line-height:1.2}
+  .empty p{margin:10px 0 0;font-size:15px}
+  footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;color:var(--ink-faint);
+    font-family:var(--sans);font-size:12.5px;line-height:1.8;text-align:center}
+  /* 進階抽屜 */
+  .fab{position:fixed;right:18px;z-index:40;background:var(--card-solid);border:1px solid var(--gold-soft);
+    color:var(--ink-soft);border-radius:999px;padding:10px 20px;font-family:var(--sans);font-size:13.5px;
+    letter-spacing:.14em;box-shadow:var(--shadow);transition:all .15s;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .fab:hover{color:var(--plum-deep);border-color:var(--plum)}
+  .overlay{position:fixed;inset:0;background:rgba(30,24,16,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(450px,94vw);z-index:60;background:var(--card-solid);
+    border-left:1px solid var(--line);box-shadow:-16px 0 44px rgba(0,0,0,.22);
+    transform:translateX(105%);transition:transform .3s ease;overflow-y:auto;
+    padding:22px 22px calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .drawer-head h2{font-size:19px;margin:0;letter-spacing:.14em}
+  .drawer-close{background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:17px;color:var(--ink-soft)}
+  .drawer section{border-top:1px solid var(--line);padding:18px 0 6px;margin-top:14px}
+  .drawer h3{font-size:15.5px;margin:0 0 6px;letter-spacing:.1em}
+  .drawer p{font-size:13.5px;color:var(--ink-soft);font-family:var(--sans);line-height:1.75;margin:0 0 12px}
+  .drawer .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .drawer textarea{font-size:13px;min-height:110px}
+  .hist-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;
+    padding:11px 13px;margin-bottom:9px;background:var(--input-bg)}
+  .hist-main{flex:1;background:none;border:none;text-align:left;padding:0;min-height:0;line-height:1.55}
+  .hist-main .hq{font-size:14.5px;display:block}
+  .hist-main .hm{font-family:var(--sans);font-size:12px;color:var(--ink-faint);display:block;margin-top:2px}
+  .hist-del{background:none;border:none;color:var(--plum);font-family:var(--sans);font-size:13px;padding:6px 4px;min-height:36px}
+  .rules{font-size:13.5px;color:var(--ink-soft);font-family:var(--sans);line-height:1.85}
+  .rules li{margin-bottom:4px}
+  .toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:14px;
+    padding:11px 22px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;transition:all .25s;
+    max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:720px){
+    .wrap{padding:20px 14px 110px}
+    .card{padding:19px 16px;border-radius:15px}
+    .grid2,.grid3,.grid2eq{grid-template-columns:1fr}
+    .tabs{grid-template-columns:1fr 1fr}
+    .hex-grid{grid-template-columns:1fr}
+    .branch{opacity:.32}
+    .tiyong{grid-template-columns:1fr;gap:8px}
+    .ty-mid{padding:2px 0}
+    .btn-cast{width:100%;padding:14px 10px}
+    .cast-row .btn{flex:1}
+    .fab{right:12px;padding:8px 14px;font-size:12.5px;opacity:.94}
+  }
+  @media print{
+    body{background:#fff}
+    .fab,.drawer,.overlay,.toast,.branch,#castCard,.result-actions,footer{display:none!important}
+    .wrap{padding:0}
+    .card{box-shadow:none;border:none;background:#fff}
+    #result{display:block!important}
+    .empty{display:none!important}
+  }
+</style>
+</head>
+<body>
+<svg class="branch" viewBox="0 0 300 190" aria-hidden="true" style="position:absolute">
+  <path d="M300 8 C 240 30, 205 55, 168 96 C 145 122, 118 140, 84 150" fill="none" stroke="#5c4a33" stroke-width="4" stroke-linecap="round"/>
+  <path d="M232 38 C 214 62, 196 74, 172 80" fill="none" stroke="#5c4a33" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M196 70 C 188 94, 172 110, 150 118" fill="none" stroke="#5c4a33" stroke-width="2.2" stroke-linecap="round"/>
+  <g fill="#a62b3a">
+    <circle cx="252" cy="26" r="9"/><circle cx="238" cy="40" r="7"/><circle cx="266" cy="40" r="6"/>
+    <circle cx="172" cy="82" r="8"/><circle cx="158" cy="94" r="6"/><circle cx="186" cy="94" r="5.5"/>
+    <circle cx="118" cy="132" r="8"/><circle cx="104" cy="144" r="6"/><circle cx="132" cy="144" r="5.5"/>
+    <circle cx="84" cy="150" r="6.5"/><circle cx="214" cy="54" r="6"/><circle cx="150" cy="118" r="5.5"/>
+  </g>
+  <g fill="#e8b7be">
+    <circle cx="252" cy="26" r="3.4"/><circle cx="172" cy="82" r="3"/><circle cx="118" cy="132" r="3"/>
+    <circle cx="84" cy="150" r="2.4"/><circle cx="238" cy="40" r="2.6"/>
+  </g>
+</svg>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="seal" aria-hidden="true">梅</span>
+    <h1>一念既起，卦象自成</h1>
+    <p>梅花易數起卦：靜心想著所問之事，選一種起卦法，本卦看現況、互卦看過程、變卦看結果，再以體用生剋判讀。</p>
+  </div>
+
+  <section class="card" id="castCard" aria-labelledby="castTitle">
+    <h2 id="castTitle">問事與起卦</h2>
+    <p class="sub">問事可留空；心誠則靈，一事一卦，不宜反覆重占同一件事。</p>
+
+    <div class="grid2">
+      <div>
+        <label for="question">所問之事（可留空）</label>
+        <input type="text" id="question" maxlength="120" placeholder="例如：這次轉職是否合適？" autocomplete="off" />
+      </div>
+      <div>
+        <label for="category">問事類別</label>
+        <select id="category">
+          <option>綜合</option><option>事業</option><option>財運</option><option>感情</option>
+          <option>決策</option><option>出行</option><option>失物</option><option>健康傾向</option><option>考試學業</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="起卦方法">
+      <button class="tab" role="tab" id="tab-time" aria-selected="true" aria-controls="panel-time" data-method="time">時間起卦<small>農曆年月日時</small></button>
+      <button class="tab" role="tab" id="tab-number" aria-selected="false" aria-controls="panel-number" data-method="number" tabindex="-1">數字起卦<small>心中浮現的數</small></button>
+      <button class="tab" role="tab" id="tab-stroke" aria-selected="false" aria-controls="panel-stroke" data-method="stroke" tabindex="-1">字劃起卦<small>兩字筆劃</small></button>
+      <button class="tab" role="tab" id="tab-omen" aria-selected="false" aria-controls="panel-omen" data-method="omen" tabindex="-1">外應起卦<small>所見所聞之數</small></button>
+    </div>
+
+    <div class="panel active" id="panel-time" role="tabpanel" aria-labelledby="tab-time">
+      <label for="castTime">起卦時間</label>
+      <input type="datetime-local" id="castTime" />
+      <p class="hint">以農曆換算：年支序數＋農曆月＋農曆日定上卦，再加時支序數定下卦，總數定動爻。閏月以本月數計；23 時後仍以所選日期為準，不自動換日。內建 1900–2100 年農曆換算。</p>
+    </div>
+
+    <div class="panel" id="panel-number" role="tabpanel" aria-labelledby="tab-number">
+      <div class="grid3">
+        <div><label for="num1">第一數（定上卦）</label><input type="number" id="num1" min="1" step="1" inputmode="numeric" placeholder="例如 7" /></div>
+        <div><label for="num2">第二數（定下卦）</label><input type="number" id="num2" min="1" step="1" inputmode="numeric" placeholder="例如 12" /></div>
+        <div><label for="num3">第三數（定動爻，可留空）</label><input type="number" id="num3" min="1" step="1" inputmode="numeric" placeholder="空＝兩數之和" /></div>
+      </div>
+      <p class="hint">心中默想所問之事，隨意報出兩個正整數即可，不要刻意挑選「吉利」的數字。</p>
+    </div>
+
+    <div class="panel" id="panel-stroke" role="tabpanel" aria-labelledby="tab-stroke">
+      <div class="grid2eq">
+        <div>
+          <label for="char1">第一個字</label>
+          <input type="text" id="char1" maxlength="4" placeholder="例如：梅" autocomplete="off" />
+          <label for="stroke1" style="margin-top:12px">第一字筆劃數（請自行填寫）</label>
+          <input type="number" id="stroke1" min="1" step="1" inputmode="numeric" placeholder="例如 11" />
+        </div>
+        <div>
+          <label for="char2">第二個字</label>
+          <input type="text" id="char2" maxlength="4" placeholder="例如：花" autocomplete="off" />
+          <label for="stroke2" style="margin-top:12px">第二字筆劃數（請自行填寫）</label>
+          <input type="number" id="stroke2" min="1" step="1" inputmode="numeric" placeholder="例如 8" />
+        </div>
+      </div>
+      <p class="hint">取心中浮現或隨手寫下的兩個字，筆劃數請依常用字典筆劃自行填寫（本工具不自動辨識筆劃，以免誤判）。兩字筆劃分別定上下卦，總和定動爻。</p>
+    </div>
+
+    <div class="panel" id="panel-omen" role="tabpanel" aria-labelledby="tab-omen">
+      <label for="omenDesc">外應描述（可留空）</label>
+      <input type="text" id="omenDesc" maxlength="120" placeholder="例如：窗外三聲鳥鳴，遠處車聲五響" autocomplete="off" />
+      <div class="grid2eq" style="margin-top:14px">
+        <div><label for="omen1">外應之數一（定上卦）</label><input type="number" id="omen1" min="1" step="1" inputmode="numeric" placeholder="例如 3" /></div>
+        <div><label for="omen2">外應之數二（定下卦）</label><input type="number" id="omen2" min="1" step="1" inputmode="numeric" placeholder="例如 5" /></div>
+      </div>
+      <p class="hint">邵雍觀物取象：以當下所見所聞的數目起卦，兩數之和定動爻。若一時無外應，可用下方「隨心取數」由程式代取隨機數——這是現代輔助方式，與傳統外應不同，取到的數字會如實顯示。</p>
+      <div class="row" style="display:flex;gap:10px;margin-top:12px">
+        <button type="button" class="btn" id="randomBtn">隨心取數（隨機輔助）</button>
+      </div>
+    </div>
+
+    <div class="error" id="castError" role="alert"></div>
+
+    <div class="cast-row">
+      <button type="button" class="btn-cast" id="castBtn">起卦</button>
+      <span class="hint" style="margin:0">除八取餘定卦（餘 0 作 8），除六取餘定動爻（餘 0 作 6，由下往上數）。</span>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" aria-labelledby="resultTitle">
+    <h2 id="resultTitle" class="sr-only" style="position:absolute;left:-9999px">卦象結果</h2>
+    <div class="empty" id="emptyState">
+      <div class="glyph" aria-hidden="true">☰ ☷</div>
+      <p>卦象未起。靜心片刻，選好起卦法，按下「起卦」。</p>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  梅花易數源於邵雍《梅花易數》觀物之法。本工具判讀僅供參考與自省，不構成醫療、財務、法律等專業建議；重大決定請諮詢專業人士，並以自身判斷為準。<br/>
+  所有運算皆在本機完成，問事內容不會上傳。
+</footer>
+
+<button type="button" class="fab" id="fabBtn" aria-haspopup="dialog" aria-expanded="false">進階工具</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">進階工具</h2>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="關閉進階工具">✕</button>
+  </div>
+
+  <section>
+    <h3>AI 解卦指令包</h3>
+    <p>把目前卦象整理成結構化指令，貼給 AI 深入解卦。先起一卦，指令包會自動帶入問事、起卦過程、本互變卦、體用生剋、旺衰與動爻。</p>
+    <textarea id="aiPack" readonly aria-label="AI 解卦指令包內容" placeholder="起卦後，這裡會產生完整的解卦指令…"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn plum" id="copyPackBtn">複製指令包</button>
+      <button type="button" class="btn" id="openChatgptBtn">複製並開啟 ChatGPT</button>
+      <button type="button" class="btn" id="openClaudeBtn">複製並開啟 Claude</button>
+      <button type="button" class="btn" id="copyGeminiBtn">複製後貼到 Gemini</button>
+    </div>
+    <p class="note">Gemini 不支援連結預填，請複製後自行開啟 Gemini 貼上。</p>
+  </section>
+
+  <section>
+    <h3>歷史紀錄</h3>
+    <p>起卦紀錄保存在這台裝置的瀏覽器中（localStorage），點按可重載卦象。</p>
+    <div id="historyList"></div>
+    <div class="row">
+      <button type="button" class="btn danger" id="clearHistoryBtn">清除全部紀錄</button>
+    </div>
+  </section>
+
+  <section>
+    <h3>備份與分享</h3>
+    <p>匯出歷史紀錄 JSON 備份，或匯入先前的備份（會與現有紀錄合併）。也可以把整個工具匯出成單一 HTML 檔，傳給朋友免安裝使用。</p>
+    <div class="row">
+      <button type="button" class="btn" id="exportJsonBtn">匯出備份 JSON</button>
+      <button type="button" class="btn" id="importJsonBtn">匯入備份 JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden />
+      <button type="button" class="btn" id="exportHtmlBtn">匯出單檔 HTML</button>
+    </div>
+  </section>
+
+  <section>
+    <h3>起卦規則說明</h3>
+    <ul class="rules">
+      <li>先天八卦數：乾一、兌二、離三、震四、巽五、坎六、艮七、坤八。</li>
+      <li>定卦：數除以八取餘，餘 0 作 8；定動爻：總數除以六取餘，餘 0 作 6，爻位由下往上數（初爻在最下）。</li>
+      <li>時間起卦：年支序數（子 1 至亥 12）＋農曆月＋農曆日為上卦數，再加時支序數為下卦數，兩者總和（即年月日時全加）定動爻。閏月以本月數計；23 時後不自動換日，以所選日期為準。</li>
+      <li>互卦：本卦二、三、四爻為下卦，三、四、五爻為上卦，看事情發展過程。</li>
+      <li>變卦：動爻陰陽互變所得，看事情結果走向。</li>
+      <li>體用：動爻所在之卦為「用」（所問之事、對方、環境），不動之卦為「體」（自己、主體）。以五行生剋判讀：用生體吉、比和順、體剋用可制、體生用耗洩、用剋體受制。</li>
+      <li>旺衰：以農曆月份分四季簡化判斷（春木旺、夏火旺、秋金旺、冬水旺），未計節氣交界，僅作參考。</li>
+      <li>傾向評分是把生剋、旺衰、變卦關係量化後的輔助指標，非絕對吉凶，更不是命運定論。</li>
+    </ul>
+    <p class="note">版本 v1.0・單檔自足・無外部資源依賴・本機運算</p>
+  </section>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/*PURE-START*/
+/* ===== 八卦（先天數）lines 由下而上，1=陽 0=陰 ===== */
+var TRIGRAMS = {
+  1:{name:"乾",nature:"天",symbol:"☰",wx:"金",lines:[1,1,1],xiang:"剛健、領導、權威、父親、金屬"},
+  2:{name:"兌",nature:"澤",symbol:"☱",wx:"金",lines:[1,1,0],xiang:"喜悅、口舌、交流、少女、缺口"},
+  3:{name:"離",nature:"火",symbol:"☲",wx:"火",lines:[1,0,1],xiang:"光明、文明、依附、中女、文書"},
+  4:{name:"震",nature:"雷",symbol:"☳",wx:"木",lines:[1,0,0],xiang:"震動、行動、驚起、長男、樹木"},
+  5:{name:"巽",nature:"風",symbol:"☴",wx:"木",lines:[0,1,1],xiang:"入、順從、傳播、長女、草木"},
+  6:{name:"坎",nature:"水",symbol:"☵",wx:"水",lines:[0,1,0],xiang:"險陷、流動、智慧、中男、溝瀆"},
+  7:{name:"艮",nature:"山",symbol:"☶",wx:"土",lines:[0,0,1],xiang:"止、阻隔、積蓄、少男、門徑"},
+  8:{name:"坤",nature:"地",symbol:"☷",wx:"土",lines:[0,0,0],xiang:"柔順、承載、包容、母親、土地"}
+};
+/* ===== 六十四卦（文王卦序）：[卦名, 上卦先天數, 下卦先天數, 卦義簡述, 關鍵詞] ===== */
+var HEXAGRAMS = [
+["乾為天",1,1,"純陽剛健，自強不息。宜主動進取，但盛極須防亢龍有悔。","進取・剛健・領導"],
+["坤為地",8,8,"純陰柔順，厚德載物。宜包容承載、順勢而為，忌強出頭。","包容・承載・順勢"],
+["水雷屯",6,4,"萬事起頭難，草創維艱。宜耐心扎根、廣結助力，勿躁進。","初創・艱難・扎根"],
+["山水蒙",7,6,"蒙昧未明，啟蒙待教。宜虛心學習、尋求指引，忌自作聰明。","學習・啟蒙・求教"],
+["水天需",6,1,"雲上於天，有待而行。時機未到，宜耐心等待、養精蓄銳。","等待・時機・蓄勢"],
+["天水訟",1,6,"爭訟衝突，兩相不讓。宜退一步海闊天空，忌逞強爭勝。","爭執・退讓・和解"],
+["地水師",8,6,"興師動眾，紀律為先。宜組織規劃、師出有名，忌意氣用事。","組織・紀律・統御"],
+["水地比",6,8,"親比輔助，眾星拱月。宜結盟親近、彼此扶持，忌孤立。","親近・結盟・扶持"],
+["風天小畜",5,1,"小有積蓄，密雲不雨。力量尚弱，宜蓄養待時，勿強行突破。","積蓄・待時・節制"],
+["天澤履",1,2,"如履虎尾，謹慎前行。守禮守分、步步為營，終可無咎。","謹慎・守禮・踐行"],
+["地天泰",8,1,"天地交泰，上下相通。小往大來，諸事亨通，宜把握良機。","亨通・通達・良機"],
+["天地否",1,8,"天地不交，閉塞不通。宜韜光養晦、守正待時，勿強求。","閉塞・守正・待時"],
+["天火同人",1,3,"與人同心，光明磊落。宜公開合作、廣結善緣，忌私心。","合作・同心・公開"],
+["火天大有",3,1,"大有收穫，豐盛富足。宜善用資源、謙遜守成，防驕奢。","豐盛・收穫・守成"],
+["地山謙",8,7,"謙謙君子，卑以自牧。謙遜受益，宜低調行事，終得吉。","謙遜・低調・受益"],
+["雷地豫",4,8,"雷出地奮，豫樂歡欣。順勢而動、未雨綢繆，忌沉溺安逸。","歡欣・順勢・預備"],
+["澤雷隨",2,4,"隨順時勢，擇善而從。宜靈活跟隨、隨機應變，忌固執。","隨順・應變・跟隨"],
+["山風蠱",7,5,"積弊待治，整飭更新。宜正視問題、著手改革，忌姑息。","整頓・改革・除弊"],
+["地澤臨",8,2,"居高臨下，親臨督導。勢頭正盛，宜把握時機，防盛極而衰。","臨事・督導・把握"],
+["風地觀",5,8,"觀仰省察，風行地上。宜觀察形勢、反省自身，勿輕舉妄動。","觀察・省察・示範"],
+["火雷噬嗑",3,4,"咬合除障，明罰敕法。宜果斷排除障礙、明辨是非。","除障・果斷・明辨"],
+["山火賁",7,3,"文飾其外，光彩照人。宜注重形象與禮儀，忌華而不實。","文飾・形象・禮儀"],
+["山地剝",7,8,"剝落侵蝕，陰盛陽衰。宜守勢退避、保存實力，忌冒進。","剝落・退避・保存"],
+["地雷復",8,4,"一陽來復，否極泰來。生機重現，宜順勢回復、重新開始。","回復・新生・轉機"],
+["天雷無妄",1,4,"無妄之災，不期而至。守正安分、順其自然，忌妄動妄求。","守正・自然・防災"],
+["山天大畜",7,1,"大有積蓄，止健蓄德。宜厚積實力、進德修業，待時而發。","厚積・蓄德・待發"],
+["山雷頤",7,4,"頤養生息，慎言語節飲食。宜休養調理、謹言慎行。","頤養・調理・謹言"],
+["澤風大過",2,5,"棟樑撓曲，負荷過重。非常之時行非常之事，宜果斷應變。","過重・非常・應變"],
+["坎為水",6,6,"重險相疊，習坎險陷。宜堅守信念、步步為營，忌慌亂。","險阻・堅守・謹慎"],
+["離為火",3,3,"光明相繼，依附正道。宜明辨依附、守正發光，防虛火。","光明・依附・明辨"],
+["澤山咸",2,7,"感應相通，男女相感。宜真誠感通、順勢交流，忌強求。","感應・交流・真誠"],
+["雷風恆",4,5,"恆久不變，持之以恆。宜守常持久、立不易方，忌朝三暮四。","恆久・堅持・守常"],
+["天山遯",1,7,"退避隱遁，急流勇退。宜適時退讓、保全自身，忌戀棧。","退避・保全・隱忍"],
+["雷天大壯",4,1,"陽氣壯盛，聲勢浩大。宜守正用壯，忌恃強凌弱、魯莽衝撞。","壯盛・守正・節制"],
+["火地晉",3,8,"旭日東升，晉升進展。宜積極進取、展現才華，忌急躁。","晉升・進展・才華"],
+["地火明夷",8,3,"光明受傷，韜光養晦。宜隱忍守正、等待天明，忌強出頭。","隱忍・守正・待明"],
+["風火家人",5,3,"家人和睦，各正其位。宜治家修身、分工有序，忌失和。","家庭・和睦・有序"],
+["火澤睽",3,2,"乖違背離，異中求同。宜求同存異、小事可成，忌強求一致。","背離・求同・小成"],
+["水山蹇",6,7,"前路險阻，步履維艱。宜反身修德、尋求助力，忌硬闖。","險阻・修德・求助"],
+["雷水解",4,6,"冰雪消融，困難解除。宜把握時機、迅速行動，忌拖延。","解除・舒緩・行動"],
+["山澤損",7,2,"損下益上，損己利人。有所捨棄方有所得，宜節制誠心。","捨棄・節制・誠心"],
+["風雷益",5,4,"增益受益，損上益下。宜把握機會、積極進取，利涉大川。","增益・機會・進取"],
+["澤天夬",2,1,"決斷果決，揚於王庭。宜果斷除惡、公開行事，忌優柔。","決斷・果決・公開"],
+["天風姤",1,5,"不期而遇，陰長陽消。宜慎防小人與誘惑，遇事多留心。","相遇・防範・留心"],
+["澤地萃",2,8,"匯聚薈萃，眾人聚集。宜聚集資源人心，防聚眾生亂。","匯聚・聚集・人心"],
+["地風升",8,5,"積小成大，步步高升。宜循序漸進、累積實力，忌一步登天。","上升・累積・漸進"],
+["澤水困",2,6,"困窮受制，澤無水。宜守正待援、堅忍不拔，忌怨天尤人。","困頓・堅忍・守正"],
+["水風井",6,5,"井養不窮，修德惠人。宜修繕根本、持之以恆，忌半途而廢。","根本・修繕・恆心"],
+["澤火革",2,3,"變革革新，去故鼎新。宜順天應人、果斷改革，忌猶豫。","變革・革新・果斷"],
+["火風鼎",3,5,"鼎立穩重，革故取新。宜穩重行事、任賢使能，忌輕浮。","穩重・任賢・更新"],
+["震為雷",4,4,"震驚百里，臨危不亂。宜鎮定應變、修省自身，忌驚慌失措。","震動・鎮定・修省"],
+["艮為山",7,7,"止於至善，動靜得宜。宜知止守分、適可而止，忌妄動。","知止・守分・安定"],
+["風山漸",5,7,"循序漸進，如鴻漸於陸。宜按部就班、穩步前進，忌急躁。","漸進・穩步・次序"],
+["雷澤歸妹",4,2,"歸妹嫁娶，名分不正。宜守正防偏、慎始慎終，忌衝動。","歸宿・慎始・守正"],
+["雷火豐",4,3,"豐盛盛大，如日中天。宜把握盛時、居安思危，防盛極衰。","豐盛・盛大・思危"],
+["火山旅",3,7,"羈旅在外，行旅漂泊。宜謹慎自守、柔順待人，忌張揚。","旅行・漂泊・謹慎"],
+["巽為風",5,5,"隨風巽入，柔順滲透。宜謙遜順從、反覆申命，忌優柔寡斷。","柔順・滲透・謙遜"],
+["兌為澤",2,2,"喜悅和樂，朋友講習。宜和顏悅色、真誠交流，忌口舌是非。","喜悅・交流・和樂"],
+["風水渙",5,6,"渙散離析，風行水上。宜凝聚人心、化解隔閡，忌放任散漫。","渙散・凝聚・化解"],
+["水澤節",6,2,"節制有度，甘節則吉。宜量入為出、適可而止，忌過度節儉或放縱。","節制・適度・自律"],
+["風澤中孚",5,2,"誠信感通，信及豚魚。宜以誠待人、守信重諾，忌虛偽。","誠信・感通・守諾"],
+["雷山小過",4,7,"小有過越，宜下不宜上。宜謙恭謹慎、小事可為，忌大事冒進。","謹慎・小事・謙恭"],
+["水火既濟",6,3,"事已成就，水火相濟。宜守成防變、居安思危，忌鬆懈大意。","完成・守成・思危"],
+["火水未濟",3,6,"事未成就，仍待努力。宜審慎前行、慎始慎終，終可濟事。","未成・審慎・努力"]
+];
+var HEX_BY_PAIR = {};
+HEXAGRAMS.forEach(function(h,i){ HEX_BY_PAIR[h[1]+"-"+h[2]] = {seq:i+1,name:h[0],upper:h[1],lower:h[2],gist:h[3],kw:h[4]}; });
+
+function mod8(n){ var r = ((n % 8) + 8) % 8; return r === 0 ? 8 : r; }
+function mod6(n){ var r = ((n % 6) + 6) % 6; return r === 0 ? 6 : r; }
+function linesOf(upper, lower){ return TRIGRAMS[lower].lines.concat(TRIGRAMS[upper].lines); }
+function trigramOfLines(lines){
+  for(var k=1;k<=8;k++){
+    var t = TRIGRAMS[k].lines;
+    if(t[0]===lines[0] && t[1]===lines[1] && t[2]===lines[2]) return k;
+  }
+  return null;
+}
+function hexFromLines(lines){
+  var lower = trigramOfLines(lines.slice(0,3));
+  var upper = trigramOfLines(lines.slice(3,6));
+  return HEX_BY_PAIR[upper+"-"+lower];
+}
+function castFromNumbers(upperNum, lowerNum, movingNum){
+  var upper = mod8(upperNum), lower = mod8(lowerNum), moving = mod6(movingNum);
+  var lines = linesOf(upper, lower);
+  var main = HEX_BY_PAIR[upper+"-"+lower];
+  var huLines = [lines[1],lines[2],lines[3],lines[2],lines[3],lines[4]];
+  var hu = hexFromLines(huLines);
+  var bianLines = lines.slice(); bianLines[moving-1] = bianLines[moving-1] ? 0 : 1;
+  var bian = hexFromLines(bianLines);
+  return {upper:upper, lower:lower, moving:moving, lines:lines, huLines:huLines, bianLines:bianLines,
+          main:main, hu:hu, bian:bian};
+}
+/* 五行生剋 */
+var SHENG = {"木":"火","火":"土","土":"金","金":"水","水":"木"};
+var KE = {"木":"土","土":"水","水":"火","火":"金","金":"木"};
+function relation(tiWx, yongWx){
+  if(tiWx === yongWx) return "比和";
+  if(SHENG[yongWx] === tiWx) return "用生體";
+  if(SHENG[tiWx] === yongWx) return "體生用";
+  if(KE[yongWx] === tiWx) return "用剋體";
+  if(KE[tiWx] === yongWx) return "體剋用";
+  return "比和";
+}
+/* 旺衰：以農曆月分四季簡化 */
+function wangShuai(wx, lunarMonth){
+  var table;
+  if(lunarMonth>=1 && lunarMonth<=3) table = {"木":"旺","火":"相","水":"休","金":"囚","土":"死"};
+  else if(lunarMonth>=4 && lunarMonth<=6) table = {"火":"旺","土":"相","木":"休","水":"囚","金":"死"};
+  else if(lunarMonth>=7 && lunarMonth<=9) table = {"金":"旺","水":"相","土":"休","火":"囚","木":"死"};
+  else table = {"水":"旺","木":"相","金":"休","土":"囚","火":"死"};
+  return table[wx];
+}
+function seasonName(lunarMonth){
+  if(lunarMonth>=1 && lunarMonth<=3) return "春";
+  if(lunarMonth>=4 && lunarMonth<=6) return "夏";
+  if(lunarMonth>=7 && lunarMonth<=9) return "秋";
+  return "冬";
+}
+/* ===== 農曆換算 1900–2100（傳統 lunarInfo 編碼） ===== */
+var LUNAR_INFO = [
+0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520];
+function leapMonthOf(y){ return LUNAR_INFO[y-1900] & 0xf; }
+function leapDaysOf(y){
+  if(leapMonthOf(y)) return (LUNAR_INFO[y-1900] & 0x10000) ? 30 : 29;
+  return 0;
+}
+function monthDaysOf(y, m){ return (LUNAR_INFO[y-1900] & (0x10000 >> m)) ? 30 : 29; }
+function yearDaysOf(y){
+  var sum = 348;
+  for(var i=0x8000; i>0x8; i>>=1){ if(LUNAR_INFO[y-1900] & i) sum += 1; }
+  return sum + leapDaysOf(y);
+}
+/* 西曆 y-m-d → 農曆 {year, month, day, isLeap}；範圍外回傳 null */
+function solarToLunar(y, m, d){
+  var base = Date.UTC(1900, 0, 31); /* 1900-01-31 = 農曆正月初一 */
+  var cur = Date.UTC(y, m-1, d);
+  var offset = Math.round((cur - base) / 86400000);
+  if(offset < 0) return null;
+  var year = 1900, temp = 0;
+  while(year <= 2100){
+    temp = yearDaysOf(year);
+    if(offset < temp) break;
+    offset -= temp; year++;
+  }
+  if(year > 2100) return null;
+  var leap = leapMonthOf(year);
+  var isLeap = false, month = 1;
+  while(month <= 12){
+    if(leap > 0 && month === leap + 1 && !isLeap){
+      /* 先處理閏月 */
+      temp = leapDaysOf(year);
+      if(offset < temp){ isLeap = true; month = leap; break; }
+      offset -= temp;
+    }
+    temp = monthDaysOf(year, month);
+    if(offset < temp) break;
+    offset -= temp; month++;
+  }
+  return {year:year, month:month, day:offset+1, isLeap:isLeap};
+}
+var BRANCHES = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+function yearBranchIndex(lunarYear){ return ((lunarYear - 4) % 12 + 12) % 12 + 1; }
+function hourBranchIndex(hour){ return Math.floor((hour + 1) / 2) % 12 + 1; }
+/*PURE-END*/
+
+/* ===== 判讀文案 ===== */
+var REL_TEXT = {
+  "用生體":"所問之事（用）生扶自己（體），外在條件對你有利，有助力、有進益，是梅花易數中最吉的體用關係。宜順勢把握、積極行動。",
+  "比和":"體用五行相同，彼此同氣相求。事情與你的狀態合拍，進展平順，宜維持現有節奏、與同道協力。",
+  "體剋用":"自己（體）剋制所問之事（用），你有能力掌控局面，雖需費力經營，終能制之。宜主動規劃、親力親為。",
+  "體生用":"自己（體）生扶所問之事（用），如母生子，有付出、耗洩、費心費力之象。事情或可成，但成本在你身上，宜量力而為、守住底線。",
+  "用剋體":"所問之事（用）剋制自己（體），外在壓力較大，易受制、受阻。宜謹慎防守、避其鋒芒，待時機轉圜再圖進取。"
+};
+var MOVING_TEXT = [
+  "初爻動：事情在萌芽起始階段，變化剛發生。宜早做準備、打好根基，影響雖小卻是源頭。",
+  "二爻動：事情進入內部醞釀與調整期，關鍵在身邊的人與內在條件。宜穩住陣腳、內部協調。",
+  "三爻動：下卦之極、內外交界，進退兩難之位。宜審慎抉擇，不宜躁進，防進退失據。",
+  "四爻動：事情進入外在環境與上層關係，變數來自外部。宜察言觀色、借力使力。",
+  "五爻動：居尊位而動，事情的核心與決策點在此。宜把握主導權，果斷但不失謙和。",
+  "上爻動：事情發展到極點，物極必反。宜見好就收、預留退路，防盛極而衰。"
+];
+var CATEGORY_ADVICE = {
+  "綜合":"綜合看：先看體用生剋定大勢，再以互卦看過程、變卦看結果。大勢順則積極，大勢逆則守正待時，不必因一卦而患得患失。",
+  "事業":"事業看：體為自己、用為職場與上司同事。用生體、比和利進取與合作；用剋體宜低調守分、避開正面衝突；體生用則付出多回報慢，留意工作量與健康平衡。",
+  "財運":"財運看：體為自己、用為財。用剋體防破財與被套牢；體剋用可經營得財但須費力；體生用是花錢投資之象，宜控管預算。卦象不作投資依據，重大財務決定請諮詢專業人士。",
+  "感情":"感情看：體為自己、用為對方。用生體、比和主彼此相生、相處融洽；用剋體主受制委屈，宜溝通界線；體生用主付出較多，留意是否失衡。感情重在真誠溝通，卦象僅供自省。",
+  "決策":"決策看：體用關係定利弊方向，互卦看執行過程的變數，變卦看最終走向。若大勢不利，可考慮延後或調整方案；若大勢有利，仍須落實細節，不可只憑卦象冒進。",
+  "出行":"出行看：體為自己、用為旅途環境。用生體、比和主一路順遂；用剋體宜改期或加強防範，留意交通與天氣；變卦看歸途與結果。實際行程仍以天氣與交通資訊為準。",
+  "失物":"失物看：體為自己、用為失物。用生體、比和主物未遠、易尋回；體剋用主費力可尋；用剋體主難尋或已損。互卦的卦象方位與取象可作尋找線索，但請同時循正規管道協尋。",
+  "健康傾向":"健康傾向看：僅作身心狀態的自省參考，絕非醫療診斷。用剋體、體弱受剋時更應留意休息與作息；有任何不適，請就醫並諮詢專業醫療人員，切勿以卦象延誤就醫。",
+  "考試學業":"考試學業看：體為自己、用為考試與學業。用生體、比和主發揮順利；體生用主投入多、宜調整讀書方法；用剋體主壓力大，宜穩紮穩打、顧好作息。成績終究來自平日準備。"
+};
+var METHOD_LABEL = {time:"時間起卦", number:"數字起卦", stroke:"字劃起卦", omen:"外應起卦"};
+
+/* ===== 狀態 ===== */
+var current = null; /* 目前卦象完整資料 */
+var currentMethod = "time";
+var LS_KEY = "meihua-history-v1";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function nowLocalValue(){
+  var d = new Date();
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function posInt(v){
+  if(v === "" || v == null) return null;
+  var n = Number(v);
+  if(!isFinite(n) || Math.floor(n) !== n || n < 1 || n > 100000) return NaN;
+  return n;
+}
+
+/* ===== 分頁 ===== */
+var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+function selectMethod(m, focus){
+  currentMethod = m;
+  tabs.forEach(function(t){
+    var on = t.getAttribute("data-method") === m;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+    if(on && focus) t.focus();
+  });
+  ["time","number","stroke","omen"].forEach(function(k){
+    $("panel-"+k).classList.toggle("active", k === m);
+  });
+  hideError();
+}
+tabs.forEach(function(t, i){
+  t.addEventListener("click", function(){ selectMethod(t.getAttribute("data-method")); });
+  t.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+      e.preventDefault();
+      var d = e.key === "ArrowRight" ? 1 : -1;
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      selectMethod(n.getAttribute("data-method"), true);
+    }
+  });
+});
+function showError(msg){ var e = $("castError"); e.textContent = msg; e.classList.add("show"); }
+function hideError(){ $("castError").classList.remove("show"); }
+
+$("randomBtn").addEventListener("click", function(){
+  var a = 1 + Math.floor(Math.random() * 99);
+  var b = 1 + Math.floor(Math.random() * 99);
+  $("omen1").value = a; $("omen2").value = b;
+  toast("隨心取數：" + a + "、" + b + "（現代隨機輔助）");
+});
+
+/* ===== 起卦 ===== */
+function lunarText(lu){
+  var mNames = ["正","二","三","四","五","六","七","八","九","十","冬","臘"];
+  return lu.year + " 年" + (lu.isLeap ? "閏" : "") + mNames[lu.month-1] + "月" + lu.day + " 日";
+}
+function buildCast(){
+  var question = $("question").value.trim();
+  var category = $("category").value;
+  var upperNum, lowerNum, movingNum, calcLines = [], detail = "", castDate = new Date(), lunar = null;
+
+  if(currentMethod === "time"){
+    var v = $("castTime").value;
+    if(!v) return {error:"請先選擇起卦時間。"};
+    var m = v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if(!m) return {error:"時間格式不正確，請重新選擇。"};
+    var Y=+m[1], Mo=+m[2], D=+m[3], H=+m[4], Mi=+m[5];
+    lunar = solarToLunar(Y, Mo, D);
+    if(!lunar) return {error:"日期超出內建農曆換算範圍（1900–2100 年），請改選其他日期。"};
+    castDate = new Date(Y, Mo-1, D, H, Mi);
+    var yb = yearBranchIndex(lunar.year), hb = hourBranchIndex(H);
+    upperNum = yb + lunar.month + lunar.day;
+    lowerNum = upperNum + hb;
+    movingNum = lowerNum;
+    detail = Y+"-"+pad(Mo)+"-"+pad(D)+" "+pad(H)+":"+pad(Mi)+"（農曆 "+lunarText(lunar)+"）";
+    calcLines.push("農曆換算：西曆 "+Y+" 年 "+Mo+" 月 "+D+" 日 ＝ 農曆 "+lunarText(lunar)+(lunar.isLeap?"（閏月以本月數 "+lunar.month+" 計）":""));
+    calcLines.push("年支：農曆 "+lunar.year+" 年為"+BRANCHES[yb-1]+"年，序數 "+yb+"；時支："+H+" 時為"+BRANCHES[hb-1]+"時，序數 "+hb);
+    calcLines.push("上卦數 ＝ 年支 "+yb+" ＋ 農曆月 "+lunar.month+" ＋ 農曆日 "+lunar.day+" ＝ <b>"+upperNum+"</b>");
+    calcLines.push("下卦數 ＝ 上卦數 "+upperNum+" ＋ 時支 "+hb+" ＝ <b>"+lowerNum+"</b>；動爻數 ＝ <b>"+movingNum+"</b>");
+  } else if(currentMethod === "number"){
+    var n1 = posInt($("num1").value), n2 = posInt($("num2").value), n3raw = $("num3").value.trim();
+    if(n1 === null || n2 === null) return {error:"請填寫第一數與第二數（正整數）。"};
+    if(isNaN(n1) || isNaN(n2)) return {error:"數字須為正整數，請重新填寫。"};
+    var n3 = n3raw === "" ? null : posInt(n3raw);
+    if(n3 !== null && isNaN(n3)) return {error:"第三數須為正整數，或留空。"};
+    upperNum = n1; lowerNum = n2; movingNum = (n3 === null ? n1 + n2 : n3);
+    detail = "數字 "+n1+"、"+n2+(n3 === null ? "（動爻以兩數和定）" : "、"+n3);
+    calcLines.push("上卦數 ＝ 第一數 <b>"+n1+"</b>；下卦數 ＝ 第二數 <b>"+n2+"</b>");
+    calcLines.push("動爻數 ＝ "+(n3 === null ? "兩數之和 "+n1+" ＋ "+n2+" ＝ <b>"+movingNum+"</b>" : "第三數 <b>"+n3+"</b>"));
+  } else if(currentMethod === "stroke"){
+    var c1 = $("char1").value.trim(), c2 = $("char2").value.trim();
+    var s1 = posInt($("stroke1").value), s2 = posInt($("stroke2").value);
+    if(!c1 || !c2) return {error:"請填寫兩個字。"};
+    if(s1 === null || s2 === null) return {error:"請填寫兩字的筆劃數（本工具不自動辨識筆劃）。"};
+    if(isNaN(s1) || isNaN(s2)) return {error:"筆劃數須為正整數。"};
+    upperNum = s1; lowerNum = s2; movingNum = s1 + s2;
+    detail = "「"+c1+"」"+s1+" 畫、「"+c2+"」"+s2+" 畫";
+    calcLines.push("上卦數 ＝「"+esc(c1)+"」筆劃 <b>"+s1+"</b>；下卦數 ＝「"+esc(c2)+"」筆劃 <b>"+s2+"</b>");
+    calcLines.push("動爻數 ＝ 筆劃總和 "+s1+" ＋ "+s2+" ＝ <b>"+movingNum+"</b>");
+  } else {
+    var o1 = posInt($("omen1").value), o2 = posInt($("omen2").value);
+    var desc = $("omenDesc").value.trim();
+    if(o1 === null || o2 === null) return {error:"請填寫兩個外應之數，或按「隨心取數」代取。"};
+    if(isNaN(o1) || isNaN(o2)) return {error:"外應之數須為正整數。"};
+    upperNum = o1; lowerNum = o2; movingNum = o1 + o2;
+    detail = (desc ? "外應：「"+desc+"」；" : "") + "外應之數 "+o1+"、"+o2;
+    if(desc) calcLines.push("外應描述：「"+esc(desc)+"」");
+    calcLines.push("上卦數 ＝ 外應之數一 <b>"+o1+"</b>；下卦數 ＝ 外應之數二 <b>"+o2+"</b>");
+    calcLines.push("動爻數 ＝ 兩數之和 "+o1+" ＋ "+o2+" ＝ <b>"+movingNum+"</b>");
+  }
+
+  var cast = castFromNumbers(upperNum, lowerNum, movingNum);
+  var up = TRIGRAMS[cast.upper], lo = TRIGRAMS[cast.lower];
+  calcLines.push("上卦："+upperNum+" ÷ 8 餘 "+(upperNum % 8 === 0 ? "0 → 作 8" : (upperNum % 8))+" ＝ 先天數 "+cast.upper+"，<b>"+up.name+"（"+up.nature+"）</b>；下卦："+lowerNum+" ÷ 8 餘 "+(lowerNum % 8 === 0 ? "0 → 作 8" : (lowerNum % 8))+" ＝ 先天數 "+cast.lower+"，<b>"+lo.name+"（"+lo.nature+"）</b>");
+  calcLines.push("動爻："+movingNum+" ÷ 6 餘 "+(movingNum % 6 === 0 ? "0 → 作 6" : (movingNum % 6))+"，由下往上數第 <b>"+cast.moving+"</b> 爻動");
+
+  if(!lunar){
+    lunar = solarToLunar(castDate.getFullYear(), castDate.getMonth()+1, castDate.getDate());
+  }
+  var lunarMonth = lunar ? lunar.month : 1;
+
+  /* 體用 */
+  var movingInLower = cast.moving <= 3;
+  var tiNum = movingInLower ? cast.upper : cast.lower;
+  var yongNum = movingInLower ? cast.lower : cast.upper;
+  var ti = TRIGRAMS[tiNum], yong = TRIGRAMS[yongNum];
+  var rel = relation(ti.wx, yong.wx);
+  var ws = wangShuai(ti.wx, lunarMonth);
+  /* 變卦中與體相對的卦（變後之用） */
+  var bianYongNum = movingInLower ? cast.bian.lower : cast.bian.upper;
+  var bianRel = relation(ti.wx, TRIGRAMS[bianYongNum].wx);
+
+  /* 傾向評分（透明公式） */
+  var relScore = {"用生體":18,"比和":12,"體剋用":6,"體生用":-8,"用剋體":-18}[rel];
+  var wsScore = {"旺":10,"相":6,"休":0,"囚":-6,"死":-10}[ws];
+  var bianScore = {"用生體":8,"比和":5,"體剋用":3,"體生用":-4,"用剋體":-8}[bianRel];
+  var score = Math.max(5, Math.min(95, 50 + relScore + wsScore + bianScore));
+
+  return {
+    question:question, category:category, method:currentMethod, detail:detail,
+    upperNum:upperNum, lowerNum:lowerNum, movingNum:movingNum,
+    cast:cast, calcLines:calcLines, lunar:lunar, lunarMonth:lunarMonth,
+    castTimeText: castDate.getFullYear()+"-"+pad(castDate.getMonth()+1)+"-"+pad(castDate.getDate())+" "+pad(castDate.getHours())+":"+pad(castDate.getMinutes()),
+    tiNum:tiNum, yongNum:yongNum, rel:rel, ws:ws, bianYongNum:bianYongNum, bianRel:bianRel,
+    score:score, relScore:relScore, wsScore:wsScore, bianScore:bianScore,
+    ts: Date.now()
+  };
+}
+
+/* ===== 呈現 ===== */
+var POS_NAMES = ["初爻","二爻","三爻","四爻","五爻","上爻"];
+function yaoHtml(lines, moving){
+  var html = '<div class="yao" role="img" aria-label="六爻圖，由下而上：'+
+    lines.map(function(l,i){ return POS_NAMES[i]+(l?"陽爻":"陰爻")+(moving===i+1?"（動爻）":""); }).join("、")+'">';
+  for(var i=5;i>=0;i--){
+    var isMoving = moving === i+1;
+    html += '<div class="yao-row'+(isMoving?" moving":"")+'"><span class="yao-pos">'+POS_NAMES[i]+'</span>'+
+      '<span class="yao-line">'+(lines[i] ? "<i></i>" : "<i></i><i></i>")+'</span>'+
+      '<span class="yao-mark">'+(isMoving ? "動 ●" : "")+'</span></div>';
+  }
+  return html + "</div>";
+}
+function hexCard(role, note, hex, lines, moving, isMain){
+  var up = TRIGRAMS[hex.upper], lo = TRIGRAMS[hex.lower];
+  return '<article class="hex'+(isMain?" main":"")+'">'+
+    '<div class="role">'+role+'</div><div class="role-note">'+note+'</div>'+
+    yaoHtml(lines, moving)+
+    '<h3 class="hex-name">'+esc(hex.name)+'</h3>'+
+    '<p class="hex-seq">文王卦序 第 '+hex.seq+' 卦</p>'+
+    '<p class="hex-tri">上卦 '+up.symbol+" "+up.name+"（"+up.nature+'）<span class="wx">屬'+up.wx+'</span><br/>'+
+    '下卦 '+lo.symbol+" "+lo.name+"（"+lo.nature+'）<span class="wx">屬'+lo.wx+'</span></p>'+
+    '<p class="hex-gist">'+esc(hex.gist)+'</p>'+
+    '<p class="hex-kw">'+esc(hex.kw)+'</p></article>';
+}
+function scoreLabel(s){
+  if(s >= 72) return "偏順";
+  if(s >= 58) return "小順";
+  if(s >= 44) return "平平";
+  if(s >= 30) return "偏逆";
+  return "多阻";
+}
+function fmtScore(n){ return (n > 0 ? "+" : "") + n; }
+
+function render(r){
+  current = r;
+  var c = r.cast, ti = TRIGRAMS[r.tiNum], yong = TRIGRAMS[r.yongNum];
+  var bianYong = TRIGRAMS[r.bianYongNum];
+  var movingWhere = c.moving <= 3 ? "下卦" : "上卦";
+  var html = "";
+  html += '<p class="q-line">'+(r.question ? "所問：「"+esc(r.question)+"」" : "所問：未填（心中默問）")+
+          '<span class="cat">'+esc(r.category)+'</span></p>';
+  html += '<p class="meta-line">'+METHOD_LABEL[r.method]+"・"+esc(r.detail)+"・起卦時間 "+esc(r.castTimeText)+
+          (r.lunar ? "・農曆 "+esc(lunarText(r.lunar)) : "")+"</p>";
+  html += '<div class="calc" aria-label="起卦計算過程"><b>起卦計算過程</b><br/>'+r.calcLines.join("<br/>")+"</div>";
+
+  html += '<div class="hex-grid">'+
+    hexCard("本卦","現況",c.main,c.lines,c.moving,true)+
+    hexCard("互卦","過程",c.hu,c.huLines,0,false)+
+    hexCard("變卦","結果",c.bian,c.bianLines,0,false)+
+    "</div>";
+
+  html += '<div class="judge">';
+  html += "<h3>體用生剋</h3>";
+  html += '<div class="tiyong">'+
+    '<div class="ty-box"><div class="t">體卦・自己</div><div class="n">'+ti.symbol+" "+ti.name+'</div>'+
+    '<div class="d">'+ti.nature+"・屬"+ti.wx+"<br/>"+esc(ti.xiang)+"</div></div>"+
+    '<div class="ty-mid"><div><div class="rel">'+r.rel+'</div><div class="arrow">⇄</div>'+
+    '<div class="note">動爻在'+movingWhere+'</div></div></div>'+
+    '<div class="ty-box"><div class="t">用卦・所問之事</div><div class="n">'+yong.symbol+" "+yong.name+'</div>'+
+    '<div class="d">'+yong.nature+"・屬"+yong.wx+"<br/>"+esc(yong.xiang)+"</div></div></div>";
+  html += "<p>動爻在"+movingWhere+"，故"+movingWhere+"為<b>用卦</b>（"+yong.name+"，屬"+yong.wx+"），不動之卦為<b>體卦</b>（"+ti.name+"，屬"+ti.wx+"）。<b>"+r.rel+"</b>："+REL_TEXT[r.rel]+"</p>";
+
+  html += "<h3>過程與結果</h3>";
+  html += "<p><b>互卦 "+esc(c.hu.name)+"（第 "+c.hu.seq+" 卦）看過程：</b>"+esc(c.hu.gist)+" 關鍵詞："+esc(c.hu.kw)+"。事情發展中途的內在變化與轉折，多在此卦顯現。</p>";
+  html += "<p><b>變卦 "+esc(c.bian.name)+"（第 "+c.bian.seq+" 卦）看結果：</b>"+esc(c.bian.gist)+" 關鍵詞："+esc(c.bian.kw)+"。變卦中與體相對之卦為"+bianYong.name+"（屬"+bianYong.wx+"），與體為<b>"+r.bianRel+"</b>，顯示結果走向對自己的影響。</p>";
+  html += "<p><b>動爻位置：</b>"+MOVING_TEXT[c.moving-1]+"</p>";
+
+  html += "<h3>體卦旺衰</h3>";
+  html += "<p>以農曆"+r.lunarMonth+"月（"+seasonName(r.lunarMonth)+"季）論，體卦"+ti.name+"屬"+ti.wx+"，處於「<b>"+r.ws+"</b>」的狀態。"+
+    {"旺":"當令而旺，自身力量充足，遇事較能主導。","相":"得令生扶，氣勢漸長，後勁可期。",
+     "休":"休養生息之時，力量平平，宜蓄勢不宜強攻。","囚":"受制被困，力量受限，宜低調防守、借力而行。",
+     "死":"最為衰弱，宜避鋒芒、守成為上，待時運轉換。"}[r.ws]+
+    "</p><p class='note'>旺衰以農曆月份分四季簡化判斷，未計節氣交界，僅作參考。</p>";
+
+  html += "<h3>傾向評分（輔助指標）</h3>";
+  html += '<div class="score-wrap"><div class="score-head"><span>綜合傾向：<b>'+scoreLabel(r.score)+'</b></span>'+
+          '<span class="num">'+r.score+'</span></div>'+
+          '<div class="score-bar"><div class="score-dot" style="left:'+r.score+'%"></div></div>'+
+          '<div class="score-scale"><span>多阻</span><span>平平</span><span>偏順</span></div></div>';
+  html += '<ul class="breakdown">'+
+    "<li><span>基準分</span><span>50</span></li>"+
+    "<li><span>體用關係（"+r.rel+"）</span><span class='"+(r.relScore>=0?"plus":"minus")+"'>"+fmtScore(r.relScore)+"</span></li>"+
+    "<li><span>體卦旺衰（"+ti.wx+"・"+r.ws+"）</span><span class='"+(r.wsScore>=0?"plus":"minus")+"'>"+fmtScore(r.wsScore)+"</span></li>"+
+    "<li><span>變卦走向（"+r.bianRel+"）</span><span class='"+(r.bianScore>=0?"plus":"minus")+"'>"+fmtScore(r.bianScore)+"</span></li></ul>";
+  html += "<p class='note'>此分數是把生剋、旺衰、變卦關係量化後的透明輔助指標，方便對照判讀，<b>非絕對吉凶</b>，更不是命運定論；同一卦因問事與時機不同，解讀也不同。</p>";
+
+  html += "<h3>依「"+esc(r.category)+"」的建議</h3>";
+  html += "<p>"+CATEGORY_ADVICE[r.category]+"</p>";
+  if(r.category === "健康傾向" || r.category === "財運"){
+    html += "<p class='note'>提醒：卦象不能取代醫療診斷或財務專業意見，重要決定請諮詢專業人士。</p>";
+  }
+  html += "</div>";
+
+  html += '<div class="result-actions">'+
+    '<button type="button" class="btn plum" id="copyResultBtn">複製結果</button>'+
+    '<button type="button" class="btn" id="printBtn">列印</button>'+
+    '<button type="button" class="btn" id="openDrawerBtn">AI 深入解卦</button></div>';
+
+  $("emptyState").style.display = "none";
+  var box = $("result");
+  box.innerHTML = html;
+  box.classList.add("show");
+  $("copyResultBtn").addEventListener("click", function(){ copyText(resultText(r), "結果已複製"); });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+  $("openDrawerBtn").addEventListener("click", openDrawer);
+  updateAiPack();
+}
+
+function hexLineText(hex){
+  var up = TRIGRAMS[hex.upper], lo = TRIGRAMS[hex.lower];
+  return hex.name+"（文王卦序第 "+hex.seq+" 卦，上"+up.name+"下"+lo.name+"，上屬"+up.wx+"、下屬"+lo.wx+"）";
+}
+function plainCalc(r){
+  return r.calcLines.map(function(s){ return s.replace(/<[^>]+>/g, ""); }).join("\n");
+}
+function resultText(r){
+  var c = r.cast, ti = TRIGRAMS[r.tiNum], yong = TRIGRAMS[r.yongNum];
+  return [
+    "【梅花易數起卦結果】",
+    "所問：" + (r.question || "（未填，心中默問）") + "（類別：" + r.category + "）",
+    "起卦法：" + METHOD_LABEL[r.method] + "・" + r.detail,
+    "起卦時間：" + r.castTimeText + (r.lunar ? "（農曆 " + lunarText(r.lunar) + "）" : ""),
+    "",
+    "起卦計算過程：\n" + plainCalc(r),
+    "",
+    "本卦（現況）：" + hexLineText(c.main) + "，動爻第 " + c.moving + " 爻（" + POS_NAMES[c.moving-1] + "）",
+    "卦義：" + c.main.gist + " 關鍵詞：" + c.main.kw,
+    "互卦（過程）：" + hexLineText(c.hu) + "。卦義：" + c.hu.gist,
+    "變卦（結果）：" + hexLineText(c.bian) + "。卦義：" + c.bian.gist,
+    "",
+    "體卦：" + ti.name + "（" + ti.nature + "，屬" + ti.wx + "）；用卦：" + yong.name + "（" + yong.nature + "，屬" + yong.wx + "）；體用關係：" + r.rel,
+    REL_TEXT[r.rel],
+    "體卦旺衰：農曆" + r.lunarMonth + "月（" + seasonName(r.lunarMonth) + "季），" + ti.wx + "處「" + r.ws + "」（月份四季簡化，未計節氣）",
+    "變卦走向：" + r.bianRel,
+    "傾向評分：" + r.score + "（" + scoreLabel(r.score) + "；基準 50，體用 " + fmtScore(r.relScore) + "，旺衰 " + fmtScore(r.wsScore) + "，變卦 " + fmtScore(r.bianScore) + "）——輔助指標，非絕對吉凶。",
+    "",
+    "依「" + r.category + "」建議：" + CATEGORY_ADVICE[r.category]
+  ].join("\n");
+}
+function aiPackText(r){
+  var c = r.cast, ti = TRIGRAMS[r.tiNum], yong = TRIGRAMS[r.yongNum];
+  return [
+    "請以梅花易數（邵雍體用生剋法）為我解卦，規則如下，務必遵守：",
+    "1. 卦象已由工具排定，請先核對卦象是否正確，不要更改卦名、動爻與體用；若發現不一致，請指出並以我提供的為準。",
+    "2. 分「現況（本卦）／過程（互卦）／結果（變卦）」三段解讀，每段標明判斷依據（體用生剋、旺衰、動爻位置、卦義取象）。",
+    "3. 不作絕對斷言，不說「必然」「一定」；用傾向與條件式表達，並給出可行的行動建議與注意事項。",
+    "4. 涉及健康、財務、法律時，提醒我諮詢專業人士，不取代專業意見。",
+    "",
+    "【問事】" + (r.question || "（未填，心中默問）") + "（類別：" + r.category + "）",
+    "【起卦法】" + METHOD_LABEL[r.method] + "・" + r.detail + "；起卦時間 " + r.castTimeText + (r.lunar ? "（農曆 " + lunarText(r.lunar) + "）" : ""),
+    "【起卦過程】\n" + plainCalc(r),
+    "【本卦・現況】" + hexLineText(c.main) + "，動爻第 " + c.moving + " 爻（" + POS_NAMES[c.moving-1] + "）。卦義：" + c.main.gist,
+    "【互卦・過程】" + hexLineText(c.hu) + "。卦義：" + c.hu.gist,
+    "【變卦・結果】" + hexLineText(c.bian) + "。卦義：" + c.bian.gist,
+    "【體用】體卦 " + ti.name + "（" + ti.nature + "，屬" + ti.wx + "，取象：" + ti.xiang + "）；用卦 " + yong.name + "（" + yong.nature + "，屬" + yong.wx + "，取象：" + yong.xiang + "）；體用關係：" + r.rel + "。",
+    "【旺衰】農曆" + r.lunarMonth + "月（" + seasonName(r.lunarMonth) + "季），體卦" + ti.wx + "處「" + r.ws + "」（月份四季簡化，未計節氣）。",
+    "【動爻】" + MOVING_TEXT[c.moving-1],
+    "【變卦走向】變卦中與體相對之卦為" + TRIGRAMS[r.bianYongNum].name + "（屬" + TRIGRAMS[r.bianYongNum].wx + "），與體為" + r.bianRel + "。",
+    "【傾向評分】" + r.score + "（" + scoreLabel(r.score) + "，工具的量化輔助指標，非絕對吉凶，可參考但不必受其限制）。",
+    "",
+    "請開始解卦：先用一句話總結大勢，再分現況／過程／結果詳述，最後給 3 點具體建議。"
+  ].join("\n");
+}
+function updateAiPack(){
+  $("aiPack").value = current ? aiPackText(current) : "";
+}
+
+/* ===== 複製 ===== */
+function copyText(text, okMsg){
+  function done(){ toast(okMsg || "已複製"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("複製失敗，請手動選取文字複製"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+/* ===== 歷史紀錄 ===== */
+function loadHistory(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveHistory(arr){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(arr.slice(0, 100))); }catch(e){}
+}
+function recordOf(r){
+  return {id: r.ts + "-" + Math.random().toString(36).slice(2, 8), ts: r.ts,
+    question: r.question, category: r.category, method: r.method, detail: r.detail,
+    upperNum: r.upperNum, lowerNum: r.lowerNum, movingNum: r.movingNum,
+    castTimeText: r.castTimeText, lunar: r.lunar, lunarMonth: r.lunarMonth,
+    calcLines: r.calcLines};
+}
+function restoreRecord(rec){
+  /* 由原始數字重算，確保卦象一致 */
+  var savedMethod = currentMethod;
+  var cast = castFromNumbers(rec.upperNum, rec.lowerNum, rec.movingNum);
+  var movingInLower = cast.moving <= 3;
+  var tiNum = movingInLower ? cast.upper : cast.lower;
+  var yongNum = movingInLower ? cast.lower : cast.upper;
+  var ti = TRIGRAMS[tiNum], yong = TRIGRAMS[yongNum];
+  var rel = relation(ti.wx, yong.wx);
+  var lunarMonth = rec.lunarMonth || 1;
+  var ws = wangShuai(ti.wx, lunarMonth);
+  var bianYongNum = movingInLower ? cast.bian.lower : cast.bian.upper;
+  var bianRel = relation(ti.wx, TRIGRAMS[bianYongNum].wx);
+  var relScore = {"用生體":18,"比和":12,"體剋用":6,"體生用":-8,"用剋體":-18}[rel];
+  var wsScore = {"旺":10,"相":6,"休":0,"囚":-6,"死":-10}[ws];
+  var bianScore = {"用生體":8,"比和":5,"體剋用":3,"體生用":-4,"用剋體":-8}[bianRel];
+  var score = Math.max(5, Math.min(95, 50 + relScore + wsScore + bianScore));
+  return {question: rec.question || "", category: rec.category || "綜合", method: rec.method || "number",
+    detail: rec.detail || "", upperNum: rec.upperNum, lowerNum: rec.lowerNum, movingNum: rec.movingNum,
+    cast: cast, calcLines: rec.calcLines || [], lunar: rec.lunar || null, lunarMonth: lunarMonth,
+    castTimeText: rec.castTimeText || "", tiNum: tiNum, yongNum: yongNum, rel: rel, ws: ws,
+    bianYongNum: bianYongNum, bianRel: bianRel, score: score,
+    relScore: relScore, wsScore: wsScore, bianScore: bianScore, ts: rec.ts || Date.now()};
+}
+function renderHistory(){
+  var list = loadHistory();
+  var box = $("historyList");
+  if(!list.length){
+    box.innerHTML = '<p class="note">尚無紀錄。起卦後會自動保存於此。</p>';
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach(function(rec){
+    var cast = castFromNumbers(rec.upperNum, rec.lowerNum, rec.movingNum);
+    var item = document.createElement("div"); item.className = "hist-item";
+    var main = document.createElement("button"); main.type = "button"; main.className = "hist-main";
+    main.setAttribute("aria-label", "重載此卦：" + (rec.question || cast.main.name));
+    var q = document.createElement("span"); q.className = "hq";
+    q.textContent = (rec.question || "（未填問事）") + " — " + cast.main.name + " 之 " + cast.bian.name;
+    var meta = document.createElement("span"); meta.className = "hm";
+    meta.textContent = (METHOD_LABEL[rec.method] || "") + "・" + (rec.category || "") + "・" + (rec.castTimeText || "");
+    main.appendChild(q); main.appendChild(meta);
+    main.addEventListener("click", function(){
+      render(restoreRecord(rec));
+      closeDrawer();
+      $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+      toast("已重載卦象：" + cast.main.name);
+    });
+    var del = document.createElement("button"); del.type = "button"; del.className = "hist-del";
+    del.textContent = "刪除"; del.setAttribute("aria-label", "刪除此紀錄");
+    del.addEventListener("click", function(){
+      saveHistory(loadHistory().filter(function(x){ return x.id !== rec.id; }));
+      renderHistory(); toast("已刪除該筆紀錄");
+    });
+    item.appendChild(main); item.appendChild(del);
+    box.appendChild(item);
+  });
+}
+$("clearHistoryBtn").addEventListener("click", function(){
+  if(!loadHistory().length){ toast("目前沒有歷史紀錄"); return; }
+  saveHistory([]); renderHistory(); toast("已清除全部歷史紀錄");
+});
+
+/* ===== 起卦按鈕 ===== */
+$("castBtn").addEventListener("click", function(){
+  hideError();
+  var r = buildCast();
+  if(r.error){ showError(r.error); return; }
+  render(r);
+  var hist = loadHistory();
+  hist.unshift(recordOf(r));
+  saveHistory(hist);
+  renderHistory();
+  $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ===== 抽屜 ===== */
+var lastFocus = null;
+function openDrawer(){
+  lastFocus = document.activeElement;
+  $("drawer").classList.add("open");
+  $("overlay").classList.add("open");
+  $("drawer").setAttribute("aria-hidden", "false");
+  $("fabBtn").setAttribute("aria-expanded", "true");
+  updateAiPack(); renderHistory();
+  $("drawerClose").focus();
+}
+function closeDrawer(){
+  $("drawer").classList.remove("open");
+  $("overlay").classList.remove("open");
+  $("drawer").setAttribute("aria-hidden", "true");
+  $("fabBtn").setAttribute("aria-expanded", "false");
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("fabBtn").addEventListener("click", openDrawer);
+$("drawerClose").addEventListener("click", closeDrawer);
+$("overlay").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer();
+});
+
+/* ===== AI 指令包按鈕 ===== */
+function requirePack(){
+  if(!current){ toast("請先起一卦，再產生 AI 解卦指令包"); return null; }
+  return aiPackText(current);
+}
+$("copyPackBtn").addEventListener("click", function(){
+  var t = requirePack(); if(t) copyText(t, "AI 解卦指令包已複製");
+});
+$("openChatgptBtn").addEventListener("click", function(){
+  var t = requirePack(); if(!t) return;
+  copyText(t, "指令包已複製，正在開啟 ChatGPT，貼上即可");
+  window.open("https://chatgpt.com/", "_blank", "noopener");
+});
+$("openClaudeBtn").addEventListener("click", function(){
+  var t = requirePack(); if(!t) return;
+  copyText(t, "指令包已複製，正在開啟 Claude，貼上即可");
+  window.open("https://claude.ai/new", "_blank", "noopener");
+});
+$("copyGeminiBtn").addEventListener("click", function(){
+  var t = requirePack(); if(t) copyText(t, "指令包已複製，請開啟 Gemini 貼上");
+});
+
+/* ===== 備份匯出／匯入／單檔匯出 ===== */
+function download(name, content, type){
+  var blob = new Blob([content], {type: type});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+$("exportJsonBtn").addEventListener("click", function(){
+  var hist = loadHistory();
+  if(!hist.length){ toast("尚無歷史紀錄可匯出"); return; }
+  download("meihua-history-backup.json",
+    JSON.stringify({app:"meihua-yishu", version:1, exportedAt:new Date().toISOString(), records:hist}, null, 2),
+    "application/json");
+  toast("備份 JSON 已匯出（" + hist.length + " 筆）");
+});
+$("importJsonBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(String(reader.result));
+      var records = Array.isArray(data) ? data : data.records;
+      if(!Array.isArray(records)) throw new Error("格式不符");
+      var valid = records.filter(function(rec){
+        return rec && typeof rec === "object" &&
+          isFinite(rec.upperNum) && isFinite(rec.lowerNum) && isFinite(rec.movingNum) &&
+          rec.upperNum >= 1 && rec.lowerNum >= 1 && rec.movingNum >= 1;
+      }).map(function(rec){
+        return {id: String(rec.id || (Date.now() + "-" + Math.random().toString(36).slice(2,8))),
+          ts: Number(rec.ts) || Date.now(),
+          question: String(rec.question || "").slice(0,120),
+          category: CATEGORY_ADVICE[rec.category] ? rec.category : "綜合",
+          method: METHOD_LABEL[rec.method] ? rec.method : "number",
+          detail: String(rec.detail || "").slice(0,200),
+          upperNum: Math.floor(rec.upperNum), lowerNum: Math.floor(rec.lowerNum), movingNum: Math.floor(rec.movingNum),
+          castTimeText: String(rec.castTimeText || "").slice(0,40),
+          lunar: (rec.lunar && isFinite(rec.lunar.year)) ? rec.lunar : null,
+          lunarMonth: Math.min(12, Math.max(1, Math.floor(rec.lunarMonth) || 1)),
+          calcLines: Array.isArray(rec.calcLines) ? rec.calcLines.map(function(s){ return esc(String(s).replace(/<[^>]+>/g,"")); }) : []};
+      });
+      if(!valid.length) throw new Error("無有效紀錄");
+      var existing = loadHistory();
+      var ids = {};
+      existing.forEach(function(x){ ids[x.id] = true; });
+      var added = valid.filter(function(x){ return !ids[x.id]; });
+      saveHistory(added.concat(existing));
+      renderHistory();
+      toast("匯入完成：新增 " + added.length + " 筆紀錄");
+    }catch(err){
+      toast("匯入失敗：檔案格式不正確，未變更現有紀錄");
+    }
+  };
+  reader.readAsText(file);
+});
+$("exportHtmlBtn").addEventListener("click", function(){
+  var clone = document.documentElement.cloneNode(true);
+  var d = clone.querySelector("#drawer");
+  if(d){ d.classList.remove("open"); d.setAttribute("aria-hidden","true"); }
+  var ov = clone.querySelector("#overlay"); if(ov) ov.classList.remove("open");
+  var res = clone.querySelector("#result");
+  if(res){ res.innerHTML = ""; res.classList.remove("show"); }
+  var empty = clone.querySelector("#emptyState"); if(empty) empty.style.display = "";
+  var hist = clone.querySelector("#historyList"); if(hist) hist.innerHTML = "";
+  var pack = clone.querySelector("#aiPack"); if(pack) pack.textContent = "";
+  var toastEl = clone.querySelector("#toast"); if(toastEl){ toastEl.textContent = ""; toastEl.classList.remove("show"); }
+  download("梅花易數起卦工具.html", "<!doctype html>\n" + clone.outerHTML, "text/html;charset=utf-8");
+  toast("單檔 HTML 已匯出，可直接傳給朋友使用");
+});
+
+/* ===== 初始化 ===== */
+$("castTime").value = nowLocalValue();
+renderHistory();
+</script>
+</body>
+</html>
