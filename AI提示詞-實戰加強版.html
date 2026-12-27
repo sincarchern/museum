@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>60 條高級 AI 提示詞｜實戰加強版</title>
+<meta name="description" content="深度思考、精準提問、決策分析、創意突破、執行落地：60 條可直接複製套用的 AI 提示詞，重新篩選整理實戰加強版。">
+<meta property="og:title" content="60 條高級 AI 提示詞｜實戰加強版">
+<meta property="og:description" content="六大類、60 條，附適用時機與填空複製，ChatGPT、Claude、Gemini、DeepSeek 皆適用。">
+<style>
+:root{--bg:#f6f1e7;--surface:#fffdf8;--surface2:#fbf7ee;--text:#2a241d;--muted:#7d7160;--border:#e3d7c3;--accent:#a8324a;--accent-soft:#f7e3e8;--gold:#b8862b;--shadow:0 2px 12px rgba(70,48,20,.08);--shadow-lg:0 10px 28px rgba(70,48,20,.14);--radius:16px}
+html[data-theme="dark"]{--bg:#16140f;--surface:#211e18;--surface2:#1b1914;--text:#ede4d3;--muted:#a99b85;--border:#3b352a;--accent:#e08aa0;--accent-soft:#3a2730;--gold:#d9a84e;--shadow:0 2px 12px rgba(0,0,0,.45);--shadow-lg:0 10px 28px rgba(0,0,0,.55)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+header.masthead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:3px double var(--text)}
+.masthead.brand{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;font-weight:700;letter-spacing:.18em}
+.masthead.brand small{display:block;font-size:.72rem;letter-spacing:.34em;color:var(--muted);font-family:inherit;margin-top:2px}
+.prefs{display:flex;gap:8px;flex-wrap:wrap}
+.prefs.group{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
+.prefs button{border:0;background:transparent;color:var(--muted);padding:7px 14px;cursor:pointer;font-size:.92rem;min-height:38px}
+.prefs button.on{background:var(--accent);color:#fff}
+.hero{margin:26px 0 6px;padding:34px 30px;border-radius:calc(var(--radius) + 6px);background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 55%,var(--accent-soft) 130%);border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"60";position:absolute;right:8px;top:-38px;font-family:"Noto Serif TC",serif;font-size:11rem;font-weight:700;color:var(--accent);opacity:.08;line-height:1;pointer-events:none}
+.hero.kicker{letter-spacing:.3em;font-size:.8rem;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:2.15rem;line-height:1.35;margin:0 0 12px;max-width:16em;position:relative;z-index:1}
+.lede{color:var(--muted);max-width:42em;margin:0;position:relative;z-index:1}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 18px;text-align:center;min-width:96px;cursor:pointer;font:inherit;color:var(--text);min-height:64px} .stat:hover,.stat:active{border-color:var(--accent);box-shadow:var(--shadow)}
+.stat b{display:block;font-family:"Noto Serif TC",serif;font-size:1.45rem;color:var(--accent);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.hero-actions button{padding:12px 22px;border-radius:999px;cursor:pointer;font-size:1rem;min-height:48px}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent);font-weight:700}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0 6px}
+.rule{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.rule.rnum{font-family:"Noto Serif TC",serif;color:var(--gold);font-weight:700;font-size:1.05rem}
+.rule b{display:block;margin:2px 0 4px}
+.rule p{margin:0;font-size:.93rem;color:var(--muted)}
+details.intro{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 20px;margin:16px 0 4px}
+details.intro summary{cursor:pointer;font-weight:700;padding:4px 0}
+.controls{position:sticky;top:0;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0 12px;z-index:10;border-bottom:1px solid var(--border);margin:0 -4px;padding-left:4px;padding-right:4px}
+.searchbox{position:relative}
+.searchbox::before{content:"⌕";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--muted);pointer-events:none}
+#search{width:100%;padding:14px 48px 14px 48px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:1rem;min-height:52px}
+#search:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+#clearSearch{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--accent-soft);color:var(--accent);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tab{display:inline-block;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px;font-size:.95rem}
+.tab.cnt{font-size:.78rem;background:var(--bg);border-radius:999px;padding:0 7px;margin-left:5px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.tab.active.cnt{background:rgba(255,255,255,.25)}
+.resultline{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+.grid{scroll-margin-top:190px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}.hero{padding:26px 20px}.hero::after{font-size:7.5rem;top:-22px}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.tab{white-space:nowrap}}
+.card{scroll-margin-top:190px;--cat:var(--accent);background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cat);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform.18s ease,box-shadow.18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card[data-cat="0"]{--cat:#3b4a8f}.card[data-cat="1"]{--cat:#177e70}.card[data-cat="2"]{--cat:#b06a12}.card[data-cat="3"]{--cat:#8a3b6e}.card[data-cat="4"]{--cat:#3f7a2e}
+html[data-theme="dark"].card[data-cat="0"]{--cat:#93a5e8}html[data-theme="dark"].card[data-cat="1"]{--cat:#4fc4b2}html[data-theme="dark"].card[data-cat="2"]{--cat:#e0a44e}html[data-theme="dark"].card[data-cat="3"]{--cat:#d68ab8}html[data-theme="dark"].card[data-cat="4"]{--cat:#8fce6e}
+.card-top{display:flex;align-items:center;gap:10px}
+.num{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--cat);font-size:1.5rem;line-height:1}
+.cat{font-size:.8rem;color:var(--cat);border:1px solid var(--cat);border-radius:999px;padding:1px 11px;font-weight:700}
+.fav{margin-left:auto;border:0;background:none;font-size:1.4rem;color:var(--muted);cursor:pointer;padding:6px 8px;min-width:44px;min-height:44px}
+.fav.on{color:#d99a16}
+.card h3{margin:8px 0 2px;font-size:1.25rem;font-family:"Noto Serif TC","Songti TC",serif}
+.when{margin:0;color:var(--muted);font-size:.9rem}
+.when::before{content:"◈ ";color:var(--cat)}
+.prompt{background:var(--surface2);border:1px dashed var(--border);border-left:3px solid var(--cat);border-radius:10px;padding:14px 16px;font-size:.96rem;flex:1;margin:14px 0}
+.card-actions{display:flex;gap:8px}
+.card-actions button{flex:1;padding:12px;border-radius:12px;cursor:pointer;font-size:.97rem;min-height:50px}
+.copy{background:var(--accent);color:#fff;border:1px solid var(--accent);font-weight:700}
+.copy.done{background:#3f7a2e;border-color:#3f7a2e}
+.fill{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.empty{text-align:center;color:var(--muted);padding:56px 16px;display:none}
+.empty.big{font-size:2.2rem;display:block;margin-bottom:8px}
+.empty button{margin-top:14px;padding:10px 22px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:46px}
+footer{text-align:center;color:var(--muted);margin-top:52px;font-size:.92rem;border-top:1px solid var(--border);padding-top:22px}
+.source{font-size:.85rem}
+#drawerBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--text);color:var(--bg);border:0;border-radius:999px;padding:13px 22px;cursor:pointer;box-shadow:var(--shadow-lg);z-index:20;min-height:50px;font-size:.98rem}
+#topBtn{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;box-shadow:var(--shadow);z-index:15;font-size:1.15rem;display:none}
+#drawer{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:20px;display:none;z-index:21}
+#drawer.open{display:block}
+#drawer h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}
+#drawer p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+#drawer button.act{display:block;width:100%;margin:8px 0;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);cursor:pointer;text-align:left;min-height:50px;font-size:.97rem}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--text);color:var(--bg);padding:12px 24px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity.25s,transform.25s;z-index:30;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);width:min(580px,92vw);padding:26px;box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(30,22,14,.45)}
+dialog h3{font-family:"Noto Serif TC",serif;margin-top:0}
+dialog textarea{width:100%;min-height:170px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);padding:14px;font:inherit;line-height:1.7}
+dialog .row{display:flex;gap:8px;margin-top:16px}
+dialog .row button{flex:1;padding:13px;border-radius:12px;cursor:pointer;min-height:52px;font-size:1rem}
+.ai-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.ai-links a{display:block;text-align:center;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);text-decoration:none;font-weight:700;min-height:56px}
+.ai-links a:hover,.ai-links a:active{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.controls,#drawerBtn,#drawer,#topBtn,.card-actions,.fav,.prefs,.hero-actions{display:none!important}body{background:#fff;color:#000}.card{display:flex!important;break-inside:avoid;box-shadow:none}.hero{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+#inapp{display:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--accent);color:#fff;padding:12px 16px;border-radius:0 0 14px 14px;box-shadow:var(--shadow-lg)}
+html[data-theme="dark"] #inapp{color:#1b1914}
+#inapp b,#inapp span{display:block}#inapp button,.follow button{min-height:44px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 16px;margin:8px 8px 0 0;cursor:pointer;font:inherit}
+.tip{font-size:.9rem;background:var(--accent-soft);border-radius:10px;padding:8px 12px}
+.follow{margin:14px 0}.follow h2{font-size:1rem;margin:0}
+#progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--gold);z-index:70}
+#fields label{display:block;font-size:.9rem;margin:8px 0}#fields input{display:block;width:100%;min-height:44px;padding:8px 12px;font-size:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
+dialog{max-height:88vh;overflow:auto}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.card:focus-within{border-color:var(--accent)}
+@media print{#inapp,.tip,.follow,#progress{display:none!important}}
+#glossary{margin-top:36px;border-top:3px double var(--text);padding-top:8px;scroll-margin-top:80px}
+#gq{width:100%;min-height:46px;font-size:16px;padding:8px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
+#glossary details{border-bottom:1px solid var(--border);padding:4px 0}#glossary summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}
+#glossary small{display:inline;font-weight:400;color:var(--muted)}#glossary a{color:var(--accent);display:inline-block;padding:6px 0}
+.golink{display:inline-block;margin-top:12px;color:var(--accent);font-weight:700}
+.term{font:inherit;color:#0b63a8;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;display:inline}
+html[data-theme="dark"] .term{color:#7cc4f5}
+#termDlg{width:min(420px,calc(100vw - 32px));border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);padding:20px}
+#termDlg::backdrop{background:rgba(0,0,0,.5)}#termDlg h3{margin:0}#termDlg small{display:block;color:var(--muted)}#termDlg a{color:var(--accent);display:block;padding:8px 0}
+#tX{width:100%;min-height:46px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+.en{font-size:.78em;font-weight:400;color:var(--muted)}
+#toc{margin:20px 0;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);scroll-margin-top:90px}
+#toc h2{margin:0;font-size:1.15rem}#toc details{border-top:1px solid var(--border)}#toc summary{cursor:pointer;min-height:46px;padding:10px 0;font-weight:700}
+#toc ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}
+#toc a{display:block;min-height:40px;padding:6px 0;color:var(--text);text-decoration:none}#toc a:hover{color:var(--accent)}
+.gg{scroll-margin-top:90px}
+#tocBtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;box-shadow:var(--shadow-lg);cursor:pointer}
+@media print{#tocBtn{display:none}}
+.controls{position:static}
+.tabbar{position:sticky;top:var(--banner,env(safe-area-inset-top,0px));z-index:20;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--border)}
+.tabbar .tabs{margin:0}
+.card,#grid,#toc,#glossary,.gg{scroll-margin-top:var(--offset,90px)}
+@media(max-width:700px){
+.tabbar .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
+.tabbar .tab{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;white-space:normal;text-align:center;line-height:1.25;padding:5px 2px;min-height:44px;font-size:.78rem;border-radius:12px}
+.tabbar .tab .cnt{margin-left:3px;padding:0 5px}
+.tabbar .tab:not([data-cat="all"]):not([data-cat="fav"]) .cnt{display:none}
+}
+@media(max-height:500px){.tabbar{position:static}}
+@media print{.tabbar{display:none}}
+#glossTab{font:inherit;font-size:.95rem;font-weight:700;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid #0b63a8;background:var(--surface);color:#0b63a8;cursor:pointer}
+html[data-theme="dark"] #glossTab{color:#7cc4f5;border-color:#7cc4f5}
+@media(max-width:700px){#glossTab{min-height:44px;padding:5px 2px;font-size:.82rem;border-radius:12px}}
+.tochint{margin:0;padding:4px 0 4px 20px;font-size:.9rem;color:var(--muted)}.tochint span{color:#0b63a8;font-weight:700;text-decoration:underline dotted;text-underline-offset:4px}
+html[data-theme="dark"] .tochint span{color:#7cc4f5}
+header.masthead .brand{width:100%;font-weight:700;white-space:nowrap;line-height:1.4}
+header.masthead .brand small{display:inline;font-size:.55em;margin-left:.4em;color:var(--muted)}
+.hero h1{white-space:nowrap;max-width:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="inapp" role="alert"><b>請改用瀏覽器開啟</b><span>LINE／FB 內建畫面可能無法複製或儲存收藏。請點右上角（或右下角）「⋯」→「用瀏覽器開啟」（Safari／Chrome）。</span><div><button id="openExt" type="button">用瀏覽器開啟</button><button id="copyUrl" type="button">複製網址</button></div></div>
+<p class="tip">💡 從 LINE／FB 點進來的朋友：請用瀏覽器開啟，複製與收藏才正常。</p>
+
+<header class="masthead">
+<div class="brand">AI 提示詞手冊<small>PROMPT HANDBOOK</small></div>
+<div class="prefs">
+<div class="group" role="group" aria-label="字體大小">
+<button data-font="112.5" aria-pressed="false">大</button><button data-font="100" class="on" aria-pressed="true">中</button><button data-font="87.5" aria-pressed="false">小</button>
+</div>
+<div class="group" role="group" aria-label="螢幕深淺">
+<button data-theme-btn="dark" aria-pressed="false">深</button><button data-theme-btn="light" class="on" aria-pressed="true">淺</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<p class="kicker">重新篩選整理實戰加強版</p>
+<h1>60 條值得反覆使用的高級 AI 提示詞</h1>
+<p class="lede">深度思考、精準提問、決策分析、創意突破、執行落地——六大類、前五類各 8 條、日常實戰 20 條。每條都補上適用時機、輸出格式與反例要求，把【】裡換成你的內容，複製貼給 AI 就能用。</p>
+<div class="hero-stats">
+<button class="stat" id="statAll"><b>60</b><span>條提示詞</span></button>
+<button class="stat" id="statCats"><b>6</b><span>大類別</span></button>
+<button class="stat" id="statAI"><b>4</b><span>AI 皆適用</span></button>
+<button class="stat" id="statFav"><b id="favStat">0</b><span>我的收藏</span></button>
+</div>
+<div class="hero-actions">
+<button class="btn-primary" id="heroRandom">隨機抽一條試試</button>
+<button class="btn-ghost" id="heroFav">看我的收藏</button>
+</div>
+</section>
+
+<div class="rules">
+<div class="rule"><span class="rnum">一</span><b>先給背景</b><p>目標、限制、已嘗試的方法先說清楚，AI 才不用猜。</p></div>
+<div class="rule"><span class="rnum">二</span><b>指定格式</b><p>要求表格、清單、步驟或評分，答案立刻可比較、可執行。</p></div>
+<div class="rule"><span class="rnum">三</span><b>要求反例</b><p>加一句「指出最可能失敗之處」，避免只聽好話。</p></div>
+<div class="rule"><span class="rnum">四</span><b>追問到底</b><p>第一版答案只是起點，用「再具體一點」「舉例」往下挖。</p></div>
+</div>
+
+<details class="intro">
+<summary>六大類一覽與篩選說明</summary>
+<ul><li><strong>深度思考與分析</strong>（01–08）：想不透、看不全的時候，先把問題拆開再下結論。</li><li><strong>精準提問與溝通</strong>（09–16）：問得準，AI 才答得準；說得清，人也才聽得懂。</li><li><strong>決策與策略</strong>（17–24）：選項越多越難選，用結構取代感覺。</li><li><strong>創意與突破</strong>（25–32）：想不出新點子，通常是問法太舊。</li><li><strong>執行與落地</strong>（33–40）：想法不落地，只是想像。</li><li><strong>日常實戰</strong>（41–60）：會議、訊息、貼文、合約、議價等每天用得到的情境。</li></ul>
+<p>篩選整理原則：保留原 40 條的分類骨架；「蘇格拉底式提問」與「蘇格拉底式對話」原屬重複，改為一條檢驗觀點、一條引導學習；「覆盤」改為台灣慣用的「檢討回顧」；每條提示詞均重寫加強，加入角色、步驟、輸出格式與驗收要求。</p>
+</details>
+
+<div class="controls">
+ <div class="searchbox">
+<input id="search" type="search" placeholder="搜尋提示詞：例如 決策、習慣、辯論…（按 / 快速搜尋）" aria-label="搜尋提示詞">
+<button id="clearSearch" aria-label="清除搜尋">✕</button>
+</div>
+
+</div>
+
+<div class="tabbar">
+<div class="tabs" role="tablist" aria-label="分類"><a class="tab active" role="tab" aria-selected="true" data-cat="all" href="#grid">全部<span class="cnt">60</span></a><a class="tab" role="tab" aria-selected="false" data-cat="0" href="#card-1">深度思考與分析<span class="cnt">8</span></a><a class="tab" role="tab" aria-selected="false" data-cat="1" href="#card-9">精準提問與溝通<span class="cnt">8</span></a><a class="tab" role="tab" aria-selected="false" data-cat="2" href="#card-17">決策與策略<span class="cnt">8</span></a><a class="tab" role="tab" aria-selected="false" data-cat="3" href="#card-25">創意與突破<span class="cnt">8</span></a><a class="tab" role="tab" aria-selected="false" data-cat="4" href="#card-33">執行與落地<span class="cnt">8</span></a><a class="tab" role="tab" aria-selected="false" data-cat="5" href="#card-41">日常實戰<span class="cnt">20</span></a><a class="tab" role="tab" aria-selected="false" data-cat="fav" href="#grid">★ 我的收藏<span class="cnt" id="favCnt">0</span></a><button type="button" id="glossTab">名詞索引</button></div>
+</div>
+<p class="resultline" id="resultLine" aria-live="polite"></p>
+<nav id="toc" aria-label="目錄"><h2>目錄</h2></nav>
+<section class="follow"><h2>回答不滿意？點一下複製追問句</h2><button type="button">請先問我問題，資訊足夠再回答</button><button type="button">請舉一個具體例子</button><button type="button">用國中生聽得懂的話再說一次</button><button type="button">請挑出你這個答案最弱的地方</button><button type="button">濃縮成 5 點行動清單</button><button type="button">請改成表格比較</button></section>
+<main class="grid" id="grid">
+<article class="card" id="card-1" data-cat="0" data-text="反向思考卡關、想不出路時我要達成【目標】，目前卡在【困難】。請先反過來想：如果想徹底搞砸這件事，會做哪些事？列出至少 8 個失敗做法，再逐一翻轉成可執行的成功做法，最後挑出最值得先做的 3 個，說明理由與第一步。">
+<div class="card-top"><span class="num">01</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="1" aria-label="收藏第 1 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>反向思考</h3>
+<p class="when">適用：卡關、想不出路時</p>
+<p class="prompt">我要達成【目標】，目前卡在【困難】。請先反過來想：如果想徹底搞砸這件事，會做哪些事？列出至少 8 個失敗做法，再逐一翻轉成可執行的成功做法，最後挑出最值得先做的 3 個，說明理由與第一步。</p>
+<div class="card-actions">
+<button class="copy" data-n="1">複製提示詞</button>
+<button class="fill" data-n="1">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-2" data-cat="0" data-text="第一性原理被經驗與慣例綁住時關於【問題】，請拋開現有做法與慣例，回到最基本的事實：這件事真正需要的是什麼？有哪些不可改變的條件？請列出基本事實、推導出 3 種全新解法，並與傳統做法比較成本與效果。">
+<div class="card-top"><span class="num">02</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="2" aria-label="收藏第 2 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>第一性原理</h3>
+<p class="when">適用：被經驗與慣例綁住時</p>
+<p class="prompt">關於【問題】，請拋開現有做法與慣例，回到最基本的事實：這件事真正需要的是什麼？有哪些不可改變的條件？請列出基本事實、推導出 3 種全新解法，並與傳統做法比較成本與效果。</p>
+<div class="card-actions">
+<button class="copy" data-n="2">複製提示詞</button>
+<button class="fill" data-n="2">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-3" data-cat="0" data-text="蘇格拉底式提問檢驗自己的觀點是否站得住我的觀點是【觀點】。請用蘇格拉底式提問，一次只問我一個問題，逐步檢驗我的定義、證據、假設與推論；我回答後再問下一題。最後總結我的觀點哪裡成立、哪裡需要修正。">
+<div class="card-top"><span class="num">03</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="3" aria-label="收藏第 3 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>蘇格拉底式提問</h3>
+<p class="when">適用：檢驗自己的觀點是否站得住</p>
+<p class="prompt">我的觀點是【觀點】。請用蘇格拉底式提問，一次只問我一個問題，逐步檢驗我的定義、證據、假設與推論；我回答後再問下一題。最後總結我的觀點哪裡成立、哪裡需要修正。</p>
+<div class="card-actions">
+<button class="copy" data-n="3">複製提示詞</button>
+<button class="fill" data-n="3">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-4" data-cat="0" data-text="框架分析面對複雜問題不知從何下手請用一個最適合的分析框架（例如 SWOT、PESTEL、五力分析或金字塔原理，先說明選它的理由）分析【主題】。每個面向給具體證據，不要空話，最後給出 3 個最重要的結論與建議行動。如適用，請比較 SWOT、PESTEL 分析與五力分析，說明選用理由。">
+<div class="card-top"><span class="num">04</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="4" aria-label="收藏第 4 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>框架分析</h3>
+<p class="when">適用：面對複雜問題不知從何下手</p>
+<p class="prompt">請用一個最適合的分析框架（例如 SWOT、PESTEL、五力分析或金字塔原理，先說明選它的理由）分析【主題】。每個面向給具體證據，不要空話，最後給出 3 個最重要的結論與建議行動。如適用，請比較 SWOT、PESTEL 分析與五力分析，說明選用理由。</p>
+<div class="card-actions">
+<button class="copy" data-n="4">複製提示詞</button>
+<button class="fill" data-n="4">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-5" data-cat="0" data-text="假設檢驗計畫建立在未驗證的假設上我的計畫是【計畫】。請找出其中所有隱含假設，逐一評估：若假設不成立，後果多嚴重？如何用最小成本驗證？請用表格呈現，並標出最危險的 3 個假設。">
+<div class="card-top"><span class="num">05</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="5" aria-label="收藏第 5 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>假設檢驗</h3>
+<p class="when">適用：計畫建立在未驗證的假設上</p>
+<p class="prompt">我的計畫是【計畫】。請找出其中所有隱含假設，逐一評估：若假設不成立，後果多嚴重？如何用最小成本驗證？請用表格呈現，並標出最危險的 3 個假設。</p>
+<div class="card-actions">
+<button class="copy" data-n="5">複製提示詞</button>
+<button class="fill" data-n="5">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-6" data-cat="0" data-text="利害關係人分析推動事情總是遇到阻力我要推動【事情】。請列出所有利害關係人，分析各自的利益、顧慮、影響力與可能的反對理由，並給我對每個人最有效的溝通策略與一句開場白。用表格呈現。">
+<div class="card-top"><span class="num">06</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="6" aria-label="收藏第 6 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>利害關係人分析</h3>
+<p class="when">適用：推動事情總是遇到阻力</p>
+<p class="prompt">我要推動【事情】。請列出所有利害關係人，分析各自的利益、顧慮、影響力與可能的反對理由，並給我對每個人最有效的溝通策略與一句開場白。用表格呈現。</p>
+<div class="card-actions">
+<button class="copy" data-n="6">複製提示詞</button>
+<button class="fill" data-n="6">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-7" data-cat="0" data-text="系統思考問題反覆發生、治標不治本【問題】反覆發生。請用系統思考分析：畫出因果鏈（文字版即可），找出回饋迴路與根本槓桿點，說明為什麼過去的解法只治標，最後提出 3 個能改變系統結構的介入方式。">
+<div class="card-top"><span class="num">07</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="7" aria-label="收藏第 7 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>系統思考</h3>
+<p class="when">適用：問題反覆發生、治標不治本</p>
+<p class="prompt">【問題】反覆發生。請用系統思考分析：畫出因果鏈（文字版即可），找出回饋迴路與根本槓桿點，說明為什麼過去的解法只治標，最後提出 3 個能改變系統結構的介入方式。</p>
+<div class="card-actions">
+<button class="copy" data-n="7">複製提示詞</button>
+<button class="fill" data-n="7">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-8" data-cat="0" data-text="事前驗屍重大決定前先想最壞情況假設【計畫】在一年後徹底失敗了。請以事前驗屍的方式，寫出最可能的 8 個失敗原因，依機率與殺傷力排序，再針對前 3 名各給一個現在就能做的預防措施與預警指標。">
+<div class="card-top"><span class="num">08</span><span class="cat">深度思考與分析</span>
+<button class="fav" data-n="8" aria-label="收藏第 8 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>事前驗屍</h3>
+<p class="when">適用：重大決定前先想最壞情況</p>
+<p class="prompt">假設【計畫】在一年後徹底失敗了。請以事前驗屍的方式，寫出最可能的 8 個失敗原因，依機率與殺傷力排序，再針對前 3 名各給一個現在就能做的預防措施與預警指標。</p>
+<div class="card-actions">
+<button class="copy" data-n="8">複製提示詞</button>
+<button class="fill" data-n="8">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-9" data-cat="1" data-text="優化問題想問卻問不到重點我想問的是【原始問題】。請先指出這個問題模糊或缺少資訊之處，再改寫成 3 個更精準的版本：一個求事實、一個求分析、一個求行動建議。最後示範用最佳版本回答一次。">
+<div class="card-top"><span class="num">09</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="9" aria-label="收藏第 9 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>優化問題</h3>
+<p class="when">適用：想問卻問不到重點</p>
+<p class="prompt">我想問的是【原始問題】。請先指出這個問題模糊或缺少資訊之處，再改寫成 3 個更精準的版本：一個求事實、一個求分析、一個求行動建議。最後示範用最佳版本回答一次。</p>
+<div class="card-actions">
+<button class="copy" data-n="9">複製提示詞</button>
+<button class="fill" data-n="9">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-10" data-cat="1" data-text="費曼技巧學了卻講不出來請用費曼技巧教我【概念】：先用國小生能懂的話解釋，再舉一個生活例子，然後出 3 題考我；等我回答後，指出我理解錯誤或含糊之處，再補強說明。">
+<div class="card-top"><span class="num">10</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="10" aria-label="收藏第 10 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>費曼技巧</h3>
+<p class="when">適用：學了卻講不出來</p>
+<p class="prompt">請用費曼技巧教我【概念】：先用國小生能懂的話解釋，再舉一個生活例子，然後出 3 題考我；等我回答後，指出我理解錯誤或含糊之處，再補強說明。</p>
+<div class="card-actions">
+<button class="copy" data-n="10">複製提示詞</button>
+<button class="fill" data-n="10">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-11" data-cat="1" data-text="角色扮演需要練習對話或換位思考請扮演【角色，例如嚴厲的面試官／難搞的客戶】，與我進行【情境】的對話練習。你要真實、有壓力感，一次只說一段，等我回應。結束後（我說「結束」時）給我表現評分與改進建議。">
+<div class="card-top"><span class="num">11</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="11" aria-label="收藏第 11 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>角色扮演</h3>
+<p class="when">適用：需要練習對話或換位思考</p>
+<p class="prompt">請扮演【角色，例如嚴厲的面試官／難搞的客戶】，與我進行【情境】的對話練習。你要真實、有壓力感，一次只說一段，等我回應。結束後（我說「結束」時）給我表現評分與改進建議。</p>
+<div class="card-actions">
+<button class="copy" data-n="11">複製提示詞</button>
+<button class="fill" data-n="11">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-12" data-cat="1" data-text="批判性回饋作品需要真話而非讚美以下是我的【作品／企劃】：【貼上內容】。請不要客套，直接給批判性回饋：最弱的 3 處、邏輯漏洞、讀者可能無感之處，並針對每點給具體改法。最後給總分（10 分制）與理由。">
+<div class="card-top"><span class="num">12</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="12" aria-label="收藏第 12 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>批判性回饋</h3>
+<p class="when">適用：作品需要真話而非讚美</p>
+<p class="prompt">以下是我的【作品／企劃】：【貼上內容】。請不要客套，直接給批判性回饋：最弱的 3 處、邏輯漏洞、讀者可能無感之處，並針對每點給具體改法。最後給總分（10 分制）與理由。</p>
+<div class="card-actions">
+<button class="copy" data-n="12">複製提示詞</button>
+<button class="fill" data-n="12">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-13" data-cat="1" data-text="引導式對話想自己想通而非直接要答案關於【主題】，不要直接給答案。請用引導式提問帶我一步步思考：一次一問，依我的回答調整方向，適時給提示但保留思考空間。最後幫我整理出我自己得出的結論。">
+<div class="card-top"><span class="num">13</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="13" aria-label="收藏第 13 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>引導式對話</h3>
+<p class="when">適用：想自己想通而非直接要答案</p>
+<p class="prompt">關於【主題】，不要直接給答案。請用引導式提問帶我一步步思考：一次一問，依我的回答調整方向，適時給提示但保留思考空間。最後幫我整理出我自己得出的結論。</p>
+<div class="card-actions">
+<button class="copy" data-n="13">複製提示詞</button>
+<button class="fill" data-n="13">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-14" data-cat="1" data-text="類比解釋抽象概念難以理解請用 3 個不同領域的類比（例如烹飪、運動、交通）解釋【概念】，每個類比說明對應關係與類比的極限（哪裡不像）。最後用一句話給出精確定義。">
+<div class="card-top"><span class="num">14</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="14" aria-label="收藏第 14 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>類比解釋</h3>
+<p class="when">適用：抽象概念難以理解</p>
+<p class="prompt">請用 3 個不同領域的類比（例如烹飪、運動、交通）解釋【概念】，每個類比說明對應關係與類比的極限（哪裡不像）。最後用一句話給出精確定義。</p>
+<div class="card-actions">
+<button class="copy" data-n="14">複製提示詞</button>
+<button class="fill" data-n="14">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-15" data-cat="1" data-text="專家訪談想快速摸清一個領域假設你是【領域】的頂尖專家，我是新手。請先列出這個領域最值得問的 10 個問題，再逐一用專家角度回答，包含常見誤解與新手最容易踩的坑。最後給我一份入門學習順序。">
+<div class="card-top"><span class="num">15</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="15" aria-label="收藏第 15 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>專家訪談</h3>
+<p class="when">適用：想快速摸清一個領域</p>
+<p class="prompt">假設你是【領域】的頂尖專家，我是新手。請先列出這個領域最值得問的 10 個問題，再逐一用專家角度回答，包含常見誤解與新手最容易踩的坑。最後給我一份入門學習順序。</p>
+<div class="card-actions">
+<button class="copy" data-n="15">複製提示詞</button>
+<button class="fill" data-n="15">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-16" data-cat="1" data-text="辯論模式想聽見正反兩面針對【議題】，請進行一場辯論：正方與反方各提出 3 個最強論點並互相反駁，引用事實而非情緒。最後以中立裁判身分總結：雙方共識、分歧核心，以及在什麼條件下哪一方較有理。">
+<div class="card-top"><span class="num">16</span><span class="cat">精準提問與溝通</span>
+<button class="fav" data-n="16" aria-label="收藏第 16 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>辯論模式</h3>
+<p class="when">適用：想聽見正反兩面</p>
+<p class="prompt">針對【議題】，請進行一場辯論：正方與反方各提出 3 個最強論點並互相反駁，引用事實而非情緒。最後以中立裁判身分總結：雙方共識、分歧核心，以及在什麼條件下哪一方較有理。</p>
+<div class="card-actions">
+<button class="copy" data-n="16">複製提示詞</button>
+<button class="fill" data-n="16">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-17" data-cat="2" data-text="決策矩陣在幾個選項間猶豫不決我要在【選項 A／B／C】之間做決定，背景是【背景】。請建立決策矩陣：列出關鍵評估標準並給權重，逐項評分（說明依據），算出總分，最後給建議與「什麼情況下應改選其他選項」。">
+<div class="card-top"><span class="num">17</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="17" aria-label="收藏第 17 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>決策矩陣</h3>
+<p class="when">適用：在幾個選項間猶豫不決</p>
+<p class="prompt">我要在【選項 A／B／C】之間做決定，背景是【背景】。請建立決策矩陣：列出關鍵評估標準並給權重，逐項評分（說明依據），算出總分，最後給建議與「什麼情況下應改選其他選項」。</p>
+<div class="card-actions">
+<button class="copy" data-n="17">複製提示詞</button>
+<button class="fill" data-n="17">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-18" data-cat="2" data-text="情境規劃未來不確定、需要備案關於【計畫】，請做情境規劃：描繪未來 3 種情境（樂觀、基準、悲觀），每種寫明觸發條件、影響與應對策略。最後找出在所有情境下都值得做的 3 個穩健行動。">
+<div class="card-top"><span class="num">18</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="18" aria-label="收藏第 18 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>情境規劃</h3>
+<p class="when">適用：未來不確定、需要備案</p>
+<p class="prompt">關於【計畫】，請做情境規劃：描繪未來 3 種情境（樂觀、基準、悲觀），每種寫明觸發條件、影響與應對策略。最後找出在所有情境下都值得做的 3 個穩健行動。</p>
+<div class="card-actions">
+<button class="copy" data-n="18">複製提示詞</button>
+<button class="fill" data-n="18">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-19" data-cat="2" data-text="機會成本答應了這個，就失去什麼我考慮做【事情】，需要投入【時間／金錢】。請分析機會成本：我因此放棄了什麼？這些替代選項的價值如何？在什麼條件下，做這件事才真正划算？給我明確的判斷門檻。">
+<div class="card-top"><span class="num">19</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="19" aria-label="收藏第 19 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>機會成本</h3>
+<p class="when">適用：答應了這個，就失去什麼</p>
+<p class="prompt">我考慮做【事情】，需要投入【時間／金錢】。請分析機會成本：我因此放棄了什麼？這些替代選項的價值如何？在什麼條件下，做這件事才真正划算？給我明確的判斷門檻。</p>
+<div class="card-actions">
+<button class="copy" data-n="19">複製提示詞</button>
+<button class="fill" data-n="19">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-20" data-cat="2" data-text="風險評估行動前先盤點風險我要執行【計畫】。請列出主要風險（至少 8 項），逐項評估發生機率、影響程度、預警訊號與應對方案，用表格呈現，並標出需要優先處理的 3 項。">
+<div class="card-top"><span class="num">20</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="20" aria-label="收藏第 20 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>風險評估</h3>
+<p class="when">適用：行動前先盤點風險</p>
+<p class="prompt">我要執行【計畫】。請列出主要風險（至少 8 項），逐項評估發生機率、影響程度、預警訊號與應對方案，用表格呈現，並標出需要優先處理的 3 項。</p>
+<div class="card-actions">
+<button class="copy" data-n="20">複製提示詞</button>
+<button class="fill" data-n="20">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-21" data-cat="2" data-text="商業模式分析評估一個生意是否成立請分析【產品／生意】的商業模式：目標客群、價值主張、收入來源、成本結構、關鍵資源與護城河。指出最脆弱的一環，並給 3 個強化建議。">
+<div class="card-top"><span class="num">21</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="21" aria-label="收藏第 21 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>商業模式分析</h3>
+<p class="when">適用：評估一個生意是否成立</p>
+<p class="prompt">請分析【產品／生意】的商業模式：目標客群、價值主張、收入來源、成本結構、關鍵資源與護城河。指出最脆弱的一環，並給 3 個強化建議。</p>
+<div class="card-actions">
+<button class="copy" data-n="21">複製提示詞</button>
+<button class="fill" data-n="21">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-22" data-cat="2" data-text="競爭分析了解對手與自己的位置請分析【產業／市場】的競爭態勢：主要對手各自的優勢、弱點與策略，市場空白在哪裡，以及我（【我的定位】）最有機會切入的 2 個角度與風險。">
+<div class="card-top"><span class="num">22</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="22" aria-label="收藏第 22 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>競爭分析</h3>
+<p class="when">適用：了解對手與自己的位置</p>
+<p class="prompt">請分析【產業／市場】的競爭態勢：主要對手各自的優勢、弱點與策略，市場空白在哪裡，以及我（【我的定位】）最有機會切入的 2 個角度與風險。</p>
+<div class="card-actions">
+<button class="copy" data-n="22">複製提示詞</button>
+<button class="fill" data-n="22">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-23" data-cat="2" data-text="市場定位產品好卻賣不動我的產品是【產品】，目標客群是【客群】。請幫我做定位：客群最痛的 3 個問題、我與競品的差異、一句話定位宣言，以及 3 個能驗證定位是否成立的低成本測試。">
+<div class="card-top"><span class="num">23</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="23" aria-label="收藏第 23 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>市場定位</h3>
+<p class="when">適用：產品好卻賣不動</p>
+<p class="prompt">我的產品是【產品】，目標客群是【客群】。請幫我做定位：客群最痛的 3 個問題、我與競品的差異、一句話定位宣言，以及 3 個能驗證定位是否成立的低成本測試。</p>
+<div class="card-actions">
+<button class="copy" data-n="23">複製提示詞</button>
+<button class="fill" data-n="23">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-24" data-cat="2" data-text="資源分配時間與預算永遠不夠我有【時間／預算／人力】，要分配給【事項清單】。請依影響力與急迫性排序，給出分配比例與理由，明確指出哪些該砍、哪些該延後，並說明取捨的代價。">
+<div class="card-top"><span class="num">24</span><span class="cat">決策與策略</span>
+<button class="fav" data-n="24" aria-label="收藏第 24 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>資源分配</h3>
+<p class="when">適用：時間與預算永遠不夠</p>
+<p class="prompt">我有【時間／預算／人力】，要分配給【事項清單】。請依影響力與急迫性排序，給出分配比例與理由，明確指出哪些該砍、哪些該延後，並說明取捨的代價。</p>
+<div class="card-actions">
+<button class="copy" data-n="24">複製提示詞</button>
+<button class="fill" data-n="24">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-25" data-cat="3" data-text="腦力激盪需要大量點子時圍繞【主題】，請先不批判地產出 20 個點子，刻意包含瘋狂、不切實際的想法。之後再分類整理，挑出最有潛力的 5 個，各說明為什麼值得試、第一步怎麼做。">
+<div class="card-top"><span class="num">25</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="25" aria-label="收藏第 25 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>腦力激盪</h3>
+<p class="when">適用：需要大量點子時</p>
+<p class="prompt">圍繞【主題】，請先不批判地產出 20 個點子，刻意包含瘋狂、不切實際的想法。之後再分類整理，挑出最有潛力的 5 個，各說明為什麼值得試、第一步怎麼做。</p>
+<div class="card-actions">
+<button class="copy" data-n="25">複製提示詞</button>
+<button class="fill" data-n="25">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-26" data-cat="3" data-text="逆向創意常規做法都試過了關於【目標】，常規做法是【常規做法】。請提出 8 個完全相反或打破規則的做法，評估各自的可行性與風險，挑出 2 個最值得小規模實驗的，設計實驗方式。">
+<div class="card-top"><span class="num">26</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="26" aria-label="收藏第 26 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>逆向創意</h3>
+<p class="when">適用：常規做法都試過了</p>
+<p class="prompt">關於【目標】，常規做法是【常規做法】。請提出 8 個完全相反或打破規則的做法，評估各自的可行性與風險，挑出 2 個最值得小規模實驗的，設計實驗方式。</p>
+<div class="card-actions">
+<button class="copy" data-n="26">複製提示詞</button>
+<button class="fill" data-n="26">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-27" data-cat="3" data-text="跨界類比從別的領域偷靈感請從【其他領域，例如餐飲／遊戲／建築】借用成功模式，套用到【我的問題】：對應關係是什麼？能產生哪些新做法？挑最有啟發的 3 個，寫成可執行的方案。">
+<div class="card-top"><span class="num">27</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="27" aria-label="收藏第 27 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>跨界類比</h3>
+<p class="when">適用：從別的領域偷靈感</p>
+<p class="prompt">請從【其他領域，例如餐飲／遊戲／建築】借用成功模式，套用到【我的問題】：對應關係是什麼？能產生哪些新做法？挑最有啟發的 3 個，寫成可執行的方案。</p>
+<div class="card-actions">
+<button class="copy" data-n="27">複製提示詞</button>
+<button class="fill" data-n="27">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-28" data-cat="3" data-text="約束創意資源有限反而激發創意在【嚴苛限制，例如預算為零／只能用手機／一天內完成】的條件下，要達成【目標】。請提出 5 個創意解法，說明如何把限制變成優勢，並選出最佳方案寫出執行步驟。">
+<div class="card-top"><span class="num">28</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="28" aria-label="收藏第 28 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>約束創意</h3>
+<p class="when">適用：資源有限反而激發創意</p>
+<p class="prompt">在【嚴苛限制，例如預算為零／只能用手機／一天內完成】的條件下，要達成【目標】。請提出 5 個創意解法，說明如何把限制變成優勢，並選出最佳方案寫出執行步驟。</p>
+<div class="card-actions">
+<button class="copy" data-n="28">複製提示詞</button>
+<button class="fill" data-n="28">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-29" data-cat="3" data-text="組合創新把舊元素拼出新東西請把【元素 A】與【元素 B】（可再加入第三個元素）組合，產出 6 個新產品／新服務／新內容的構想，每個說明目標客群、賣點與最小可行版本。最後推薦最值得做的一個。">
+<div class="card-top"><span class="num">29</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="29" aria-label="收藏第 29 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>組合創新</h3>
+<p class="when">適用：把舊元素拼出新東西</p>
+<p class="prompt">請把【元素 A】與【元素 B】（可再加入第三個元素）組合，產出 6 個新產品／新服務／新內容的構想，每個說明目標客群、賣點與最小可行版本。最後推薦最值得做的一個。</p>
+<div class="card-actions">
+<button class="copy" data-n="29">複製提示詞</button>
+<button class="fill" data-n="29">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-30" data-cat="3" data-text="使用者洞察不懂使用者真正想要什麼我的使用者是【族群】，產品是【產品】。請描繪他們的一天、最大的 挫折點、未被滿足的需求與購買決策過程，並提出 5 個可以訪談驗證的問題。">
+<div class="card-top"><span class="num">30</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="30" aria-label="收藏第 30 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>使用者洞察</h3>
+<p class="when">適用：不懂使用者真正想要什麼</p>
+<p class="prompt">我的使用者是【族群】，產品是【產品】。請描繪他們的一天、最大的 挫折點、未被滿足的需求與購買決策過程，並提出 5 個可以訪談驗證的問題。</p>
+<div class="card-actions">
+<button class="copy" data-n="30">複製提示詞</button>
+<button class="fill" data-n="30">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-31" data-cat="3" data-text="故事化表達內容正確卻沒人想聽把以下內容改寫成一個有畫面感的故事：【內容】。要有主角、衝突、轉折與結尾的啟示，長度約【字數】，保留所有關鍵事實，不要捏造數據。另附一個 30 秒口頭版。另附一版依金字塔原理、結論先行的摘要。">
+<div class="card-top"><span class="num">31</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="31" aria-label="收藏第 31 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>故事化表達</h3>
+<p class="when">適用：內容正確卻沒人想聽</p>
+<p class="prompt">把以下內容改寫成一個有畫面感的故事：【內容】。要有主角、衝突、轉折與結尾的啟示，長度約【字數】，保留所有關鍵事實，不要捏造數據。另附一個 30 秒口頭版。另附一版依金字塔原理、結論先行的摘要。</p>
+<div class="card-actions">
+<button class="copy" data-n="31">複製提示詞</button>
+<button class="fill" data-n="31">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-32" data-cat="3" data-text="視覺化思考想法太抽象、難以溝通請把【概念／計畫】轉成視覺化表達：建議用哪種圖（流程圖、心智圖、時間軸、對比表），並以文字版畫出結構（節點與關係），讓我能照著畫出來或交給設計師。">
+<div class="card-top"><span class="num">32</span><span class="cat">創意與突破</span>
+<button class="fav" data-n="32" aria-label="收藏第 32 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>視覺化思考</h3>
+<p class="when">適用：想法太抽象、難以溝通</p>
+<p class="prompt">請把【概念／計畫】轉成視覺化表達：建議用哪種圖（流程圖、心智圖、時間軸、對比表），並以文字版畫出結構（節點與關係），讓我能照著畫出來或交給設計師。</p>
+<div class="card-actions">
+<button class="copy" data-n="32">複製提示詞</button>
+<button class="fill" data-n="32">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-33" data-cat="4" data-text="行動計畫目標有了，不知從哪開始我的目標是【目標】，期限【期限】，現有資源【資源】。請拆成週計畫：每週里程碑、具體行動、所需時間與驗收標準。最後指出最可能拖延的環節與對策。">
+<div class="card-top"><span class="num">33</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="33" aria-label="收藏第 33 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>行動計畫</h3>
+<p class="when">適用：目標有了，不知從哪開始</p>
+<p class="prompt">我的目標是【目標】，期限【期限】，現有資源【資源】。請拆成週計畫：每週里程碑、具體行動、所需時間與驗收標準。最後指出最可能拖延的環節與對策。</p>
+<div class="card-actions">
+<button class="copy" data-n="33">複製提示詞</button>
+<button class="fill" data-n="33">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-34" data-cat="4" data-text="目標拆解大目標令人卻步把【大目標】拆解成可執行的小步驟：先拆成 4–6 個子目標，每個再拆成今天就能開始的最小行動（30 分鐘內可完成）。用清單呈現，並標出先後依賴關係。">
+<div class="card-top"><span class="num">34</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="34" aria-label="收藏第 34 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>目標拆解</h3>
+<p class="when">適用：大目標令人卻步</p>
+<p class="prompt">把【大目標】拆解成可執行的小步驟：先拆成 4–6 個子目標，每個再拆成今天就能開始的最小行動（30 分鐘內可完成）。用清單呈現，並標出先後依賴關係。</p>
+<div class="card-actions">
+<button class="copy" data-n="34">複製提示詞</button>
+<button class="fill" data-n="34">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-35" data-cat="4" data-text="習慣養成想養成習慣卻總是中斷我想養成【習慣】，過去失敗原因是【原因】。請用行為設計（提示、渴望、回應、獎勵）幫我設計方案：最小版本、觸發時機、環境布置、斷鏈時的補救規則，以及 30 天追蹤方式。">
+<div class="card-top"><span class="num">35</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="35" aria-label="收藏第 35 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>習慣養成</h3>
+<p class="when">適用：想養成習慣卻總是中斷</p>
+<p class="prompt">我想養成【習慣】，過去失敗原因是【原因】。請用行為設計（提示、渴望、回應、獎勵）幫我設計方案：最小版本、觸發時機、環境布置、斷鏈時的補救規則，以及 30 天追蹤方式。</p>
+<div class="card-actions">
+<button class="copy" data-n="35">複製提示詞</button>
+<button class="fill" data-n="35">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-36" data-cat="4" data-text="專案管理事情一多就亂我的專案是【專案】，成員【成員】，期限【期限】。請幫我規劃：工作分解、負責人、時程、里程碑、風險與每週檢視清單。用表格呈現，並指出關鍵路徑。">
+<div class="card-top"><span class="num">36</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="36" aria-label="收藏第 36 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>專案管理</h3>
+<p class="when">適用：事情一多就亂</p>
+<p class="prompt">我的專案是【專案】，成員【成員】，期限【期限】。請幫我規劃：工作分解、負責人、時程、里程碑、風險與每週檢視清單。用表格呈現，並指出關鍵路徑。</p>
+<div class="card-actions">
+<button class="copy" data-n="36">複製提示詞</button>
+<button class="fill" data-n="36">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-37" data-cat="4" data-text="問題解決遇到棘手問題我遇到【問題】，已嘗試【已試方法】。請用結構化方法處理：定義問題、找根本原因（五個為什麼）、產出至少 5 個解法、評估取捨，給出推薦方案與執行步驟。">
+<div class="card-top"><span class="num">37</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="37" aria-label="收藏第 37 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>問題解決</h3>
+<p class="when">適用：遇到棘手問題</p>
+<p class="prompt">我遇到【問題】，已嘗試【已試方法】。請用結構化方法處理：定義問題、找根本原因（五個為什麼）、產出至少 5 個解法、評估取捨，給出推薦方案與執行步驟。</p>
+<div class="card-actions">
+<button class="copy" data-n="37">複製提示詞</button>
+<button class="fill" data-n="37">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-38" data-cat="4" data-text="學習路徑想學新技能不知順序我想在【時間】內學會【技能】，目前程度【程度】，目的是【目的】。請設計學習路徑：階段目標、每階段重點與練習方式、檢驗標準、常見卡關點，並推薦免費資源類型。">
+<div class="card-top"><span class="num">38</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="38" aria-label="收藏第 38 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>學習路徑</h3>
+<p class="when">適用：想學新技能不知順序</p>
+<p class="prompt">我想在【時間】內學會【技能】，目前程度【程度】，目的是【目的】。請設計學習路徑：階段目標、每階段重點與練習方式、檢驗標準、常見卡關點，並推薦免費資源類型。</p>
+<div class="card-actions">
+<button class="copy" data-n="38">複製提示詞</button>
+<button class="fill" data-n="38">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-39" data-cat="4" data-text="效率優化忙卻沒產出我的一天大致是【描述日常】。請找出時間黑洞與低價值活動，提出優化方案：哪些停止、哪些自動化、哪些批次處理，並給我一個重新設計的理想日程範例。">
+<div class="card-top"><span class="num">39</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="39" aria-label="收藏第 39 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>效率優化</h3>
+<p class="when">適用：忙卻沒產出</p>
+<p class="prompt">我的一天大致是【描述日常】。請找出時間黑洞與低價值活動，提出優化方案：哪些停止、哪些自動化、哪些批次處理，並給我一個重新設計的理想日程範例。</p>
+<div class="card-actions">
+<button class="copy" data-n="39">複製提示詞</button>
+<button class="fill" data-n="39">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-40" data-cat="4" data-text="檢討回顧做完一件事想學到經驗我剛完成【事情】，結果是【結果】。請帶我做檢討回顧：原本預期 vs 實際、做對了什麼、做錯了什麼、運氣成分多大、如果重來會改哪 3 件事，最後整理成可重用的原則清單。">
+<div class="card-top"><span class="num">40</span><span class="cat">執行與落地</span>
+<button class="fav" data-n="40" aria-label="收藏第 40 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>檢討回顧</h3>
+<p class="when">適用：做完一件事想學到經驗</p>
+<p class="prompt">我剛完成【事情】，結果是【結果】。請帶我做檢討回顧：原本預期 vs 實際、做對了什麼、做錯了什麼、運氣成分多大、如果重來會改哪 3 件事，最後整理成可重用的原則清單。</p>
+<div class="card-actions">
+<button class="copy" data-n="40">複製提示詞</button>
+<button class="fill" data-n="40">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-41" data-cat="5" data-text="會議紀錄整理開完會要整理重點時請把以下【會議內容】整理成：決議事項、待辦（負責人、期限）、未解問題。資訊缺漏處標示「待確認」，不要自行補充。">
+<div class="card-top"><span class="num">41</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="41" aria-label="收藏第 41 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>會議紀錄整理</h3>
+<p class="when">適用：開完會要整理重點時</p>
+<p class="prompt">請把以下【會議內容】整理成：決議事項、待辦（負責人、期限）、未解問題。資訊缺漏處標示「待確認」，不要自行補充。</p>
+<div class="card-actions">
+<button class="copy" data-n="41">複製提示詞</button>
+<button class="fill" data-n="41">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-42" data-cat="5" data-text="難開口的訊息要拒絕、催促或道歉時我要傳訊息給【對象】，目的是【目的】，背景是【背景】。請寫溫和、直接、堅定三種版本，各 100 字內，並說明對方可能的反應。">
+<div class="card-top"><span class="num">42</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="42" aria-label="收藏第 42 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>難開口的訊息</h3>
+<p class="when">適用：要拒絕、催促或道歉時</p>
+<p class="prompt">我要傳訊息給【對象】，目的是【目的】，背景是【背景】。請寫溫和、直接、堅定三種版本，各 100 字內，並說明對方可能的反應。</p>
+<div class="card-actions">
+<button class="copy" data-n="42">複製提示詞</button>
+<button class="fill" data-n="42">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-43" data-cat="5" data-text="長文快讀資料太長沒時間看請閱讀【文章內容】，先用三句話說重點，再列出對【我的需求】最有用的資訊，以及文中證據不足的地方。">
+<div class="card-top"><span class="num">43</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="43" aria-label="收藏第 43 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>長文快讀</h3>
+<p class="when">適用：資料太長沒時間看</p>
+<p class="prompt">請閱讀【文章內容】，先用三句話說重點，再列出對【我的需求】最有用的資訊，以及文中證據不足的地方。</p>
+<div class="card-actions">
+<button class="copy" data-n="43">複製提示詞</button>
+<button class="fill" data-n="43">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-44" data-cat="5" data-text="小店經營診斷生意卡住想找突破口我經營【店型】，客群是【客群】，目前問題是【問題】。請先問我 5 個關鍵數字，再提出 3 個低成本、一週內可試的改善方法與觀察指標。">
+<div class="card-top"><span class="num">44</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="44" aria-label="收藏第 44 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>小店經營診斷</h3>
+<p class="when">適用：生意卡住想找突破口</p>
+<p class="prompt">我經營【店型】，客群是【客群】，目前問題是【問題】。請先問我 5 個關鍵數字，再提出 3 個低成本、一週內可試的改善方法與觀察指標。</p>
+<div class="card-actions">
+<button class="copy" data-n="44">複製提示詞</button>
+<button class="fill" data-n="44">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-45" data-cat="5" data-text="社群貼文產生器要發 FB／LINE 宣傳時請為【產品或活動】寫 3 則貼文，對象是【受眾】，語氣【語氣】。每則含開頭鉤子、重點與行動呼籲，不誇大、不虛構。">
+<div class="card-top"><span class="num">45</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="45" aria-label="收藏第 45 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>社群貼文產生器</h3>
+<p class="when">適用：要發 FB／LINE 宣傳時</p>
+<p class="prompt">請為【產品或活動】寫 3 則貼文，對象是【受眾】，語氣【語氣】。每則含開頭鉤子、重點與行動呼籲，不誇大、不虛構。</p>
+<div class="card-actions">
+<button class="copy" data-n="45">複製提示詞</button>
+<button class="fill" data-n="45">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-46" data-cat="5" data-text="合約白話解讀簽約前看不懂條款請用白話解釋【條款內容】，指出對我不利或模糊之處，列出簽約前該問的問題。請註明哪些需要找專業人士確認。">
+<div class="card-top"><span class="num">46</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="46" aria-label="收藏第 46 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>合約白話解讀</h3>
+<p class="when">適用：簽約前看不懂條款</p>
+<p class="prompt">請用白話解釋【條款內容】，指出對我不利或模糊之處，列出簽約前該問的問題。請註明哪些需要找專業人士確認。</p>
+<div class="card-actions">
+<button class="copy" data-n="46">複製提示詞</button>
+<button class="fill" data-n="46">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-47" data-cat="5" data-text="價格談判準備採購、議價之前我要和【對象】談【事項】，理想條件是【理想】，底線是【底線】。請分析雙方籌碼、對方可能的說法與我的回應。">
+<div class="card-top"><span class="num">47</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="47" aria-label="收藏第 47 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>價格談判準備</h3>
+<p class="when">適用：採購、議價之前</p>
+<p class="prompt">我要和【對象】談【事項】，理想條件是【理想】，底線是【底線】。請分析雙方籌碼、對方可能的說法與我的回應。</p>
+<div class="card-actions">
+<button class="copy" data-n="47">複製提示詞</button>
+<button class="fill" data-n="47">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-48" data-cat="5" data-text="文案潤飾寫好了但不夠好請潤飾【原文】，保留我的語氣與原意，刪掉贅字。先給修訂版，再用條列說明最重要的 3 處修改理由。">
+<div class="card-top"><span class="num">48</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="48" aria-label="收藏第 48 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>文案潤飾</h3>
+<p class="when">適用：寫好了但不夠好</p>
+<p class="prompt">請潤飾【原文】，保留我的語氣與原意，刪掉贅字。先給修訂版，再用條列說明最重要的 3 處修改理由。</p>
+<div class="card-actions">
+<button class="copy" data-n="48">複製提示詞</button>
+<button class="fill" data-n="48">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-49" data-cat="5" data-text="提示詞改良師AI 回答太空泛時我想用 AI 完成【任務】，目前的提示詞是【原提示詞】。請指出缺少的資訊，改寫成含角色、背景、限制與輸出格式的版本。">
+<div class="card-top"><span class="num">49</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="49" aria-label="收藏第 49 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>提示詞改良師</h3>
+<p class="when">適用：AI 回答太空泛時</p>
+<p class="prompt">我想用 AI 完成【任務】，目前的提示詞是【原提示詞】。請指出缺少的資訊，改寫成含角色、背景、限制與輸出格式的版本。</p>
+<div class="card-actions">
+<button class="copy" data-n="49">複製提示詞</button>
+<button class="fill" data-n="49">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-50" data-cat="5" data-text="答案查核擔心 AI 說錯時請重新檢查你對【主題】的回答：區分已確認事實、推論與不確定處，列出我該向哪類可靠來源查證。">
+<div class="card-top"><span class="num">50</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="50" aria-label="收藏第 50 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>答案查核</h3>
+<p class="when">適用：擔心 AI 說錯時</p>
+<p class="prompt">請重新檢查你對【主題】的回答：區分已確認事實、推論與不確定處，列出我該向哪類可靠來源查證。</p>
+<div class="card-actions">
+<button class="copy" data-n="50">複製提示詞</button>
+<button class="fill" data-n="50">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-51" data-cat="5" data-text="客訴回覆收到抱怨或負評時客人反映【客訴內容】，實際情況是【實情】。請寫一則誠懇、不卑不亢的回覆，包含理解感受、說明事實、補救方式，不做無法兌現的承諾。">
+<div class="card-top"><span class="num">51</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="51" aria-label="收藏第 51 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>客訴回覆</h3>
+<p class="when">適用：收到抱怨或負評時</p>
+<p class="prompt">客人反映【客訴內容】，實際情況是【實情】。請寫一則誠懇、不卑不亢的回覆，包含理解感受、說明事實、補救方式，不做無法兌現的承諾。</p>
+<div class="card-actions">
+<button class="copy" data-n="51">複製提示詞</button>
+<button class="fill" data-n="51">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-52" data-cat="5" data-text="一週菜單規劃不知道吃什麼請為【人數】人規劃一週晚餐，預算【預算】，避開【忌口】。列出菜色、合併後的採買清單，以及可提前備料的項目。">
+<div class="card-top"><span class="num">52</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="52" aria-label="收藏第 52 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>一週菜單規劃</h3>
+<p class="when">適用：不知道吃什麼</p>
+<p class="prompt">請為【人數】人規劃一週晚餐，預算【預算】，避開【忌口】。列出菜色、合併後的採買清單，以及可提前備料的項目。</p>
+<div class="card-actions">
+<button class="copy" data-n="52">複製提示詞</button>
+<button class="fill" data-n="52">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-53" data-cat="5" data-text="行程安排事情多、排不開我今天要完成【待辦事項】，可用時間是【時段】。請依緊急與重要程度排序，排出含緩衝的時間表，並指出可延後或委託的事。">
+<div class="card-top"><span class="num">53</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="53" aria-label="收藏第 53 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>行程安排</h3>
+<p class="when">適用：事情多、排不開</p>
+<p class="prompt">我今天要完成【待辦事項】，可用時間是【時段】。請依緊急與重要程度排序，排出含緩衝的時間表，並指出可延後或委託的事。</p>
+<div class="card-actions">
+<button class="copy" data-n="53">複製提示詞</button>
+<button class="fill" data-n="53">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-54" data-cat="5" data-text="家人溝通和家人容易起衝突我想和【對象】談【事情】，我擔心的是【擔心】。請幫我擬開場白與三句傾聽回應，避免指責語氣。">
+<div class="card-top"><span class="num">54</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="54" aria-label="收藏第 54 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>家人溝通</h3>
+<p class="when">適用：和家人容易起衝突</p>
+<p class="prompt">我想和【對象】談【事情】，我擔心的是【擔心】。請幫我擬開場白與三句傾聽回應，避免指責語氣。</p>
+<div class="card-actions">
+<button class="copy" data-n="54">複製提示詞</button>
+<button class="fill" data-n="54">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-55" data-cat="5" data-text="購物比較買大東西前猶豫我想買【品項】，預算【預算】，最在意【需求】。請列出比較項目、常見陷阱與購買前要問的問題；價格與規格請提醒我向官方查證。">
+<div class="card-top"><span class="num">55</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="55" aria-label="收藏第 55 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>購物比較</h3>
+<p class="when">適用：買大東西前猶豫</p>
+<p class="prompt">我想買【品項】，預算【預算】，最在意【需求】。請列出比較項目、常見陷阱與購買前要問的問題；價格與規格請提醒我向官方查證。</p>
+<div class="card-actions">
+<button class="copy" data-n="55">複製提示詞</button>
+<button class="fill" data-n="55">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-56" data-cat="5" data-text="記帳分析想知道錢花去哪以下是我的收支【收支資料】。請分類加總、找出占比最高的三項，並提出可執行的調整建議。請列出計算過程供我核對。">
+<div class="card-top"><span class="num">56</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="56" aria-label="收藏第 56 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>記帳分析</h3>
+<p class="when">適用：想知道錢花去哪</p>
+<p class="prompt">以下是我的收支【收支資料】。請分類加總、找出占比最高的三項，並提出可執行的調整建議。請列出計算過程供我核對。</p>
+<div class="card-actions">
+<button class="copy" data-n="56">複製提示詞</button>
+<button class="fill" data-n="56">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-57" data-cat="5" data-text="活動企劃辦促銷或聚會我要辦【活動】，目標是【目標】，預算【預算】。請提出企劃：主題、流程、分工、時程、風險與成效衡量方式。">
+<div class="card-top"><span class="num">57</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="57" aria-label="收藏第 57 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>活動企劃</h3>
+<p class="when">適用：辦促銷或聚會</p>
+<p class="prompt">我要辦【活動】，目標是【目標】，預算【預算】。請提出企劃：主題、流程、分工、時程、風險與成效衡量方式。</p>
+<div class="card-actions">
+<button class="copy" data-n="57">複製提示詞</button>
+<button class="fill" data-n="57">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-58" data-cat="5" data-text="通知公告撰寫要公告休假、調價等請寫一則【事項】公告，對象是【對象】，包含日期、原因與因應方式。提供正式版與 LINE 親切版，日期不明處留空。">
+<div class="card-top"><span class="num">58</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="58" aria-label="收藏第 58 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>通知公告撰寫</h3>
+<p class="when">適用：要公告休假、調價等</p>
+<p class="prompt">請寫一則【事項】公告，對象是【對象】，包含日期、原因與因應方式。提供正式版與 LINE 親切版，日期不明處留空。</p>
+<div class="card-actions">
+<button class="copy" data-n="58">複製提示詞</button>
+<button class="fill" data-n="58">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-59" data-cat="5" data-text="操作問題排除手機或電器出狀況我的【裝置】發生【狀況】，已試過【已嘗試】。請由簡到難列出排除步驟，每步說明預期結果，並指出何時該送修。">
+<div class="card-top"><span class="num">59</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="59" aria-label="收藏第 59 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>操作問題排除</h3>
+<p class="when">適用：手機或電器出狀況</p>
+<p class="prompt">我的【裝置】發生【狀況】，已試過【已嘗試】。請由簡到難列出排除步驟，每步說明預期結果，並指出何時該送修。</p>
+<div class="card-actions">
+<button class="copy" data-n="59">複製提示詞</button>
+<button class="fill" data-n="59">填空後複製</button>
+</div>
+</article>
+<article class="card" id="card-60" data-cat="5" data-text="看診前整理看醫生怕漏講請把【身體狀況描述】整理成給醫師的摘要：開始時間、變化、用藥、想問的問題。不要下診斷或建議藥物。">
+<div class="card-top"><span class="num">60</span><span class="cat">日常實戰</span>
+<button class="fav" data-n="60" aria-label="收藏第 60 條" aria-pressed="false" title="收藏">☆</button></div>
+<h3>看診前整理</h3>
+<p class="when">適用：看醫生怕漏講</p>
+<p class="prompt">請把【身體狀況描述】整理成給醫師的摘要：開始時間、變化、用藥、想問的問題。不要下診斷或建議藥物。</p>
+<div class="card-actions">
+<button class="copy" data-n="60">複製提示詞</button>
+<button class="fill" data-n="60">填空後複製</button>
+</div>
+</article>
+</main>
+<div class="empty" id="empty"><span class="big">⌕</span><span id="emptyText">找不到符合的提示詞，換個關鍵字或分類試試。</span><br><button id="emptyClear">清除搜尋與篩選</button></div>
+
+<section id="glossary"><h2>附錄｜名詞索引與解釋</h2><input id="gq" type="search" placeholder="查名詞：中文或英文，例如 SWOT" aria-label="搜尋名詞">
+<div class="gg"><h3>思考分析</h3>
+<details><summary>第一性原理<small lang="en">（First Principles）</small></summary><p>回到最基本的事實重新推導，不照抄慣例。</p><p>例：不問「別家早餐賣多少」，先算食材、人工與客人需求。</p><a href="#card-2">用第 2 條練習：第一性原理</a></details>
+<details><summary>反向思考<small lang="en">（Inversion）</small></summary><p>先想怎樣會失敗，再反過來避開。</p><p>例：想提高回客率，先列出「怎樣讓客人不再來」。</p><a href="#card-1">用第 1 條練習：反向思考</a></details>
+<details><summary>蘇格拉底式提問<small lang="en">（Socratic Questioning）</small></summary><p>用連續追問檢查想法的依據。</p><p>例：「為什麼這樣認為？有反例嗎？」</p><a href="#card-3">用第 3 條練習：蘇格拉底式提問</a></details>
+<details><summary>系統思考<small lang="en">（Systems Thinking）</small></summary><p>看各部分如何互相影響，而非只看單一事件。</p><p>例：降價帶來人潮，也可能拉長等候、流失熟客。</p><a href="#card-7">用第 7 條練習：系統思考</a></details>
+<details><summary>利害關係人<small lang="en">（Stakeholder）</small></summary><p>會影響此事、或受此事影響的人。</p><p>例：改營業時間：客人、員工、家人、供應商。</p><a href="#card-6">用第 6 條練習：利害關係人分析</a></details>
+<details><summary>事前驗屍法<small lang="en">（Pre-mortem）</small></summary><p>開始前假設已經失敗，倒推原因。</p><p>例：「半年後新品下架了，為什麼？」</p><a href="#card-8">用第 8 條練習：事前驗屍</a></details>
+<details><summary>費曼技巧<small lang="en">（Feynman Technique）</small></summary><p>用最簡單的話教別人，講不清處就是還沒懂。</p><p>例：向國中生解釋「複利」。</p><a href="#card-10">用第 10 條練習：費曼技巧</a></details>
+</div><div class="gg"><h3>決策策略</h3>
+<details><summary>PESTEL 分析<small lang="en">（Political, Economic, Social, Technological, Environmental, Legal）</small></summary><p>從政治、經濟、社會、科技、環境、法律六面向檢視外部大環境。</p><p>例：開店前看基本工資、物價、高齡化、行動支付、限塑與食安法規。</p></details>
+<details><summary>五力分析<small lang="en">（Porter’s Five Forces）</small></summary><p>麥可．波特提出，評估產業競爭：同業競爭、新進者、替代品、供應商議價力、買方議價力。</p><p>例：早餐店的替代品是超商；食材漲價反映供應商議價力。</p></details>
+<details><summary>金字塔原理<small lang="en">（The Pyramid Principle）</small></summary><p>先講結論，再分層列出理由與證據。</p><p>例：「建議延後開店。理由有三：成本、人力、時機。」</p></details>
+
+<details><summary>SWOT 分析<small lang="en">（Strengths, Weaknesses, Opportunities, Threats）</small></summary><p>盤點內部的優勢、劣勢，與外部的機會、威脅。</p><p>例：優勢是熟客多；威脅是附近新開超商。</p><a href="#card-4">用第 4 條練習：框架分析</a></details>
+<details><summary>機會成本<small lang="en">（Opportunity Cost）</small></summary><p>選了甲而放棄的最佳替代選項價值。</p><p>例：週末加班的代價，可能是陪家人的時間。</p><a href="#card-19">用第 19 條練習：機會成本</a></details>
+<details><summary>沉沒成本<small lang="en">（Sunk Cost）</small></summary><p>已花掉、拿不回的成本，不該左右下一步。</p><p>例：電影難看，不必因買了票硬看完。</p></details>
+<details><summary>決策矩陣<small lang="en">（Decision Matrix）</small></summary><p>列出標準與權重，替各方案評分比較。</p><p>例：選店面：租金、人流、坪數。</p><a href="#card-17">用第 17 條練習：決策矩陣</a></details>
+<details><summary>情境規劃<small lang="en">（Scenario Planning）</small></summary><p>預想幾種可能的未來並各備對策。</p><p>例：原料漲價、持平、下跌三套做法。</p><a href="#card-18">用第 18 條練習：情境規劃</a></details>
+<details><summary>風險矩陣<small lang="en">（Risk Matrix）</small></summary><p>依發生機率與影響程度排序風險。</p><p>例：停電機率低但影響大，仍要有備案。</p><a href="#card-20">用第 20 條練習：風險評估</a></details>
+<details><summary>商業模式<small lang="en">（Business Model）</small></summary><p>如何創造價值、交付給誰、怎麼賺錢。</p><p>例：訂閱制早餐：月付、固定取餐。</p><a href="#card-21">用第 21 條練習：商業模式分析</a></details>
+<details><summary>市場定位<small lang="en">（Positioning）</small></summary><p>讓特定客群記住你的一個差異。</p><p>例：「五分鐘可取餐的現做早餐」。</p><a href="#card-23">用第 23 條練習：市場定位</a></details>
+</div><div class="gg"><h3>創意表達</h3>
+<details><summary>腦力激盪<small lang="en">（Brainstorming）</small></summary><p>先大量發想、暫不批評，之後再篩選。</p><p>例：十分鐘寫 30 個新品點子。</p><a href="#card-25">用第 25 條練習：腦力激盪</a></details>
+<details><summary>類比<small lang="en">（Analogy）</small></summary><p>借熟悉事物說明或啟發陌生事物。</p><p>例：防火牆像大樓警衛。</p><a href="#card-14">用第 14 條練習：類比解釋</a></details>
+<details><summary>使用者洞察<small lang="en">（User Insight）</small></summary><p>使用者行為背後的真正需求。</p><p>例：買早餐的人要的可能是「不遲到」。</p><a href="#card-30">用第 30 條練習：使用者洞察</a></details>
+<details><summary>視覺化思考<small lang="en">（Visual Thinking）</small></summary><p>用圖、表、流程呈現關係。</p><p>例：把點餐流程畫成流程圖找瓶頸。</p><a href="#card-32">用第 32 條練習：視覺化思考</a></details>
+</div><div class="gg"><h3>執行落地</h3>
+<details><summary>SMART 目標<small lang="en">（Specific, Measurable, Achievable, Relevant, Time-bound）</small></summary><p>目標要具體、可衡量、可達成、相關、有期限。</p><p>例：「三個月內外帶預訂達每日 20 份」。</p><a href="#card-34">用第 34 條練習：目標拆解</a></details>
+<details><summary>里程碑<small lang="en">（Milestone）</small></summary><p>長期工作中的階段檢查點。</p><p>例：第一週完成菜單定稿。</p><a href="#card-36">用第 36 條練習：專案管理</a></details>
+<details><summary>80/20 法則<small lang="en">（Pareto Principle）</small></summary><p>少數因素常帶來多數結果；比例僅是經驗法則。</p><p>例：先找出貢獻最多營收的幾個品項。</p><a href="#card-39">用第 39 條練習：效率優化</a></details>
+<details><summary>PDCA 循環<small lang="en">（Plan, Do, Check, Act）</small></summary><p>計畫、執行、檢查、調整，反覆改善。</p><p>例：試賣一週、看數字、修改再試。</p><a href="#card-40">用第 40 條練習：檢討回顧</a></details>
+</div><div class="gg"><h3>AI 基本詞</h3>
+<details><summary>提示詞<small lang="en">（Prompt）</small></summary><p>你給 AI 的指令與背景資料。</p><p>例：角色＋任務＋限制＋輸出格式。</p></details>
+<details><summary>AI 幻覺<small lang="en">（Hallucination）</small></summary><p>AI 說得很肯定，內容卻是錯的或虛構的。</p><p>例：引用不存在的書名；重要資訊要查證。</p></details>
+</div><p id="gnone" hidden>找不到這個名詞，請換個關鍵字，或請 AI 用白話解釋。</p></section>
+<dialog id="termDlg" aria-labelledby="tT"><h3 id="tT"></h3><div id="tB"></div><button type="button" id="tX">關閉</button></dialog>
+<button type="button" id="tocBtn">☰ 目錄</button>
+<footer>
+<p>企劃設計：小路_Joseph工作室</p>
+</footer>
+</div>
+
+<button id="topBtn" aria-label="回到頂部">↑</button>
+<button id="drawerBtn" aria-expanded="false">進階工具</button>
+<aside id="drawer" aria-label="進階工具">
+<h3>進階工具</h3>
+ <p>匯出、列印與收藏管理都在這裡。</p>
+<button class="act" id="randomBtn">隨機抽一條</button>
+<button class="act" id="exportFav">匯出我的收藏（TXT）</button>
+<button class="act" id="exportAll">匯出全部 60 條（TXT）</button>
+<button class="act" id="printBtn">列印／存成 PDF</button>
+<button class="act" id="clearFav">清除收藏</button>
+</aside>
+
+<dialog id="fillDialog">
+<h3 id="fillTitle"></h3>
+<p>把【】裡換成你的內容，再複製去貼給 AI：</p>
+<div id="fields"></div>
+<textarea id="fillText"></textarea>
+<div class="row">
+<button id="fillCopy" class="copy">複製填好的提示詞</button>
+<button id="fillClose" class="fill">關閉</button>
+</div>
+</dialog>
+
+<dialog id="aiDialog">
+<h3>4 種 AI 都適用</h3>
+<p>先複製一條提示詞，再點開你慣用的 AI 貼上即可：</p>
+<div class="ai-links">
+<a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>
+<a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>
+<a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>
+<a href="https://chat.deepseek.com" target="_blank" rel="noopener">DeepSeek</a>
+</div>
+<div class="row"><button id="aiClose" class="fill">關閉</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+const DATA = [{"n": 1, "cat": 0, "catName": "深度思考與分析", "title": "反向思考", "when": "卡關、想不出路時", "prompt": "我要達成【目標】，目前卡在【困難】。請先反過來想：如果想徹底搞砸這件事，會做哪些事？列出至少 8 個失敗做法，再逐一翻轉成可執行的成功做法，最後挑出最值得先做的 3 個，說明理由與第一步。"}, {"n": 2, "cat": 0, "catName": "深度思考與分析", "title": "第一性原理", "when": "被經驗與慣例綁住時", "prompt": "關於【問題】，請拋開現有做法與慣例，回到最基本的事實：這件事真正需要的是什麼？有哪些不可改變的條件？請列出基本事實、推導出 3 種全新解法，並與傳統做法比較成本與效果。"}, {"n": 3, "cat": 0, "catName": "深度思考與分析", "title": "蘇格拉底式提問", "when": "檢驗自己的觀點是否站得住", "prompt": "我的觀點是【觀點】。請用蘇格拉底式提問，一次只問我一個問題，逐步檢驗我的定義、證據、假設與推論；我回答後再問下一題。最後總結我的觀點哪裡成立、哪裡需要修正。"}, {"n": 4, "cat": 0, "catName": "深度思考與分析", "title": "框架分析", "when": "面對複雜問題不知從何下手", "prompt": "請用一個最適合的分析框架（例如 SWOT、PESTEL、五力分析或金字塔原理，先說明選它的理由）分析【主題】。每個面向給具體證據，不要空話，最後給出 3 個最重要的結論與建議行動。如適用，請比較 SWOT、PESTEL 分析與五力分析，說明選用理由。"}, {"n": 5, "cat": 0, "catName": "深度思考與分析", "title": "假設檢驗", "when": "計畫建立在未驗證的假設上", "prompt": "我的計畫是【計畫】。請找出其中所有隱含假設，逐一評估：若假設不成立，後果多嚴重？如何用最小成本驗證？請用表格呈現，並標出最危險的 3 個假設。"}, {"n": 6, "cat": 0, "catName": "深度思考與分析", "title": "利害關係人分析", "when": "推動事情總是遇到阻力", "prompt": "我要推動【事情】。請列出所有利害關係人，分析各自的利益、顧慮、影響力與可能的反對理由，並給我對每個人最有效的溝通策略與一句開場白。用表格呈現。"}, {"n": 7, "cat": 0, "catName": "深度思考與分析", "title": "系統思考", "when": "問題反覆發生、治標不治本", "prompt": "【問題】反覆發生。請用系統思考分析：畫出因果鏈（文字版即可），找出回饋迴路與根本槓桿點，說明為什麼過去的解法只治標，最後提出 3 個能改變系統結構的介入方式。"}, {"n": 8, "cat": 0, "catName": "深度思考與分析", "title": "事前驗屍", "when": "重大決定前先想最壞情況", "prompt": "假設【計畫】在一年後徹底失敗了。請以事前驗屍的方式，寫出最可能的 8 個失敗原因，依機率與殺傷力排序，再針對前 3 名各給一個現在就能做的預防措施與預警指標。"}, {"n": 9, "cat": 1, "catName": "精準提問與溝通", "title": "優化問題", "when": "想問卻問不到重點", "prompt": "我想問的是【原始問題】。請先指出這個問題模糊或缺少資訊之處，再改寫成 3 個更精準的版本：一個求事實、一個求分析、一個求行動建議。最後示範用最佳版本回答一次。"}, {"n": 10, "cat": 1, "catName": "精準提問與溝通", "title": "費曼技巧", "when": "學了卻講不出來", "prompt": "請用費曼技巧教我【概念】：先用國小生能懂的話解釋，再舉一個生活例子，然後出 3 題考我；等我回答後，指出我理解錯誤或含糊之處，再補強說明。"}, {"n": 11, "cat": 1, "catName": "精準提問與溝通", "title": "角色扮演", "when": "需要練習對話或換位思考", "prompt": "請扮演【角色，例如嚴厲的面試官／難搞的客戶】，與我進行【情境】的對話練習。你要真實、有壓力感，一次只說一段，等我回應。結束後（我說「結束」時）給我表現評分與改進建議。"}, {"n": 12, "cat": 1, "catName": "精準提問與溝通", "title": "批判性回饋", "when": "作品需要真話而非讚美", "prompt": "以下是我的【作品／企劃】：【貼上內容】。請不要客套，直接給批判性回饋：最弱的 3 處、邏輯漏洞、讀者可能無感之處，並針對每點給具體改法。最後給總分（10 分制）與理由。"}, {"n": 13, "cat": 1, "catName": "精準提問與溝通", "title": "引導式對話", "when": "想自己想通而非直接要答案", "prompt": "關於【主題】，不要直接給答案。請用引導式提問帶我一步步思考：一次一問，依我的回答調整方向，適時給提示但保留思考空間。最後幫我整理出我自己得出的結論。"}, {"n": 14, "cat": 1, "catName": "精準提問與溝通", "title": "類比解釋", "when": "抽象概念難以理解", "prompt": "請用 3 個不同領域的類比（例如烹飪、運動、交通）解釋【概念】，每個類比說明對應關係與類比的極限（哪裡不像）。最後用一句話給出精確定義。"}, {"n": 15, "cat": 1, "catName": "精準提問與溝通", "title": "專家訪談", "when": "想快速摸清一個領域", "prompt": "假設你是【領域】的頂尖專家，我是新手。請先列出這個領域最值得問的 10 個問題，再逐一用專家角度回答，包含常見誤解與新手最容易踩的坑。最後給我一份入門學習順序。"}, {"n": 16, "cat": 1, "catName": "精準提問與溝通", "title": "辯論模式", "when": "想聽見正反兩面", "prompt": "針對【議題】，請進行一場辯論：正方與反方各提出 3 個最強論點並互相反駁，引用事實而非情緒。最後以中立裁判身分總結：雙方共識、分歧核心，以及在什麼條件下哪一方較有理。"}, {"n": 17, "cat": 2, "catName": "決策與策略", "title": "決策矩陣", "when": "在幾個選項間猶豫不決", "prompt": "我要在【選項 A／B／C】之間做決定，背景是【背景】。請建立決策矩陣：列出關鍵評估標準並給權重，逐項評分（說明依據），算出總分，最後給建議與「什麼情況下應改選其他選項」。"}, {"n": 18, "cat": 2, "catName": "決策與策略", "title": "情境規劃", "when": "未來不確定、需要備案", "prompt": "關於【計畫】，請做情境規劃：描繪未來 3 種情境（樂觀、基準、悲觀），每種寫明觸發條件、影響與應對策略。最後找出在所有情境下都值得做的 3 個穩健行動。"}, {"n": 19, "cat": 2, "catName": "決策與策略", "title": "機會成本", "when": "答應了這個，就失去什麼", "prompt": "我考慮做【事情】，需要投入【時間／金錢】。請分析機會成本：我因此放棄了什麼？這些替代選項的價值如何？在什麼條件下，做這件事才真正划算？給我明確的判斷門檻。"}, {"n": 20, "cat": 2, "catName": "決策與策略", "title": "風險評估", "when": "行動前先盤點風險", "prompt": "我要執行【計畫】。請列出主要風險（至少 8 項），逐項評估發生機率、影響程度、預警訊號與應對方案，用表格呈現，並標出需要優先處理的 3 項。"}, {"n": 21, "cat": 2, "catName": "決策與策略", "title": "商業模式分析", "when": "評估一個生意是否成立", "prompt": "請分析【產品／生意】的商業模式：目標客群、價值主張、收入來源、成本結構、關鍵資源與護城河。指出最脆弱的一環，並給 3 個強化建議。"}, {"n": 22, "cat": 2, "catName": "決策與策略", "title": "競爭分析", "when": "了解對手與自己的位置", "prompt": "請分析【產業／市場】的競爭態勢：主要對手各自的優勢、弱點與策略，市場空白在哪裡，以及我（【我的定位】）最有機會切入的 2 個角度與風險。"}, {"n": 23, "cat": 2, "catName": "決策與策略", "title": "市場定位", "when": "產品好卻賣不動", "prompt": "我的產品是【產品】，目標客群是【客群】。請幫我做定位：客群最痛的 3 個問題、我與競品的差異、一句話定位宣言，以及 3 個能驗證定位是否成立的低成本測試。"}, {"n": 24, "cat": 2, "catName": "決策與策略", "title": "資源分配", "when": "時間與預算永遠不夠", "prompt": "我有【時間／預算／人力】，要分配給【事項清單】。請依影響力與急迫性排序，給出分配比例與理由，明確指出哪些該砍、哪些該延後，並說明取捨的代價。"}, {"n": 25, "cat": 3, "catName": "創意與突破", "title": "腦力激盪", "when": "需要大量點子時", "prompt": "圍繞【主題】，請先不批判地產出 20 個點子，刻意包含瘋狂、不切實際的想法。之後再分類整理，挑出最有潛力的 5 個，各說明為什麼值得試、第一步怎麼做。"}, {"n": 26, "cat": 3, "catName": "創意與突破", "title": "逆向創意", "when": "常規做法都試過了", "prompt": "關於【目標】，常規做法是【常規做法】。請提出 8 個完全相反或打破規則的做法，評估各自的可行性與風險，挑出 2 個最值得小規模實驗的，設計實驗方式。"}, {"n": 27, "cat": 3, "catName": "創意與突破", "title": "跨界類比", "when": "從別的領域偷靈感", "prompt": "請從【其他領域，例如餐飲／遊戲／建築】借用成功模式，套用到【我的問題】：對應關係是什麼？能產生哪些新做法？挑最有啟發的 3 個，寫成可執行的方案。"}, {"n": 28, "cat": 3, "catName": "創意與突破", "title": "約束創意", "when": "資源有限反而激發創意", "prompt": "在【嚴苛限制，例如預算為零／只能用手機／一天內完成】的條件下，要達成【目標】。請提出 5 個創意解法，說明如何把限制變成優勢，並選出最佳方案寫出執行步驟。"}, {"n": 29, "cat": 3, "catName": "創意與突破", "title": "組合創新", "when": "把舊元素拼出新東西", "prompt": "請把【元素 A】與【元素 B】（可再加入第三個元素）組合，產出 6 個新產品／新服務／新內容的構想，每個說明目標客群、賣點與最小可行版本。最後推薦最值得做的一個。"}, {"n": 30, "cat": 3, "catName": "創意與突破", "title": "使用者洞察", "when": "不懂使用者真正想要什麼", "prompt": "我的使用者是【族群】，產品是【產品】。請描繪他們的一天、最大的 挫折點、未被滿足的需求與購買決策過程，並提出 5 個可以訪談驗證的問題。"}, {"n": 31, "cat": 3, "catName": "創意與突破", "title": "故事化表達", "when": "內容正確卻沒人想聽", "prompt": "把以下內容改寫成一個有畫面感的故事：【內容】。要有主角、衝突、轉折與結尾的啟示，長度約【字數】，保留所有關鍵事實，不要捏造數據。另附一個 30 秒口頭版。另附一版依金字塔原理、結論先行的摘要。"}, {"n": 32, "cat": 3, "catName": "創意與突破", "title": "視覺化思考", "when": "想法太抽象、難以溝通", "prompt": "請把【概念／計畫】轉成視覺化表達：建議用哪種圖（流程圖、心智圖、時間軸、對比表），並以文字版畫出結構（節點與關係），讓我能照著畫出來或交給設計師。"}, {"n": 33, "cat": 4, "catName": "執行與落地", "title": "行動計畫", "when": "目標有了，不知從哪開始", "prompt": "我的目標是【目標】，期限【期限】，現有資源【資源】。請拆成週計畫：每週里程碑、具體行動、所需時間與驗收標準。最後指出最可能拖延的環節與對策。"}, {"n": 34, "cat": 4, "catName": "執行與落地", "title": "目標拆解", "when": "大目標令人卻步", "prompt": "把【大目標】拆解成可執行的小步驟：先拆成 4–6 個子目標，每個再拆成今天就能開始的最小行動（30 分鐘內可完成）。用清單呈現，並標出先後依賴關係。"}, {"n": 35, "cat": 4, "catName": "執行與落地", "title": "習慣養成", "when": "想養成習慣卻總是中斷", "prompt": "我想養成【習慣】，過去失敗原因是【原因】。請用行為設計（提示、渴望、回應、獎勵）幫我設計方案：最小版本、觸發時機、環境布置、斷鏈時的補救規則，以及 30 天追蹤方式。"}, {"n": 36, "cat": 4, "catName": "執行與落地", "title": "專案管理", "when": "事情一多就亂", "prompt": "我的專案是【專案】，成員【成員】，期限【期限】。請幫我規劃：工作分解、負責人、時程、里程碑、風險與每週檢視清單。用表格呈現，並指出關鍵路徑。"}, {"n": 37, "cat": 4, "catName": "執行與落地", "title": "問題解決", "when": "遇到棘手問題", "prompt": "我遇到【問題】，已嘗試【已試方法】。請用結構化方法處理：定義問題、找根本原因（五個為什麼）、產出至少 5 個解法、評估取捨，給出推薦方案與執行步驟。"}, {"n": 38, "cat": 4, "catName": "執行與落地", "title": "學習路徑", "when": "想學新技能不知順序", "prompt": "我想在【時間】內學會【技能】，目前程度【程度】，目的是【目的】。請設計學習路徑：階段目標、每階段重點與練習方式、檢驗標準、常見卡關點，並推薦免費資源類型。"}, {"n": 39, "cat": 4, "catName": "執行與落地", "title": "效率優化", "when": "忙卻沒產出", "prompt": "我的一天大致是【描述日常】。請找出時間黑洞與低價值活動，提出優化方案：哪些停止、哪些自動化、哪些批次處理，並給我一個重新設計的理想日程範例。"}, {"n": 40, "cat": 4, "catName": "執行與落地", "title": "檢討回顧", "when": "做完一件事想學到經驗", "prompt": "我剛完成【事情】，結果是【結果】。請帶我做檢討回顧：原本預期 vs 實際、做對了什麼、做錯了什麼、運氣成分多大、如果重來會改哪 3 件事，最後整理成可重用的原則清單。"}, {"n": 41, "cat": 5, "catName": "日常實戰", "title": "會議紀錄整理", "when": "開完會要整理重點時", "prompt": "請把以下【會議內容】整理成：決議事項、待辦（負責人、期限）、未解問題。資訊缺漏處標示「待確認」，不要自行補充。"}, {"n": 42, "cat": 5, "catName": "日常實戰", "title": "難開口的訊息", "when": "要拒絕、催促或道歉時", "prompt": "我要傳訊息給【對象】，目的是【目的】，背景是【背景】。請寫溫和、直接、堅定三種版本，各 100 字內，並說明對方可能的反應。"}, {"n": 43, "cat": 5, "catName": "日常實戰", "title": "長文快讀", "when": "資料太長沒時間看", "prompt": "請閱讀【文章內容】，先用三句話說重點，再列出對【我的需求】最有用的資訊，以及文中證據不足的地方。"}, {"n": 44, "cat": 5, "catName": "日常實戰", "title": "小店經營診斷", "when": "生意卡住想找突破口", "prompt": "我經營【店型】，客群是【客群】，目前問題是【問題】。請先問我 5 個關鍵數字，再提出 3 個低成本、一週內可試的改善方法與觀察指標。"}, {"n": 45, "cat": 5, "catName": "日常實戰", "title": "社群貼文產生器", "when": "要發 FB／LINE 宣傳時", "prompt": "請為【產品或活動】寫 3 則貼文，對象是【受眾】，語氣【語氣】。每則含開頭鉤子、重點與行動呼籲，不誇大、不虛構。"}, {"n": 46, "cat": 5, "catName": "日常實戰", "title": "合約白話解讀", "when": "簽約前看不懂條款", "prompt": "請用白話解釋【條款內容】，指出對我不利或模糊之處，列出簽約前該問的問題。請註明哪些需要找專業人士確認。"}, {"n": 47, "cat": 5, "catName": "日常實戰", "title": "價格談判準備", "when": "採購、議價之前", "prompt": "我要和【對象】談【事項】，理想條件是【理想】，底線是【底線】。請分析雙方籌碼、對方可能的說法與我的回應。"}, {"n": 48, "cat": 5, "catName": "日常實戰", "title": "文案潤飾", "when": "寫好了但不夠好", "prompt": "請潤飾【原文】，保留我的語氣與原意，刪掉贅字。先給修訂版，再用條列說明最重要的 3 處修改理由。"}, {"n": 49, "cat": 5, "catName": "日常實戰", "title": "提示詞改良師", "when": "AI 回答太空泛時", "prompt": "我想用 AI 完成【任務】，目前的提示詞是【原提示詞】。請指出缺少的資訊，改寫成含角色、背景、限制與輸出格式的版本。"}, {"n": 50, "cat": 5, "catName": "日常實戰", "title": "答案查核", "when": "擔心 AI 說錯時", "prompt": "請重新檢查你對【主題】的回答：區分已確認事實、推論與不確定處，列出我該向哪類可靠來源查證。"}, {"n": 51, "cat": 5, "catName": "日常實戰", "title": "客訴回覆", "when": "收到抱怨或負評時", "prompt": "客人反映【客訴內容】，實際情況是【實情】。請寫一則誠懇、不卑不亢的回覆，包含理解感受、說明事實、補救方式，不做無法兌現的承諾。"}, {"n": 52, "cat": 5, "catName": "日常實戰", "title": "一週菜單規劃", "when": "不知道吃什麼", "prompt": "請為【人數】人規劃一週晚餐，預算【預算】，避開【忌口】。列出菜色、合併後的採買清單，以及可提前備料的項目。"}, {"n": 53, "cat": 5, "catName": "日常實戰", "title": "行程安排", "when": "事情多、排不開", "prompt": "我今天要完成【待辦事項】，可用時間是【時段】。請依緊急與重要程度排序，排出含緩衝的時間表，並指出可延後或委託的事。"}, {"n": 54, "cat": 5, "catName": "日常實戰", "title": "家人溝通", "when": "和家人容易起衝突", "prompt": "我想和【對象】談【事情】，我擔心的是【擔心】。請幫我擬開場白與三句傾聽回應，避免指責語氣。"}, {"n": 55, "cat": 5, "catName": "日常實戰", "title": "購物比較", "when": "買大東西前猶豫", "prompt": "我想買【品項】，預算【預算】，最在意【需求】。請列出比較項目、常見陷阱與購買前要問的問題；價格與規格請提醒我向官方查證。"}, {"n": 56, "cat": 5, "catName": "日常實戰", "title": "記帳分析", "when": "想知道錢花去哪", "prompt": "以下是我的收支【收支資料】。請分類加總、找出占比最高的三項，並提出可執行的調整建議。請列出計算過程供我核對。"}, {"n": 57, "cat": 5, "catName": "日常實戰", "title": "活動企劃", "when": "辦促銷或聚會", "prompt": "我要辦【活動】，目標是【目標】，預算【預算】。請提出企劃：主題、流程、分工、時程、風險與成效衡量方式。"}, {"n": 58, "cat": 5, "catName": "日常實戰", "title": "通知公告撰寫", "when": "要公告休假、調價等", "prompt": "請寫一則【事項】公告，對象是【對象】，包含日期、原因與因應方式。提供正式版與 LINE 親切版，日期不明處留空。"}, {"n": 59, "cat": 5, "catName": "日常實戰", "title": "操作問題排除", "when": "手機或電器出狀況", "prompt": "我的【裝置】發生【狀況】，已試過【已嘗試】。請由簡到難列出排除步驟，每步說明預期結果，並指出何時該送修。"}, {"n": 60, "cat": 5, "catName": "日常實戰", "title": "看診前整理", "when": "看醫生怕漏講", "prompt": "請把【身體狀況描述】整理成給醫師的摘要：開始時間、變化、用藥、想問的問題。不要下診斷或建議藥物。"}];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let favs = new Set(JSON.parse(store.get('ai40-favs-v1') || '[]'));
+let curCat = 'all';
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200);}
+async function copyText(text,msg){
+try{ await navigator.clipboard.writeText(text);}
+catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();}
+toast(msg || '已複製，貼給 AI 就能用');
+}
+function refreshFavs(){ $$('.fav').forEach(b=>{ const on=favs.has(+b.dataset.n); b.classList.toggle('on',on); b.textContent=on?'★':'☆'; b.setAttribute('aria-pressed',on);}); $('#favCnt').textContent=favs.size; $('#favStat').textContent=favs.size;}
+function applyFilter(){
+const q = $('#search').value.trim();
+let shown = 0;
+$$('.card').forEach((card,i)=>{
+const d = DATA[i];
+const okCat = curCat==='all' || (curCat==='fav'? favs.has(d.n): d.cat===+curCat);
+const okQ =!q || card.dataset.text.includes(q);
+card.style.display = (okCat && okQ)? '': 'none';
+if(okCat && okQ) shown++;
+});
+$('#empty').style.display = shown? 'none': 'block';
+$('#emptyText').textContent = curCat==='fav' &&!favs.size? '還沒有收藏，點卡片右上角的 ☆ 加入收藏。': '找不到符合的提示詞，換個關鍵字或分類試試。';
+$('#resultLine').textContent = '顯示 ' + shown + ' / 60 條' + (q? '（關鍵字「' + q + '」）': '');
+$('#clearSearch').style.display = q? 'block': 'none';
+}
+$$('.tab').forEach(t=>t.addEventListener('click',e=>{ e.preventDefault(); $$('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');}); t.classList.add('active'); t.setAttribute('aria-selected','true'); curCat=t.dataset.cat; applyFilter(); toast(t.textContent.trim()); $('#grid').scrollIntoView({behavior:'smooth',block:'start'});}));
+$('#search').addEventListener('input', applyFilter);
+$$('.card .copy').forEach(b=>b.addEventListener('click',()=>{ const d=DATA[+b.dataset.n-1]; copyText(d.prompt, '已複製第 '+d.n+' 條「'+d.title+'」'); const old=b.textContent; b.textContent='已複製 ✓'; b.classList.add('done'); setTimeout(()=>{ b.textContent=old; b.classList.remove('done');},1600);}));
+$$('.fav').forEach(b=>b.addEventListener('click',()=>{ const n=+b.dataset.n; favs.has(n)?favs.delete(n):favs.add(n); store.set('ai40-favs-v1', JSON.stringify([...favs])); refreshFavs(); applyFilter(); toast(favs.has(n)?'已加入收藏':'已取消收藏');}));
+
+const dlg = $('#fillDialog');
+const openDlg=()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); };
+const closeDlg=()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+$$('.card .fill').forEach(b=>b.addEventListener('click',()=>{ const d=DATA[+b.dataset.n-1]; $('#fillTitle').textContent = d.n+'. '+d.title; $('#fillText').value = d.prompt; openDlg();}));
+$('#fillClose').addEventListener('click',()=>closeDlg());
+$('#fillCopy').addEventListener('click',()=>{ copyText($('#fillText').value); closeDlg();});
+
+const drawer = $('#drawer'), drawerBtn = $('#drawerBtn');
+drawerBtn.addEventListener('click',()=>{ const open=drawer.classList.toggle('open'); drawerBtn.setAttribute('aria-expanded',open);});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ drawer.classList.remove('open'); drawerBtn.setAttribute('aria-expanded','false');}});
+
+function download(name,text){ try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})); a.download=name; a.click(); URL.revokeObjectURL(a.href); }catch(e){ toast('此瀏覽器不支援下載，請改用列印／存成 PDF'); } }
+const fmt = list => list.map(d=>d.n+'. '+d.title+'（'+d.catName+'）\n適用：'+d.when+'\n'+d.prompt).join('\n\n');
+$('#exportAll').addEventListener('click',()=>download('AI提示詞60條.txt', fmt(DATA)));
+$('#exportFav').addEventListener('click',()=>{ const list=DATA.filter(d=>favs.has(d.n)); list.length?download('AI提示詞-我的收藏.txt',fmt(list)):toast('還沒有收藏，先點 ☆ 收藏幾條');});
+$('#clearFav').addEventListener('click',()=>{ favs.clear(); store.del('ai40-favs-v1'); refreshFavs(); applyFilter(); toast('收藏已清除');});
+$('#printBtn').addEventListener('click',()=>window.print());
+$('#randomBtn').addEventListener('click',()=>{
+const d = DATA[Math.floor(Math.random()*DATA.length)];
+curCat='all'; $$('.tab').forEach(x=>{const on=x.dataset.cat==='all';x.classList.toggle('active',on);x.setAttribute('aria-selected',on);}); $('#search').value=d.title; applyFilter();
+drawer.classList.remove('open'); toast('抽到第 '+d.n+' 條「'+d.title+'」');
+});
+
+// 字級與深淺偏好
+const prefs = JSON.parse(store.get('ai40-prefs-v1') || '{}');
+function applyPrefs(){
+document.documentElement.style.fontSize = (prefs.font||100)+'%';
+document.documentElement.dataset.theme = prefs.theme||'light';
+$$('[data-font]').forEach(b=>{ const on=+b.dataset.font===(prefs.font||100); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+$$('[data-theme-btn]').forEach(b=>{ const on=b.dataset.themeBtn===(prefs.theme||'light'); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+}
+$$('[data-font]').forEach(b=>b.addEventListener('click',()=>{ prefs.font=+b.dataset.font; store.set('ai40-prefs-v1',JSON.stringify(prefs)); applyPrefs();}));
+$$('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>{ prefs.theme=b.dataset.themeBtn; store.set('ai40-prefs-v1',JSON.stringify(prefs)); applyPrefs();}));
+function goTab(cat){ $$('.tab').forEach(x=>{const on=x.dataset.cat===String(cat);x.classList.toggle('active',on);x.setAttribute('aria-selected',on);}); curCat=String(cat); applyFilter();}
+$('#heroFav').addEventListener('click',()=>{ goTab('fav'); $('#grid').scrollIntoView({behavior:'smooth',block:'start'});});
+$('#heroRandom').addEventListener('click',()=>$('#randomBtn').click());
+$('#clearSearch').addEventListener('click',()=>{ $('#search').value=''; applyFilter(); $('#search').focus();});
+$('#emptyClear').addEventListener('click',()=>{ $('#search').value=''; goTab('all');});
+const topBtn = $('#topBtn');
+window.addEventListener('scroll',()=>{ topBtn.style.display = window.scrollY > 600? 'block': 'none';},{passive:true});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.addEventListener('keydown',e=>{ if(e.key==='/' &&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); $('#search').focus();}});
+const aiDlg = $('#aiDialog');
+$('#statAll').addEventListener('click',()=>{ goTab('all'); $('#grid').scrollIntoView({behavior:'smooth',block:'start'}); });
+$('#statCats').addEventListener('click',()=>{ const d=document.querySelector('details.intro'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); });
+$('#statAI').addEventListener('click',()=>{ if(aiDlg.showModal) aiDlg.showModal(); else aiDlg.setAttribute('open',''); });
+$('#aiClose').addEventListener('click',()=>{ if(aiDlg.close) aiDlg.close(); else aiDlg.removeAttribute('open'); });
+$('#statFav').addEventListener('click',()=>$('#heroFav').click());
+/* LINE / FB 內建瀏覽器提醒 */
+const ua=navigator.userAgent, isLine=/ Line\//i.test(ua);
+if(isLine||/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua)) $('#inapp').style.display='block';
+$('#copyUrl').addEventListener('click',()=>copyText(location.href,'網址已複製，請貼到 Safari 或 Chrome'));
+$('#openExt').addEventListener('click',()=>{
+ const web=/^https?:/.test(location.protocol);
+ if(web&&isLine){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');location.href=u;}
+ else if(web&&/Android/i.test(ua)){location.href='intent://'+location.href.replace(/^https?:\/\//,'')+'#Intent;scheme='+location.protocol.slice(0,-1)+';package=com.android.chrome;end';}
+ else toast('請點「⋯」選「用瀏覽器開啟」');
+});
+$$('.follow button').forEach(b=>b.addEventListener('click',()=>copyText(b.textContent,'已複製追問句')));
+/* 填空欄位：依【】自動產生 */
+$$('.card .fill').forEach(b=>b.addEventListener('click',()=>{
+ const p=DATA[+b.dataset.n-1].prompt, box=$('#fields'), vals={}; box.textContent='';
+ [...new Set(p.match(/【[^】]+】/g)||[])].forEach(k=>{
+  const l=document.createElement('label'), i=document.createElement('input'); l.textContent=k.slice(1,-1); l.appendChild(i); box.appendChild(l);
+  i.addEventListener('input',()=>{vals[k]=i.value; $('#fillText').value=p.replace(/【[^】]+】/g,m=>vals[m]||m);});
+ });
+}));
+const bar=document.body.appendChild(document.createElement('div')); bar.id='progress';
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%';},{passive:true});
+applyPrefs(); refreshFavs(); applyFilter();
+
+$('#gq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(); let n=0;
+ $$('#glossary details').forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q); d.hidden=!ok; if(ok)n++;});
+ $$('#glossary .gg').forEach(g=>g.hidden=!g.querySelector('details:not([hidden])')); $('#gnone').hidden=n>0;});
+$$('#glossary a').forEach(a=>a.addEventListener('click',()=>{$('#search').value=''; goTab('all');}));
+
+/* 內文名詞連結 */
+const alias={'PESTEL 分析':['PESTEL'],'事前驗屍法':['事前驗屍'],'SWOT 分析':['SWOT'],'SMART 目標':['SMART'],'80/20 法則':['80/20'],'PDCA 循環':['PDCA'],'AI 幻覺':['幻覺'],'蘇格拉底式提問':['蘇格拉底'],'視覺化思考':['視覺化'],'風險矩陣':['風險矩陣']};
+const terms=new Map();
+$$('#glossary details').forEach(d=>{const n=d.querySelector('summary').firstChild.textContent; [n,...(alias[n]||[])].forEach(k=>terms.set(k,d));});
+const re=new RegExp([...terms.keys()].sort((a,b)=>b.length-a.length).join('|'),'g');
+const td=$('#termDlg'), shut=()=>{ if(td.close) td.close(); else td.removeAttribute('open'); };
+function showTerm(d){
+ $('#tT').textContent=d.querySelector('summary').textContent;
+ const b=$('#tB'); b.textContent='';
+ [...d.children].forEach(c=>{if(c.tagName==='SUMMARY') return; const x=c; const y=x.cloneNode(true); b.appendChild(y);
+  if(y.tagName==='A') y.addEventListener('click',()=>{shut(); $('#search').value=''; goTab('all');});});
+ if(td.showModal) td.showModal(); else td.setAttribute('open','');
+}
+$('#tX').addEventListener('click',shut);
+td.addEventListener('click',e=>{ if(e.target===td) shut(); });
+$$('.lede, details.intro li, details.intro p, .card h3, .card .when, .card .prompt').forEach(el=>{
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[], seen=new Set();
+ while(w.nextNode()) if(!w.currentNode.parentElement.closest('a,button,summary')) nodes.push(w.currentNode);
+ nodes.forEach(t=>{const text=t.nodeValue, frag=document.createDocumentFragment(); let last=0;
+  for(const m of text.matchAll(re)){const d=terms.get(m[0]); if(seen.has(d)) continue; seen.add(d);
+   const b=document.createElement('button'); b.type='button'; b.className='term'; b.textContent=m[0]; b.addEventListener('click',()=>showTerm(d));
+   frag.append(text.slice(last,m.index),b); last=m.index+m[0].length;}
+  if(last){frag.append(text.slice(last)); t.replaceWith(frag);}
+ });
+});
+
+$$('.card h3 .term').forEach(b=>{const d=terms.get(b.textContent); const e=document.createElement('span'); e.className='en'; e.lang='en'; e.textContent=d.querySelector('small').textContent; b.after(e);});
+
+/* 目錄 */
+function tocGroup(title,items){
+ const d=document.createElement('details'), m=document.createElement('summary'), u=document.createElement('ul'); m.textContent=title;
+ items.forEach(([text,id])=>{const a=document.createElement('a'); a.href='#'+id; a.textContent=text;
+  a.addEventListener('click',e=>{e.preventDefault(); $('#search').value=''; goTab('all'); $('#gq').value=''; $('#gq').dispatchEvent(new Event('input'));
+   document.getElementById(id).scrollIntoView({block:'start'});});
+  u.appendChild(document.createElement('li')).appendChild(a);});
+ d.append(m,u); $('#toc').appendChild(d);
+}
+[...new Set(DATA.map(d=>d.cat))].forEach((c,i)=>{const l=DATA.filter(d=>d.cat===c);
+ tocGroup(`${i+1}. ${l[0].catName}（${l.length} 條）`,l.map(d=>[`${d.n}. ${d.title}`,'card-'+d.n]));});
+tocGroup(`附錄｜名詞索引與解釋（${$$('#glossary details').length} 條）`,$$('#glossary .gg').map((g,i)=>{g.id='gg-'+i; return [g.querySelector('h3').textContent+`（${g.querySelectorAll('details').length}）`,g.id];}));
+const tip=document.createElement('p'); tip.className='tochint'; tip.innerHTML='輕點內文中<span>藍色文字</span>，會跳出說明視窗'; $('#toc').appendChild(tip);
+$('#tocBtn').addEventListener('click',()=>$('#toc').scrollIntoView({behavior:'smooth'}));
+
+/* 分類選單固定頂端 */
+const tabbar=$('.tabbar');
+function setTop(){const b=$('#inapp').offsetHeight, r=document.documentElement.style; if(b) r.setProperty('--banner',b+'px'); r.setProperty('--offset',b+tabbar.offsetHeight+12+'px');}
+setTop(); addEventListener('resize',setTop); $$('[data-font]').forEach(x=>x.addEventListener('click',setTop));
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{ setTop(); $('#grid').scrollIntoView({block:'start'}); }));
+$('#glossTab').addEventListener('click',()=>{ setTop(); $('#glossary').scrollIntoView({block:'start'}); });
+
+/* 標題自動縮放為一排 */
+function fitLine(el,max){ if(!el) return; el.style.width='max-content'; el.style.fontSize='100px';
+ const w=el.getBoundingClientRect().width; el.style.width=''; const room=el.clientWidth;
+ el.style.fontSize=Math.min(max,Math.floor(100*room/w*10)/10-.2)+'px'; }
+function fitTitles(){ fitLine($('header.masthead .brand'),34); fitLine($('.hero h1'),36); }
+fitTitles(); addEventListener('resize',fitTitles); addEventListener('load',fitTitles);
+$$('[data-font]').forEach(b=>b.addEventListener('click',fitTitles));
+</script>
+</body>
+</html>
