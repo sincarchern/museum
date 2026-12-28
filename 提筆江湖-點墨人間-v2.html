@@ -838,9 +838,9 @@ function selectedText(n,id){var el=q(n,id);return el&&el.selectedOptions&&el.sel
 function unit1Tags(){return qa(1,".chip[aria-pressed='true']").map(function(b){return b.textContent.trim()})}
 function workText(unit){
   unit=unit||currentUnit();
-  if(unit===1){var s=q(1,"story");return s?s.innerText.trim():""}
-  if(unit===2){var o=q(2,"out");return o?o.innerText.trim():""}
-  var r=q(3,"result");return r?r.innerText.trim():"";
+  if(unit===1){var s=q(1,"story");return s?(s.innerText||s.textContent||"").trim():""}
+  if(unit===2){var o=q(2,"out");return o?(o.innerText||o.textContent||"").trim():""}
+  var r=q(3,"result");return r?(r.innerText||r.textContent||"").trim():"";
 }
 function settingsSummary(unit){
   unit=unit||currentUnit();var lines=[];
@@ -1258,6 +1258,46 @@ function updateProgress(){
   var done=q(3,"done");if(done)done.checked=lessons>=8;
 }
 initCourse();
+})();
+</script>
+
+<style id="v3DrawerStyle">
+#v3DrawerBtn{position:fixed;right:14px;bottom:14px;z-index:9000;font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#d9d2c0);background:var(--panel,#fbf8f1);color:var(--ink,#2a2a26);opacity:.88;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#v3DrawerBtn:hover{opacity:1}
+#v3Drawer{position:fixed;right:14px;bottom:56px;z-index:9001;width:min(580px,94vw);max-height:86vh;overflow:auto;border:1px solid var(--line,#d9d2c0);border-radius:14px;background:var(--panel,#fbf8f1);color:var(--ink,#2a2a26);box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px 16px}
+#v3Drawer[hidden]{display:none!important}
+#v3Drawer h3{margin:0 28px 4px 0;font-size:15px}
+#v3Drawer .v3-note{font-size:12px;opacity:.75;line-height:1.6;margin:0 0 10px}
+#v3DrawerClose{position:absolute;top:8px;right:10px;border:0;background:transparent;color:inherit;font-size:16px;cursor:pointer}
+#v3DrawerBody>*{margin-bottom:12px}
+@media print{#v3DrawerBtn,#v3Drawer{display:none!important}}
+</style>
+<script>
+/* v3：原版介面恢復 — 改版新功能收進單一「進階工具」抽屜（預設收合，搬移既有節點保留事件） */
+(function(){
+  var MOVES=["#tjWrap"];
+  function build(){
+    if(document.getElementById('v3Drawer'))return;
+    var btn=document.createElement('button');btn.id='v3DrawerBtn';btn.type='button';btn.textContent='進階工具';
+    btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','v3Drawer');
+    var drawer=document.createElement('div');drawer.id='v3Drawer';drawer.hidden=true;drawer.setAttribute('role','region');drawer.setAttribute('aria-label','進階工具');
+    drawer.innerHTML='<button type="button" id="v3DrawerClose" aria-label="關閉進階工具">✕</button><h3>進階工具</h3><p class="v3-note">創作旅程三條路與總進度、故事資料庫、鎖定／編輯器／版本、AI 指令包與捷徑、匯出與專案備份</p><div id="v3DrawerBody"></div>';
+    document.body.appendChild(btn);document.body.appendChild(drawer);
+    var body=drawer.querySelector('#v3DrawerBody');
+    MOVES.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){
+        var node=el;
+        if(sel==='#zwCaseSearch'&&el.parentElement&&el.parentElement.tagName==='SPAN')node=el.parentElement;
+        if(sel==='#zwCity'&&el.closest('.field'))node=el.closest('.field');
+        body.appendChild(node);
+      });
+    });
+    function toggle(open){drawer.hidden=!open;btn.setAttribute('aria-expanded',String(open));}
+    btn.addEventListener('click',function(){toggle(drawer.hidden);});
+    drawer.querySelector('#v3DrawerClose').addEventListener('click',function(){toggle(false);btn.focus();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!drawer.hidden)toggle(false);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 </script>
 </body>
