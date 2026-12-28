@@ -829,6 +829,7 @@ body.exporting #gpatJiNote{display:block!important}
 .fs-tag{font-size:.74rem;font-weight:700;line-height:1.5;padding:.05rem .5rem;border-radius:999px;
   background:var(--red-soft);color:var(--red);white-space:nowrap}
 .fs-tag.alt{background:var(--surface2);color:var(--muted)}
+.fs-tag.warn{background:transparent;color:var(--muted);border:1px dashed var(--muted);white-space:normal;text-align:center;line-height:1.45}
 .fs-detail{border-top:1px dashed var(--line);padding:.85rem .95rem .95rem;background:var(--surface)}
 .fs-detail[hidden]{display:none}
 .fs-detail dl{margin:0 0 .8rem;display:grid;gap:.65rem}
@@ -871,6 +872,64 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
 .biz-item.biz-ji .fs-title .name{color:var(--red)}
 .biz-item.biz-ji.open .fs-btn{background:var(--red-soft)}
 @media print{ .biz-detail dt{color:#85600f} }
+/* 卷首置中：總目錄標題與部別標題、版權頁（作者的話）、頁尾署名同行 */
+#copyright .chapter-head,#toc .chapter-head{justify-content:center;text-align:center}
+#copyright>h2,#toc>h2{text-align:center}
+#copyright>h2::after,#toc>h2::after{margin-inline:auto}
+#toc>.lead{text-align:center;max-width:46em;margin-inline:auto}
+.toc-group h3{justify-content:center;text-align:center}
+.author-note,.author-note h3,.author-note blockquote{text-align:center}
+#copyright .card p{text-align:center}
+main>footer{text-align:center;line-height:1.9}
+main>footer .footer-line{display:block;text-align:center;line-height:1.9}
+@media(max-width:900px){
+  /* 右側浮動鈕預留欄改左右對稱，置中才對齊螢幕中心 */
+  main>section#copyright,main>section#toc{padding-left:3.5rem}
+  main>footer{padding-left:3.5rem}
+}
+@media print{
+  #copyright>h2,#toc>h2,#toc>.lead,.toc-group h3,#copyright .card p,main>footer{text-align:center}
+  .toc-group h3{justify-content:center}
+  main>section#copyright,main>section#toc,main>footer{padding-left:0;padding-right:0}
+}
+/* ===== 全書標題居中：刊頭、章名、麵包屑、各級小標、區塊／表格／格陣標題 =====
+   正文段落、清單、表格內容、展開格欄位小標維持左對齊；排盤介面不動，僅章名居中。 */
+.mast-top{flex-direction:column;align-items:center;text-align:center;gap:.85rem}
+.masthead h1,.masthead .sub{text-align:center}
+.prefs{justify-content:center}
+.nav-status,.result-count{text-align:center}
+.chapter-head{justify-content:center;text-align:center}
+.chapter-head .read-progress{flex:0 1 12rem}
+main>section>h2{text-align:center}
+main>section>h2::after{margin-inline:auto}
+main>section:not(#chart-chapter) h3,
+main>section:not(#chart-chapter) h4{text-align:center}
+.part-divider{text-align:center}
+main>section:not(#chart-chapter) th{text-align:center}
+.card-head{justify-content:center;text-align:center}
+.card-head .role{text-align:center}
+.step b,.axis b{text-align:center}
+.loop{justify-content:center}
+.gpat-filters{justify-content:center}
+.gpat-count{text-align:center}
+.gpat-btn,.fs-btn{text-align:center}
+.gpat-tags,.fs-tags{justify-content:center}
+.drawer h3{text-align:center;margin-left:3rem}
+@media(max-width:900px){
+  /* 浮動按鈕預留欄左右對稱，標題才對齊螢幕中心、不偏左 */
+  main>section:not(#chart-chapter){padding-left:3.5rem}
+  .part-divider{margin-left:3.5rem}
+  .chapter-pager{margin-left:3.5rem}
+}
+@media print{
+  .mast-top{align-items:center;text-align:center}
+  .masthead h1,.masthead .sub,.chapter-head,main>section>h2,
+  main>section:not(#chart-chapter) h3,main>section:not(#chart-chapter) h4,
+  .part-divider,main>section:not(#chart-chapter) th{text-align:center}
+  .chapter-head{justify-content:center}
+  main>section:not(#chart-chapter),.part-divider,.chapter-pager{
+    padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+}
 </style>
 </head>
 <body>
@@ -1348,7 +1407,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
 
   <section id="positioning">
     <h2>十一、定位與邊界</h2>
-    <p class="lead">紫微斗數的星曜系統，本來就是一套朝廷組織的隱喻：有帝王、有宰相、有軍師、有武將、有府庫、有諫官。本書把這套隱喻系統化，對接到現代商管——策略、行銷、財務、營運、人力資源、風險治理，六大領域全包。本部各章卡片皆為並排格陣，點按才展開全內容。</p>
+    <p class="lead">紫微斗數的星曜系統，本來就是一套朝廷組織的隱喻：有帝王、有宰相、有策略長、有武將、有府庫、有諫官。本書把這套隱喻系統化，對接到現代商管——策略、行銷、財務、營運、人力資源、風險治理，六大領域全包。本部各章卡片皆為並排格陣，點按才展開全內容。</p>
     <p><b>定位：東方組織原型框架。</b>先用斗數邏輯盤點團隊的角色缺口、結構制衡與瓶頸落點（這是它最強、也最有辨識度的地方），再用 McKinsey 7S、OKR、RACI、平衡計分卡等現代工具落地執行。它不取代企管，而是給企管一張「角色與關係」的地圖。</p>
     <div class="gpat-tools fs-tools biz-tools">
       <div class="gpat-searchrow">
@@ -1360,7 +1419,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
     <div class="gpat-empty fs-empty biz-empty" id="bizEmpty-positioning" hidden>沒有符合的層次，換個關鍵字試試。<br><button type="button" id="bizEmptyClear-positioning">清除搜尋</button></div>
     <h3>三層讀法</h3>
     <div class="grid c3">
-      <div class="card layer-card"><h3>角色層</h3><p>十四主星＝組織職能原型。先問：這個團隊裡，誰是決策核心、誰是軍師、誰掌府庫？缺哪一型，一目了然。</p></div>
+      <div class="card layer-card"><h3>角色層</h3><p>十四主星＝組織職能原型。先問：這個團隊裡，誰是決策核心、誰是策略長、誰掌府庫？缺哪一型，一目了然。</p></div>
       <div class="card layer-card"><h3>結構層</h3><p>十二宮＝組織場域，六條軸線天然制衡，三方四正形成跨部門閉環。先問：使命與市場、現金流與文化，有沒有互相拉扯或脫節？</p></div>
       <div class="card layer-card"><h3>動力層</h3><p>四化＝資源與權力的流動，輔星是助力系統，煞星是阻力變數。先問：資源挹注在哪、授權卡在哪、瓶頸集中在哪一宮？</p></div>
     </div>
@@ -1368,7 +1427,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
       <h3>邊界——先講清楚</h3>
       <ul>
         <li>本書屬<b>作者詮釋框架</b>，不是古籍原意，也不是管理學定論；星曜與職能的對應是思考工具，不是考證結論。</li>
-        <li><b>不能拿命盤當選人依據。</b>看的是職能原型與團隊缺口：盤點「我們缺軍師還是缺府庫」，不是給個人貼標籤，更不是用出生時刻決定錄用與升遷。</li>
+        <li><b>不能拿命盤當選人依據。</b>看的是職能原型與團隊缺口：盤點「我們缺策略長還是缺府庫」，不是給個人貼標籤，更不是用出生時刻決定錄用與升遷。</li>
         <li>斗數給的是角色原型、結構關係與動力隱喻；績效衡量、激勵薪酬、資訊系統、法遵治理等操作零件，必須由現代商管補上。只有星曜名稱對應、沒有職責權限與指標，那叫貼標籤。</li>
       </ul>
     </div>
@@ -1379,7 +1438,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
     <p class="lead">每顆主星是一個職能原型：職能、強項、風險、適合位置。盤點團隊時逐型對照——有人擔綱、有人兼任、還是整型缺席？點「複製」可把單張角色卡帶走使用。十四主星並排格陣：每格只顯示星名・組織角色與封神人物標籤，點開才顯示全內容，再點收合、同時只展開一格。</p>
     <div class="gpat-tools fs-tools biz-tools">
       <div class="gpat-searchrow">
-        <input id="bizSearch-roles" type="search" placeholder="搜尋星名、角色或封神人物：如 軍師、妲己、財務…" aria-label="搜尋十四主星角色卡">
+        <input id="bizSearch-roles" type="search" placeholder="搜尋星名、角色或封神人物：如 策略長、妲己、財務…" aria-label="搜尋十四主星角色卡">
         <button type="button" id="bizSearchClear-roles" hidden>清除</button>
       </div>
       <p class="gpat-count" id="bizCount-roles" aria-live="polite"></p>
@@ -1529,7 +1588,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
     <h3>RACI 授權表範例（化權的落地）</h3>
     <p>化權講的是決策權的流動與歸屬；RACI 把它寫死：R＝執行、A＝最終負責（只能一人）、C＝諮詢、I＝告知。</p>
     <table>
-      <thead><tr><th>事項</th><th>決策核心（紫微）</th><th>軍師（天機）</th><th>營運長（天相）</th><th>財務（武曲）</th></tr></thead>
+      <thead><tr><th>事項</th><th>決策核心（紫微）</th><th>策略長（天機）</th><th>營運長（天相）</th><th>財務（武曲）</th></tr></thead>
       <tbody>
         <tr><td data-label="事項"><b>年度策略方向</b></td><td data-label="紫微">A</td><td data-label="天機">R</td><td data-label="天相">C</td><td data-label="武曲">C</td></tr>
         <tr><td data-label="事項"><b>預算核定</b></td><td data-label="紫微">A</td><td data-label="天機">I</td><td data-label="天相">C</td><td data-label="武曲">R</td></tr>
@@ -1572,7 +1631,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
       <ul>
         <li><b>非斗數經典學理。</b>《紫微斗數全書》《全集》沒有這套人物對應；判讀命盤的依據仍是星曜、宮位、四化與格局，不是人物劇情。</li>
         <li><b>不以人物斷命。</b>命宮破軍不等於「紂王命」，天機坐命也不保證有姜子牙的際遇。人物是原型與記憶鉤子，不是判決。</li>
-        <li><b>版本分歧要標示。</b>本部凡異說處都註明；輔煞雜曜一章多為教學對應，不冒充通行定本。</li>
+        <li><b>版本分歧要標示。</b>本部凡異說處都註明；輔煞雜曜一章分正神名單呼應、作者教學對應、坊間著作配置三級，其中有疑議者標註「坊間著作配置，本書不支持」，僅錄以供對照，不冒充通行定本。</li>
       </ul>
     </div>
     <h3>定位：人物原型與教學記憶工具</h3>
@@ -1595,7 +1654,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
 
   <section id="fengshen-aux" class="chapter">
     <h2>二十一、輔星、煞星與雜曜封神人物</h2>
-    <p class="lead">輔煞雜曜的封神對應分歧比主星大得多：主星對應在民間教材較通行，輔煞雜曜各家出入甚大、沒有定本。本章屬作者教學對應、非通行定本——下列格陣少數與封神正神名單的星名呼應（如火星之於火德星君），其餘為本書的教學記憶對應，一律標示「版本分歧」，不硬定、不冒充查證結果；記星性為主，人物為輔。每格只顯示星名＋人物名，點開才顯示全內容，再點收合、同時只展開一格。</p>
+    <p class="lead">輔煞雜曜的封神對應分歧比主星大得多：主星對應在民間教材較通行，輔煞雜曜各家出入甚大、沒有定本。本章分三級標示——<b>正神名單呼應</b>（火星・羅宣、鈴星・火靈聖母，星名與封神正神名單呼應）、<b>作者教學對應</b>（文昌・周公旦、祿存・散宜生、天馬・哪吒、地劫・蕭升，本書的教學記憶對應，版本分歧）、<b>坊間著作配置（本書不支持）</b>（其餘八格為坊間著作的配置，配法可議，本書不支持，僅錄以供對照，勿作記星依據；不支持理由見各格展開內容）。記星性為主，人物為輔。每格只顯示星名＋人物名與標示，點開才顯示全內容，再點收合、同時只展開一格。</p>
     <div class="gpat-tools fs-tools">
       <div class="gpat-searchrow">
         <input id="fsAuxSearch" type="search" placeholder="搜尋星名或人物：如 左輔、哪吒、楊戩…" aria-label="搜尋輔星煞星雜曜封神人物">
@@ -1605,124 +1664,141 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
     </div>
     <div class="gpat-empty fs-empty" id="fsAuxEmpty" hidden>沒有符合的星曜或人物，換個關鍵字試試。<br><button type="button" id="fsAuxEmptyClear">清除搜尋</button></div>
     <div class="fs-grid" id="fengshenAuxGrid">
-        <article class="fs-item searchable" id="fengshen-aux-0" data-search="左輔 召公奭 封神 召公奭（教學對應・版本分歧） 正位輔佐的貴人：明著幫、幫在檯面上，甘棠遺愛式的口碑。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-0" aria-label="左輔・召公奭，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-0" data-search="左輔 召公奭 封神 召公奭（坊間著作配置・本書不支持） 正位輔佐的貴人：明著幫、幫在檯面上，甘棠遺愛式的口碑。 本書不支持 召公奭地位與周公並列，同為開國元勳，配屬輔佐之星可議；與文昌・周公旦並列更顯牽強。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-0" aria-label="左輔・召公奭，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">左輔</span>・<span class="role">召公奭</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">輔星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">輔星</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-0" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>召公奭（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>召公奭（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>正位輔佐的貴人：明著幫、幫在檯面上，甘棠遺愛式的口碑。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>召公奭地位與周公並列，同為開國元勳，配屬輔佐之星可議；與文昌・周公旦並列更顯牽強。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="0">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-1" data-search="右弼 南宮适 封神 南宮适（教學對應・版本分歧） 暗中補位的貴人：不搶功，缺口在哪補在哪。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-1" aria-label="右弼・南宮适，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-1" data-search="右弼 南宮适 封神 南宮适（坊間著作配置・本書不支持） 暗中補位的貴人：不搶功，缺口在哪補在哪。 本書不支持 南宮适為武將，「暗中補位、不搶功」無事跡支撐。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-1" aria-label="右弼・南宮适，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">右弼</span>・<span class="role">南宮适</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">輔星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">輔星</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-1" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>南宮适（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>南宮适（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>暗中補位的貴人：不搶功，缺口在哪補在哪。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>南宮适為武將，「暗中補位、不搶功」無事跡支撐。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="1">複製人物卡</button>
           </div>
         </article>
         <article class="fs-item searchable" id="fengshen-aux-2" data-search="文昌 周公旦 封神 周公旦（教學對應・版本分歧） 文書、制度與禮樂：把經驗寫成規矩的人。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-2" aria-label="文昌・周公旦，點開顯示全內容">
             <span class="fs-title"><span class="name">文昌</span>・<span class="role">周公旦</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">文星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">文星</span><span class="fs-tag alt">教學對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-2" hidden>
             <dl>
               <div><dt>人物（標示）</dt><dd>周公旦（教學對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>文書、制度與禮樂：把經驗寫成規矩的人。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="2">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-3" data-search="文曲 申公豹 封神 申公豹（教學對應・版本分歧） 口才與人脈網絡：一句「道友請留步」能請來千軍，也能惹來是非。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-3" aria-label="文曲・申公豹，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-3" data-search="文曲 申公豹 封神 申公豹（坊間著作配置・本書不支持） 口才與人脈網絡：一句「道友請留步」能請來千軍，也能惹來是非。 本書不支持 申公豹的口才屬挑撥是非，近巨門口舌，非文曲的文采才藝。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-3" aria-label="文曲・申公豹，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">文曲</span>・<span class="role">申公豹</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">文星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">文星</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-3" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>申公豹（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>申公豹（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>口才與人脈網絡：一句「道友請留步」能請來千軍，也能惹來是非。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>申公豹的口才屬挑撥是非，近巨門口舌，非文曲的文采才藝。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="3">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-4" data-search="天魁 雷震子 封神 雷震子（教學對應・版本分歧） 明面貴人與及時援軍：關鍵時刻從天而降的助力。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-4" aria-label="天魁・雷震子，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-4" data-search="天魁 雷震子 封神 雷震子（坊間著作配置・本書不支持） 明面貴人與及時援軍：關鍵時刻從天而降的助力。 本書不支持 天魁為貴人星，雷震子為衝鋒戰將，形象不符。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-4" aria-label="天魁・雷震子，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">天魁</span>・<span class="role">雷震子</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">貴人</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">貴人</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-4" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>雷震子（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>雷震子（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>明面貴人與及時援軍：關鍵時刻從天而降的助力。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>天魁為貴人星，雷震子為衝鋒戰將，形象不符。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="4">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-5" data-search="天鉞 楊戩 封神 楊戩（教學對應・版本分歧） 暗面貴人：變化救場，幫忙不留名。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-5" aria-label="天鉞・楊戩，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-5" data-search="天鉞 楊戩 封神 楊戩（坊間著作配置・本書不支持） 暗面貴人：變化救場，幫忙不留名。 本書不支持 天鉞為貴人星，楊戩為衝鋒戰將，形象不符。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-5" aria-label="天鉞・楊戩，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">天鉞</span>・<span class="role">楊戩</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">貴人</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">貴人</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-5" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>楊戩（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>楊戩（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>暗面貴人：變化救場，幫忙不留名。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>天鉞為貴人星，楊戩為衝鋒戰將，形象不符。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="5">複製人物卡</button>
           </div>
         </article>
         <article class="fs-item searchable" id="fengshen-aux-6" data-search="祿存 散宜生 封神 散宜生（教學對應・版本分歧） 守財與籌措：為贖文王備齊寶物，資源要守也要會用。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-6" aria-label="祿存・散宜生，點開顯示全內容">
             <span class="fs-title"><span class="name">祿存</span>・<span class="role">散宜生</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">教學對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-6" hidden>
             <dl>
               <div><dt>人物（標示）</dt><dd>散宜生（教學對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>守財與籌措：為贖文王備齊寶物，資源要守也要會用。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="6">複製人物卡</button>
           </div>
         </article>
         <article class="fs-item searchable" id="fengshen-aux-7" data-search="天馬 哪吒 封神 哪吒（教學對應・版本分歧） 奔波與速度：風火輪一踩，動起來才有機會，也主勞碌。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-7" aria-label="天馬・哪吒，點開顯示全內容">
             <span class="fs-title"><span class="name">天馬</span>・<span class="role">哪吒</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">教學對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-7" hidden>
             <dl>
               <div><dt>人物（標示）</dt><dd>哪吒（教學對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>奔波與速度：風火輪一踩，動起來才有機會，也主勞碌。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="7">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-8" data-search="擎羊 魔禮青 封神 魔禮青（教學對應・版本分歧） 鋒芒與刑傷：青雲劍出鞘，傷人也傷己，要有鞘。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-8" aria-label="擎羊・魔禮青，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-8" data-search="擎羊 魔禮青 封神 魔禮青（坊間著作配置・本書不支持） 鋒芒與刑傷：青雲劍出鞘，傷人也傷己，要有鞘。 本書不支持 僅取青雲劍兵器單一聯想，星性全貌不符。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-8" aria-label="擎羊・魔禮青，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">擎羊</span>・<span class="role">魔禮青</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-8" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>魔禮青（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>魔禮青（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>鋒芒與刑傷：青雲劍出鞘，傷人也傷己，要有鞘。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>僅取青雲劍兵器單一聯想，星性全貌不符。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="8">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-9" data-search="陀羅 土行孫 封神 土行孫（教學對應・版本分歧） 拖延與糾纏：地下潛行、繞來繞去，事情卡在半路。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-9" aria-label="陀羅・土行孫，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-9" data-search="陀羅 土行孫 封神 土行孫（坊間著作配置・本書不支持） 拖延與糾纏：地下潛行、繞來繞去，事情卡在半路。 本書不支持 僅取地行技能單一聯想，星性全貌不符。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-9" aria-label="陀羅・土行孫，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">陀羅</span>・<span class="role">土行孫</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-9" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>土行孫（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>土行孫（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>拖延與糾纏：地下潛行、繞來繞去，事情卡在半路。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>僅取地行技能單一聯想，星性全貌不符。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="9">複製人物卡</button>
           </div>
         </article>
         <article class="fs-item searchable" id="fengshen-aux-10" data-search="火星 羅宣 封神 羅宣（火德星君，與正神名單星名呼應） 爆發與突發能量：火一上來，成事快、燒傷也快。">
@@ -1735,6 +1811,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
               <div><dt>人物（標示）</dt><dd>羅宣（火德星君，與正神名單星名呼應）</dd></div>
               <div><dt>一句星性</dt><dd>爆發與突發能量：火一上來，成事快、燒傷也快。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="10">複製人物卡</button>
           </div>
         </article>
         <article class="fs-item searchable" id="fengshen-aux-11" data-search="鈴星 火靈聖母 封神 火靈聖母（火府星君，與正神名單星名呼應） 暗火與悶燒：表面平靜，底下累積，爆發更難收拾。">
@@ -1747,30 +1824,34 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
               <div><dt>人物（標示）</dt><dd>火靈聖母（火府星君，與正神名單星名呼應）</dd></div>
               <div><dt>一句星性</dt><dd>暗火與悶燒：表面平靜，底下累積，爆發更難收拾。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="11">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-12" data-search="地空 雲中子 封神 雲中子（教學對應・版本分歧） 空靈與方外：看得開、放得下，也主落空與不切實際。">
-          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-12" aria-label="地空・雲中子，點開顯示全內容">
+        <article class="fs-item searchable" id="fengshen-aux-12" data-search="地空 雲中子 封神 雲中子（坊間著作配置・本書不支持） 空靈與方外：看得開、放得下，也主落空與不切實際。 本書不支持 地空主落空，雲中子福德深厚為「實」，非「空」。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-12" aria-label="地空・雲中子，坊間著作配置，本書不支持，點開顯示全內容">
             <span class="fs-title"><span class="name">地空</span>・<span class="role">雲中子</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag warn">坊間著作配置・本書不支持</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-12" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>雲中子（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>雲中子（坊間著作配置・本書不支持）</dd></div>
               <div><dt>一句星性</dt><dd>空靈與方外：看得開、放得下，也主落空與不切實際。</dd></div>
+                          <div><dt>本書立場</dt><dd><b>坊間著作配置，本書不支持。</b>地空主落空，雲中子福德深厚為「實」，非「空」。僅錄以供對照，勿作記星依據。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="12">複製人物卡</button>
           </div>
         </article>
         <article class="fs-item searchable" id="fengshen-aux-13" data-search="地劫 蕭升 封神 蕭升（教學對應・版本分歧） 破耗與劫奪：落寶金錢一出，寶物易手，投入要有停損。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-13" aria-label="地劫・蕭升，點開顯示全內容">
             <span class="fs-title"><span class="name">地劫</span>・<span class="role">蕭升</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">版本分歧</span></span>
+            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">教學對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-13" hidden>
             <dl>
               <div><dt>人物（標示）</dt><dd>蕭升（教學對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>破耗與劫奪：落寶金錢一出，寶物易手，投入要有停損。</dd></div>
             </dl>
+            <button type="button" class="copy-btn" data-copy-aux="13">複製人物卡</button>
           </div>
         </article>
     </div>
@@ -2990,7 +3071,7 @@ body.exporting .fs-tools,body.exporting .fs-empty,body.exporting .fs-chev{displa
     <button type="button" id="nextChapterBtn" class="next">下一章 →</button>
   </nav>
 
-  <footer>《紫微斗數應用》・企劃設計：小路_Joseph工作室<br>© 2026 小路_Joseph工作室・歡迎完整轉傳分享</footer>
+  <footer><span class="footer-line">《紫微斗數應用》</span><span class="footer-line">企劃設計：小路_Joseph工作室</span><span class="footer-line">© 2026 小路_Joseph工作室</span></footer>
 </main>
 
 <button type="button" class="fab" id="topBtn" aria-label="回到頂端">↑</button>
@@ -4588,10 +4669,10 @@ var STARS = [
   strength:"格局感、號召力、能讓各方歸位；有紫微坐鎮，團隊知道方向在哪。",
   risk:"獨斷與孤高——聽不進諫言、身邊只剩附和者；無輔弼相佐時容易成孤君。",
   pos:"決策核心、董事會、創辦人辦公室",kw:"領導 董事長 創辦人 決策 方向",fs:"伯邑考",fsStory:"文王長子，入朝歌獻寶救父，被妲己陷害剁成肉醬；封神榜上封中天紫微北極大帝。",fsEcho:"尊貴與領導的象徵，卻也示範孤君無輔的危險：位置最高，保護最少。",fsOrg:"決策核心要有班子護持，孤君是警示不是榮耀。"},
- {name:"天機",role:"智謀軍師",func:"策略幕僚，謀劃與應變；把不確定性拆成選項與路徑。",
+ {name:"天機",role:"策略長",titleNote:"古稱軍師，現代組織即策略長（CSO），兼幕僚長之責——內部智囊，非外部顧問。",alias:"軍師 策略長 CSO 幕僚長",func:"策略幕僚，謀劃與應變；把不確定性拆成選項與路徑。",
   strength:"反應快、善謀略、能預見變局；組織轉型與危機時的智囊。",
   risk:"想多做少——分析癱瘓、計畫永遠在修訂；需要天相、七殺把謀略落地。",
-  pos:"策略幕僚、企劃、顧問、幕僚長",kw:"軍師 策略 幕僚 企劃 智謀 應變",fs:"姜子牙",fsStory:"渭水垂釣遇文王，拜為軍師，主持伐紂與封神，自己卻無神位。",fsEcho:"智謀、變動與幕僚本色：出主意的人不在台前。",fsOrg:"軍師的價值在謀劃與應變，不在搶功。"},
+  pos:"策略長（CSO）、企劃、幕僚長",kw:"軍師 策略長 CSO 幕僚長 策略 幕僚 企劃 智謀 應變",fs:"姜子牙",fsStory:"渭水垂釣遇文王，拜為軍師，主持伐紂與封神，自己卻無神位。",fsEcho:"智謀、變動與幕僚本色：出主意的人不在台前。",fsOrg:"軍師的價值在謀劃與應變，不在搶功。"},
  {name:"太陽",role:"品牌公關",func:"對外品牌與公關，光明正大被看見；聲量、曝光與公信力的來源。",
   strength:"熱情外放、能造勢、建立信任；品牌與領導人形象的放大器。",
   risk:"過勞與虛名——燃燒自己照亮別人，聲量大於實質時反噬最快。",
@@ -4674,9 +4755,9 @@ var SIHUA = [
 ];
 
 var DOMAINS = [
- {name:"策略與組織",sub:"企管核心",dou:"命宮定方向、紫微決策核心、天機軍師謀劃、十二宮結構、六軸線制衡。",
+ {name:"策略與組織",sub:"企管核心",dou:"命宮定方向、紫微決策核心、天機（策略長）謀劃、十二宮結構、六軸線制衡。",
   tools:"McKinsey 7S、Mintzberg 組織結構、Galbraith 星型模型。",
-  q:"使命與市場對得上嗎？決策核心、軍師、營運長三個位置都有人嗎？",kw:"策略 組織 企管 7S 結構 領導"},
+  q:"使命與市場對得上嗎？決策核心、策略長、營運長三個位置都有人嗎？",kw:"策略 組織 企管 7S 結構 領導"},
  {name:"行銷",sub:"品牌與市場",dou:"太陽＝品牌曝光與公關、太陰＝用戶洞察與私域回購、貪狼＝慾望創造與業務拓展、巨門＝口碑與內容傳播、天同＝顧客體驗與好感度。宮位：遷移是市場、夫妻是客戶關係、交友是社群生態、子女是產品創新。四化：化祿是轉換與營收、化權是市場話語權、化科是品牌聲譽、化忌是負評與客戶流失。",
   tools:"品牌定位、內容行銷、私域經營、顧客旅程、口碑管理。邊界：渠道投放、數據追蹤、廣告競價等操作面靠行銷專業，斗數只給定位與關係框架。",
   q:"聲量（太陽）與回購（太陰）哪個弱？負評與流失（化忌）卡在哪一環？",kw:"行銷 品牌 私域 口碑 市場 客戶 傳播 業務"},
@@ -4688,7 +4769,7 @@ var DOMAINS = [
   q:"流程卡點（羊陀）在哪？營運長的協調權夠不夠？品質病灶有沒有被藏起來？",kw:"營運 流程 品質 供應鏈 專案 執行"},
  {name:"人力資源",sub:"角色與文化",dou:"十四主星＝角色盤點（團隊缺哪一型）、福德宮＝文化與意義、天同＝員工體驗；化祿化科是激勵的象徵。",
   tools:"職能盤點、人才發展路徑、激勵薪酬制度、員工體驗量測。邊界：化祿化科只有象徵沒有制度，薪酬與晉升必須另外設計；不用命盤選人。",
-  q:"團隊缺軍師、缺府庫還是缺攻堅者？文化（福德）留得住人嗎？激勵制度跟得上象徵嗎？",kw:"人力資源 人資 文化 激勵 薪酬 人才 員工"},
+  q:"團隊缺策略長、缺府庫還是缺攻堅者？文化（福德）留得住人嗎？激勵制度跟得上象徵嗎？",kw:"人力資源 人資 文化 激勵 薪酬 人才 員工"},
  {name:"風險與治理",sub:"內控與應變",dou:"天梁＝監察與風險顧問、廉貞＝制度法遵、父母宮＝治理法規、疾厄宮＝組織健康；化忌與煞星分布＝風險集中點。",
   tools:"內部控制、法遵治理、危機應變計畫、風險登錄表（煞星要管理不是消滅）。",
   q:"化忌落點與煞星分布在哪？突發事件（火鈴）有預案嗎？治理與健康哪條軸線先出問題？",kw:"風險 治理 法遵 內控 危機 監察 合規"}
@@ -4696,7 +4777,7 @@ var DOMAINS = [
 
 var FRAMEWORKS = [
  {title:"McKinsey 7S 逐項對照",cols:["7S 構面","斗數對應","判讀重點"],rows:[
-   ["Strategy 策略","命宮定方向＋天機軍師謀劃","方向是否清楚、謀劃是否跟得上變局"],
+   ["Strategy 策略","命宮定方向＋天機（策略長）謀劃","方向是否清楚、謀劃是否跟得上變局"],
    ["Structure 結構","十二宮場域＋六軸線制衡","分工之外，制衡關係是否成立"],
    ["Systems 系統流程","四化飛星的資源流動","資源、權力、名聲實際怎麼流"],
    ["Shared Values 共同價值","福德宮","文化與意義是否真被共享"],
@@ -4706,7 +4787,7 @@ var FRAMEWORKS = [
  {title:"Mintzberg 組織五部分對照",cols:["Mintzberg 部分","斗數對應","判讀重點"],rows:[
    ["戰略高層","紫微決策核心","方向與最終拍板"],
    ["中層管理","天相營運長、天府調度","承上啟下、協調執行"],
-   ["技術幕僚","天機軍師、文昌文曲","策略分析、制度與文件"],
+   ["技術幕僚","天機（策略長）、文昌文曲","策略分析、制度與文件"],
    ["支援人員","左輔右弼、天魁天鉞","補位、引薦、背書"],
    ["作業核心","官祿宮、七殺破軍執行部隊","真正產出產品與服務的人"]]},
  {title:"平衡計分卡四構面對照",cols:["構面","斗數對應","判讀重點"],rows:[
@@ -4737,7 +4818,7 @@ var ARCHETYPES = [
 
 var CHECKLIST = [
  ["決策核心明確","紫微位置有人擔綱，方向與最終拍板不含糊。"],
- ["軍師幕僚到位","天機與輔弼齊備，決策之前有人謀劃、有人補位。"],
+ ["策略長幕僚到位","天機與輔弼齊備，決策之前有人謀劃、有人補位。"],
  ["營運長協調","天相掌印，跨部門協調有人負責、權限足夠。"],
  ["財務紀律","武曲看數字，現金流與成本有人說一不二。"],
  ["品牌聲量","太陽被看見，品牌曝光與公信力持續累積。"],
@@ -4752,7 +4833,7 @@ var CHECKLIST = [
 
 var AI_PROMPT = [
 "請依《紫微斗數應用》的框架，幫我盤點一個組織。框架三層：",
-"一、角色層：十四主星職能原型（紫微決策核心、天機軍師、太陽品牌公關、武曲財務執行、天同文化體驗、廉貞制度法遵、天府府庫後勤、太陰營運私域、貪狼業務創新、巨門談判諫官、天相營運長、天梁監察風險、七殺攻堅變革、破軍破壞式創新）。",
+"一、角色層：十四主星職能原型（紫微決策核心、天機策略長、太陽品牌公關、武曲財務執行、天同文化體驗、廉貞制度法遵、天府府庫後勤、太陰營運私域、貪狼業務創新、巨門談判諫官、天相營運長、天梁監察風險、七殺攻堅變革、破軍破壞式創新）。",
 "二、結構層：十二宮場域（命使命、遷移市場、官祿營運、財帛現金流、田宅資產、福德文化、父母治理、疾厄風險健康、交友生態、兄弟協作、子女創新、夫妻關鍵客戶）與六軸線制衡。",
 "三、動力層：四化（化祿資源挹注、化權授權決策、化科名聲制度、化忌瓶頸標記）、輔星助力、煞星阻力變數（要管理不是消滅）。",
 "",
@@ -4769,8 +4850,9 @@ var AI_PROMPT = [
 
 /* ---------- 渲染 ---------- */
 function starText(s){
-  return "【"+s.name+"・"+s.role+"】\n職能："+s.func+"\n強項："+s.strength+"\n風險："+s.risk+"\n適合位置："+s.pos+
-    "\n封神人物："+s.fs+"——"+s.fsOrg;
+  return "【"+s.name+"・"+s.role+"】\n"+(s.titleNote ? s.titleNote+"\n" : "")+
+    "職能："+s.func+"\n強項："+s.strength+"\n風險："+s.risk+"\n適合位置："+s.pos+
+    "\n封神人物："+s.fs+"——"+s.fsOrg.replace(/軍師/g,"策略長");
 }
 function fengshenText(s){
   return "【"+s.name+"・"+s.fs+"】\n人物故事："+s.fsStory+"\n星性呼應："+s.fsEcho+
@@ -4782,14 +4864,16 @@ STARS.forEach(function(s,i){
   var card = document.createElement("article");
   card.className = "card role-card searchable";
   card.id = "star-"+i;
-  card.setAttribute("data-search", s.name+" "+s.role+" "+s.func+" "+s.strength+" "+s.risk+" "+s.pos+" "+s.kw+" 封神 "+s.fs+" "+s.fsOrg);
+  card.setAttribute("data-search", s.name+" "+s.role+" "+(s.titleNote||"")+" "+(s.alias||"")+" "+s.func+" "+s.strength+" "+s.risk+" "+s.pos+" "+s.kw+" 封神 "+s.fs+" "+s.fsOrg.replace(/軍師/g,"策略長"));
+  if(s.alias) card.setAttribute("data-alias", s.alias);
   card.innerHTML =
     '<div class="card-head"><span class="name">'+hbEsc(s.name)+'</span><span class="role">'+hbEsc(s.role)+'</span></div>'+
+    (s.titleNote ? '<p class="kv"><b>職稱</b>　'+hbEsc(s.titleNote)+'</p>' : '')+
     '<p class="kv"><b>職能</b>　'+hbEsc(s.func)+'</p>'+
     '<p class="kv"><b>強項</b>　'+hbEsc(s.strength)+'</p>'+
     '<p class="kv"><b>風險</b>　'+hbEsc(s.risk)+'</p>'+
     '<p class="kv"><b>適合位置</b>　'+hbEsc(s.pos)+'</p>'+
-    '<p class="kv"><b>封神人物</b>　'+hbEsc(s.fs)+'——'+hbEsc(s.fsOrg)+'</p>'+
+    '<p class="kv"><b>封神人物</b>　'+hbEsc(s.fs)+'——'+hbEsc(s.fsOrg.replace(/軍師/g,"策略長"))+'</p>'+
     '<button type="button" class="copy-btn" data-copy-star="'+i+'">複製角色卡</button>';
   roleGrid.appendChild(card);
 });
@@ -5312,8 +5396,8 @@ function buildSearchIndex(){
     var BIZ_TYPE = {positioning:"定位卡",roles:"角色卡",structure:"結構卡",dynamics:"動力卡",domains:"領域卡",frameworks:"框架卡",archetypes:"原型卡",diagnosis:"診斷步驟",landing:"落地工具卡"};
     idx.push({type: BIZ_TYPE[ch.id] || ((ch.id === "fengshen-stars" || ch.id === "fengshen-aux") ? "封神人物卡" : "領域卡"), chapter:ch.id, part:ch.part, title:title, fs:card.classList.contains("fs-item") && !card.classList.contains("biz-item"), biz:card.classList.contains("biz-item"),
       sub:PART_BY_ID[ch.part].title + "／" + ch.title, el:card,
-      titleHay:title.toLowerCase(),
-      hay:((card.getAttribute("data-search") || "") + " " + card.textContent).toLowerCase()});
+      titleHay:(title + " " + (card.getAttribute("data-alias") || "")).toLowerCase(),
+      hay:((card.getAttribute("data-search") || "") + " " + (card.getAttribute("data-alias") || "") + " " + card.textContent).toLowerCase()});
   });
   document.querySelectorAll(".gpat-item").forEach(function(item){
     var name = item.getAttribute("data-name") || "";
@@ -5621,6 +5705,19 @@ syncScrolled();
       applyFilter();
     }
     grid.addEventListener("click", function(e){
+      var copyBtn = e.target.closest ? e.target.closest("[data-copy-aux]") : null;
+      if(copyBtn){
+        var cItem = copyBtn.closest(".fs-item");
+        var titleEl = cItem ? cItem.querySelector(".fs-title") : null;
+        var lines = [titleEl ? titleEl.textContent.replace(/\s+/g," ").trim() : ""];
+        if(cItem) cItem.querySelectorAll(".fs-detail dl > div").forEach(function(row){
+          var dt = row.querySelector("dt"), dd = row.querySelector("dd");
+          if(dt && dd) lines.push(dt.textContent.trim() + "：" + dd.textContent.replace(/\s+/g," ").trim());
+        });
+        lines.push("《紫微斗數應用》第四部・封神對應");
+        if(typeof copyText === "function") copyText(lines.join("\n"), copyBtn);
+        return;
+      }
       var btn = e.target.closest ? e.target.closest(".fs-btn") : null;
       if(!btn) return;
       var item = btn.closest(".fs-item");
@@ -5701,9 +5798,10 @@ syncScrolled();
     var detail = art.querySelector(".biz-detail");
     (o.nodes || []).forEach(function(n){ if(n) detail.appendChild(n); });
     if(o.html) detail.innerHTML = o.html;
+    if(o.alias) art.setAttribute("data-alias", o.alias);
     art.setAttribute("data-search",
       (title + " " + (o.tags || []).map(function(tg){ return tg[0]; }).join(" ") +
-       " " + (o.search || "") + " " + txt(detail)).replace(/\s+/g, " "));
+       " " + (o.alias || "") + " " + (o.search || "") + " " + txt(detail)).replace(/\s+/g, " "));
     return art;
   }
   function pNode(text){
@@ -5736,6 +5834,7 @@ syncScrolled();
       return !(n.nodeType === 1 && n.classList && n.classList.contains("card-head"));
     });
     return makeItem({id: card.id || null, name: name, role: role, tags: tags,
+      alias: card.getAttribute("data-alias") || "",
       search: card.getAttribute("data-search") || "", nodes: nodes});
   }
   /* 表格型：每列一格，首欄當格名，其餘欄位以欄名／內容列入展開區 */
