@@ -4557,7 +4557,7 @@ function v4Build(){
     <div class="v4-row"><button type="button" id="v4RunGolden">執行 50 例回歸測試</button><span id="v4GoldenSummary"></span></div>
     <div id="v4GoldenResult"></div></section>
   <section class="v4-sec" id="v4VerSec"><h4>使用限制</h4>
-    <p class="v4-note">已知限制：亮度表與輔星安法未逐派切換（表中標明）；北派安星／亮度未考證；流昌曲另有異說版本未採用；真太陽時不含歷史時區與日光節約；黃金測試為回歸測試非權威認證；真機視覺排版未截圖驗證。</p></section>`;
+    <p class="v4-note">已知限制：亮度表與輔星安法未逐派切換（表中標明）；北派安星／亮度未考證；流昌曲另有異說版本未採用；真太陽時不含歷史時區與日光節約。</p></section>`;
   body.prepend(root);
   root.querySelectorAll('#v4Nav button').forEach(b=>b.addEventListener('click',()=>{
     const t=q4(b.dataset.jump);if(!t)return;
