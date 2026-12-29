@@ -952,7 +952,7 @@ main>section:not(#chart-chapter) th{text-align:center}
     </div>
     <div class="stats" aria-label="全書統計，點按前往對應部別">
       <button type="button" class="stat" data-jump="toc" aria-label="28 章全書，前往全書目錄"><b>28<small>章</small></b><span>全書目錄</span></button>
-      <button type="button" class="stat" data-jump="chart-chapter" aria-label="排盤工具，五派四化與飛星，前往第一部第二章"><b>排盤工具</b><span>五派四化・飛星</span></button>
+      <button type="button" class="stat" data-jump="chart-chapter" aria-label="排盤工具，五派四化與飛星，前往第一部第二章"><b>排盤工具</b><span>命盤試算</span></button>
       <button type="button" class="stat" data-jump="research-logic" aria-label="13 篇學理研究，前往第二部"><b>13<small>篇</small></b><span>學理研究</span></button>
       <button type="button" class="stat" data-jump="positioning" aria-label="8 章商管組織，前往第三部商管組織系統"><b>8<small>章</small></b><span>商管組織</span></button>
     </div>
@@ -6416,5 +6416,117 @@ syncScrolled();
   });
 })();
 </script>
+<style id="ux-layer">
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stickybar{box-shadow:0 6px 12px -10px rgba(0,0,0,.4)}
+.searchrow input:placeholder-shown~.clear{display:none}
+#zwTool header{position:static!important;padding:8px!important}
+#zwTool header h1,#zwTool .top-subtitle{display:none}
+@media screen and (max-width:640px){
+ .wrap{padding:0 .75rem}
+ .masthead{padding:1rem 0 .8rem}
+ .stats{grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.7rem 0 0}
+ .stat{padding:.4rem .15rem!important;text-align:center}
+ .stat b{font-size:1rem!important}.stat span{display:none}
+ .part-nav,.chapter-nav:not([hidden]){display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:.4rem;scroll-snap-type:x proximity}
+ .part-nav>*,.chapter-nav>*{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+ .stickybar.compact .chapter-nav,.stickybar.compact .searchrow,.stickybar.compact .nav-status{display:none}
+ section{scroll-margin-top:12rem}
+ input,select,textarea{font-size:max(16px,1rem)!important}
+ #zwTool button,#zwTool select,#zwTool input{min-height:44px}
+}
+</style>
+<script id="ux-layer-js">
+(function(){
+ var bar=document.getElementById('stickyBar'),q=document.getElementById('searchInput');
+ if(!bar||!q)return;
+ var last=scrollY,lock=0;
+ addEventListener('scroll',function(){
+  var y=scrollY,d=y-last,t=Date.now();
+  if(t<lock||Math.abs(d)<12)return;
+  last=y;
+  var c=d>0&&y>500&&!q.value&&!bar.contains(document.activeElement);
+  if(c!==bar.classList.contains('compact')){bar.classList.toggle('compact',c);lock=t+350;}
+ },{passive:true});
+ document.addEventListener('click',function(e){
+  if(!e.target.closest('#partNav,#chapterNav,[data-jump]'))return;
+  setTimeout(function(){
+   bar.classList.remove('compact');lock=Date.now()+900;
+   bar.querySelectorAll('nav [aria-pressed="true"],nav [aria-current]').forEach(function(b){
+    var n=b.parentElement;
+    n.scrollTo({left:n.scrollLeft+b.getBoundingClientRect().left-n.getBoundingClientRect().left-16,behavior:'smooth'});
+   });
+  },80);
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();bar.classList.remove('compact');q.focus();}
+  else if(e.key==='Escape'&&e.target===q&&q.value){document.getElementById('searchClear').click();}
+ });
+})();
+</script>
+<style id="ux-wide">
+@media screen{
+ .wrap{max-width:88rem;padding-left:1rem;padding-right:1rem}
+ .chapter p,.chapter li,.chapter blockquote,.chapter .lead{max-width:none}
+ #zwTool main{max-width:none}
+}
+@media screen and (max-width:640px){
+ .wrap{padding-left:.4rem;padding-right:.4rem}
+ .chapter .card{padding-left:.7rem;padding-right:.7rem}
+ .chapter td{padding-left:.55rem;padding-right:.55rem}
+ .chapter ul,.chapter ol{padding-left:1.2rem}
+ #zwTool main{padding-left:0;padding-right:0}
+}
+</style>
+<style id="ux-compact">
+@media screen and (max-width:640px){
+ .prefs{gap:.4rem}
+ .prefs .group button,.prefs .theme-btn{min-height:32px!important;height:32px;min-width:38px!important;padding:0 .65rem!important;font-size:.85rem!important;line-height:1}
+ .stats .stat{display:flex;flex-direction:column;justify-content:center;gap:.15rem;min-height:56px!important;border-radius:.7rem}
+ .stats .stat span{display:block!important;order:-1;font-size:.82rem!important;line-height:1.3;color:#fff;opacity:1;white-space:nowrap}
+ .stats .stat b{font-size:.95rem!important;line-height:1.3;white-space:nowrap}
+}
+</style>
+<style id="ux-partdesc">
+#partNav .nav-btn{display:inline-grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:.35rem;line-height:1.3;padding:.35rem .8rem;border-radius:.9rem;white-space:nowrap}
+#partNav .nav-btn::after{grid-column:1/-1;text-align:center;font-size:.75rem;font-weight:400;opacity:.85}
+#partNav [data-part="front"]::after{content:"全書 28 章"}
+#partNav [data-part="part1"]::after{content:"排盤入門"}
+#partNav [data-part="part2"]::after{content:"學理研究"}
+#partNav [data-part="part3"]::after{content:"商管組織"}
+#partNav [data-part="part4"]::after{content:"封神對應"}
+#partNav [data-part="appendix"]::after{content:"補充資料"}
+</style>
+<style id="ux-more">
+#partNav.more,#chapterNav.more{-webkit-mask-image:none!important;mask-image:none!important}
+#partNav.more::after,#chapterNav.more::after{content:"》"!important;display:flex!important;position:sticky!important;right:0;left:auto;top:auto;bottom:auto;flex:0 0 1.8rem;align-self:stretch;align-items:center;justify-content:center;width:1.8rem;height:auto;margin-left:-.4rem;opacity:1!important;background:var(--bg);color:inherit;font-weight:700;font-size:1.1rem;border-radius:.5rem;pointer-events:none;z-index:3}
+</style>
+<script>
+(function(){
+ ['partNav','chapterNav'].forEach(function(id){
+  var n=document.getElementById(id);if(!n)return;
+  function u(){
+   var extra=n.classList.contains('more')?30:0;
+   n.classList.toggle('more',n.scrollWidth-extra-n.clientWidth>4&&n.scrollLeft+n.clientWidth<n.scrollWidth-6);
+  }
+  n.addEventListener('scroll',u,{passive:true});
+  addEventListener('resize',u);
+  new MutationObserver(u).observe(n,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-pressed']});
+  if(window.ResizeObserver)new ResizeObserver(u).observe(n);
+  u();
+ });
+})();
+</script>
+<style id="ux-full">
+@media screen and (max-width:640px){
+ main.wrap{padding-left:.2rem!important;padding-right:.2rem!important}
+ main.wrap>section,main.wrap>footer,.chapter-pager{max-width:none!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+ main.wrap .card,main.wrap .toc-group{padding-left:.45rem!important;padding-right:.45rem!important;border-radius:8px}
+ main.wrap th,main.wrap td{padding-left:.35rem!important;padding-right:.35rem!important}
+ .research-content blockquote{padding-left:.5rem!important;padding-right:.4rem!important}
+ .toc-groups{grid-template-columns:1fr}
+ #zwTool main,#zwTool section{padding-left:0!important;padding-right:0!important}
+}
+</style>
 </body>
 </html>
