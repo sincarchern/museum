@@ -6546,7 +6546,8 @@ syncScrolled();
 </style>
 <script>
 (function(){
- var t=document.querySelector('#research-patterns table');if(!t)return;
+ ['#research-patterns table','#research-logic table'].forEach(function(q){
+ var t=document.querySelector(q);if(!t)return;
  var heads=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent;});
  var list=document.createElement('div');list.className='ge-list';
  [].forEach.call(t.querySelectorAll('tbody tr'),function(r){
@@ -6559,6 +6560,7 @@ syncScrolled();
   list.appendChild(d);
  });
  var w=t.closest('.tbl-scroll')||t;w.classList.add('ge-src');w.parentNode.insertBefore(list,w);
+});
 })();
 </script>
 <style id="ux-gl">.gl-ref{font:inherit;font-size:.65em;vertical-align:super;line-height:1;background:none;border:0;padding:0 .15em;color:var(--gold);cursor:pointer;min-height:0!important}.gl-pop{position:fixed;left:.8rem;right:.8rem;bottom:calc(5rem + env(safe-area-inset-bottom,0px));max-width:32rem;margin:auto;padding:.8rem 1rem;background:var(--surface);color:inherit;border:2px solid var(--gold);border-radius:12px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.25)}.gl-pop[hidden]{display:none}@media print{.gl-pop{display:none}}</style>
