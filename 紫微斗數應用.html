@@ -3993,13 +3993,11 @@ const panels=document.createElement('div');panels.id='zwPanels';
 panels.innerHTML=`
 <section class="zw-panel" id="zwProcessPanel"><h3>排盤過程（可核對）</h3><div id="zwProcess">排盤後這裡會依實際計算值列出：曆法換算、命宮／身宮定位、五行局、紫微星位置、起大限。</div></section>
 <section class="zw-panel" id="zwSchoolPanel"><h3>派別採用規則（依本程式實際實作）</h3><div id="zwSchoolRules"></div><div id="zwSchoolDiff" class="zw-note"></div></section>
-<section class="zw-panel" id="zwGoldenPanel"><h3>黃金測試命例（舊版回歸測試；50 例在上方 v4 區）</h3>
+<section class="zw-panel" id="zwGoldenPanel" style="display:none!important"><h3>黃金測試命例（舊版回歸測試；50 例在上方 v4 區）</h3>
 <p class="zw-note">以下期望值由現行演算法產生，目的在防止改版時排盤結果跑掉；<b>不是外部權威命例認證</b>，不能證明各派別學理正確。另含農曆換算已知日期抽查。</p>
 <button type="button" id="zwRunGolden">一鍵執行回歸測試</button> <span id="zwGoldenSummary"></span>
 <div id="zwGoldenResult"></div></section>
-<section class="zw-panel" id="zwVersionPanel"><h3>版本與更新紀錄</h3>
-<p>v2.2（2026-12-25）：修正 AI 解盤指令包按鈕無法取得命盤資料的問題（跨 script 作用域），並讓舊版瀏覽器／內建瀏覽器缺少 ResizeObserver 時不致中斷排盤。<br>v2.1（2026-12-25）：新增免 API 的 AI 解盤指令包（複製結構化命盤資料＋解盤指令，不含姓名與出生日期）與 ChatGPT／Gemini／Claude 捷徑按鈕。<br>v2.0（2026-12-25）：新增回歸測試與排盤過程、派別規則透明化與切換差異提示、分享隱私提醒與匿名分享、清除命例、新手／進階分層、論命依據與免責、縣市經度與真太陽時說明、備份驗證與命例搜尋排序、命盤 JSON／CSV 匯出、十二宮鍵盤操作、列印 A4 與 PNG 解析度選項、分享 meta。</p>
-<p class="zw-disclaimer">免責聲明：本工具之排盤、格局與論命文字僅供學習與參考，不構成醫療、財務、法律或人生決策建議。重要決定請綜合現實條件並諮詢相關專業人士。</p></section>`;
+`;
 $('detail').after(panels);
 
 const SCHOOL_RULES={
@@ -4286,7 +4284,7 @@ updateSolarInfo();
     var btn=document.createElement('button');btn.id='v3DrawerBtn';btn.type='button';btn.textContent='進階工具';
     btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','v3Drawer');
     var drawer=document.createElement('div');drawer.id='v3Drawer';drawer.hidden=true;drawer.setAttribute('role','region');drawer.setAttribute('aria-label','進階工具');
-    drawer.innerHTML='<button type="button" id="v3DrawerClose" aria-label="關閉進階工具">✕</button><h3>進階工具</h3><p class="v3-note">最上方是 v4 新功能：派別規則考證、爭議選項、飛星引擎、小限／斗君／流曜、教學模式、黃金測試 50 例；下方為 AI 解盤指令包、命例搜尋與匿名分享／清除、JSON／CSV 匯出、PNG 解析度、真太陽時說明、新手／進階切換、排盤過程、舊版黃金測試、版本紀錄</p><div id="v3DrawerBody"></div>';
+    drawer.innerHTML='<button type="button" id="v3DrawerClose" aria-label="關閉進階工具">✕</button><h3>進階工具</h3><p class="v3-note">最上方是 v4 新功能：派別規則考證、爭議選項、飛星引擎、小限／斗君／流曜、教學模式；下方為 AI 解盤指令包、命例搜尋與匿名分享／清除、JSON／CSV 匯出、PNG 解析度、真太陽時說明、新手／進階切換、排盤過程</p><div id="v3DrawerBody"></div>';
     document.body.appendChild(btn);document.body.appendChild(drawer);
     var body=drawer.querySelector('#v3DrawerBody');
     MOVES.forEach(function(sel){
@@ -4552,7 +4550,7 @@ function v4Build(){
     <label><input type="checkbox" id="v4TeachToggle"> 開啟教學模式（點命盤星曜或下方星名，看傳統解讀要點）</label>
     <div class="v4-stargrid" id="v4StarGrid">${V4_TEACH_STARS.map(n=>`<button type="button" data-star="${n}">${n}</button>`).join('')}</div>
     <p class="v4-note">十四主星＋主要輔煞星共 ${V4_TEACH_STARS.length} 顆；釋義為現代教學概括、非古籍原文，僅供參考。</p></section>
-  <section class="v4-sec" id="v4GoldenSec"><h4>v4・黃金測試 50 例</h4>
+  <section class="v4-sec" id="v4GoldenSec" style="display:none!important"><h4>v4・黃金測試 50 例</h4>
     <p class="v4-note">50 例構成：既有 15 例＋新增 35 例，涵蓋十天干、閏月三種歸屬、晚子時跨年、五種五行局與派別對照。可靠的公開已知命例（有完整生辰與權威排盤可交叉核對者）不足以湊滿 50 例，故新增案例為依安星規則推導的<b>回歸測試</b>期望值，用於防止改版跑盤，<b>非權威命例認證</b>，不能證明學理正確。</p>
     <div class="v4-row"><button type="button" id="v4RunGolden">執行 50 例回歸測試</button><span id="v4GoldenSummary"></span></div>
     <div id="v4GoldenResult"></div></section>
@@ -6600,6 +6598,12 @@ html[data-theme="dark"]{--pc-appendix:#f2cf4a!important;--pc-appendix-soft:#3b33
 #v4SchoolBody .v4-tbl th,#v4SchoolBody .v4-tbl td{width:auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;vertical-align:top;padding:.4rem!important;line-height:1.6}
 #v4SchoolBody .v4-tbl th:first-child,#v4SchoolBody .v4-tbl td:first-child{width:4.6em!important}
 @media screen and (max-width:640px){#v4SchoolBody .v4-tbl{font-size:.88rem}}
+</style>
+<style id="ux-overlay">
+#v4FlyBody table.v4-tbl{table-layout:auto!important;width:100%!important;min-width:0!important}
+#v4FlyBody .v4-tbl th,#v4FlyBody .v4-tbl td{width:auto!important;min-width:0!important;white-space:nowrap!important;vertical-align:top;padding:.4rem .3rem!important;line-height:1.5}
+#v4FlyBody .v4-tbl th:last-child,#v4FlyBody .v4-tbl td:last-child{width:100%!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:640px){#v4FlyBody .v4-tbl{font-size:.82rem}}
 </style>
 </body>
 </html>
