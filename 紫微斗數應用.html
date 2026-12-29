@@ -6528,5 +6528,32 @@ syncScrolled();
  #zwTool main,#zwTool section{padding-left:0!important;padding-right:0!important}
 }
 </style>
+<style id="ux-ge">
+.ge-fold{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:.45rem 0}
+.ge-fold summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:.4rem .8rem;font-weight:700;cursor:pointer;list-style:none}
+.ge-fold summary::-webkit-details-marker{display:none}
+.ge-fold summary::after{content:"›";font-size:1.3rem}
+.ge-fold[open] summary::after{transform:rotate(90deg)}
+.ge-fold div{padding:0 .8rem .7rem}
+.ge-src{display:none!important}
+@media print{.ge-src{display:block!important}.ge-list{display:none}}
+</style>
+<script>
+(function(){
+ var t=document.querySelector('#research-patterns table');if(!t)return;
+ var heads=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent;});
+ var list=document.createElement('div');list.className='ge-list';
+ [].forEach.call(t.querySelectorAll('tbody tr'),function(r){
+  var d=document.createElement('details');d.className='ge-fold';
+  var m=document.createElement('summary');m.textContent=r.cells[0].textContent;d.appendChild(m);
+  [].slice.call(r.cells,1).forEach(function(c,i){
+   var p=document.createElement('div'),b=document.createElement('b');
+   b.textContent=heads[i+1]+'：';p.appendChild(b);p.insertAdjacentHTML('beforeend',c.innerHTML);d.appendChild(p);
+  });
+  list.appendChild(d);
+ });
+ var w=t.closest('.tbl-scroll')||t;w.classList.add('ge-src');w.parentNode.insertBefore(list,w);
+})();
+</script>
 </body>
 </html>
