@@ -513,7 +513,7 @@ main>section:not(#chart-chapter) tbody tr:nth-child(even) td{
 td .palace,td .star-name{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:var(--partc);font-size:1.05rem}
 .tbl-scroll{border-radius:14px}
 @media(max-width:640px){
-  .tbl-scroll::before{content:"表格較寬，可左右滑動查看";position:sticky;left:0;display:block;
+  .tbl-scroll::before{content:"點按展開內容";position:sticky;left:0;display:block;
     font-size:.82rem;color:var(--muted);padding:.15rem .1rem .35rem}
   main>section:not(#chart-chapter) td::before{color:var(--partc)}
 }
@@ -812,6 +812,12 @@ body.exporting #gpatJiNote{display:block!important}
 }
 /* 封神格陣：如格局總覽，星名＋人物名並排，點開才顯示全內容 */
 .fs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.55rem;margin:.7rem 0 1.2rem}
+/* 寬表改點按格陣：手機不橫滑、右側避開浮動鈕 */
+.tap-hint{font-size:.88rem;color:var(--muted);margin:.4rem 0 .2rem}
+.tap-grid{margin-top:.5rem}
+@media(max-width:900px){.tap-grid{margin-right:.2rem}.tap-item.open .fs-detail{padding-right:3.2rem}}
+@media print{.tap-hint{display:none!important}.tap-grid{margin-right:0}.tap-item.open .fs-detail{padding-right:.8rem}}
+
 .fs-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;
   background:var(--surface);overflow:hidden;scroll-margin-top:calc(var(--sticky-h,190px) + 12px)}
 .fs-item[hidden]{display:none}
@@ -989,7 +995,7 @@ main>section:not(#chart-chapter) th{text-align:center}
     <h2>版權頁</h2>
     <figure class="author-note">
       <h3>作者的話</h3>
-      <blockquote>紫微斗數博大精深，本書只談應用，不敢稱全書。排盤是應用，學理是應用之根，商管與封神是應用之延伸；所言有據者標其據，未明者標未明，讀者自擇。</blockquote>
+      <blockquote>紫微斗數博大精深，本書只談應用，不敢稱全書。排盤是應用，學理是應用之根，商管與封神是應用之延伸；所言有據者標其據，未明者標未明，讀者自擇。本書為作者個人研究心得，尚禁不起考驗，僅供同好交流參考。</blockquote>
     </figure>
     <div class="card"><p>《紫微斗數應用》© 2026 小路_Joseph工作室。本書原創內容（介面設計、附加研究、商管框架與編排整理）版權所有。歡迎完整轉傳分享、供學習使用；未經同意，不得改作、節錄出版或商業使用。古籍引文與傳統術數知識屬公共領域，不在此限。</p><p>版本：2026 年 12 月版</p></div>
   </section>
@@ -999,7 +1005,7 @@ main>section:not(#chart-chapter) th{text-align:center}
     <p class="lead">第一部～附錄共 28 章＋名詞解釋全列：先懂再排（第一部），讀學理（第二部），用商管（第三部），借封神人物記星性（第四部），查工具表（附錄）。點章節按鈕進入該章，單章閱讀；上方「總目錄」與部／章按鈕列隨時切換，目前閱讀的章會在此標記。</p>
     <div class="toc-groups">
       <div class="toc-group toc-front"><h3>卷首<span class="toc-count">版權頁</span></h3><ol>
-        <li class="toc-item" data-search="版權頁 版權 分享 轉傳 作者的話 博大精深 不敢稱全書 只談應用"><button type="button" class="toc-btn" data-goto="copyright">版權頁</button></li>
+        <li class="toc-item" data-search="版權頁 版權 分享 轉傳 作者的話 博大精深 不敢稱全書 只談應用 個人研究 禁不起考驗 同好交流"><button type="button" class="toc-btn" data-goto="copyright">版權頁</button></li>
       </ol></div>
       <div class="toc-group toc-part1"><h3>第一部　排盤與入門<span class="toc-count">3 章</span></h3><ol>
 <li class="toc-item" data-search="一、紫微斗數介紹 源流 十二宮 十四主星 四化"><button type="button" class="toc-btn" data-goto="intro">一、紫微斗數介紹</button></li><li class="toc-item" data-search="二、排盤工具 命盤 格局偵測 飛化矩陣 雙盤對照 AI 解盤"><button type="button" class="toc-btn" data-goto="chart-chapter">二、排盤工具</button></li><li class="toc-item" data-search="三、怎麼看一張盤 三方四正 格局標籤 AI 指令包 隱私"><button type="button" class="toc-btn" data-goto="howto">三、怎麼看一張盤</button></li>
@@ -1011,7 +1017,7 @@ main>section:not(#chart-chapter) th{text-align:center}
         <li class="toc-item" data-search="十一、定位與邊界 商管 邊界 作者詮釋"><button type="button" class="toc-btn" data-goto="positioning">十一、定位與邊界</button></li><li class="toc-item" data-search="十二、角色層：十四主星 角色卡 職能"><button type="button" class="toc-btn" data-goto="roles">十二、角色層：十四主星</button></li><li class="toc-item" data-search="十三、結構層：十二宮與六軸線 組織場域 制衡"><button type="button" class="toc-btn" data-goto="structure">十三、結構層：十二宮與六軸線</button></li><li class="toc-item" data-search="十四、動力層：四化、助力與阻力 四化 輔星 煞星"><button type="button" class="toc-btn" data-goto="dynamics">十四、動力層：四化、助力與阻力</button></li><li class="toc-item" data-search="十五、六大商管領域 策略 行銷 財務 營運 人資 治理"><button type="button" class="toc-btn" data-goto="domains">十五、六大商管領域</button></li><li class="toc-item" data-search="十六、現代框架對照 7S Mintzberg 平衡計分卡"><button type="button" class="toc-btn" data-goto="frameworks">十六、現代框架對照</button></li><li class="toc-item" data-search="十七、組織原型（格局） 君臣慶會 殺破狼"><button type="button" class="toc-btn" data-goto="archetypes">十七、組織原型（格局）</button></li><li class="toc-item" data-search="十八、診斷清單與實務工具 診斷清單 RACI OKR AI 診斷"><button type="button" class="toc-btn" data-goto="diagnosis">十八、診斷清單與實務工具</button></li>
       </ol></div>
       <div class="toc-group toc-part4"><h3>第四部　封神對應<span class="toc-count">4 章</span></h3><ol>
-        <li class="toc-item" data-search="十九、封神與斗數：源流與邊界 封神演義 附會 原型 記憶"><button type="button" class="toc-btn" data-goto="fengshen-origin">十九、封神與斗數：源流與邊界</button></li><li class="toc-item" data-search="二十、十四主星封神人物 伯邑考 姜子牙 比干 黃飛虎 姬昌 費仲 姜皇后 賈氏 妲己 馬千金 聞仲 李靖 黃天化 紂王"><button type="button" class="toc-btn" data-goto="fengshen-stars">二十、十四主星封神人物</button></li><li class="toc-item" data-search="二十一、輔星、煞星與雜曜封神人物 左輔 右弼 文昌 文曲 天魁 天鉞 祿存 天馬 擎羊 陀羅 火星 鈴星 地空 地劫"><button type="button" class="toc-btn" data-goto="fengshen-aux">二十一、輔星、煞星與雜曜封神人物</button></li><li class="toc-item" data-search="二十二、人物原型與組織群像 姜子牙軍師 聞仲 COO 比干稽核 妲己行銷 紂王警示 君臣慶會 殺破狼 機月同梁"><button type="button" class="toc-btn" data-goto="fengshen-org">二十二、人物原型與組織群像</button></li>
+        <li class="toc-item" data-search="十九、封神與斗數：源流與邊界 封神演義 附會 原型 記憶"><button type="button" class="toc-btn" data-goto="fengshen-origin">十九、封神與斗數：源流與邊界</button></li><li class="toc-item" data-search="二十、十四主星封神人物 伯邑考 姜子牙 比干 黃飛虎 姬昌 費仲 姜皇后 賈氏 妲己 馬千金 聞仲 李靖 黃天化 紂王"><button type="button" class="toc-btn" data-goto="fengshen-stars">二十、十四主星封神人物</button></li><li class="toc-item" data-search="二十一、輔星、煞星與雜曜封神人物 左輔 右弼 文昌 文曲 天魁 天鉞 祿存 天馬 擎羊 陀羅 火星 鈴星 地空 地劫"><button type="button" class="toc-btn" data-goto="fengshen-aux">二十一、輔星、煞星與雜曜封神人物</button></li><li class="toc-item" data-search="二十二、人物原型與組織群像 十四主星 伯邑考 姜子牙軍師 比干稽核 黃飛虎 周文王 費仲 姜皇后 太姒 妲己行銷 馬千金 聞仲 COO 李靖 鄧九公 紂王警示 作者個人淺見 君臣慶會 殺破狼 機月同梁"><button type="button" class="toc-btn" data-goto="fengshen-org">二十二、人物原型與組織群像</button></li>
       </ol></div>
       <div class="toc-group toc-appendix"><h3>附錄<span class="toc-count">6 章＋名詞解釋</span></h3><ol>
         <li class="toc-item" data-search="附錄 A、格局：嚴格與寬鬆 格局 嚴式 放寬認定"><button type="button" class="toc-btn" data-goto="research-patterns">附錄 A、格局：嚴格與寬鬆</button></li><li class="toc-item" data-search="附錄 B、格局總覽（吉格 54＋凶格 21） 格局總覽 吉格 凶格"><button type="button" class="toc-btn" data-goto="research-patindex">附錄 B、格局總覽（吉格 54＋凶格 21）</button></li><li class="toc-item" data-search="附錄 C、虛星與曆算方法論 虛星 曆法"><button type="button" class="toc-btn" data-goto="research-xuxing">附錄 C、虛星與曆算方法論</button></li><li class="toc-item" data-search="附錄 D、證偽與機率思維 證偽 機率"><button type="button" class="toc-btn" data-goto="research-falsify">附錄 D、證偽與機率思維</button></li><li class="toc-item" data-search="附錄 E、斗數・八字・占星對照 八字 占星"><button type="button" class="toc-btn" data-goto="research-compare">附錄 E、斗數・八字・占星對照</button></li><li class="toc-item" data-search="附錄 F、命主身主與雜曜層次 命主 身主 雜曜"><button type="button" class="toc-btn" data-goto="research-mingzhu">附錄 F、命主身主與雜曜層次</button></li><li class="toc-item" data-search="附錄 名詞解釋 術語 三方四正 四化 飛星 商管名詞"><button type="button" class="toc-btn" data-goto="research-glossary">附錄 名詞解釋</button></li>
@@ -1041,7 +1047,7 @@ main>section:not(#chart-chapter) th{text-align:center}
 
   <section id="chart-chapter" class="chapter">
     <h2>二、排盤工具</h2>
-    <p class="lead">輸入出生年月日時、性別與派別即可排盤：命盤渲染、格局偵測、點宮詳解、飛化矩陣、雙盤對照、命盤概論與 AI 解盤指令包（不含姓名與出生日期）都在下方；派別考證、爭議選項、飛星引擎、小限／斗君／流曜、教學模式與黃金測試收在右下「排盤工具」抽屜。命例僅存本機瀏覽器。</p>
+    <p class="lead">輸入出生年月日時、性別與派別即可排盤：命盤渲染、格局偵測、點宮詳解、飛化矩陣、雙盤對照、命盤概論與 AI 解盤指令包（不含姓名與出生日期）都在下方；派別考證、爭議選項、飛星引擎、小限／斗君／流曜、研究模式與黃金測試收在右下「排盤工具」抽屜。命例僅存本機瀏覽器。</p>
     <div id="zwTool">
 
 <header>
@@ -1262,17 +1268,45 @@ main>section:not(#chart-chapter) th{text-align:center}
     <div class="research-content">
     <h4>一、核心拓撲：六組「二元對立與辯證」的軸線（六線）</h4>
     <p><b>本篇定位：</b>以下嘗試以哲學與系統工程的視角閱讀十二宮，屬作者詮釋框架，非各派共識，斗數古籍（《全書》《全集》）亦無此說；各派在四化表、閏月、亮度上本有異文，不宜宣稱整體「極具嚴密性」。十二宮兩兩相對成六條軸線是盤面幾何事實；對宮關係可解為互補、沖照、借星，不必然是黑格爾式「正—反—合」。</p>
-    <div class="tbl-scroll"><table class="research-tbl">
-      <thead><tr><th>軸線</th><th>常見別稱（口訣）</th><th>邏輯哲學定位（作者類比）</th><th>系統工程角色（工程比喻）</th><th>核心關鍵字</th></tr></thead>
-      <tbody>
-        <tr><td><b>命 ↔ 遷</b></td><td>生命線、活動線</td><td>存在 vs. 顯現（本我 vs. 他者視角）</td><td><b>總介面（I/O Port）</b></td><td>自我定位、環境反饋</td></tr>
-        <tr><td><b>兄 ↔ 友</b></td><td>成就線、費用線、助力線</td><td>同質親緣 vs. 異質社會（私域 vs. 公域）</td><td><b>側翼耦合器／仲介</b></td><td>合夥、轉介、緩衝、截流</td></tr>
-        <tr><td><b>夫 ↔ 官</b></td><td>事業線、行為線、婚姻線</td><td>私密契約 vs. 公共實踐（情感 vs. 行動）</td><td><b>雙核引擎／壓力閥</b></td><td>情感與事業的能量分流</td></tr>
-        <tr><td><b>子 ↔ 田</b></td><td>桃花線、娛樂線、財庫線</td><td>向外擴張 vs. 向內收斂（創造 vs. 積累）</td><td><b>蓄電池／庫存閘門</b></td><td>創造輸出 vs. 資產沉澱</td></tr>
-        <tr><td><b>財 ↔ 福</b></td><td>金錢線、享受線、愛好線</td><td>工具理性 vs. 價值理性（手段 vs. 目的）</td><td><b>調音台／意義轉換器</b></td><td>生存手段 vs. 生命目的</td></tr>
-        <tr><td><b>父 ↔ 疾</b></td><td>文書線、體質線、健康線、光明線</td><td>社會規訓 vs. 生物硬體（超我 vs. 本能）</td><td><b>邊界過濾網</b></td><td>體制門檻 vs. 肉身極限</td></tr>
-      </tbody>
-    </table></div>
+    <p class="tap-hint">點按展開內容，再點收合（同時只展開一格）（欄位：軸線｜常見別稱（口訣）｜邏輯哲學定位（作者類比）｜系統工程角色（工程比喻）｜核心關鍵字）</p>
+    <div class="fs-grid tap-grid" id="tapGrid1">
+        <article class="fs-item tap-item searchable" data-search="命 ↔ 遷 生命線、活動線 存在 vs. 顯現（本我 vs. 他者視角） 總介面（I/O Port） 自我定位、環境反饋">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid1-detail-1" aria-label="命 ↔ 遷，點開顯示內容">
+            <span class="fs-title"><span class="name">命 ↔ 遷</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid1-detail-1" hidden><dl><div><dt>常見別稱（口訣）</dt><dd>生命線、活動線</dd></div><div><dt>邏輯哲學定位（作者類比）</dt><dd>存在 vs. 顯現（本我 vs. 他者視角）</dd></div><div><dt>系統工程角色（工程比喻）</dt><dd><b>總介面（I/O Port）</b></dd></div><div><dt>核心關鍵字</dt><dd>自我定位、環境反饋</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="兄 ↔ 友 成就線、費用線、助力線 同質親緣 vs. 異質社會（私域 vs. 公域） 側翼耦合器／仲介 合夥、轉介、緩衝、截流">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid1-detail-2" aria-label="兄 ↔ 友，點開顯示內容">
+            <span class="fs-title"><span class="name">兄 ↔ 友</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid1-detail-2" hidden><dl><div><dt>常見別稱（口訣）</dt><dd>成就線、費用線、助力線</dd></div><div><dt>邏輯哲學定位（作者類比）</dt><dd>同質親緣 vs. 異質社會（私域 vs. 公域）</dd></div><div><dt>系統工程角色（工程比喻）</dt><dd><b>側翼耦合器／仲介</b></dd></div><div><dt>核心關鍵字</dt><dd>合夥、轉介、緩衝、截流</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="夫 ↔ 官 事業線、行為線、婚姻線 私密契約 vs. 公共實踐（情感 vs. 行動） 雙核引擎／壓力閥 情感與事業的能量分流">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid1-detail-3" aria-label="夫 ↔ 官，點開顯示內容">
+            <span class="fs-title"><span class="name">夫 ↔ 官</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid1-detail-3" hidden><dl><div><dt>常見別稱（口訣）</dt><dd>事業線、行為線、婚姻線</dd></div><div><dt>邏輯哲學定位（作者類比）</dt><dd>私密契約 vs. 公共實踐（情感 vs. 行動）</dd></div><div><dt>系統工程角色（工程比喻）</dt><dd><b>雙核引擎／壓力閥</b></dd></div><div><dt>核心關鍵字</dt><dd>情感與事業的能量分流</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="子 ↔ 田 桃花線、娛樂線、財庫線 向外擴張 vs. 向內收斂（創造 vs. 積累） 蓄電池／庫存閘門 創造輸出 vs. 資產沉澱">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid1-detail-4" aria-label="子 ↔ 田，點開顯示內容">
+            <span class="fs-title"><span class="name">子 ↔ 田</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid1-detail-4" hidden><dl><div><dt>常見別稱（口訣）</dt><dd>桃花線、娛樂線、財庫線</dd></div><div><dt>邏輯哲學定位（作者類比）</dt><dd>向外擴張 vs. 向內收斂（創造 vs. 積累）</dd></div><div><dt>系統工程角色（工程比喻）</dt><dd><b>蓄電池／庫存閘門</b></dd></div><div><dt>核心關鍵字</dt><dd>創造輸出 vs. 資產沉澱</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="財 ↔ 福 金錢線、享受線、愛好線 工具理性 vs. 價值理性（手段 vs. 目的） 調音台／意義轉換器 生存手段 vs. 生命目的">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid1-detail-5" aria-label="財 ↔ 福，點開顯示內容">
+            <span class="fs-title"><span class="name">財 ↔ 福</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid1-detail-5" hidden><dl><div><dt>常見別稱（口訣）</dt><dd>金錢線、享受線、愛好線</dd></div><div><dt>邏輯哲學定位（作者類比）</dt><dd>工具理性 vs. 價值理性（手段 vs. 目的）</dd></div><div><dt>系統工程角色（工程比喻）</dt><dd><b>調音台／意義轉換器</b></dd></div><div><dt>核心關鍵字</dt><dd>生存手段 vs. 生命目的</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="父 ↔ 疾 文書線、體質線、健康線、光明線 社會規訓 vs. 生物硬體（超我 vs. 本能） 邊界過濾網 體制門檻 vs. 肉身極限">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid1-detail-6" aria-label="父 ↔ 疾，點開顯示內容">
+            <span class="fs-title"><span class="name">父 ↔ 疾</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid1-detail-6" hidden><dl><div><dt>常見別稱（口訣）</dt><dd>文書線、體質線、健康線、光明線</dd></div><div><dt>邏輯哲學定位（作者類比）</dt><dd>社會規訓 vs. 生物硬體（超我 vs. 本能）</dd></div><div><dt>系統工程角色（工程比喻）</dt><dd><b>邊界過濾網</b></dd></div><div><dt>核心關鍵字</dt><dd>體制門檻 vs. 肉身極限</dd></div></dl></div>
+        </article>
+    </div>
     <blockquote><b>註（別稱源流）：</b>表中「常見別稱」為飛星諸派與坊間口訣之記憶鉤子，並非古籍《紫微斗數全書》統一硬性定名；「河洛派」歸屬未查得文獻，故不標派別。父疾線另有「光明線」之稱（北派整理，證據等級 C）。成就線、桃花線等逐線出處多屬現代整理、來源待核，實務上宜以立太極與飛星落點為準。「差序格局」一詞出自費孝通《鄉土中國》，借用於此；哲學定位與工程角色皆為作者類比／比喻，非量測、非判讀規則。</blockquote>
     <p><b>以下六條為哲理詮釋，非判讀口訣：</b></p>
     <ul>
@@ -1344,11 +1378,27 @@ main>section:not(#chart-chapter) th{text-align:center}
     <h4>四化飛星的學理基礎與爭議（含來因宮）</h4>
     <p><b>源流：</b>古籍四化只以<b>生年天干</b>安祿、權、科、忌四星（《全書》卷二〈安祿權科忌四星變化訣〉、《全集》〈定祿權科忌四化訣〉，證據等級 A）。把四化推廣到每一宮的宮干（宮干飛化）、自化（離心／向心）、飛化串連與來因宮，是近現代飛星與欽天體系的發展，古籍無此明文（B）。三合派以主星與三方四正為主、飛星派以宮→四化→星曜為序，兩者是判讀路徑之爭，不是誰「算錯」。</p>
     <p><b>來因宮：</b>取生年天干所在之宮（避子丑，理由「五虎遁重干」屬欽天說法，B/C），欽天門視為因果與資源的起點；三合派一般不用。本工具標示來因宮並附入 AI 指令包，讀者應知其派別屬性。</p>
-    <div class="tbl-scroll"><table class="research-tbl"><thead><tr><th>天干</th><th>全集（通行表）</th><th>全書傳本</th><th>中州（王亭之）</th><th>北派</th></tr></thead><tbody>
-      <tr><td><b>戊</b></td><td>貪陰右機（右弼科）</td><td>同通行</td><td>貪陰<b>陽</b>機（太陽科）</td><td>同通行</td></tr>
-      <tr><td><b>庚</b></td><td>陽武陰同（太陰科、天同忌）</td><td>傳本作「陰同」或「同相」；「同陰」為現代整理歸屬，無古籍原文</td><td>陽武<b>府</b>同（天府科）</td><td>陽武同<b>相</b>（天相忌，亦見葆和堂本《全書》）</td></tr>
-      <tr><td><b>壬</b></td><td>梁紫左武（左輔科）</td><td>梁紫<b>府</b>武（天府科，兩傳本一致）</td><td>梁紫府武</td><td>同通行</td></tr>
-    </tbody></table></div>
+    <p class="tap-hint">點按展開內容，再點收合（同時只展開一格）（欄位：天干｜全集（通行表）｜全書傳本｜中州（王亭之）｜北派）</p>
+    <div class="fs-grid tap-grid" id="tapGrid2">
+        <article class="fs-item tap-item searchable" data-search="戊 貪陰右機（右弼科） 同通行 貪陰 陽 機（太陽科） 同通行">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid2-detail-1" aria-label="戊，點開顯示內容">
+            <span class="fs-title"><span class="name">戊</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid2-detail-1" hidden><dl><div><dt>全集（通行表）</dt><dd>貪陰右機（右弼科）</dd></div><div><dt>全書傳本</dt><dd>同通行</dd></div><div><dt>中州（王亭之）</dt><dd>貪陰<b>陽</b>機（太陽科）</dd></div><div><dt>北派</dt><dd>同通行</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="庚 陽武陰同（太陰科、天同忌） 傳本作「陰同」或「同相」；「同陰」為現代整理歸屬，無古籍原文 陽武 府 同（天府科） 陽武同 相 （天相忌，亦見葆和堂本《全書》）">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid2-detail-2" aria-label="庚，點開顯示內容">
+            <span class="fs-title"><span class="name">庚</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid2-detail-2" hidden><dl><div><dt>全集（通行表）</dt><dd>陽武陰同（太陰科、天同忌）</dd></div><div><dt>全書傳本</dt><dd>傳本作「陰同」或「同相」；「同陰」為現代整理歸屬，無古籍原文</dd></div><div><dt>中州（王亭之）</dt><dd>陽武<b>府</b>同（天府科）</dd></div><div><dt>北派</dt><dd>陽武同<b>相</b>（天相忌，亦見葆和堂本《全書》）</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="壬 梁紫左武（左輔科） 梁紫 府 武（天府科，兩傳本一致） 梁紫府武 同通行">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid2-detail-3" aria-label="壬，點開顯示內容">
+            <span class="fs-title"><span class="name">壬</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid2-detail-3" hidden><dl><div><dt>全集（通行表）</dt><dd>梁紫左武（左輔科）</dd></div><div><dt>全書傳本</dt><dd>梁紫<b>府</b>武（天府科，兩傳本一致）</dd></div><div><dt>中州（王亭之）</dt><dd>梁紫府武</dd></div><div><dt>北派</dt><dd>同通行</dd></div></dl></div>
+        </article>
+    </div>
     <p>其餘七干各派一致。爭議集中在「輔弼入不入四化」與庚干一格；工具五派切換實際只換這張四化表，考證表已逐項標出處與未考證處。「欽天門戊干太陽化科」查無依據（戊太陽科是王亭之中州標誌），本工具不採。</p>
   </div>
   </section>
@@ -1364,14 +1414,45 @@ main>section:not(#chart-chapter) th{text-align:center}
     <p>易經以卦象、爻位表意，斗數以星曜、宮位表意，手法相通：<b>符號的意義不靠本身，靠它所在的位置與周邊關係</b>。爻要看當位、得中、應與比；星要看落宮、三方四正、對宮與夾宮。同一爻在不同卦裡意思不同，同一顆星換個宮位就換義，是同一種思維方式。</p>
     <h4>三、都重「時」與「變」，機制不同</h4>
     <p>易經講時中、變爻成之卦，《繫辭傳》說「窮則變，變則通，通則久」；斗數講大限、流年與四化飛星。兩邊都不把格局看成死的——結構是給定的，但時間一推，動力就流動。差別在機制：易的變是陰陽爻翻轉，斗數的變是天干引動星曜化祿、權、科、忌，再以飛化、自化、疊宮串連。</p>
-    <div class="tbl-scroll"><table class="research-tbl"><thead><tr><th>項目</th><th>易經</th><th>紫微斗數</th></tr></thead><tbody>
-      <tr><td><b>成書與性質</b></td><td>先秦經傳（卦爻辭＋十翼），兼占筮與義理</td><td>宋代以後成熟的命理系統，傳承托名陳摶一系，源流有爭議</td></tr>
-      <tr><td><b>基本單位</b></td><td>八卦、六十四卦、爻</td><td>星曜、十二宮、四化</td></tr>
-      <tr><td><b>輸入</b></td><td>所問之事，起卦得象</td><td>出生年月日時，排盤得結構</td></tr>
-      <tr><td><b>時間觀</b></td><td>一卦一時，貴在知時、時中</td><td>本命為體、大限流年為用，循環推進</td></tr>
-      <tr><td><b>變化機制</b></td><td>變爻、之卦、互卦、錯卦、綜卦</td><td>四化飛星、自化、疊宮、立太極轉宮</td></tr>
-      <tr><td><b>主要用途</b></td><td>決疑與修身：一事一占，或義理闡發</td><td>論命：一生結構與運限趨避</td></tr>
-    </tbody></table></div>
+    <p class="tap-hint">點按展開內容，再點收合（同時只展開一格）（欄位：項目｜易經｜紫微斗數）</p>
+    <div class="fs-grid tap-grid" id="tapGrid3">
+        <article class="fs-item tap-item searchable" data-search="成書與性質 先秦經傳（卦爻辭＋十翼），兼占筮與義理 宋代以後成熟的命理系統，傳承托名陳摶一系，源流有爭議">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid3-detail-1" aria-label="成書與性質，點開顯示內容">
+            <span class="fs-title"><span class="name">成書與性質</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid3-detail-1" hidden><dl><div><dt>易經</dt><dd>先秦經傳（卦爻辭＋十翼），兼占筮與義理</dd></div><div><dt>紫微斗數</dt><dd>宋代以後成熟的命理系統，傳承托名陳摶一系，源流有爭議</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="基本單位 八卦、六十四卦、爻 星曜、十二宮、四化">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid3-detail-2" aria-label="基本單位，點開顯示內容">
+            <span class="fs-title"><span class="name">基本單位</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid3-detail-2" hidden><dl><div><dt>易經</dt><dd>八卦、六十四卦、爻</dd></div><div><dt>紫微斗數</dt><dd>星曜、十二宮、四化</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="輸入 所問之事，起卦得象 出生年月日時，排盤得結構">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid3-detail-3" aria-label="輸入，點開顯示內容">
+            <span class="fs-title"><span class="name">輸入</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid3-detail-3" hidden><dl><div><dt>易經</dt><dd>所問之事，起卦得象</dd></div><div><dt>紫微斗數</dt><dd>出生年月日時，排盤得結構</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="時間觀 一卦一時，貴在知時、時中 本命為體、大限流年為用，循環推進">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid3-detail-4" aria-label="時間觀，點開顯示內容">
+            <span class="fs-title"><span class="name">時間觀</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid3-detail-4" hidden><dl><div><dt>易經</dt><dd>一卦一時，貴在知時、時中</dd></div><div><dt>紫微斗數</dt><dd>本命為體、大限流年為用，循環推進</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="變化機制 變爻、之卦、互卦、錯卦、綜卦 四化飛星、自化、疊宮、立太極轉宮">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid3-detail-5" aria-label="變化機制，點開顯示內容">
+            <span class="fs-title"><span class="name">變化機制</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid3-detail-5" hidden><dl><div><dt>易經</dt><dd>變爻、之卦、互卦、錯卦、綜卦</dd></div><div><dt>紫微斗數</dt><dd>四化飛星、自化、疊宮、立太極轉宮</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="主要用途 決疑與修身：一事一占，或義理闡發 論命：一生結構與運限趨避">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid3-detail-6" aria-label="主要用途，點開顯示內容">
+            <span class="fs-title"><span class="name">主要用途</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid3-detail-6" hidden><dl><div><dt>易經</dt><dd>決疑與修身：一事一占，或義理闡發</dd></div><div><dt>紫微斗數</dt><dd>論命：一生結構與運限趨避</dd></div></dl></div>
+        </article>
+    </div>
     <h4>四、實踐態度相通：憂患與趨避</h4>
     <p>易經的憂患意識——「居安思危」——落到斗數，就是看清牌面、知道哪裡使力、哪裡放手。兩者都不是宿命判決書，而是「知命之後如何自處」：格局是給定的，趨吉避凶本身就是行動。這也呼應「邏輯／哲理」篇的定位——盤面是牌面，不是判決。</p>
     <h4>五、邊界：三件不能混的事</h4>
@@ -1390,17 +1471,45 @@ main>section:not(#chart-chapter) th{text-align:center}
     <div class="research-content">
     <h4>斗數與地理風水：空間映射（居家／店面分論）</h4>
     <p>紫微斗數與地理風水同屬術數文化圈，共用天干地支、陰陽五行與方位語彙；但源流不同（斗數為虛星時間系統，堪輿為形勢／理氣的空間學），「同源」之說無文獻證據。斗數主<b>「人盤／時間軸」</b>，風水主<b>「地盤／空間場域」</b>。下表對應為<b>作者設計的空間思考框架，非風水派別（八宅、玄空飛星、形勢派）之說</b>，與正統堪輿無文獻傳承關係；其警語的實證基礎是環境常識——採光、噪音、動線、法規——而非象數對應。「藏風聚氣」「明堂」（門前空間）為風水傳統術語，此處作氛圍詞用。</p>
-    <div class="tbl-scroll"><table class="research-tbl">
-      <thead><tr><th>對應宮位／軸線</th><th>居家生活（藏風聚氣・安身）</th><th>店面營運（納氣引流・生財）</th></tr></thead>
-      <tbody>
-        <tr><td><b>田宅宮</b><br><small>（庫位／宅氣底盤）</small></td><td><b>臥室、核心起居空間、家庭資產</b><br>重採光、通風、動線安定與收納整潔，忌長期潮濕雜亂。</td><td><b>庫房、工作台、收銀／內場動線</b><br>重備料效率、設備穩定與空間容積，避免過手財或耗損。</td></tr>
-        <tr><td><b>命宮 ↔ 遷移宮</b><br><small>（總介面／明堂）</small></td><td><b>大門、玄關、窗景與採光</b><br>決定回家第一刻的放鬆感與對外隱私邊界。</td><td><b>店面招牌、騎樓、出入口與明堂</b><br>決定路人視線、進店意願與第一印象。</td></tr>
-        <tr><td><b>官祿宮 ↔ 夫妻宮</b><br><small>（運作與對待）</small></td><td><b>書房／工作桌、餐桌與共處區</b><br>反映在家是否能安靜專注，以及家人互動的舒緩度。</td><td><b>營業前台、出餐區、點餐與候位區</b><br>反映服務節奏、翻桌流暢度與客戶回訪意願。</td></tr>
-        <tr><td><b>財帛宮 ↔ 福德宮</b><br><small>（資源與靜氣）</small></td><td><b>居家舒適度、留白與休息角落</b><br>手段與目的的平衡：住得安穩，身心才得以修復。</td><td><b>定價策略、結帳體驗與空間氛圍</b><br>顧客不只為剛需買單，也為便利與感受停留。</td></tr>
-        <tr><td><b>兄友線</b><br><small>（側翼耦合／人流）</small></td><td><b>鄰里關係、公共梯間與採光棟距</b><br>外圍環境是否清靜、鄰居素質與出入安全。</td><td><b>街邊人流、鄰店生態、外送與熟客圈</b><br>決定外部導流是「互相托舉」還是「惡性截流」。</td></tr>
-        <tr><td><b>父疾線</b><br><small>（規訓與硬體極限）</small></td><td><b>建築結構、水電管線、噪音與採光</b><br>硬體健康永遠優先，遇煞忌提示「先修漏、先安檢」。</td><td><b>租約條款、消防衛生、排煙與法規</b><br>體制與硬體是營運底線，合規比擺件更關鍵。</td></tr>
-      </tbody>
-    </table></div>
+    <p class="tap-hint">點按展開內容，再點收合（同時只展開一格）（欄位：對應宮位／軸線｜居家生活（藏風聚氣・安身）｜店面營運（納氣引流・生財））</p>
+    <div class="fs-grid tap-grid" id="tapGrid4">
+        <article class="fs-item tap-item searchable" data-search="田宅宮 （庫位／宅氣底盤） 臥室、核心起居空間、家庭資產 重採光、通風、動線安定與收納整潔，忌長期潮濕雜亂。 庫房、工作台、收銀／內場動線 重備料效率、設備穩定與空間容積，避免過手財或耗損。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid4-detail-1" aria-label="田宅宮 （庫位／宅氣底盤），點開顯示內容">
+            <span class="fs-title"><span class="name">田宅宮 （庫位／宅氣底盤）</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid4-detail-1" hidden><dl><div><dt>居家生活（藏風聚氣・安身）</dt><dd><b>臥室、核心起居空間、家庭資產</b><br>重採光、通風、動線安定與收納整潔，忌長期潮濕雜亂。</dd></div><div><dt>店面營運（納氣引流・生財）</dt><dd><b>庫房、工作台、收銀／內場動線</b><br>重備料效率、設備穩定與空間容積，避免過手財或耗損。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="命宮 ↔ 遷移宮 （總介面／明堂） 大門、玄關、窗景與採光 決定回家第一刻的放鬆感與對外隱私邊界。 店面招牌、騎樓、出入口與明堂 決定路人視線、進店意願與第一印象。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid4-detail-2" aria-label="命宮 ↔ 遷移宮 （總介面／明堂），點開顯示內容">
+            <span class="fs-title"><span class="name">命宮 ↔ 遷移宮 （總介面／明堂）</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid4-detail-2" hidden><dl><div><dt>居家生活（藏風聚氣・安身）</dt><dd><b>大門、玄關、窗景與採光</b><br>決定回家第一刻的放鬆感與對外隱私邊界。</dd></div><div><dt>店面營運（納氣引流・生財）</dt><dd><b>店面招牌、騎樓、出入口與明堂</b><br>決定路人視線、進店意願與第一印象。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="官祿宮 ↔ 夫妻宮 （運作與對待） 書房／工作桌、餐桌與共處區 反映在家是否能安靜專注，以及家人互動的舒緩度。 營業前台、出餐區、點餐與候位區 反映服務節奏、翻桌流暢度與客戶回訪意願。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid4-detail-3" aria-label="官祿宮 ↔ 夫妻宮 （運作與對待），點開顯示內容">
+            <span class="fs-title"><span class="name">官祿宮 ↔ 夫妻宮 （運作與對待）</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid4-detail-3" hidden><dl><div><dt>居家生活（藏風聚氣・安身）</dt><dd><b>書房／工作桌、餐桌與共處區</b><br>反映在家是否能安靜專注，以及家人互動的舒緩度。</dd></div><div><dt>店面營運（納氣引流・生財）</dt><dd><b>營業前台、出餐區、點餐與候位區</b><br>反映服務節奏、翻桌流暢度與客戶回訪意願。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="財帛宮 ↔ 福德宮 （資源與靜氣） 居家舒適度、留白與休息角落 手段與目的的平衡：住得安穩，身心才得以修復。 定價策略、結帳體驗與空間氛圍 顧客不只為剛需買單，也為便利與感受停留。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid4-detail-4" aria-label="財帛宮 ↔ 福德宮 （資源與靜氣），點開顯示內容">
+            <span class="fs-title"><span class="name">財帛宮 ↔ 福德宮 （資源與靜氣）</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid4-detail-4" hidden><dl><div><dt>居家生活（藏風聚氣・安身）</dt><dd><b>居家舒適度、留白與休息角落</b><br>手段與目的的平衡：住得安穩，身心才得以修復。</dd></div><div><dt>店面營運（納氣引流・生財）</dt><dd><b>定價策略、結帳體驗與空間氛圍</b><br>顧客不只為剛需買單，也為便利與感受停留。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="兄友線 （側翼耦合／人流） 鄰里關係、公共梯間與採光棟距 外圍環境是否清靜、鄰居素質與出入安全。 街邊人流、鄰店生態、外送與熟客圈 決定外部導流是「互相托舉」還是「惡性截流」。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid4-detail-5" aria-label="兄友線 （側翼耦合／人流），點開顯示內容">
+            <span class="fs-title"><span class="name">兄友線 （側翼耦合／人流）</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid4-detail-5" hidden><dl><div><dt>居家生活（藏風聚氣・安身）</dt><dd><b>鄰里關係、公共梯間與採光棟距</b><br>外圍環境是否清靜、鄰居素質與出入安全。</dd></div><div><dt>店面營運（納氣引流・生財）</dt><dd><b>街邊人流、鄰店生態、外送與熟客圈</b><br>決定外部導流是「互相托舉」還是「惡性截流」。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="父疾線 （規訓與硬體極限） 建築結構、水電管線、噪音與採光 硬體健康永遠優先，遇煞忌提示「先修漏、先安檢」。 租約條款、消防衛生、排煙與法規 體制與硬體是營運底線，合規比擺件更關鍵。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid4-detail-6" aria-label="父疾線 （規訓與硬體極限），點開顯示內容">
+            <span class="fs-title"><span class="name">父疾線 （規訓與硬體極限）</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid4-detail-6" hidden><dl><div><dt>居家生活（藏風聚氣・安身）</dt><dd><b>建築結構、水電管線、噪音與採光</b><br>硬體健康永遠優先，遇煞忌提示「先修漏、先安檢」。</dd></div><div><dt>店面營運（納氣引流・生財）</dt><dd><b>租約條款、消防衛生、排煙與法規</b><br>體制與硬體是營運底線，合規比擺件更關鍵。</dd></div></dl></div>
+        </article>
+    </div>
     <blockquote><b>⚠️ 警語與使用邊界：</b><br>
     1. <b>文學與象數映射 ≠ 物理實證</b>：風水與斗數的對應屬於「空間思考框架」，不可取代採光、通風、動線、噪音、租約、結構安全與財務試算等客觀條件。<br>
     2. <b>勿迷信單一方位貼標籤</b>：同一空間對不同命主有不同體感，遇宮位化忌或煞星時，應優先檢查「漏水、悶熱、動線阻塞、法規風險」等實際問題，而非盲目購買開運擺件。<br>
@@ -1622,7 +1731,7 @@ main>section:not(#chart-chapter) th{text-align:center}
   </section>
 
 
-  <div class="part-divider" id="part4"><div class="part-no">第四部</div><h2>封神對應</h2><p>借《封神演義》人物記星性：後世附會、教學記憶工具，不是斗數經典學理。</p></div>
+  <div class="part-divider" id="part4"><div class="part-no">第四部</div><h2>封神對應</h2><p>借《封神演義》人物記星性：後世附會、個人研究記憶工具，不是斗數經典學理。</p></div>
 
   <section id="fengshen-origin" class="chapter">
     <h2>十九、封神與斗數：源流與邊界</h2>
@@ -1630,16 +1739,16 @@ main>section:not(#chart-chapter) th{text-align:center}
     <h3>封神情節是什麼</h3>
     <p>《封神演義》是明代成書的神魔小說，寫商周易代之際，姜子牙輔佐周武王伐紂，戰死者魂歸封神台，最後按榜封三百六十五位正神。書中人物因此與星宿神位綁在一起：伯邑考封中天紫微北極大帝、黃飛虎封東嶽泰山天齊仁聖大帝、聞仲封九天應元雷聲普化天尊，都是小說情節的一部分。</p>
     <h3>星曜配人物的附會源流</h3>
-    <p>斗數的星曜系統成型與流傳有自己的脈絡（見第一部介紹與附錄 C），星名多為虛星符號，與《封神演義》的成書、封神情節是兩條線。後世民間與教學圈把兩條線接起來：借小說人物替抽象星曜找臉孔，方便記憶與講解。這種對應是<b>後世附會</b>，各家版本有出入——例如廉貞一說費仲、一說惡來；巨門馬千金出自民間傳說；輔星煞星的對應分歧更大。</p>
+    <p>斗數的星曜系統成型與流傳有自己的脈絡（見第一部介紹與附錄 C），星名多為虛星符號，與《封神演義》的成書、封神情節是兩條線。後世民間與研究者把兩條線接起來：借小說人物替抽象星曜找臉孔，方便記憶與理解。這種對應是<b>後世附會</b>，各家版本有出入——例如廉貞一說費仲、一說惡來；巨門馬千金出自民間傳說；輔星煞星的對應分歧更大。</p>
     <div class="boundary">
       <h3>邊界——先講清楚</h3>
       <ul>
         <li><b>非斗數經典學理。</b>《紫微斗數全書》《全集》沒有這套人物對應；判讀命盤的依據仍是星曜、宮位、四化與格局，不是人物劇情。</li>
         <li><b>不以人物斷命。</b>命宮破軍不等於「紂王命」，天機坐命也不保證有姜子牙的際遇。人物是原型與記憶鉤子，不是判決。</li>
-        <li><b>版本分歧要標示。</b>本部凡異說處都註明；輔煞雜曜一章分正神名單呼應、作者教學對應、坊間著作配置三級，其中有疑議者標註「坊間著作配置，本書不支持」，僅錄以供對照，不冒充通行定本。</li>
+        <li><b>版本分歧要標示。</b>本部凡異說處都註明；輔煞雜曜一章分正神名單呼應、作者研究對應、坊間著作配置三級，其中有疑議者標註「坊間著作配置，本書不支持」，僅錄以供對照，不冒充通行定本。</li>
       </ul>
     </div>
-    <h3>定位：人物原型與教學記憶工具</h3>
+    <h3>定位：人物原型與個人研究記憶工具</h3>
     <p>本部的定位只有兩個：一是<b>記憶工具</b>——先記住姜子牙的謀、聞仲的掌印、妲己的慾望，再回頭對照天機、天相、貪狼的星性；二是<b>人物原型</b>——把封神人物接回第三部的組織角色，讓角色盤點多一組有血有肉的參照（第二十二章）。用法順序是「人物 → 星性 → 回到盤面與組織」，不要倒過來拿劇情套人。</p>
   </section>
 
@@ -1659,7 +1768,7 @@ main>section:not(#chart-chapter) th{text-align:center}
 
   <section id="fengshen-aux" class="chapter">
     <h2>二十一、輔星、煞星與雜曜封神人物</h2>
-    <p class="lead">輔煞雜曜的封神對應分歧比主星大得多：主星對應在民間教材較通行，輔煞雜曜各家出入甚大、沒有定本。本章分三級標示——<b>正神名單呼應</b>（火星・羅宣、鈴星・火靈聖母，星名與封神正神名單呼應）、<b>作者教學對應</b>（文昌・周公旦、祿存・散宜生、天馬・哪吒、地劫・蕭升，本書的教學記憶對應，版本分歧）、<b>坊間著作配置（本書不支持）</b>（其餘八格為坊間著作的配置，配法可議，本書不支持，僅錄以供對照，勿作記星依據；不支持理由見各格展開內容）。記星性為主，人物為輔。每格只顯示星名＋人物名與標示，點開才顯示全內容，再點收合、同時只展開一格。</p>
+    <p class="lead">輔煞雜曜的封神對應分歧比主星大得多：主星對應在民間教材較通行，輔煞雜曜各家出入甚大、沒有定本。本章分三級標示——<b>正神名單呼應</b>（火星・羅宣、鈴星・火靈聖母，星名與封神正神名單呼應）、<b>作者研究對應</b>（文昌・周公旦、祿存・散宜生、天馬・哪吒、地劫・蕭升，本書的個人研究記憶對應，版本分歧）、<b>坊間著作配置（本書不支持）</b>（其餘八格為坊間著作的配置，配法可議，本書不支持，僅錄以供對照，勿作記星依據；不支持理由見各格展開內容）。記星性為主，人物為輔。每格只顯示星名＋人物名與標示，點開才顯示全內容，再點收合、同時只展開一格。</p>
     <div class="gpat-tools fs-tools">
       <div class="gpat-searchrow">
         <input id="fsAuxSearch" type="search" placeholder="搜尋星名或人物：如 左輔、哪吒、楊戩…" aria-label="搜尋輔星煞星雜曜封神人物">
@@ -1697,14 +1806,14 @@ main>section:not(#chart-chapter) th{text-align:center}
             <button type="button" class="copy-btn" data-copy-aux="1">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-2" data-search="文昌 周公旦 封神 周公旦（教學對應・版本分歧） 文書、制度與禮樂：把經驗寫成規矩的人。">
+        <article class="fs-item searchable" id="fengshen-aux-2" data-search="文昌 周公旦 封神 周公旦（研究對應・版本分歧） 文書、制度與禮樂：把經驗寫成規矩的人。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-2" aria-label="文昌・周公旦，點開顯示全內容">
             <span class="fs-title"><span class="name">文昌</span>・<span class="role">周公旦</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">文星</span><span class="fs-tag alt">教學對應</span></span>
+            <span class="fs-tags"><span class="fs-tag">文星</span><span class="fs-tag alt">研究對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-2" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>周公旦（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>周公旦（研究對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>文書、制度與禮樂：把經驗寫成規矩的人。</dd></div>
             </dl>
             <button type="button" class="copy-btn" data-copy-aux="2">複製人物卡</button>
@@ -1752,27 +1861,27 @@ main>section:not(#chart-chapter) th{text-align:center}
             <button type="button" class="copy-btn" data-copy-aux="5">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-6" data-search="祿存 散宜生 封神 散宜生（教學對應・版本分歧） 守財與籌措：為贖文王備齊寶物，資源要守也要會用。">
+        <article class="fs-item searchable" id="fengshen-aux-6" data-search="祿存 散宜生 封神 散宜生（研究對應・版本分歧） 守財與籌措：為贖文王備齊寶物，資源要守也要會用。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-6" aria-label="祿存・散宜生，點開顯示全內容">
             <span class="fs-title"><span class="name">祿存</span>・<span class="role">散宜生</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">教學對應</span></span>
+            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">研究對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-6" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>散宜生（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>散宜生（研究對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>守財與籌措：為贖文王備齊寶物，資源要守也要會用。</dd></div>
             </dl>
             <button type="button" class="copy-btn" data-copy-aux="6">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-7" data-search="天馬 哪吒 封神 哪吒（教學對應・版本分歧） 奔波與速度：風火輪一踩，動起來才有機會，也主勞碌。">
+        <article class="fs-item searchable" id="fengshen-aux-7" data-search="天馬 哪吒 封神 哪吒（研究對應・版本分歧） 奔波與速度：風火輪一踩，動起來才有機會，也主勞碌。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-7" aria-label="天馬・哪吒，點開顯示全內容">
             <span class="fs-title"><span class="name">天馬</span>・<span class="role">哪吒</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">教學對應</span></span>
+            <span class="fs-tags"><span class="fs-tag">祿馬</span><span class="fs-tag alt">研究對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-7" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>哪吒（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>哪吒（研究對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>奔波與速度：風火輪一踩，動起來才有機會，也主勞碌。</dd></div>
             </dl>
             <button type="button" class="copy-btn" data-copy-aux="7">複製人物卡</button>
@@ -1846,14 +1955,14 @@ main>section:not(#chart-chapter) th{text-align:center}
             <button type="button" class="copy-btn" data-copy-aux="12">複製人物卡</button>
           </div>
         </article>
-        <article class="fs-item searchable" id="fengshen-aux-13" data-search="地劫 蕭升 封神 蕭升（教學對應・版本分歧） 破耗與劫奪：落寶金錢一出，寶物易手，投入要有停損。">
+        <article class="fs-item searchable" id="fengshen-aux-13" data-search="地劫 蕭升 封神 蕭升（研究對應・版本分歧） 破耗與劫奪：落寶金錢一出，寶物易手，投入要有停損。">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs-aux-detail-13" aria-label="地劫・蕭升，點開顯示全內容">
             <span class="fs-title"><span class="name">地劫</span>・<span class="role">蕭升</span></span><span class="fs-chev" aria-hidden="true">›</span>
-            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">教學對應</span></span>
+            <span class="fs-tags"><span class="fs-tag">煞星</span><span class="fs-tag alt">研究對應</span></span>
           </button>
           <div class="fs-detail" id="fs-aux-detail-13" hidden>
             <dl>
-              <div><dt>人物（標示）</dt><dd>蕭升（教學對應・版本分歧）</dd></div>
+              <div><dt>人物（標示）</dt><dd>蕭升（研究對應・版本分歧）</dd></div>
               <div><dt>一句星性</dt><dd>破耗與劫奪：落寶金錢一出，寶物易手，投入要有停損。</dd></div>
             </dl>
             <button type="button" class="copy-btn" data-copy-aux="13">複製人物卡</button>
@@ -1867,19 +1976,94 @@ main>section:not(#chart-chapter) th{text-align:center}
     <h2>二十二、人物原型與組織群像</h2>
     <p class="lead">把封神人物接回第三部商管組織系統：人物是原型的臉，組織角色是原型的用。以下對照與格局群像均為<b>作者詮釋</b>，不是古籍或小說原意。</p>
     <h3>人物原型對照</h3>
-    <div class="tbl-scroll"><table>
-      <thead><tr><th>人物</th><th>組織原型</th><th>一句話</th></tr></thead>
-      <tbody>
-        <tr><td><span class="star-name">姜子牙</span></td><td data-label="組織原型">天機・軍師</td><td data-label="一句話">謀劃與應變的中樞，不在台前搶功；團隊缺軍師，先補這個位置。</td></tr>
-        <tr><td><span class="star-name">聞仲</span></td><td data-label="組織原型">天相・COO</td><td data-label="一句話">掌印協調、主持大局；COO 權限要夠，否則只是傳話筒。</td></tr>
-        <tr><td><span class="star-name">比干</span></td><td data-label="組織原型">太陽・稽核直諫</td><td data-label="一句話">說真話的人要被制度保護，剖心式的直諫是組織的損失。</td></tr>
-        <tr><td><span class="star-name">妲己</span></td><td data-label="組織原型">貪狼・慾望行銷</td><td data-label="一句話">慾望與魅力能造勢，失控時燒掉的是品牌與江山。</td></tr>
-        <tr><td><span class="star-name">紂王</span></td><td data-label="組織原型">破軍・破壞失控警示</td><td data-label="一句話">只破不立、拒諫飾非，是轉型失敗最常見的死法。</td></tr>
-        <tr><td><span class="star-name">伯邑考</span></td><td data-label="組織原型">紫微・孤君無輔</td><td data-label="一句話">決策核心身邊沒有輔弼昌曲，位置越高越危險。</td></tr>
-        <tr><td><span class="star-name">周文王</span></td><td data-label="組織原型">天同・文化奠基</td><td data-label="一句話">先安人心、立價值，事業才有地基。</td></tr>
-        <tr><td><span class="star-name">黃飛虎</span></td><td data-label="組織原型">武曲・紀律執行</td><td data-label="一句話">底線被踩時果斷決裂，紀律不是口號。</td></tr>
-      </tbody>
-    </table></div>
+    <p class="tap-hint">十四主星人物原型，點按人物展開一句話，再點收合（同時只展開一格）（欄位：人物｜組織原型｜一句話）</p>
+    <div class="fs-grid tap-grid" id="orgProtoGrid">
+        <article class="fs-item tap-item searchable" data-search="伯邑考 紫微・孤君無輔 決策核心身邊沒有輔弼昌曲，位置越高越危險。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-1" aria-label="伯邑考・紫微・孤君無輔，點開顯示內容">
+            <span class="fs-title"><span class="name">伯邑考</span>・<span class="role">紫微・孤君無輔</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-1" hidden><dl><div><dt>一句話</dt><dd>決策核心身邊沒有輔弼昌曲，位置越高越危險。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="姜子牙 天機・軍師 謀劃與應變的中樞，不在台前搶功；團隊缺軍師，先補這個位置。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-2" aria-label="姜子牙・天機・軍師，點開顯示內容">
+            <span class="fs-title"><span class="name">姜子牙</span>・<span class="role">天機・軍師</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-2" hidden><dl><div><dt>一句話</dt><dd>謀劃與應變的中樞，不在台前搶功；團隊缺軍師，先補這個位置。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="比干 太陽・稽核直諫 說真話的人要被制度保護，剖心式的直諫是組織的損失。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-3" aria-label="比干・太陽・稽核直諫，點開顯示內容">
+            <span class="fs-title"><span class="name">比干</span>・<span class="role">太陽・稽核直諫</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-3" hidden><dl><div><dt>一句話</dt><dd>說真話的人要被制度保護，剖心式的直諫是組織的損失。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="黃飛虎 武曲・紀律執行 底線被踩時果斷決裂，紀律不是口號。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-4" aria-label="黃飛虎・武曲・紀律執行，點開顯示內容">
+            <span class="fs-title"><span class="name">黃飛虎</span>・<span class="role">武曲・紀律執行</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-4" hidden><dl><div><dt>一句話</dt><dd>底線被踩時果斷決裂，紀律不是口號。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="周文王 天同・文化奠基 先安人心、立價值，事業才有地基。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-5" aria-label="周文王・天同・文化奠基，點開顯示內容">
+            <span class="fs-title"><span class="name">周文王</span>・<span class="role">天同・文化奠基</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-5" hidden><dl><div><dt>一句話</dt><dd>先安人心、立價值，事業才有地基。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="費仲 廉貞・法遵反面警示 制度在手卻拿來整人，法遵就變成權力的刀；規矩先要綁住用規矩的人。 異說：一說廉貞對應惡來，版本分歧，錄而不從。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-6" aria-label="費仲・廉貞・法遵反面警示，點開顯示內容">
+            <span class="fs-title"><span class="name">費仲</span>・<span class="role">廉貞・法遵反面警示</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-6" hidden><dl><div><dt>一句話</dt><dd>制度在手卻拿來整人，法遵就變成權力的刀；規矩先要綁住用規矩的人。</dd></div><div><dt>標示</dt><dd>異說：一說廉貞對應惡來，版本分歧，錄而不從。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="姜皇后 天府・府庫守成 守住家底與後勤的人最不起眼，家底一空，前線再勇也撐不久。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-7" aria-label="姜皇后・天府・府庫守成，點開顯示內容">
+            <span class="fs-title"><span class="name">姜皇后</span>・<span class="role">天府・府庫守成</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-7" hidden><dl><div><dt>一句話</dt><dd>守住家底與後勤的人最不起眼，家底一空，前線再勇也撐不久。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="賈氏 太陰・內部營運 細膩、內在、重情與名節，情緒與積累都在暗處；內部營運與私域經營靠的是這份看不見的用心，名節受辱時，組織的溫度先冷。 作者淺見：太陰亦可取西岐太姒，細膩經營人心與內部秩序；此屬作者個人淺見，非通行對應，通行原型仍為賈氏。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-8" aria-label="賈氏・太陰・內部營運，點開顯示內容">
+            <span class="fs-title"><span class="name">賈氏</span>・<span class="role">太陰・內部營運</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-8" hidden><dl><div><dt>一句話</dt><dd>細膩、內在、重情與名節，情緒與積累都在暗處；內部營運與私域經營靠的是這份看不見的用心，名節受辱時，組織的溫度先冷。</dd></div><div><dt>標示</dt><dd>作者淺見：太陰亦可取西岐太姒，細膩經營人心與內部秩序；此屬作者個人淺見，非通行對應，通行原型仍為賈氏。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="妲己 貪狼・慾望行銷 慾望與魅力能造勢，失控時燒掉的是品牌與江山。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-9" aria-label="妲己・貪狼・慾望行銷，點開顯示內容">
+            <span class="fs-title"><span class="name">妲己</span>・<span class="role">貪狼・慾望行銷</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-9" hidden><dl><div><dt>一句話</dt><dd>慾望與魅力能造勢，失控時燒掉的是品牌與江山。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="馬千金 巨門・諫官法務 一張嘴能談判也能惹禍，開口前先分清是諫言還是口舌。 馬千金出自民間傳說，非小說人物，錄而不從。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-10" aria-label="馬千金・巨門・諫官法務，點開顯示內容">
+            <span class="fs-title"><span class="name">馬千金</span>・<span class="role">巨門・諫官法務</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-10" hidden><dl><div><dt>一句話</dt><dd>一張嘴能談判也能惹禍，開口前先分清是諫言還是口舌。</dd></div><div><dt>標示</dt><dd>馬千金出自民間傳說，非小說人物，錄而不從。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="聞仲 天相・COO 掌印協調、主持大局；COO 權限要夠，否則只是傳話筒。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-11" aria-label="聞仲・天相・COO，點開顯示內容">
+            <span class="fs-title"><span class="name">聞仲</span>・<span class="role">天相・COO</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-11" hidden><dl><div><dt>一句話</dt><dd>掌印協調、主持大局；COO 權限要夠，否則只是傳話筒。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="李靖 天梁・監察守成 持重守成、替組織看風險；老成不是保守，是知道哪裡不能賭。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-12" aria-label="李靖・天梁・監察守成，點開顯示內容">
+            <span class="fs-title"><span class="name">李靖</span>・<span class="role">天梁・監察守成</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-12" hidden><dl><div><dt>一句話</dt><dd>持重守成、替組織看風險；老成不是保守，是知道哪裡不能賭。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="鄧九公 七殺・攻堅變革 攻堅的將領要的是目標與後援，只給勇、不給路，硬仗會打成消耗戰。 第二十章通行對應作黃天化，本表作者淺見取鄧九公。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-13" aria-label="鄧九公・七殺・攻堅變革，點開顯示內容">
+            <span class="fs-title"><span class="name">鄧九公</span>・<span class="role">七殺・攻堅變革</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-13" hidden><dl><div><dt>一句話</dt><dd>攻堅的將領要的是目標與後援，只給勇、不給路，硬仗會打成消耗戰。</dd></div><div><dt>標示</dt><dd>第二十章通行對應作黃天化，本表作者淺見取鄧九公。</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="紂王 破軍・破壞失控警示 只破不立、拒諫飾非，是轉型失敗最常見的死法。">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="orgProtoGrid-detail-14" aria-label="紂王・破軍・破壞失控警示，點開顯示內容">
+            <span class="fs-title"><span class="name">紂王</span>・<span class="role">破軍・破壞失控警示</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="orgProtoGrid-detail-14" hidden><dl><div><dt>一句話</dt><dd>只破不立、拒諫飾非，是轉型失敗最常見的死法。</dd></div></dl></div>
+        </article>
+    </div>
+    <p class="tap-hint">※ 以上人物原型對照為作者個人淺見，屬作者個人研究，非斗數經典學理；與第二十章民間通行對應不同處，已於各格標示。</p>
     <h3>格局群像（作者詮釋）</h3>
     <div class="grid c3">
       <div class="card layer-card"><h3>君臣慶會＝文王得姜尚</h3><p>紫微坐鎮、輔弼昌曲齊會的經營團隊，畫面就是文王渭水聘姜子牙：決策核心找對軍師，幕僚、文件、貴人俱全，組織才走得遠。對照第三部第十七章的經營團隊齊備型。</p></div>
@@ -1909,13 +2093,39 @@ main>section:not(#chart-chapter) th{text-align:center}
     <div class="research-content">
     <h4>格局論的成立條件：嚴格與寬鬆</h4>
     <p>格局名多出〈骨髓賦〉〈定貴局〉等古賦與後世整理，條件常被現代放寬。<b>本工具偵測採放寬認定</b>，名稱出現不等於古書嚴格成格，更不等於吉凶定論；判讀須查破格（煞、忌、空、劫沖破）並回到三方四正整體。</p>
-    <div class="tbl-scroll"><table class="research-tbl"><thead><tr><th>格局</th><th>嚴式（古書／嚴格整理）</th><th>工具採式（放寬認定）</th></tr></thead><tbody>
-      <tr><td><b>君臣慶會</b></td><td>紫微與左輔右弼同守命宮</td><td>紫微坐命＋三方四正會齊輔弼</td></tr>
-      <tr><td><b>機月同梁</b></td><td>正格限寅、申命宮三方齊會</td><td>命宮三方四正齊會機月同梁四星（不限宮位）</td></tr>
-      <tr><td><b>火貪／鈴貪</b></td><td>貪狼與火／鈴同守命宮且廟旺</td><td>貪狼坐命＋三方會火或鈴</td></tr>
-      <tr><td><b>日月並明</b></td><td>太陽太陰皆廟旺會照</td><td>日月在三方四正會照（未檢亮度）</td></tr>
-      <tr><td><b>六吉嘉會</b></td><td>六吉星齊會（門檻各家不一）</td><td>六吉中四顆以上會照（工具自定門檻）</td></tr>
-    </tbody></table></div>
+    <p class="tap-hint">點按展開內容，再點收合（同時只展開一格）（欄位：格局｜嚴式（古書／嚴格整理）｜工具採式（放寬認定））</p>
+    <div class="fs-grid tap-grid" id="tapGrid6">
+        <article class="fs-item tap-item searchable" data-search="君臣慶會 紫微與左輔右弼同守命宮 紫微坐命＋三方四正會齊輔弼">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid6-detail-1" aria-label="君臣慶會，點開顯示內容">
+            <span class="fs-title"><span class="name">君臣慶會</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid6-detail-1" hidden><dl><div><dt>嚴式（古書／嚴格整理）</dt><dd>紫微與左輔右弼同守命宮</dd></div><div><dt>工具採式（放寬認定）</dt><dd>紫微坐命＋三方四正會齊輔弼</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="機月同梁 正格限寅、申命宮三方齊會 命宮三方四正齊會機月同梁四星（不限宮位）">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid6-detail-2" aria-label="機月同梁，點開顯示內容">
+            <span class="fs-title"><span class="name">機月同梁</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid6-detail-2" hidden><dl><div><dt>嚴式（古書／嚴格整理）</dt><dd>正格限寅、申命宮三方齊會</dd></div><div><dt>工具採式（放寬認定）</dt><dd>命宮三方四正齊會機月同梁四星（不限宮位）</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="火貪／鈴貪 貪狼與火／鈴同守命宮且廟旺 貪狼坐命＋三方會火或鈴">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid6-detail-3" aria-label="火貪／鈴貪，點開顯示內容">
+            <span class="fs-title"><span class="name">火貪／鈴貪</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid6-detail-3" hidden><dl><div><dt>嚴式（古書／嚴格整理）</dt><dd>貪狼與火／鈴同守命宮且廟旺</dd></div><div><dt>工具採式（放寬認定）</dt><dd>貪狼坐命＋三方會火或鈴</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="日月並明 太陽太陰皆廟旺會照 日月在三方四正會照（未檢亮度）">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid6-detail-4" aria-label="日月並明，點開顯示內容">
+            <span class="fs-title"><span class="name">日月並明</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid6-detail-4" hidden><dl><div><dt>嚴式（古書／嚴格整理）</dt><dd>太陽太陰皆廟旺會照</dd></div><div><dt>工具採式（放寬認定）</dt><dd>日月在三方四正會照（未檢亮度）</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="六吉嘉會 六吉星齊會（門檻各家不一） 六吉中四顆以上會照（工具自定門檻）">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid6-detail-5" aria-label="六吉嘉會，點開顯示內容">
+            <span class="fs-title"><span class="name">六吉嘉會</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid6-detail-5" hidden><dl><div><dt>嚴式（古書／嚴格整理）</dt><dd>六吉星齊會（門檻各家不一）</dd></div><div><dt>工具採式（放寬認定）</dt><dd>六吉中四顆以上會照（工具自定門檻）</dd></div></dl></div>
+        </article>
+    </div>
     <p>各格局的成立條件與工具是否自動偵測，見次篇「格局總覽（附錄）」索引表。</p>
     <p>放寬認定的好處是「提示值得看的組合」，代價是成格率上升、稀有度下降。AI 指令包已附偵測條件並要求查破格，避免 AI 把放寬認定講成古書定論。本工具不做格局吉凶排行榜或星曜力量量化分數——無文獻與統計基礎，易成偽精確。</p>
   </div>
@@ -3056,11 +3266,27 @@ main>section:not(#chart-chapter) th{text-align:center}
     <h2>附錄 E、斗數・八字・占星對照</h2>
     <div class="research-content">
     <h4>斗數與八字／占星的方法論對照</h4>
-    <div class="tbl-scroll"><table class="research-tbl"><thead><tr><th>項目</th><th>紫微斗數</th><th>八字（四柱）</th><th>占星（西洋）</th></tr></thead><tbody>
-      <tr><td><b>時間基準</b></td><td>農曆年月日時</td><td>節氣四柱（立春換年、節換月）</td><td>實體星曆與出生地經緯</td></tr>
-      <tr><td><b>星曜性質</b></td><td>虛星符號系統</td><td>干支五行生剋</td><td>實體天體位置</td></tr>
-      <tr><td><b>空間邏輯</b></td><td>十二宮宮職與三方四正</td><td>十神與旺衰格局</td><td>宮位、相位、星座</td></tr>
-    </tbody></table></div>
+    <p class="tap-hint">點按展開內容，再點收合（同時只展開一格）（欄位：項目｜紫微斗數｜八字（四柱）｜占星（西洋））</p>
+    <div class="fs-grid tap-grid" id="tapGrid7">
+        <article class="fs-item tap-item searchable" data-search="時間基準 農曆年月日時 節氣四柱（立春換年、節換月） 實體星曆與出生地經緯">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid7-detail-1" aria-label="時間基準，點開顯示內容">
+            <span class="fs-title"><span class="name">時間基準</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid7-detail-1" hidden><dl><div><dt>紫微斗數</dt><dd>農曆年月日時</dd></div><div><dt>八字（四柱）</dt><dd>節氣四柱（立春換年、節換月）</dd></div><div><dt>占星（西洋）</dt><dd>實體星曆與出生地經緯</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="星曜性質 虛星符號系統 干支五行生剋 實體天體位置">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid7-detail-2" aria-label="星曜性質，點開顯示內容">
+            <span class="fs-title"><span class="name">星曜性質</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid7-detail-2" hidden><dl><div><dt>紫微斗數</dt><dd>虛星符號系統</dd></div><div><dt>八字（四柱）</dt><dd>干支五行生剋</dd></div><div><dt>占星（西洋）</dt><dd>實體天體位置</dd></div></dl></div>
+        </article>
+        <article class="fs-item tap-item searchable" data-search="空間邏輯 十二宮宮職與三方四正 十神與旺衰格局 宮位、相位、星座">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="tapGrid7-detail-3" aria-label="空間邏輯，點開顯示內容">
+            <span class="fs-title"><span class="name">空間邏輯</span></span><span class="fs-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="fs-detail" id="tapGrid7-detail-3" hidden><dl><div><dt>紫微斗數</dt><dd>十二宮宮職與三方四正</dd></div><div><dt>八字（四柱）</dt><dd>十神與旺衰格局</dd></div><div><dt>占星（西洋）</dt><dd>宮位、相位、星座</dd></div></dl></div>
+        </article>
+    </div>
     <p>常見混用錯誤：把立春換年搬入斗數、用八字神煞斷語解斗數雜曜、把占星相位概念套上三方四正。雜曜與八字神煞位置相合（如破碎與暗金）不證明同源。對照的價值在防混淆，不在證明任一系統較「準」。</p>
   </div>
   </section>
@@ -3071,7 +3297,7 @@ main>section:not(#chart-chapter) th{text-align:center}
     <h4>命主、身主與雜曜的文獻層次</h4>
     <p><b>命主／身主：</b>《全書》卷二有訣——命主依命宮地支、身主依生年地支取星；近現代另有以年支取命主之說。兩說並存且現代實務使用率低，<b>本工具不排命主身主</b>，在此說明以免讀者以為缺漏即錯誤。</p>
     <p><b>雜曜分層：</b>①《全書》有安星訣者（天刑、天姚、紅鸞天喜等）；②後世安星表補入者；③流年訣轉作本命安法者——天德、月德、解神原為流年訣，本工具以本命方式安布，屬轉用。層次不同，判讀權重不宜等同主星。</p>
-    <p><b>天傷／天使：</b>安法上天傷必在交友宮、天使必在疾厄宮，是結構必然而非個人災厄標記；教學上應防恐嚇化解讀。教學模式 30 星釋義為現代教學概括，非古籍原文。</p>
+    <p><b>天傷／天使：</b>安法上天傷必在交友宮、天使必在疾厄宮，是結構必然而非個人災厄標記；解讀上應防恐嚇化。研究模式 30 星釋義為現代研究概括，非古籍原文。</p>
   </div>
   </section>
 
@@ -4289,7 +4515,7 @@ updateSolarInfo();
     var btn=document.createElement('button');btn.id='v3DrawerBtn';btn.type='button';btn.textContent='排盤工具';
     btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','v3Drawer');
     var drawer=document.createElement('div');drawer.id='v3Drawer';drawer.hidden=true;drawer.setAttribute('role','region');drawer.setAttribute('aria-label','排盤工具');
-    drawer.innerHTML='<button type="button" id="v3DrawerClose" aria-label="關閉排盤工具">✕</button><h3>排盤工具</h3><p class="v3-note">最上方是 v4 新功能：派別規則考證、爭議選項、飛星引擎、小限／斗君／流曜、教學模式；下方為 AI 解盤指令包、命例搜尋與匿名分享／清除、JSON／CSV 匯出、PNG 解析度、真太陽時說明、新手／進階切換、排盤過程</p><div id="v3DrawerBody"></div>';
+    drawer.innerHTML='<button type="button" id="v3DrawerClose" aria-label="關閉排盤工具">✕</button><h3>排盤工具</h3><p class="v3-note">最上方是 v4 新功能：派別規則考證、爭議選項、飛星引擎、小限／斗君／流曜、研究模式；下方為 AI 解盤指令包、命例搜尋與匿名分享／清除、JSON／CSV 匯出、PNG 解析度、真太陽時說明、新手／進階切換、排盤過程</p><div id="v3DrawerBody"></div>';
     document.body.appendChild(btn);document.body.appendChild(drawer);
     var body=drawer.querySelector('#v3DrawerBody');
     MOVES.forEach(function(sel){
@@ -4310,7 +4536,7 @@ updateSolarInfo();
 })();
 </script>
 <script>
-/* ===== v4: 派別考證 / 飛星引擎 / 黃金50 / AI指令包v2 / 爭議選項 / 小限斗君流曜 / 教學模式 =====
+/* ===== v4: 派別考證 / 飛星引擎 / 黃金50 / AI指令包v2 / 爭議選項 / 小限斗君流曜 / 研究模式 =====
    全部收進既有「進階工具」抽屜；原版介面與預設行為不動（爭議選項預設=跟隨原版設定）。 */
 (function(){
 const q4=i=>document.getElementById(i);
@@ -4429,7 +4655,7 @@ const V4_SCHOOLS={
 /* ---------- 3. 黃金測試 50 例 ---------- */
 const V4_GOLDEN=[{"name":"全集通行表・庚年","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","火鈴夾命","刑忌夾印"]}},{"name":"全書系・庚年同科陰忌","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"quan","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","天同","太陰"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","科權祿夾","火鈴夾命"]}},{"name":"中州派・戊年科太陽","l":{"y":1988,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"zhong","expect":{"M":2,"S":2,"BT":"水二局","BN":2,"z":1,"sh":["貪狼","太陰","太陽","天機"],"laiyin":6,"ming":[],"patterns":["命無正曜","紫府夾命"]}},{"name":"中州派・庚年科天府","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"zhong","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","天府","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","火鈴夾命","刑忌夾印"]}},{"name":"北派・庚年同科相忌","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"bei","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","天同","天相"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","科權祿夾","火鈴夾命"]}},{"name":"飛星派・庚年（四化同通行表）","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"fei","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","火鈴夾命","刑忌夾印"]}},{"name":"閏月十五日前算本月","l":{"y":2023,"m":2,"d":15,"l":1},"h":6,"male":false,"school":"san","expect":{"M":9,"S":9,"BT":"木三局","BN":3,"z":6,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":[],"patterns":["六吉嘉會","命無正曜","天乙拱命","火羊","馬落空亡"]}},{"name":"閏月十六日算下月","l":{"y":2023,"m":3,"d":16,"l":1},"h":6,"male":false,"school":"san","expect":{"M":10,"S":10,"BT":"水二局","BN":2,"z":9,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":["巨門"],"patterns":["文星拱命"]}},{"name":"晚子時算當日（正月初一子時）","l":{"y":1990,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","火鈴夾命","刑忌夾印"]}},{"name":"晚子時換日（正月初二子時）","l":{"y":1990,"m":1,"d":2,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":11,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":[],"patterns":["機月同梁","祿馬交馳","雙祿交流","陽梁昌祿","日月並明","命無正曜","火鈴夾命"]}},{"name":"五行局邊界・2局","l":{"y":1980,"m":1,"d":15,"l":0},"h":5,"male":true,"school":"san","expect":{"M":9,"S":7,"BT":"水二局","BN":2,"z":8,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["太陰"],"patterns":["文星拱命","科名會祿"]}},{"name":"五行局邊界・3局","l":{"y":1980,"m":1,"d":15,"l":0},"h":7,"male":true,"school":"san","expect":{"M":7,"S":9,"BT":"木三局","BN":3,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":[],"patterns":["六吉嘉會","日月並明","明珠出海","命無正曜","文星拱命","坐貴向貴"]}},{"name":"五行局邊界・4局","l":{"y":1980,"m":1,"d":15,"l":0},"h":9,"male":true,"school":"san","expect":{"M":5,"S":11,"BT":"金四局","BN":4,"z":4,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["天梁"],"patterns":["日月並明","文星拱命","火羊"]}},{"name":"五行局邊界・5局","l":{"y":1980,"m":1,"d":15,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":4,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["貪狼"],"patterns":["殺破狼","火鈴貪格","祿馬交馳"]}},{"name":"五行局邊界・6局","l":{"y":1980,"m":1,"d":15,"l":0},"h":1,"male":true,"school":"san","expect":{"M":1,"S":3,"BT":"火六局","BN":6,"z":1,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["紫微","破軍"],"patterns":["殺破狼","六吉嘉會","文星拱命","坐貴向貴"]}},{"name":"甲子年・辰時男","l":{"y":1984,"m":3,"d":10,"l":0},"h":4,"male":true,"school":"san","expect":{"M":0,"S":8,"BT":"水二局","BN":2,"z":6,"sh":["廉貞","破軍","武曲","太陽"],"laiyin":10,"ming":["貪狼"],"patterns":["殺破狼","火鈴貪格","六吉嘉會","文星拱命","泛水桃花"]}},{"name":"乙丑年・未時女","l":{"y":1985,"m":5,"d":20,"l":0},"h":7,"male":false,"school":"san","expect":{"M":11,"S":1,"BT":"土五局","BN":5,"z":5,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["天府"],"patterns":["祿馬交馳","文星拱命"]}},{"name":"丙寅年・酉時男","l":{"y":1986,"m":7,"d":7,"l":0},"h":9,"male":true,"school":"san","expect":{"M":11,"S":5,"BT":"木三局","BN":3,"z":6,"sh":["天同","天機","文昌","廉貞"],"laiyin":8,"ming":["太陰"],"patterns":["月朗天門","火鈴夾命"]}},{"name":"丁卯年・亥時女","l":{"y":1987,"m":9,"d":15,"l":0},"h":11,"male":false,"school":"san","expect":{"M":11,"S":9,"BT":"金四局","BN":4,"z":4,"sh":["太陰","天同","天機","巨門"],"laiyin":7,"ming":["天同"],"patterns":["空劫夾命","文星拱命","文星遇夾"]}},{"name":"戊辰年・中州・寅時","l":{"y":1988,"m":2,"d":2,"l":0},"h":2,"male":true,"school":"zhong","expect":{"M":1,"S":5,"BT":"金四局","BN":4,"z":4,"sh":["貪狼","太陰","太陽","天機"],"laiyin":6,"ming":["太陽","太陰"],"patterns":["六吉嘉會","日月同宮","甲第登科","坐貴向貴","命裡逢空"]}},{"name":"己巳年・巳時男","l":{"y":1989,"m":4,"d":18,"l":0},"h":5,"male":true,"school":"san","expect":{"M":0,"S":10,"BT":"水二局","BN":2,"z":10,"sh":["武曲","貪狼","天梁","文曲"],"laiyin":5,"ming":["七殺"],"patterns":["殺破狼","雙祿交流","七殺朝斗","權祿巡逢","坐貴向貴"]}},{"name":"辛未年・申時女","l":{"y":1991,"m":6,"d":6,"l":0},"h":8,"male":false,"school":"san","expect":{"M":11,"S":3,"BT":"木三局","BN":3,"z":3,"sh":["巨門","太陽","文曲","文昌"],"laiyin":3,"ming":["武曲","破軍"],"patterns":["殺破狼"]}},{"name":"壬申年・中州・戌時","l":{"y":1992,"m":8,"d":24,"l":0},"h":10,"male":true,"school":"zhong","expect":{"M":11,"S":7,"BT":"金四局","BN":4,"z":7,"sh":["天梁","紫微","天府","武曲"],"laiyin":2,"ming":["廉貞","貪狼"],"patterns":["殺破狼","羊陀夾","六吉嘉會","天乙拱命"]}},{"name":"癸酉年・丑時男","l":{"y":1993,"m":10,"d":12,"l":0},"h":1,"male":true,"school":"san","expect":{"M":10,"S":0,"BT":"水二局","BN":2,"z":7,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":["太陰"],"patterns":["機月同梁","命裡逢空"]}},{"name":"甲戌年・臘月廿八卯時女","l":{"y":1994,"m":12,"d":28,"l":0},"h":3,"male":false,"school":"san","expect":{"M":10,"S":4,"BT":"火六局","BN":6,"z":8,"sh":["廉貞","破軍","武曲","太陽"],"laiyin":10,"ming":["貪狼"],"patterns":["殺破狼","火鈴貪格"]}},{"name":"閏二月初一・整月本月","l":{"y":2023,"m":2,"d":1,"l":1},"h":0,"male":true,"school":"san","expect":{"M":3,"S":3,"BT":"水二局","BN":2,"z":1,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":["天府"],"patterns":[]}},{"name":"閏二月廿九・整月下月","l":{"y":2023,"m":3,"d":29,"l":1},"h":11,"male":false,"school":"san","expect":{"M":5,"S":3,"BT":"土五局","BN":5,"z":6,"sh":["破軍","巨門","太陰","貪狼"],"laiyin":11,"ming":["天機"],"patterns":[]}},{"name":"閏六月十六・十五分界下月","l":{"y":2025,"m":7,"d":16,"l":1},"h":4,"male":true,"school":"san","expect":{"M":4,"S":0,"BT":"金四局","BN":4,"z":5,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["天機","天梁"],"patterns":["機月同梁","六吉嘉會","善蔭朝綱","權祿巡逢","天乙拱命","擎羊入廟"]}},{"name":"閏六月十五・整月本月","l":{"y":2025,"m":6,"d":15,"l":1},"h":4,"male":true,"school":"san","expect":{"M":3,"S":11,"BT":"土五局","BN":5,"z":4,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["天機","巨門"],"patterns":["祿馬交馳","雙祿交流","羊陀夾","巨機同宮","命裡逢空","兩重華蓋","祿逢衝破"]}},{"name":"閏四月二十・下月論女","l":{"y":2020,"m":5,"d":20,"l":1},"h":8,"male":false,"school":"san","expect":{"M":10,"S":2,"BT":"土五局","BN":5,"z":5,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":[],"patterns":["祿馬交馳","命無正曜"]}},{"name":"閏六月初三・本月論","l":{"y":2017,"m":6,"d":3,"l":1},"h":9,"male":true,"school":"san","expect":{"M":10,"S":4,"BT":"金四局","BN":4,"z":1,"sh":["太陰","天同","天機","巨門"],"laiyin":7,"ming":["太陽"],"patterns":["雙祿交流","日月反背"]}},{"name":"臘月廿九晚子・算當日","l":{"y":1999,"m":12,"d":29,"l":0},"h":0,"male":true,"school":"san","expect":{"M":1,"S":1,"BT":"水二局","BN":2,"z":3,"sh":["武曲","貪狼","天梁","文曲"],"laiyin":5,"ming":["天府"],"patterns":["日月夾命","馬落空亡"]}},{"name":"正月初一早子・換日後","l":{"y":2000,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","刑忌夾印"]}},{"name":"臘月廿九晚子・算當日女","l":{"y":2024,"m":12,"d":29,"l":0},"h":0,"male":false,"school":"san","expect":{"M":1,"S":1,"BT":"水二局","BN":2,"z":3,"sh":["廉貞","破軍","武曲","太陽"],"laiyin":10,"ming":["天府"],"patterns":["日月夾命","坐貴向貴"]}},{"name":"正月初一子時・換日後女","l":{"y":2025,"m":1,"d":1,"l":0},"h":0,"male":false,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["武曲","天相"],"patterns":["紫府朝垣","鈴陀"]}},{"name":"局數掃描・寅時","l":{"y":1975,"m":6,"d":15,"l":0},"h":2,"male":true,"school":"san","expect":{"M":5,"S":9,"BT":"金四局","BN":4,"z":4,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["天梁"],"patterns":["日月並明","梁馬飄蕩"]}},{"name":"局數掃描・卯時","l":{"y":1975,"m":6,"d":15,"l":0},"h":3,"male":true,"school":"san","expect":{"M":4,"S":10,"BT":"金四局","BN":4,"z":4,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["紫微","天相"],"patterns":["財蔭夾印","科權祿夾","天乙拱命","火羊","擎羊入廟"]}},{"name":"局數掃描・辰時","l":{"y":1975,"m":6,"d":15,"l":0},"h":4,"male":true,"school":"san","expect":{"M":3,"S":11,"BT":"土五局","BN":5,"z":4,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["天機","巨門"],"patterns":["雙祿交流","羊陀夾","巨機同宮","命裡逢空","兩重華蓋","祿逢衝破"]}},{"name":"局數掃描・午時","l":{"y":1975,"m":6,"d":15,"l":0},"h":6,"male":true,"school":"san","expect":{"M":1,"S":1,"BT":"火六局","BN":6,"z":1,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["紫微","破軍"],"patterns":["殺破狼","君臣慶會","馬落空亡"]}},{"name":"局數掃描・申時","l":{"y":1975,"m":6,"d":15,"l":0},"h":8,"male":true,"school":"san","expect":{"M":11,"S":3,"BT":"土五局","BN":5,"z":4,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["天同"],"patterns":["祿馬交馳","雙祿交流","權祿巡逢"]}},{"name":"局數掃描・戌時","l":{"y":1975,"m":6,"d":15,"l":0},"h":10,"male":true,"school":"san","expect":{"M":9,"S":5,"BT":"水二局","BN":2,"z":8,"sh":["天機","天梁","紫微","太陰"],"laiyin":9,"ming":["太陰"],"patterns":["祿馬交馳","命裡逢空"]}},{"name":"戊辰年・通行表對照","l":{"y":1988,"m":2,"d":2,"l":0},"h":2,"male":true,"school":"san","expect":{"M":1,"S":5,"BT":"金四局","BN":4,"z":4,"sh":["貪狼","太陰","右弼","天機"],"laiyin":6,"ming":["太陽","太陰"],"patterns":["六吉嘉會","日月同宮","坐貴向貴","命裡逢空"]}},{"name":"壬申年・通行表對照","l":{"y":1992,"m":8,"d":24,"l":0},"h":10,"male":true,"school":"san","expect":{"M":11,"S":7,"BT":"金四局","BN":4,"z":7,"sh":["天梁","紫微","左輔","武曲"],"laiyin":2,"ming":["廉貞","貪狼"],"patterns":["殺破狼","羊陀夾","六吉嘉會","甲第登科","天乙拱命"]}},{"name":"壬申年・全書府科","l":{"y":1992,"m":8,"d":24,"l":0},"h":10,"male":true,"school":"quan","expect":{"M":11,"S":7,"BT":"金四局","BN":4,"z":7,"sh":["天梁","紫微","天府","武曲"],"laiyin":2,"ming":["廉貞","貪狼"],"patterns":["殺破狼","羊陀夾","六吉嘉會","天乙拱命"]}},{"name":"辛未年・北派","l":{"y":1991,"m":6,"d":6,"l":0},"h":8,"male":false,"school":"bei","expect":{"M":11,"S":3,"BT":"木三局","BN":3,"z":3,"sh":["巨門","太陽","文曲","文昌"],"laiyin":3,"ming":["武曲","破軍"],"patterns":["殺破狼"]}},{"name":"庚子年正月初一子時","l":{"y":1960,"m":1,"d":1,"l":0},"h":0,"male":true,"school":"san","expect":{"M":2,"S":2,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["武曲","天相"],"patterns":["祿馬交馳","紫府朝垣","刑忌夾印"]}},{"name":"己巳年臘月・亥時","l":{"y":2049,"m":12,"d":15,"l":0},"h":11,"male":false,"school":"san","expect":{"M":2,"S":0,"BT":"火六局","BN":6,"z":1,"sh":["武曲","貪狼","天梁","文曲"],"laiyin":5,"ming":[],"patterns":["命無正曜","紫府夾命"]}},{"name":"庚子年正月初一亥時（1900）","l":{"y":1900,"m":1,"d":1,"l":0},"h":11,"male":true,"school":"san","expect":{"M":3,"S":1,"BT":"土五局","BN":5,"z":6,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":["太陽","天梁"],"patterns":["日照雷門","文星拱命"]}},{"name":"丙午年正月初一午時女・飛星","l":{"y":2026,"m":1,"d":1,"l":0},"h":6,"male":false,"school":"fei","expect":{"M":8,"S":8,"BT":"火六局","BN":6,"z":9,"sh":["天同","天機","文昌","廉貞"],"laiyin":8,"ming":["天機","太陰"],"patterns":["機月同梁","祿馬交馳","三奇嘉會","紫府夾命","權祿巡逢","火鈴夾命"]}},{"name":"庚戌年七月初七未時","l":{"y":1970,"m":7,"d":7,"l":0},"h":7,"male":true,"school":"san","expect":{"M":1,"S":3,"BT":"火六局","BN":6,"z":10,"sh":["太陽","武曲","太陰","天同"],"laiyin":4,"ming":[],"patterns":["日月並明","命無正曜","坐貴向貴"]}}];
 
-/* ---------- 7. 教學模式 ---------- */
+/* ---------- 7. 研究模式 ---------- */
 const V4_TEACH_STARS='紫微 天機 太陽 武曲 天同 廉貞 天府 太陰 貪狼 巨門 天相 天梁 七殺 破軍 左輔 右弼 文昌 文曲 天魁 天鉞 祿存 擎羊 陀羅 火星 鈴星 地空 地劫 天馬 紅鸞 天喜'.split(' ');
 let v4TeachOn=false;
 function v4TeachShow(name){
@@ -4437,7 +4663,7 @@ function v4TeachShow(name){
   let loc='';
   if(G&&G.c.loc[name]!==undefined){const b=G.c.loc[name];
     loc=`<br><small>本盤位置：${pn4(b)}（${gz4(b)}）${LVT[name]?'，亮度'+FULL[LVT[name][b]]:''}</small>`;}
-  pop.innerHTML=`<button type="button" aria-label="關閉教學說明">✕</button><b>${esc4(name)}</b><br>${esc4(SD[name]||'（尚無釋義）')}${loc}<br><small class="v4-note">傳統釋義要點，僅供學習參考，須配合宮位、四化與整體星曜組合判讀。</small>`;
+  pop.innerHTML=`<button type="button" aria-label="關閉研究說明">✕</button><b>${esc4(name)}</b><br>${esc4(SD[name]||'（尚無釋義）')}${loc}<br><small class="v4-note">傳統釋義要點，僅供學習參考，須配合宮位、四化與整體星曜組合判讀。</small>`;
   pop.hidden=false;
   pop.querySelector('button').onclick=()=>{pop.hidden=true};
 }
@@ -4529,7 +4755,7 @@ function v4Build(){
       <button type="button" data-jump="v4DisputeSec">爭議選項</button>
       <button type="button" data-jump="v4FlySec">飛星引擎</button>
       <button type="button" data-jump="v4FlowSec">小限／斗君／流曜</button>
-      <button type="button" data-jump="v4TeachSec">教學模式</button>
+      <button type="button" data-jump="v4TeachSec">研究模式</button>
       <button type="button" data-jump="v4GoldenSec">黃金測試 50 例</button>
     </div>
     <p class="v4-note">AI 指令包 v2 在下方舊區的「複製 AI 解盤指令包」按鈕（已升級含 JSON）。</p></section>
@@ -4551,10 +4777,10 @@ function v4Build(){
     <div class="v4-row"><button type="button" class="secondary" id="v4FlyRefresh">重新整理飛星與流曜</button></div>
     <div id="v4FlyBody"><p class="v4-note">排盤後顯示。</p></div></section>
   <section class="v4-sec" id="v4FlowSec"><h4>v4・小限／斗君／流曜</h4><div id="v4FlowBody"><p class="v4-note">排盤後顯示。</p></div></section>
-  <section class="v4-sec" id="v4TeachSec"><h4>v4・教學模式</h4>
-    <label><input type="checkbox" id="v4TeachToggle"> 開啟教學模式（點命盤星曜或下方星名，看傳統解讀要點）</label>
+  <section class="v4-sec" id="v4TeachSec"><h4>v4・研究模式</h4>
+    <label><input type="checkbox" id="v4TeachToggle"> 開啟研究模式（點命盤星曜或下方星名，看傳統解讀要點）</label>
     <div class="v4-stargrid" id="v4StarGrid">${V4_TEACH_STARS.map(n=>`<button type="button" data-star="${n}">${n}</button>`).join('')}</div>
-    <p class="v4-note">十四主星＋主要輔煞星共 ${V4_TEACH_STARS.length} 顆；釋義為現代教學概括、非古籍原文，僅供參考。</p></section>
+    <p class="v4-note">十四主星＋主要輔煞星共 ${V4_TEACH_STARS.length} 顆；釋義為現代研究概括、非古籍原文，僅供參考。</p></section>
   <section class="v4-sec" id="v4GoldenSec" style="display:none!important"><h4>v4・黃金測試 50 例</h4>
     <p class="v4-note">50 例構成：既有 15 例＋新增 35 例，涵蓋十天干、閏月三種歸屬、晚子時跨年、五種五行局與派別對照。可靠的公開已知命例（有完整生辰與權威排盤可交叉核對者）不足以湊滿 50 例，故新增案例為依安星規則推導的<b>回歸測試</b>期望值，用於防止改版跑盤，<b>非權威命例認證</b>，不能證明學理正確。</p>
     <div class="v4-row"><button type="button" id="v4RunGolden">執行 50 例回歸測試</button><span id="v4GoldenSummary"></span></div>
@@ -4569,7 +4795,7 @@ function v4Build(){
     setTimeout(()=>{t.style.outline='';t.style.outlineOffset='';},1600);
   }));
 
-  const pop=document.createElement('div');pop.id='v4TeachPop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','星曜教學說明');
+  const pop=document.createElement('div');pop.id='v4TeachPop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','星曜研究說明');
   document.body.appendChild(pop);
 
   // 派別表
@@ -4603,11 +4829,11 @@ function v4Build(){
   if(drawerBtn)drawerBtn.addEventListener('click',()=>setTimeout(()=>{v4RenderDynamic();disputeStatus();},0));
   ['yearnum','year'].forEach(id=>{const el=q4(id);if(el)el.addEventListener('change',()=>setTimeout(v4RenderDynamic,0));});
 
-  // 教學模式
+  // 研究模式
   q4('v4TeachToggle').addEventListener('change',e=>{
     v4TeachOn=e.target.checked;
     if(!v4TeachOn)q4('v4TeachPop').hidden=true;
-    hint(v4TeachOn?'教學模式已開啟：點命盤星曜或抽屜內星名看解讀要點（僅供參考）。':'教學模式已關閉。');
+    hint(v4TeachOn?'研究模式已開啟：點命盤星曜或抽屜內星名看解讀要點（僅供參考）。':'研究模式已關閉。');
   });
   q4('v4StarGrid').addEventListener('click',e=>{
     const b=e.target.closest('button[data-star]');if(!b)return;
@@ -4901,7 +5127,7 @@ function starText(s){
 function fengshenText(s){
   return "【"+s.name+"・"+s.fs+"】\n人物故事："+s.fsStory+"\n星性呼應："+s.fsEcho+
     "\n組織角色："+s.fsOrg+(s.fsNote ? "\n"+s.fsNote : "")+
-    "\n（封神對應為後世附會與教學記憶工具，非斗數經典學理）";
+    "\n（封神對應為後世附會與個人研究記憶工具，非斗數經典學理）";
 }
 var roleGrid = document.getElementById("roleGrid");
 STARS.forEach(function(s,i){
@@ -5439,7 +5665,7 @@ function buildSearchIndex(){
     var nameEl = card.querySelector(".name"), roleEl = card.querySelector(".role");
     var title = (nameEl ? nameEl.textContent : "") + (roleEl ? "・" + roleEl.textContent : "");
     var BIZ_TYPE = {positioning:"定位卡",roles:"角色卡",structure:"結構卡",dynamics:"動力卡",domains:"領域卡",frameworks:"框架卡",archetypes:"原型卡",diagnosis:"診斷步驟",landing:"實務工具卡"};
-    idx.push({type: BIZ_TYPE[ch.id] || ((ch.id === "fengshen-stars" || ch.id === "fengshen-aux") ? "封神人物卡" : "領域卡"), chapter:ch.id, part:ch.part, title:title, fs:card.classList.contains("fs-item") && !card.classList.contains("biz-item"), biz:card.classList.contains("biz-item"),
+    idx.push({type: card.classList.contains("tap-item") ? "對照卡" : (BIZ_TYPE[ch.id] || ((ch.id === "fengshen-stars" || ch.id === "fengshen-aux") ? "封神人物卡" : "領域卡")), chapter:ch.id, part:ch.part, title:title, fs:card.classList.contains("fs-item") && !card.classList.contains("biz-item"), biz:card.classList.contains("biz-item"),
       sub:PART_BY_ID[ch.part].title + "／" + ch.title, el:card,
       titleHay:(title + " " + (card.getAttribute("data-alias") || "")).toLowerCase(),
       hay:((card.getAttribute("data-search") || "") + " " + (card.getAttribute("data-alias") || "") + " " + card.textContent).toLowerCase()});
@@ -5746,7 +5972,7 @@ syncScrolled();
       if(empty) empty.hidden = visible !== 0;
       if(count){
         count.textContent = "顯示 " + visible + " / " + items.length + " " + totalLabel +
-          "・點星名＋人物名展開全內容，再點收合（同時只展開一格）";
+          (grid.getAttribute("data-count-hint") || "・點星名＋人物名展開全內容，再點收合（同時只展開一格）");
       }
       return visible;
     }
@@ -5794,6 +6020,7 @@ syncScrolled();
   }
   setup("fengshenGrid","fsStarSearch","fsStarSearchClear","fsStarCount","fsStarEmpty","fsStarEmptyClear","位主星人物");
   setup("fengshenAuxGrid","fsAuxSearch","fsAuxSearchClear","fsAuxCount","fsAuxEmpty","fsAuxEmptyClear","位輔煞雜曜人物");
+  document.querySelectorAll(".tap-grid").forEach(function(g){ setup(g.id,null,null,null,null,null,"格"); });
   /* 跨全書搜尋跳格：清該章搜尋、展開、捲到該格 */
   window.__openFengshen = function(item, opts){
     opts = opts || {};
