@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </head>
 <body>
 <div style="color:var(--gold);font-size:clamp(1.6rem,8vw,2.6rem);font-weight:900;white-space:nowrap;margin-bottom:12px">2027新年行大運</div>
-<div id="cats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto"></div>
+<div id="cats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto"></div>
 <div id="stage" aria-hidden="true"><div id="bundle"></div><div id="tube">開運籤</div></div>
 <button id="btn">搖籤</button>
 <div id="status" role="status"></div>
@@ -53,7 +53,9 @@ const poems={
 "財運":["財源廣進如春水,寶庫豐盈似月圓","誠心待客千金至,巧手持家萬貫來","東風送寶臨門第,紫氣生財滿院庭","勤耕福地收金穀,善結良緣得玉泉","生意興隆通四海,財源茂盛達三江","積少成多根本固,開源節用庫倉盈"],
 "事業":["鵬程萬里乘風起,駿業千秋得勢興","一帆順水行舟快,百尺高樓立地堅","十年磨劍今朝試,四海揚名此日成","貴人指路前途廣,壯志凌雲步履高","腳踏實基開偉業,胸懷遠略展宏圖","春雷一動龍騰起,好景當前馬到成"],
 "考運":["寒窗苦讀功夫到,金榜題名喜訊來","筆下生花文思湧,胸中有墨信心足","蟾宮折桂香盈袖,雁塔題名志得酬","心定神閒臨考場,題明意順展才華","春風得意登高第,旭日揚輝照錦程","勤學不辭燈火晚,佳音自伴曉鶯啼"],
-"愛情":["月下紅絲牽兩地,花前笑語結同心","有緣千里終相會,知己一生永相隨","桃花映面春風暖,明月照人情意長","真心換得真心待,好夢迎來好事成","玫瑰含露香初綻,喜鵲登枝信早傳","且將溫柔酬歲月,自有良人共晨昏"]};
+"愛情":["月下紅絲牽兩地,花前笑語結同心","有緣千里終相會,知己一生永相隨","桃花映面春風暖,明月照人情意長","真心換得真心待,好夢迎來好事成","玫瑰含露香初綻,喜鵲登枝信早傳","且將溫柔酬歲月,自有良人共晨昏"],
+"學業":["書山有路勤為徑,學海無涯樂作舟","日積月累根基固,溫故知新智慧開","一窗燈火添新識,滿架詩書啟妙思","用心向學今朝進,立志求知他日成","春雨潤苗年年長,書香養性步步高","多聞善問疑雲散,苦讀深思見月明"],
+"工作":["勤懇耕耘逢賞識,從容進取獲升遷","同舟共濟人和順,合力同心事易成","手到功成無阻礙,心安業穩有祥光","敬業樂群添助力,步步為營上高階","良機正向勤人至,好運常隨實幹來","忙中有序身心泰,勞而有獲福祿豐"]};
 const num="一二三四五六七八";
 const $=id=>document.getElementById(id);
 for(let i=0;i<17;i++){
@@ -68,7 +70,7 @@ for(let i=0;i<17;i++){
 });
 const cv=$("fx"),cx=cv.getContext("2d");
 let parts=[],frame=0,raf=0,cat="家宅";
-const kinds={"家宅":["fire","heart"],"健康":["heart","fire"],"財運":["ingot"],"事業":["fire","ingot"],"考運":["fire"],"愛情":["heart","rose"]};
+const kinds={"家宅":["fire","heart"],"健康":["heart","fire"],"財運":["ingot"],"事業":["fire","ingot"],"考運":["fire"],"愛情":["heart","rose"],"學業":["fire"],"工作":["fire","ingot"]};
 function stopFireworks(){cancelAnimationFrame(raf);parts=[];cx.clearRect(0,0,cv.width,cv.height)}
 function ingot(x,y){cx.fillStyle="#ffcf33";cx.strokeStyle="#a86b00";cx.beginPath();cx.moveTo(x-18,y-6);cx.quadraticCurveTo(x,y+4,x+18,y-6);cx.quadraticCurveTo(x+14,y+12,x,y+12);cx.quadraticCurveTo(x-14,y+12,x-18,y-6);cx.fill();cx.stroke();cx.beginPath();cx.ellipse(x,y-3,9,7,0,0,7);cx.fill();cx.stroke()}
 function fireworks(){
