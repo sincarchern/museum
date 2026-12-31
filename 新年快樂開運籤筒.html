@@ -32,26 +32,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #wish span{display:inline-block;white-space:pre;animation:hop 1.2s ease-in-out infinite;text-shadow:0 0 12px #ff8a00}
 @keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-14px) scale(1.2)}}
 @media (prefers-reduced-motion:reduce){#wish span{animation:none}.shaking #bundle{animation-duration:1.2s}.shaking .stick{animation:none}}
+#cats button{font-size:1.05rem;padding:10px 0;background:transparent;color:var(--gold);border:2px solid var(--gold)}
+#cats button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 </style>
 </head>
 <body>
+<div style="color:var(--gold);font-size:2.6rem;font-weight:900;letter-spacing:.12em;margin-bottom:12px">2027</div>
+<div id="cats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto"></div>
 <div id="stage" aria-hidden="true"><div id="bundle"></div><div id="tube">開運籤</div></div>
 <button id="btn">搖籤</button>
 <div id="status" role="status"></div>
 <div id="wish" aria-label="祝福您 新年快樂"></div>
 <section id="result" aria-live="polite"></section>
 <canvas id="fx" aria-hidden="true"></canvas>
-<footer style="margin-top:32px;font-size:.85rem;opacity:.85">小路_Joseph 祝福您</footer>
+<footer id="foot" style="margin-top:24px;font-size:.85rem;opacity:.85">小路_Joseph 祝福您</footer>
 <script>
-const poems=[
-["開運","上上","紫氣東來照戶庭，雲開霧散見天青。","時來運轉逢佳景，萬事亨通百福臨。"],
-["家宅","大吉","華堂日暖瑞煙浮，和氣盈門喜氣稠。","闔府同心家業旺，平安二字勝封侯。"],
-["家宅","上吉","新燕營巢入舊梁，春風拂檻滿庭芳。","一門和睦根基厚，歲歲年年福澤長。"],
-["健康","上吉","青松不畏雪霜侵，養得元和福自深。","起居有節三餐暖，無病無憂稱我心。"],
-["財運","大吉","春雨如膏潤福田，一分耕作十分錢。","財源恰似長流水，細細涓涓到百年。"],
-["財運","上吉","誠信經營客自來，和顏一笑廣招財。","積沙終見成高塔，庫滿倉盈笑口開。"],
-["事業","上上","鵬鳥乘風上九霄，前程萬里路迢迢。","貴人扶助功名就，基業巍然步步高。"],
-["事業","上吉","十年磨劍露鋒芒，守得雲開見日光。","腳踏實基行穩健，自然事業久而昌。"]];
+const poems={
+"家宅":["華堂日暖祥雲繞,寶宅春深喜氣盈","一門和睦千般順,四季平安百福臨","春風入戶添新景,旭日臨窗照好家","庭前花發香盈室,檐下燕歸樂滿堂","心寬屋小天地闊,意合家和歲月甜","安居福地年年好,樂業祥門事事寧"],
+"健康":["青松傲雪精神爽,翠柏迎春體魄強","起居有節身常健,飲食知時福自長","心無掛礙眠安穩,步有清風氣暢通","春回大地添元氣,福到人間保泰康","一笑能消千種慮,三餐可養百年身","閒雲野鶴隨心樂,流水高山益壽長"],
+"財運":["財源廣進如春水,寶庫豐盈似月圓","誠心待客千金至,巧手持家萬貫來","東風送寶臨門第,紫氣生財滿院庭","勤耕福地收金穀,善結良緣得玉泉","生意興隆通四海,財源茂盛達三江","積少成多根本固,開源節用庫倉盈"],
+"事業":["鵬程萬里乘風起,駿業千秋得勢興","一帆順水行舟快,百尺高樓立地堅","十年磨劍今朝試,四海揚名此日成","貴人指路前途廣,壯志凌雲步履高","腳踏實基開偉業,胸懷遠略展宏圖","春雷一動龍騰起,好景當前馬到成"],
+"考運":["寒窗苦讀功夫到,金榜題名喜訊來","筆下生花文思湧,胸中有墨信心足","蟾宮折桂香盈袖,雁塔題名志得酬","心定神閒臨考場,題明意順展才華","春風得意登高第,旭日揚輝照錦程","勤學不辭燈火晚,佳音自伴曉鶯啼"],
+"愛情":["月下紅絲牽兩地,花前笑語結同心","有緣千里終相會,知己一生永相隨","桃花映面春風暖,明月照人情意長","真心換得真心待,好夢迎來好事成","玫瑰含露香初綻,喜鵲登枝信早傳","且將溫柔酬歲月,自有良人共晨昏"]};
 const num="一二三四五六七八";
 const $=id=>document.getElementById(id);
 for(let i=0;i<17;i++){
@@ -65,38 +67,91 @@ for(let i=0;i<17;i++){
   const s=document.createElement("span");s.textContent=ch;s.style.animationDelay=i*.1+"s";$("wish").appendChild(s);
 });
 const cv=$("fx"),cx=cv.getContext("2d");
-let parts=[],frame=0,raf=0;
+let parts=[],frame=0,raf=0,cat="家宅";
+const kinds={"家宅":["fire","heart"],"健康":["heart","fire"],"財運":["ingot"],"事業":["fire","ingot"],"考運":["fire"],"愛情":["heart","rose"]};
 function stopFireworks(){cancelAnimationFrame(raf);parts=[];cx.clearRect(0,0,cv.width,cv.height)}
+function ingot(x,y){cx.fillStyle="#ffcf33";cx.strokeStyle="#a86b00";cx.beginPath();cx.moveTo(x-18,y-6);cx.quadraticCurveTo(x,y+4,x+18,y-6);cx.quadraticCurveTo(x+14,y+12,x,y+12);cx.quadraticCurveTo(x-14,y+12,x-18,y-6);cx.fill();cx.stroke();cx.beginPath();cx.ellipse(x,y-3,9,7,0,0,7);cx.fill();cx.stroke()}
 function fireworks(){
   stopFireworks();
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   cv.width=innerWidth;cv.height=innerHeight;frame=0;
+  const k=kinds[cat];
   const step=()=>{
-    if(frame%25===0&&frame<360){
-      const side=(frame/25)%2,x=cv.width*(side?.72+Math.random()*.22:.06+Math.random()*.22),y=cv.height*(.1+Math.random()*.6),h=Math.random()*360;
-      for(let i=0;i<60;i++){const a=i*Math.PI/30,v=1+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,h})}
+    if(k.includes("fire")&&frame%30===0&&frame<360){
+      const x=cv.width*((frame/30)%2?.75+Math.random()*.2:.05+Math.random()*.2),y=cv.height*(.1+Math.random()*.6),h=Math.random()*360;boom();
+      for(let i=0;i<48;i++){const a=i*Math.PI/24,v=1+Math.random()*3;parts.push({t:"fire",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,h})}
     }
+    const fall=k.filter(t=>t!=="fire");
+    if(fall.length&&frame%40===0&&frame<360)effect(fall[(frame/40)%fall.length]);
+    if(fall.length&&frame%8===0&&frame<360)parts.push({t:fall[(frame/8)%fall.length],x:Math.random()*cv.width,y:-20,vx:Math.random()-.5,vy:2+Math.random()*2,life:600});
     cx.clearRect(0,0,cv.width,cv.height);
-    parts=parts.filter(p=>--p.life>0);
-    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;cx.fillStyle=`hsla(${p.h},100%,65%,${p.life/70})`;cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill()}
+    parts=parts.filter(p=>--p.life>0&&p.y<cv.height+30);
+    for(const p of parts){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.t==="fire"){p.vy+=.04;p.vx*=.98;cx.fillStyle=`hsla(${p.h},100%,65%,${p.life/70})`;cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill()}
+      else if(p.t==="ingot")ingot(p.x,p.y);
+      else{cx.font="26px serif";cx.fillStyle="#fff";cx.fillText(p.t==="rose"?"🌹":"❤️",p.x,p.y)}
+    }
     if(++frame<360||parts.length)raf=requestAnimationFrame(step);
   };
   step();
 }
+const tabs=$("cats");
+Object.keys(poems).forEach(name=>{
+  const t=document.createElement("button");t.textContent=name;t.setAttribute("aria-pressed",name===cat);
+  t.onclick=()=>{cat=name;[...tabs.children].forEach(o=>o.setAttribute("aria-pressed",o===t));$("result").style.display="none";$("wish").style.display="none";stopFireworks()};
+  tabs.appendChild(t);
+});
+let ac,noise;
+function audioOn(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    if(!noise){noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  }catch(e){ac=null}
+}
+function env(src,vol,dur,at,filter){
+  const t=ac.currentTime+at,g=ac.createGain();
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  if(filter){src.connect(filter);filter.connect(g)}else src.connect(g);
+  g.connect(ac.destination);src.start(t);src.stop(t+dur);
+}
+function tone(f,dur,vol,at=0,type="sine"){if(!ac)return;const o=ac.createOscillator();o.type=type;o.frequency.value=f;env(o,vol,dur,at)}
+function hiss(freq,dur,vol,at=0,type="bandpass"){if(!ac)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=noise;f.type=type;f.frequency.value=freq;env(s,vol,dur,at,f)}
+function clack(at){
+  if(!ac)return;
+  const f=850+Math.random()*750;
+  for(const [mult,vol,dur] of [[1,2.2,.07],[2.7,1,.035]]){
+    const s=ac.createBufferSource(),b=ac.createBiquadFilter();
+    s.buffer=noise;b.type="bandpass";b.frequency.value=f*mult;b.Q.value=18;env(s,vol,dur,at,b);
+  }
+  tone(f,.045,.12,at);
+}
+function rattle(){
+  for(let i=0;i<34;i++)hiss(2200+Math.random()*3800,.018,.25+Math.random()*.45,Math.random()*.2);
+  hiss(3200,.24,.09);
+  clack(Math.random()*.03);clack(.09+Math.random()*.03);
+}
+function boom(){hiss(500,.8,.7,0,"lowpass");for(let i=0;i<8;i++)hiss(4000+Math.random()*3000,.05,.25,.15+Math.random()*.5)}
+function effect(t){
+  if(t==="ingot"){tone(2100,.3,.15);tone(3150,.25,.1,.04)}
+  else if(t==="heart"){tone(880,.5,.14);tone(1320,.6,.1,.12)}
+  else if(t==="rose"){tone(1047,.7,.12);tone(1568,.7,.08,.15)}
+}
+function fanfare(){[523,659,784,1047].forEach((f,i)=>tone(f,.45,.18,i*.14,"triangle"))}
 $("btn").onclick=()=>{
+  audioOn();rattle();const shaker=setInterval(rattle,200);
   const b=$("btn"),r=$("result");
-  b.disabled=true;r.style.display="none";$("wish").style.display="none";stopFireworks();
+  b.disabled=true;[...tabs.children].forEach(o=>o.disabled=true);r.style.display="none";$("wish").style.display="none";stopFireworks();
   $("stage").classList.add("shaking");
   let t=6;b.textContent="搖籤中 "+t;
   const timer=setInterval(()=>{
     if(--t>0){b.textContent="搖籤中 "+t;return}
-    clearInterval(timer);
+    clearInterval(timer);clearInterval(shaker);fanfare();
     $("stage").classList.remove("shaking");
-    const i=Math.floor(Math.random()*poems.length),[c,g,a,d]=poems[i];
-    const lines=(a+d).match(/[^，。]+[，。]/g);
-    r.innerHTML=`<h2>第${num[i]}籤　${c}　${g}</h2>`+lines.map(l=>`<p>${l}</p>`).join("");
+    const i=Math.floor(Math.random()*6),[a,d]=poems[cat][i].split(",");
+        r.innerHTML=`<h2>${cat}・第${num[i]}籤　${["上上","大吉","上吉"][i%3]}</h2><p>上聯：${a}</p><p>下聯：${d}</p>`;
     r.style.display="block";$("wish").style.display="block";fireworks();
-    b.disabled=false;b.textContent="再抽一次";
+    b.disabled=false;[...tabs.children].forEach(o=>o.disabled=false);b.textContent="再抽一次";
     $("wish").scrollIntoView({behavior:"smooth",block:"start"});
   },1000);
 };
