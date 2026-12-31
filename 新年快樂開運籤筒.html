@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新年快樂開運籤筒</title>
+<meta name="claude:search" content="新年開運籤筒。按一下按鈕，整把籤支搖動六秒，然後顯示一首吉祥籤詩。紅金配色的春節抽籤小遊戲。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#9e1b1b;--deep:#6d0f12;--gold:#f2c75c;--paper:#fff3d6;--ink:#3a120c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--red);color:var(--paper);font-family:"Noto Serif TC",serif;text-align:center;padding:24px 16px}
+h1{margin:0;color:var(--gold);font-size:clamp(2rem,10vw,3.2rem);font-weight:900;line-height:1.3}
+h1 small{display:block;font-size:.5em;letter-spacing:.08em}
+#stage{position:relative;width:240px;height:330px;margin:12px auto}
+#bundle{position:absolute;inset:0;transform-origin:50% 90%}
+.stick{position:absolute;bottom:110px;left:113px;width:14px;height:190px;background:#e8bd73;border:1px solid #8a5a20;border-radius:6px 6px 0 0;transform-origin:50% 100%;transform:rotate(var(--r))}
+.stick::before{content:"";position:absolute;left:0;right:0;top:0;height:32px;background:#d92b1f;border-radius:5px 5px 0 0}
+#tube{position:absolute;bottom:0;left:45px;width:150px;height:170px;background:linear-gradient(90deg,#4a0a0c,#b92a22 45%,#4a0a0c);border-block:10px solid var(--gold);border-radius:12px 12px 36px 36px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2rem;font-weight:900;writing-mode:vertical-rl;letter-spacing:.15em}
+.shaking #bundle{animation:shake .4s linear infinite}
+.shaking .stick{animation:rattle .23s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-11deg) translateY(-8px)}75%{transform:rotate(11deg) translateY(-8px)}}
+@keyframes rattle{to{transform:rotate(calc(var(--r) * -.4)) translateY(-18px)}}
+button{font:900 1.3rem "Noto Serif TC",serif;color:var(--ink);background:var(--gold);border:0;border-radius:40px;padding:14px 44px;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#result{display:none;background:var(--paper);color:var(--ink);border:4px double var(--red);outline:6px solid var(--paper);border-radius:4px;max-width:360px;margin:30px auto 10px;padding:20px 8px}
+#result h2{margin:0 0 12px;color:var(--deep);font-size:1.4rem}
+#result p{margin:6px 0;font-size:clamp(1.05rem,5vw,1.3rem);line-height:1.8}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#wish{display:none;margin:22px 0 4px;color:var(--gold);font-size:clamp(1.7rem,8vw,2.6rem);font-weight:900;white-space:nowrap}
+#wish span{display:inline-block;white-space:pre;animation:hop 1.2s ease-in-out infinite;text-shadow:0 0 12px #ff8a00}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-14px) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#wish span{animation:none}.shaking #bundle{animation-duration:1.2s}.shaking .stick{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div id="bundle"></div><div id="tube">開運籤</div></div>
+<button id="btn">搖籤</button>
+<div id="status" role="status"></div>
+<div id="wish" aria-label="祝福您 新年快樂"></div>
+<section id="result" aria-live="polite"></section>
+<canvas id="fx" aria-hidden="true"></canvas>
+<footer style="margin-top:32px;font-size:.85rem;opacity:.85">小路_Joseph 祝福您</footer>
+<script>
+const poems=[
+["開運","上上","紫氣東來照戶庭，雲開霧散見天青。","時來運轉逢佳景，萬事亨通百福臨。"],
+["家宅","大吉","華堂日暖瑞煙浮，和氣盈門喜氣稠。","老幼同心家業旺，平安二字勝封侯。"],
+["家宅","上吉","新燕營巢入舊梁，春風拂檻滿庭芳。","一門孝友根基厚，代代兒孫福澤長。"],
+["健康","上吉","青松不畏雪霜侵，養得元和福自深。","起居有節三餐暖，無病無憂稱我心。"],
+["財運","大吉","春雨如膏潤福田，一分耕作十分錢。","財源恰似長流水，細細涓涓到百年。"],
+["財運","上吉","誠信經營客自來，和顏一笑廣招財。","積沙終見成高塔，庫滿倉盈笑口開。"],
+["事業","上上","鵬鳥乘風上九霄，前程萬里路迢迢。","貴人扶助功名就，基業巍然步步高。"],
+["事業","上吉","十年磨劍露鋒芒，守得雲開見日光。","腳踏實基行穩健，自然事業久而昌。"]];
+const num="一二三四五六七八";
+const $=id=>document.getElementById(id);
+for(let i=0;i<17;i++){
+  const s=document.createElement("i");s.className="stick";
+  s.style.setProperty("--r",(i-8)*2.6+"deg");
+  s.style.setProperty("--d",-(i*37%23)/100+"s");
+  s.style.height=175+(i*53%40)+"px";
+  $("bundle").appendChild(s);
+}
+[..."祝福您  新年快樂"].forEach((ch,i)=>{
+  const s=document.createElement("span");s.textContent=ch;s.style.animationDelay=i*.1+"s";$("wish").appendChild(s);
+});
+const cv=$("fx"),cx=cv.getContext("2d");
+let parts=[],frame=0,raf=0;
+function stopFireworks(){cancelAnimationFrame(raf);parts=[];cx.clearRect(0,0,cv.width,cv.height)}
+function fireworks(){
+  stopFireworks();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  cv.width=innerWidth;cv.height=innerHeight;frame=0;
+  const step=()=>{
+    if(frame%25===0&&frame<360){
+      const side=(frame/25)%2,x=cv.width*(side?.72+Math.random()*.22:.06+Math.random()*.22),y=cv.height*(.1+Math.random()*.6),h=Math.random()*360;
+      for(let i=0;i<60;i++){const a=i*Math.PI/30,v=1+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,h})}
+    }
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(p=>--p.life>0);
+    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;cx.fillStyle=`hsla(${p.h},100%,65%,${p.life/70})`;cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill()}
+    if(++frame<360||parts.length)raf=requestAnimationFrame(step);
+  };
+  step();
+}
+$("btn").onclick=()=>{
+  const b=$("btn"),r=$("result");
+  b.disabled=true;r.style.display="none";$("wish").style.display="none";stopFireworks();
+  $("stage").classList.add("shaking");
+  let t=6;b.textContent="搖籤中 "+t;
+  const timer=setInterval(()=>{
+    if(--t>0){b.textContent="搖籤中 "+t;return}
+    clearInterval(timer);
+    $("stage").classList.remove("shaking");
+    const i=Math.floor(Math.random()*poems.length),[c,g,a,d]=poems[i];
+    const lines=(a+d).match(/[^，。]+[，。]/g);
+    r.innerHTML=`<h2>第${num[i]}籤　${c}　${g}</h2>`+lines.map(l=>`<p>${l}</p>`).join("");
+    r.style.display="block";$("wish").style.display="block";fireworks();
+    b.disabled=false;b.textContent="再抽一次";
+    $("wish").scrollIntoView({behavior:"smooth",block:"start"});
+  },1000);
+};
+</script>
+</body>
+</html>
