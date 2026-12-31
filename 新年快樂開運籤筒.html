@@ -34,6 +34,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#wish span{animation:none}.shaking #bundle{animation-duration:1.2s}.shaking .stick{animation:none}}
 #cats button{font-size:1.05rem;padding:10px 0;background:transparent;color:var(--gold);border:2px solid var(--gold)}
 #cats button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.done{padding-top:10px;padding-bottom:10px}
+.done #stage{display:none}
+.done #cats{margin-bottom:12px}
+.done #wish{margin:14px 0 0}
+.done #result{margin:18px auto 6px;padding:12px 8px}
+.done #foot,.done footer{margin-top:14px!important}
+body.done{display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:100vh;min-height:100dvh}
+.done>*{margin-block:0!important}
+.done #cats,.done #result{width:100%;margin-inline:auto}
+.done #btn{align-self:center}
+.done #status{display:none}
 </style>
 </head>
 <body>
@@ -101,7 +112,7 @@ function fireworks(){
 const tabs=$("cats");
 Object.keys(poems).forEach(name=>{
   const t=document.createElement("button");t.textContent=name;t.setAttribute("aria-pressed",name===cat);
-  t.onclick=()=>{cat=name;[...tabs.children].forEach(o=>o.setAttribute("aria-pressed",o===t));$("result").style.display="none";$("wish").style.display="none";stopFireworks()};
+  t.onclick=()=>{cat=name;[...tabs.children].forEach(o=>o.setAttribute("aria-pressed",o===t));document.body.classList.remove("done");$("result").style.display="none";$("wish").style.display="none";stopFireworks()};
   tabs.appendChild(t);
 });
 let ac,noise;
@@ -141,7 +152,7 @@ function effect(t){
 }
 function fanfare(){[523,659,784,1047].forEach((f,i)=>tone(f,.45,.18,i*.14,"triangle"))}
 $("btn").onclick=()=>{
-  audioOn();rattle();const shaker=setInterval(rattle,200);
+  document.body.classList.remove("done");audioOn();rattle();const shaker=setInterval(rattle,200);
   const b=$("btn"),r=$("result");
   b.disabled=true;[...tabs.children].forEach(o=>o.disabled=true);r.style.display="none";$("wish").style.display="none";stopFireworks();
   $("stage").classList.add("shaking");
@@ -154,7 +165,7 @@ $("btn").onclick=()=>{
         r.innerHTML=`<h2>${cat}・第${num[i]}籤　${["上上","大吉","上吉"][i%3]}</h2><p>上聯：${a}</p><p>下聯：${d}</p>`;
     r.style.display="block";$("wish").style.display="block";fireworks();
     b.disabled=false;[...tabs.children].forEach(o=>o.disabled=false);b.textContent="再抽一次";
-    $("wish").scrollIntoView({behavior:"smooth",block:"start"});
+    document.body.classList.add("done");scrollTo(0,0);
   },1000);
 };
 </script>
